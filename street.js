@@ -181,7 +181,7 @@ const Street = (() => {
 
   // ---------- co klatkę ----------
   function tick(dt) {
-    if (care && care.t < -1.3 && !Life.inside && (wantRoom.t += dt) > 1.4) { wantRoom.t = 0; wantRoom.f(); } g.rain = g.world && g.world.weather === 'rain'; danger(dt); if (V) victim(dt); if (A && (V || A.st === 'out')) rescue(dt); else if (A) { S.remove(A.g, A.no); A.med.forEach(n => S.remove(n.g)); A = null; }
+    if (care && care.t < -1.3 && !Life.inside && (wantRoom.t += dt) > 1.4) { wantRoom.t = 0; wantRoom.f(); } g.rain = g.world && (g.world.weather || Pory.pogoda) === 'rain'; danger(dt); if (V) victim(dt); if (A && (V || A.st === 'out')) rescue(dt); else if (A) { S.remove(A.g, A.no); A.med.forEach(n => S.remove(n.g)); A = null; }
     if (!g.open) { if (paper) { const q = paper; paper = P = null; quiet = g.T + 25; q.no(); City.ui(); } if (choice) { choice = 0; out(Math.min(15, d().coin)); } patrol(dt); track(dt); if (P) stopMe(dt); if (Z) tail(dt); flash(dt); if (court) judge(dt); } if ((pedT -= dt) < 0) { pedT = 1.2; const want = inCore(you.x, you.z) ? 9 : 0; if (peds.length < want) newPed(); for (const n of peds) if (!inCore(you.x, you.z) && D(n.x, n.z) > 180) n.g.visible = false; }
   }
   return {
