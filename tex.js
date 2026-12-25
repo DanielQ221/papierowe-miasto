@@ -6,7 +6,9 @@ const Tex = (() => {
   const Z = { laka: 9, kwiaty: 9, jesien: 9, mech: 11, lawenda: 9, ziemia: 9, piasek: 8, wisnia: 9, plac: 7, skala: 13, asfalt: 5 }, KN = Object.keys(K), ZN = Object.keys(Z), OK = window.THREE;
   const blankA = () => { const t = new TH.DataTexture2DArray(new Uint8Array([127, 127, 127, 255]), 1, 1, 1); t.format = TH.RGBAFormat; t.type = TH.UnsignedByteType; return t; };
   const uK = { value: null }, uZ = { value: null }, uOn = { value: 0 }, imgs = {}, wait = []; let done = false;
-  const id = n => n ? KN.indexOf(n) + 1 : 0, f1 = v => v.toFixed(4);
+  // materiały liczone w szkle, bez obrazka: metal, chrom, guma z bieżnikiem, plastik, skóra ze szwami, mat, karbon, ciemne szkło, kratka
+  const EX = { metal: 100, chrom: 101, opona: 102, plastik: 103, skora: 104, mat: 105, karbon: 106, szkloc: 107, kratka2: 108 }, uNiebo = { value: new (window.THREE ? window.THREE.Vector3 : Object)(1, 1, 1) };
+  const id = n => n ? EX[n] || KN.indexOf(n) + 1 : 0, f1 = v => v.toFixed(4);
   // wzory ubrań: przezroczyste miejsca stają się kremowe
   const CLOTH = {
     dzianina: g => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.strokeStyle = '#8f8f8f'; g.lineWidth = 9; g.beginPath(); g.moveTo(x * 32 + 3, y * 32); g.lineTo(x * 32 + 16, y * 32 + 18); g.lineTo(x * 32 + 29, y * 32); g.stroke(); g.strokeStyle = '#6c6c6c'; g.lineWidth = 3; g.beginPath(); g.moveTo(x * 32, y * 32 + 10); g.lineTo(x * 32 + 16, y * 32 + 29); g.lineTo(x * 32 + 32, y * 32 + 10); g.stroke(); } },
@@ -30,11 +32,27 @@ const Tex = (() => {
   let gl2 = true;
   // modele: każda bryła niesie własne współrzędne (tp, tn) i numer materiału
   function solid(s) {
-    if (!gl2) return; s.uniforms.uKit = uK; s.uniforms.uOn = uOn;
+    if (!gl2) return; s.uniforms.uKit = uK; s.uniforms.uOn = uOn; s.uniforms.uNiebo = uNiebo;
     s.vertexShader = 'attribute vec3 tp; attribute vec4 tn; varying vec3 vTp; varying vec3 vTn; flat varying float vTl;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTp = tp; vTn = tn.xyz; vTl = floor(tn.w * 127. + .5);');
-    s.fragmentShader = head + 'uniform sampler2DArray uKit; varying vec3 vTp; varying vec3 vTn; flat varying float vTl;\n' + arr('KS', K) + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    s.fragmentShader = head + `uniform sampler2DArray uKit; uniform vec3 uNiebo; varying vec3 vTp; varying vec3 vTn; flat varying float vTl;
+float h31(vec3 p) { p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+// odbicie świata: niebo, chmury, linia domów i jezdnia
+vec3 swiat(vec3 d) { float a = atan(d.x, d.z), dom = .05 + .05 * step(.45, fract(a * 2.3)) + .06 * step(.6, fract(a * 3.7 + .2)) + .03 * sin(a * 5.); vec3 n = mix(vec3(.93, .95, .97), vec3(.36, .6, .9), smoothstep(.05, .75, d.y)); n = mix(n, vec3(1.), smoothstep(.55, .8, sin(a * 3. + d.y * 7.) * .5 + .5) * smoothstep(.12, .3, d.y) * (1. - smoothstep(.45, .7, d.y)) * .75); vec3 z = mix(vec3(.3, .29, .31), vec3(.5, .52, .46), smoothstep(-.35, -.02, d.y)); vec3 r = mix(z, mix(vec3(.4, .42, .44), n, smoothstep(dom - .012, dom + .012, d.y)), smoothstep(-.012, .012, d.y)); return r * uNiebo + vec3(1.4, 1.3, 1.1) * uNiebo * smoothstep(.985, .996, dot(d, normalize(vec3(.45, .72, .4)))); }
+` + arr('KS', K) + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       if (uOn > .5 && vTl > .5 && vTl < ${KN.length}.5) { int li = int(vTl) - 1; vec3 ta = abs(vTn), dx = dFdx(vTp) * KS[li], dy = dFdy(vTp) * KS[li], tq = vTp * KS[li]; vec4 td = ta.x > ta.y && ta.x > ta.z ? textureGrad(uKit, vec3(tq.zy, float(li)), dx.zy, dy.zy) : ta.y > ta.z ? textureGrad(uKit, vec3(tq.xz, float(li)), dx.xz, dy.xz) : textureGrad(uKit, vec3(tq.xy, float(li)), dx.xy, dy.xy); diffuseColor.rgb = mix(vec3(1., .97, .92), diffuseColor.rgb * td.rgb * 2., td.a); }`).replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );', `vec3 vv = normalize(vViewPosition); float rim = 1. - clamp(dot(normal, vv), 0., 1.); outgoingLight += diffuseColor.rgb * smoothstep(.55, 1., rim) * .22;
-      if (vTl > ${id('lakier')}.0 - .5 && vTl < ${id('lakier')}.5) { vec3 rr = reflect(-vv, normal); vec3 wr = (vec4(rr, 0.) * viewMatrix).xyz; float fr = pow(rim, 3.); vec3 sky = mix(vec3(.55, .62, .5), mix(vec3(1., .95, .88), vec3(.62, .82, 1.), smoothstep(.1, .7, wr.y)), smoothstep(-.06, .04, wr.y)); outgoingLight = mix(outgoingLight, sky, .1 + fr * .5); outgoingLight += vec3(.3) * smoothstep(.42, .5, rr.y) * (1. - smoothstep(.66, .74, rr.y)) + vec3(.2) * smoothstep(.84, .9, rr.y); }
+      if (vTl > ${id('lakier')}.0 - .5 && vTl < ${id('lakier')}.5 || vTl > 99.5) {
+        vec3 wr = (vec4(reflect(-vv, normal), 0.) * viewMatrix).xyz, wn = (vec4(normal, 0.) * viewMatrix).xyz, c = diffuseColor.rgb; float fr = pow(rim, 4.), gora = .5 + .5 * wn.y, lum = clamp(dot(outgoingLight, vec3(.333)) / max(dot(c, vec3(.333)), .02), .25, 1.35); vec3 baza = c * mix(.5, 1.02, gora) * lum;
+        if (vTl < 99.5) { float ziarno = h31(floor(vTp * 140.)); outgoingLight = baza * (.96 + ziarno * .06) + swiat(wr) * (.13 + fr * .62); }
+        else if (vTl < 100.5) outgoingLight = mix(baza * .8, swiat(wr) * (c * .7 + .3), .45 + fr * .3);
+        else if (vTl < 101.5) outgoingLight = swiat(wr) * (c * .6 + .38);
+        else if (vTl < 102.5) { float r = length(vTp.xz), a = atan(vTp.z, vTp.x), k = smoothstep(.25, .8, abs(vTn.y)), row = step(.62, fract(vTp.y * 14.)) + step(.78, fract(a * 9. + sign(vTp.y) * vTp.y * 6.)); outgoingLight = c * lum * (mix(1. - .5 * min(1., row), .85 + .25 * step(.86, fract(r * 22.)), k)) + vec3(.05) * fr; }
+        else if (vTl < 103.5) outgoingLight = baza * (.9 + .14 * h31(floor(vTp * 130.))) + swiat(wr) * fr * .14;
+        else if (vTl < 104.5) { vec2 q = abs(vTn.y) > .5 * 127. ? vTp.xz : vTp.xy; float s = smoothstep(.03, .0, abs(fract(q.x * 7.) - .5)); outgoingLight = baza * (1. - .35 * s) * (.92 + .1 * h31(floor(vTp * 60.))) + vec3(.06) * smoothstep(.3, 1., rim); }
+        else if (vTl < 105.5) outgoingLight = baza * 1.02 + swiat(wr) * fr * .18;
+        else if (vTl < 106.5) { vec2 q = floor((vTp.xz + vTp.y) * 34.); outgoingLight = c * lum * (.7 + .75 * mod(q.x + q.y, 2.)) + swiat(wr) * (.1 + fr * .5); }
+        else if (vTl < 107.5) outgoingLight = vec3(.05, .06, .075) * lum + swiat(wr) * (.26 + fr * .5);
+        else { vec2 q = fract(vTp.xy * 17. + vec2(floor(vTp.y * 17.) * .5, 0.)); outgoingLight = c * lum * (.5 + 1.5 * step(.8, max(abs(q.x - .5), abs(q.y - .5)) * 2.)); }
+      }
       gl_FragColor = vec4( outgoingLight, diffuseColor.a );`);
   }
   // ziemia: gA i gB mówią, ile jest której trawy; drogi i środek miasta poznajemy po kolorze
@@ -51,7 +69,7 @@ const Tex = (() => {
   }; }
   // woda: dwie płynące warstwy malowanych fal
   function sea(s, time) { s.uniforms.uT = time; s.vertexShader = 'varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(position, 1.)).xyz;'); s.fragmentShader = 'varying vec3 vW; uniform float uT;\n' + s.fragmentShader.replace('#include <map_fragment>', 'vec2 wp = vW.xz / 9.; vec2 wb = vec2(sin(wp.y * 5. + uT * .9), cos(wp.x * 5. + uT * .8)) * .018; vec3 w1 = texture2D(map, wp + wb + vec2(uT * .014, uT * .008)).rgb, w2 = texture2D(map, wp * .61 - wb - vec2(uT * .011, 0.)).rgb; diffuseColor.rgb *= max(w1, w2) * .62 + min(w1, w2) * .46;'); }
-  return { K, KN, Z, ZN, id, imgs, uK, uZ, load, solid, ground, sea, blank() { uK.value = blankA(); uZ.value = blankA(); }, set gl2(v) { gl2 = v; }, get gl2() { return gl2; }, get done() { return done; }, ready(f) { done ? f() : wait.push(f); },
+  return { K, KN, Z, ZN, id, niebo: uNiebo, imgs, uK, uZ, load, solid, ground, sea, blank() { uK.value = blankA(); uZ.value = blankA(); }, set gl2(v) { gl2 = v; }, get gl2() { return gl2; }, get done() { return done; }, ready(f) { done ? f() : wait.push(f); },
     // obrazek z własnymi kolorami jako tekstura; do czasu pobrania zwykły kolor
     pic(n, c = '#cccccc') { const t = new TH.Texture(imgs[n] || pen(8, 8, g => { g.fillStyle = c; g.fillRect(0, 0, 8, 8); })); t.wrapS = t.wrapT = TH.RepeatWrapping; t.anisotropy = 8; t.needsUpdate = true; if (!imgs[n]) wait.push(() => { if (imgs[n]) { t.image = imgs[n]; t.needsUpdate = true; } }); return t; } };
 })();
