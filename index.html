@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Papierowe miasto</title>
-<meta name="claude:search" content="Gra 3D dla dzieci z otwartym światem: miasto z papieru na stole, po którym się chodzi i jeździ autami. Dziecko fotografuje własne rysunki z kartki, a gra wycina je i stawia w mieście jako postacie, auta i domy. Zasady gry pisze się na kartce. Dziecko uczy się polskich przepisów ruchu drogowego, zdaje egzamin i widzi swoje postępy, a każde dziecko ma własny profil. Road safety learning game, paper city sandbox.">
+<meta name="claude:search" content="Gra 3D dla dzieci z otwartym światem bez granic: rysunkowe miasto i kolejne krainy (farma, las, góry, śnieg, pustynia, safari, wesołe miasteczko, zamek, lotnisko). Chodzi się postacią 3D, jeździ autami, głaszcze zwierzęta. Dziecko fotografuje rysunek z kartki albo rysuje na ekranie, a gra zamienia go w wypukły model i stawia w świecie. Zasady gry pisze się na kartce. Dziecko uczy się polskich przepisów ruchu drogowego, zdaje egzamin i widzi postępy, a każde dziecko ma własny profil. Road safety learning game, open world, drawing sandbox.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&display=swap">
 <style>
@@ -18,22 +18,29 @@ button:disabled{opacity:.5;cursor:default}
 .go{background:var(--red);color:#fff}.alt{background:var(--sun)}
 svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
-#top{position:fixed;top:10px;left:10px;right:134px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+#top{position:fixed;top:10px;left:10px;display:flex;gap:8px;pointer-events:none}
 #top button{pointer-events:auto}
 #map{position:fixed;top:10px;right:10px;width:112px;height:112px;border-radius:50%;border:3px solid var(--ink);background:#f3e9c4}
-#card{position:fixed;top:66px;left:10px;width:min(250px,calc(100vw - 146px));background:var(--paper) repeating-linear-gradient(transparent 0 26px,var(--line) 26px 27px);border-radius:4px;padding:4px 12px 8px;transform:rotate(-1deg);box-shadow:0 4px 10px #0004;font-size:15px;line-height:27px;min-height:0;border:0;display:block;text-align:left;font-weight:500}
+#card{position:fixed;top:66px;left:10px;width:min(230px,calc(100vw - 146px));background:var(--paper) repeating-linear-gradient(transparent 0 26px,var(--line) 26px 27px);border-radius:4px;padding:4px 12px 8px;transform:rotate(-1deg);box-shadow:0 4px 10px #0004;font-size:15px;line-height:27px;min-height:0;border:0;display:block;text-align:left;font-weight:500}
 #card b{display:flex;justify-content:space-between;gap:8px;color:var(--red)}
 #card span{display:block;line-height:20px;padding:3px 0 4px}
 #card .ok{text-decoration:line-through;color:#4d7a4f}
-#stick{position:fixed;left:20px;bottom:24px;width:124px;height:124px;border-radius:50%;background:#fffaf099;border:3px solid var(--ink);touch-action:none}
+#stick{position:fixed;left:18px;bottom:22px;width:132px;height:132px;border-radius:50%;background:#fffaf099;border:3px solid var(--ink);touch-action:none}
+.pad{position:fixed;bottom:18px;display:grid;gap:10px;touch-action:none;-webkit-touch-callout:none}
+.pad b{display:flex;align-items:center;justify-content:center;border-radius:22px;border:3px solid var(--ink);background:#fffaf0e6;box-shadow:0 4px 0 var(--ink);width:78px;height:84px}
+.pad b.on{transform:translateY(4px);box-shadow:none;background:var(--sun)}
+.pad svg{width:42px;height:42px;fill:var(--ink);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+#padL{left:14px;grid-template-columns:78px 78px}
+#padR{right:14px}#padR b{width:92px;height:96px;background:#bfe5b4}#padR b.on{background:#8fd06a}#padR b+b{height:70px;background:#f7c1b8}#padR b+b.on{background:#ef8a7b}
+#padW{left:14px;grid-template-columns:repeat(3,62px);gap:4px}#padW b{width:62px;height:62px;border-radius:18px}#padW svg{width:32px;height:32px}
+#padW b:nth-child(1){grid-area:1/2}#padW b:nth-child(2){grid-area:2/1}#padW b:nth-child(3){grid-area:2/2}#padW b:nth-child(4){grid-area:2/3}
 #knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
 #acts{position:fixed;right:16px;bottom:24px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.car.arrows #acts{right:auto;left:14px;bottom:118px;flex-direction:row-reverse;gap:8px}.car.arrows #acts button{min-height:52px;padding:6px 14px;font-size:16px}
 #acts button{min-height:62px;border-radius:31px;padding:8px 22px;font-size:18px;touch-action:none}
 #place{position:fixed;left:50%;transform:translateX(-50%);bottom:166px;width:max-content;max-width:calc(100vw - 20px);background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:10px;text-align:center}
 #place p{margin:0 0 8px}#place div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-#say{position:fixed;left:50%;bottom:166px;transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100vw - 32px));background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:10px 16px;font-size:17px;text-align:center;display:flex;gap:12px;align-items:center}
-.car #say{bottom:250px}
-@media(max-height:480px){.car #say{bottom:14px}}
+#say{position:fixed;left:50%;top:134px;transform:translateX(-50%);width:max-content;max-width:min(430px,calc(100vw - 24px));background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:8px 14px;font-size:16px;line-height:1.3;text-align:center;display:flex;gap:12px;align-items:center;z-index:2;pointer-events:none}#say button{pointer-events:auto}
 .full{position:fixed;inset:0;display:flex}
 #start{flex-direction:column;justify-content:space-between;align-items:center;padding:clamp(20px,6vh,64px) 16px 24px;text-align:center;pointer-events:none}
 #start>*{pointer-events:auto}
@@ -41,8 +48,8 @@ h1{margin:0;font-weight:800;font-size:clamp(42px,11vw,84px);line-height:.95;colo
 #start section{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:14px 18px 18px;width:min(460px,100%)}
 #start p{margin:0 0 10px}
 #heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-#heroes button{padding:4px;height:96px;background:#dff1f3}#heroes button[aria-pressed=true]{background:var(--sun)}
-#heroes canvas{height:82px;width:auto;max-width:100%;object-fit:contain}
+#heroes button{padding:2px;height:86px;background:#dff1f3}#heroes button[aria-pressed=true]{background:var(--sun)}
+#heroes canvas{height:78px;width:auto;max-width:100%;object-fit:contain}
 .panel{background:#2f2a3380;align-items:center;justify-content:center;padding:12px;z-index:5}
 .panel>div{background:var(--paper);border-radius:20px;border:2.5px solid var(--ink);width:min(680px,100%);max-height:100%;overflow:auto;padding:16px;user-select:text;-webkit-user-select:text}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
@@ -65,8 +72,8 @@ h3{margin:16px 0 8px;font-size:18px}
 #read li.no{color:#a5321f}#read li.no::before{border:0;content:"?";transform:none;font-weight:800;top:4px}
 input[type=range]{accent-color:var(--red);width:180px;height:44px}
 label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#speed{position:fixed;top:132px;right:10px;width:112px;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:4px 8px}
-#speed b{font-size:28px;line-height:1;font-weight:800}#speed small{grid-row:2;font-size:13px}#speed i{grid-area:1/2/3/3;font:800 18px/34px Grandstander,sans-serif;width:44px;height:44px;border:5px solid #d8232a;border-radius:50%;text-align:center;background:#fff}#speed.fast b{color:#d8232a}
+#speed{position:fixed;bottom:22px;left:calc(50% + 32px);transform:translateX(-50%);width:104px;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:3px 7px}.car.joy #speed{left:50%}
+#speed b{font-size:28px;line-height:1;font-weight:800}#speed small{grid-row:2;font-size:13px}#speed i{grid-area:1/2/3/3;font:800 17px/30px Grandstander,sans-serif;width:40px;height:40px;border:5px solid #d8232a;border-radius:50%;text-align:center;background:#fff}#speed.fast b{color:#d8232a}
 .nick{font-size:20px;line-height:1.2;overflow-wrap:anywhere}.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#dff1f3;border-radius:14px;padding:10px 12px;margin-bottom:10px}.player.on{background:#ffe49a}.player>div{flex:1 1 150px}.player span{display:block;font-size:14px}.name{font:500 18px Grandstander,sans-serif;min-height:46px;flex:1 1 170px;border:2.5px solid var(--ink);border-radius:14px;padding:6px 12px;background:#fff;color:var(--ink)}
 .cats,.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.opts{grid-template-columns:1fr}.opts button{min-height:56px;text-align:left;justify-content:flex-start;font-size:18px;line-height:1.25}
 .opts button:disabled{opacity:1}.opts .yes{background:#bfe5b4}.opts .nope{background:#f7c1b8}.wide{width:100%;min-height:54px;margin-top:12px;font-size:19px}
@@ -76,30 +83,77 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:7px 0;line-height:1.2}.bar i{height:16px;border-radius:8px;background:#e9e1d2;overflow:hidden}.bar em{display:block;height:100%;background:var(--teal);border-radius:8px}.bar b{text-align:right}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:134px;text-align:center;font-size:14px}.week div{display:flex;flex-direction:column;justify-content:flex-end}.week i{background:var(--sun);border-radius:6px 6px 0 0;border-bottom:2px solid var(--ink)}
 .atlas span{font-size:14px;line-height:1.3}.atlas b{line-height:1.2;font-size:15px}.atlas .off canvas{filter:grayscale(1)}.rep{width:100%;height:180px;font-size:16px}
-@media(max-width:760px){#card{top:122px}}
-@media(max-width:600px){#top button span{display:none}#top button{padding:8px 11px}#stick{left:14px;bottom:18px}}
-@media(max-height:480px){#place,#say{bottom:14px}#stick{width:104px;height:104px}#card{max-height:44vh;overflow:hidden}#start{padding-block:8px}h1{font-size:40px}#heroes button{height:64px}#heroes canvas{height:52px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}.tiles>*{flex-direction:column;min-height:92px;font-size:17px;text-align:center;line-height:1.15}.tiles svg.i{width:34px;height:34px}
+.set{margin:14px 0 0}.set h3{margin:0 0 6px}.opt{display:flex;flex-wrap:wrap;gap:8px}.opt button{flex:1 1 110px}.opt [aria-pressed=true],#tools [aria-pressed=true]{background:var(--sun)}.set input{width:100%}
+#kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;min-height:120px}#kits button{flex-direction:column;padding:4px;gap:0;font-size:14px;background:#dff1f3}#kits canvas{width:100%;height:78px;object-fit:contain}
+#board{display:block;width:100%;aspect-ratio:3/2;border:2.5px solid var(--ink);border-radius:10px;touch-action:none;background:#fff;cursor:crosshair}#draw>div{width:min(860px,100%)}
+#cols,#tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#cols button{width:44px;height:44px;padding:0;border-radius:50%;box-shadow:none}#cols [aria-pressed=true]{outline:4px solid var(--teal);outline-offset:2px}#tools button{padding:6px 12px}#tools i{display:block;border-radius:50%;background:var(--ink)}
+@media(max-width:600px){#top button span{display:inline}#stick{left:14px;bottom:18px}}
+@media(max-width:380px){#padL{grid-template-columns:68px 68px}#padL b{width:68px}#padR b{width:82px}#speed{width:96px}#speed b{font-size:24px}}
+@media(max-height:480px){#place{bottom:14px}#say{top:12px;max-width:calc(100vw - 480px);font-size:15px}#stick{width:112px;height:112px}#card{max-height:40vh;overflow:hidden}#map{width:92px;height:92px}#padR b{height:78px}#padR b+b{height:58px}#acts{bottom:14px;gap:8px}#acts button{min-height:52px}#start{padding-block:8px}h1{font-size:34px}h1 br{display:none}#start section{padding:8px 14px 10px}#heroes{grid-template-columns:repeat(8,1fr);margin-bottom:8px}#heroes button{height:58px}#heroes canvas{height:50px}}
 </style></head><body>
 <canvas id="view" aria-label="Papierowe miasto w 3D"></canvas>
 <div id="hud" hidden>
  <div id="top">
-  <button id="bPhoto" class="go" aria-label="Zdjęcie rysunku"><svg class="i"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Zdjęcie</span></button>
-  <button id="bRules" class="alt" aria-label="Kartka z zasadami"><svg class="i"><path d="M5 3h10l4 4v14H5zM9 11h6M9 15h6"/></svg><span>Zasady</span></button>
-  <button id="bAlbum" aria-label="Album"><svg class="i"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Album</span></button>
-  <button id="bQuiz" aria-label="Egzamin z przepisów"><svg class="i"><circle cx="12" cy="12" r="9"/><path d="M9 9.5a3 3 0 115 2.2c-1.3 1-2 1.4-2 2.8M12 17.5v.1"/></svg><span>Egzamin</span></button>
-  <button id="bStat" aria-label="Moje postępy"><svg class="i"><path d="M5 20v-7M12 20V5M19 20v-10M3 20h18"/></svg><span>Postępy</span></button>
-  <button id="bSnd" aria-label="Dźwięk" aria-pressed="true"><svg class="i"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wav" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg></button>
+  <button id="bMenu"><svg class="i"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+  <button id="bAdd" class="go"><svg class="i"><path d="M12 4v16M4 12h16"/></svg><span>Dodaj</span></button>
  </div>
  <canvas id="map" width="224" height="224" aria-label="Mapa"></canvas>
  <div id="speed" hidden><b id="kmh">0</b><small>km/h</small><i id="lim">50</i></div>
  <button id="card" aria-label="Zwiń lub rozwiń zadania"></button>
  <div id="stick"><div id="knob"></div></div>
+ <div id="padW" class="pad" hidden aria-label="Chodzenie"><b data-p="u"><svg viewBox="0 0 24 24"><path d="M12 4L21 18H3Z"/></svg></b><b data-p="l"><svg viewBox="0 0 24 24"><path d="M4 12L18 3V21Z"/></svg></b><b data-p="d"><svg viewBox="0 0 24 24"><path d="M12 20L21 6H3Z"/></svg></b><b data-p="r"><svg viewBox="0 0 24 24"><path d="M20 12L6 3V21Z"/></svg></b></div>
+ <div id="padL" class="pad" hidden aria-label="Skręcanie"><b data-p="l"><svg viewBox="0 0 24 24"><path d="M4 12L18 3V21Z"/></svg></b><b data-p="r"><svg viewBox="0 0 24 24"><path d="M20 12L6 3V21Z"/></svg></b></div>
+ <div id="padR" class="pad" hidden aria-label="Gaz i hamulec"><b data-p="u"><svg viewBox="0 0 24 24"><path d="M12 4L21 18H3Z"/></svg></b><b data-p="d"><svg viewBox="0 0 24 24"><path d="M12 20L21 6H3Z"/></svg></b></div>
  <div id="acts"><button id="pace" hidden>Tempo 50</button><button id="act" class="go" hidden></button><button id="jump" class="alt">Skok</button></div>
  <div id="place" hidden><p>Idź tam, gdzie ma stanąć</p><div>
   <button id="pOk" class="go">Postaw</button><button id="pRot">Obróć</button><button id="pFlip">Odwróć</button><button id="pMin" aria-label="Mniejsze">−</button><button id="pMax" aria-label="Większe">+</button><button id="pNo">Schowaj</button></div></div>
 </div>
 <div id="say" hidden role="status"><span id="sayT"></span><button id="undo" hidden>Cofnij</button></div>
-<div id="start" class="full"><h1>Papierowe<br>miasto</h1><section><p id="load">Wycinam domki z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><button id="play" class="go" style="width:100%;min-height:56px;font-size:22px">Graj</button></div></section></div>
+<div id="start" class="full"><h1>Papierowe<br>miasto</h1><section><p id="load">Buduję świat z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><button id="play" class="go" style="width:100%;min-height:56px;font-size:22px">Graj</button></div></section></div>
+
+<div id="menu" class="full panel" hidden><div role="dialog" aria-label="Menu">
+ <div class="head"><h2>Menu</h2><button data-x>Zamknij</button></div>
+ <div class="tiles">
+  <button id="bRules" class="alt"><svg class="i"><path d="M5 3h10l4 4v14H5zM9 11h6M9 15h6"/></svg>Zasady z kartki</button>
+  <button id="bQuiz"><svg class="i"><circle cx="12" cy="12" r="9"/><path d="M9 9.5a3 3 0 115 2.2c-1.3 1-2 1.4-2 2.8M12 17.5v.1"/></svg>Egzamin</button>
+  <button id="bStat"><svg class="i"><path d="M5 20v-7M12 20V5M19 20v-10M3 20h18"/></svg>Postępy</button>
+  <button id="bSet"><svg class="i"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg>Ustawienia</button>
+  <button id="bWho2"><svg class="i"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Zmień gracza</button>
+  <button id="bHome"><svg class="i"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Wróć do miasta</button>
+  <button id="bSnd" aria-pressed="true"><svg class="i"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wav" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg>Dźwięk</button>
+ </div>
+</div></div>
+
+<div id="add" class="full panel" hidden><div role="dialog" aria-label="Dodaj do świata">
+ <div class="head"><h2>Dodaj do świata</h2><button data-x>Zamknij</button></div>
+ <div class="tiles">
+  <button id="bPhoto" class="go"><svg class="i"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>Zdjęcie z kartki</button>
+  <button id="bDraw" class="alt"><svg class="i"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>Narysuj tutaj</button>
+  <button id="bAlbum"><svg class="i"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>Gotowe modele i twoje rzeczy</button>
+ </div>
+ <p>Rysunek zamienia się w wypukły model. Postać chodzi, zwierzak biega, a autem możesz jeździć.</p>
+</div></div>
+
+<div id="draw" class="full panel" hidden><div role="dialog" aria-label="Rysowanie">
+ <div class="head"><h2>Narysuj coś</h2><button data-x>Zamknij</button></div>
+ <canvas id="board" width="900" height="600" aria-label="Kartka do rysowania"></canvas>
+ <div id="cols"></div>
+ <div id="tools"><button data-t="pen">Pisak</button><button data-t="fill">Wiaderko</button><button data-t="rub">Gumka</button><button data-s="7" aria-label="Cienka linia"><i style="width:8px;height:8px"></i></button><button data-s="14" aria-label="Średnia linia"><i style="width:15px;height:15px"></i></button><button data-s="28" aria-label="Gruba linia"><i style="width:24px;height:24px"></i></button><button id="dUndo">Cofnij</button><button id="dClear">Wyczyść</button></div>
+ <p>Obrysuj kształt czarnym pisakiem i zamknij linię, wtedy środek też się wytnie.</p>
+ <button id="dOk" class="go wide">Wytnij i wybierz, co to jest</button>
+</div></div>
+
+<div id="sets" class="full panel" hidden><div role="dialog" aria-label="Ustawienia">
+ <div class="head"><h2>Ustawienia</h2><button data-x>Zamknij</button></div>
+ <div class="set"><h3>Sterowanie autem</h3><div class="opt" id="o-car"></div></div>
+ <div class="set"><h3>Chodzenie</h3><div class="opt" id="o-foot"></div></div>
+ <div class="set"><h3>Pomoc w jeździe</h3><div class="opt" id="o-help"></div><p>Pilnuje prędkości ze znaków i trzyma auto na prawym pasie. Bez niej jedziesz całkiem sam.</p></div>
+ <div class="set"><h3>Pora dnia</h3><div class="opt" id="o-day"></div></div>
+ <div class="set"><h3><label for="vFx">Głośność dźwięków</label></h3><input id="vFx" type="range" min="0" max="100"></div>
+ <div class="set"><h3><label for="vMus">Głośność muzyki</label></h3><input id="vMus" type="range" min="0" max="100"></div>
+ <div class="set"><h3>Grafika</h3><div class="opt" id="o-gfx"></div></div>
+</div></div>
 
 <div id="photo" class="full panel" hidden><div role="dialog" aria-label="Rysunek z kartki">
  <div class="head"><h2>Rysunek z kartki do gry</h2><button data-x>Zamknij</button></div>
@@ -108,7 +162,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  <div id="work" hidden><p>Przeciągnij palcem po zdjęciu, żeby zaznaczyć tylko jego część.</p><canvas id="shot"></canvas>
   <div class="row"><label class="r">Dokładność <input id="tol" type="range" min="1" max="10" value="6"></label><button id="whole">Całe zdjęcie</button></div>
   <h3 id="found"></h3><div id="pieces" class="grid"></div>
-  <div class="row"><button id="ins" class="go">Wstaw do miasta</button></div></div>
+  <div class="row"><button id="ins" class="go">Wstaw do świata</button><button id="framed">Całe zdjęcie w ramie</button></div></div>
  <p style="font-size:14px">Rysunki zostają tylko w tej przeglądarce i nigdzie nie są wysyłane.</p>
 </div></div>
 
@@ -128,12 +182,13 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
 <div id="album" class="full panel" hidden><div role="dialog" aria-label="Album">
  <div class="head"><h2>Album</h2><button data-x>Zamknij</button></div>
- <h3 style="margin-top:4px">Gotowe wycinanki</h3><div id="lib"></div>
- <h3>Twoje rzeczy w mieście</h3><p id="none">Jeszcze pusto. Zrób zdjęcie rysunku albo wybierz wycinankę powyżej.</p><div id="mine" class="grid"></div>
+ <h3 style="margin-top:4px">Twoje rzeczy w świecie</h3><p id="none">Jeszcze pusto. Zrób zdjęcie rysunku albo wybierz coś poniżej.</p><div id="mine" class="grid"></div>
+ <h3>Gotowe modele 3D</h3><div id="kits"></div>
+ <h3>Gotowe rysunki</h3><div id="lib"></div>
 </div></div>
 <div id="who" class="full panel" hidden><div role="dialog" aria-label="Kto gra"><div class="head"><h2>Kto gra?</h2><button data-x>Zamknij</button></div><div id="whoB"></div></div></div>
 <div id="quiz" class="full panel" hidden><div role="dialog" aria-label="Pytania z przepisów"><div class="head"><h2>Pytania z przepisów</h2><button data-x>Zamknij</button></div><div id="quizB"></div></div></div>
 <div id="stats" class="full panel" hidden><div role="dialog" aria-label="Moje postępy"><div class="head"><h2>Moje postępy</h2><button data-x>Zamknij</button></div><div id="statsB"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="game.js"></script>
+<script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="models.js"></script><script src="sound.js"></script><script src="world.js"></script><script src="game.js"></script>
 </body></html>

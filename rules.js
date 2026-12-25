@@ -5,7 +5,7 @@ const PLACES = {
   poczta: { s: 'poczt', do: 'na pocztę', na: 'pocztę', x: 30, z: -32 }, straz: { s: 'straz', do: 'do straży', na: 'straż pożarną', x: 46, z: -32 },
   biblioteka: { s: 'bibliot', do: 'do biblioteki', na: 'bibliotekę', x: 63, z: -32 }, zabaw: { s: 'zabaw', do: 'na plac zabaw', na: 'plac zabaw', x: -18, z: 20, r: 9 },
   budowa: { s: 'budow', do: 'na budowę', na: 'budowę', x: 19, z: 27, r: 11 }, farma: { s: 'farm|gospodarst|wies|wsi', do: 'na farmę', na: 'farmę', x: 57, z: 33, r: 11 },
-  plaza: { s: 'plaz|morz', do: 'na plażę', na: 'plażę', x: 0, z: 92, r: 12 }, staw: { s: 'staw|jezior', do: 'nad staw', na: 'staw', x: -42, z: 32, r: 9 },
+  plaza: { s: 'plaz|morz', do: 'na plażę', na: 'plażę', x: 24, z: 92, r: 12 }, staw: { s: 'staw|jezior', do: 'nad staw', na: 'staw', x: -42, z: 32, r: 9 },
   las: { s: '\\blas\\b|\\blasu|\\blesie', do: 'do lasu', na: 'las', x: -95, z: -40, r: 13 }, kemping: { s: 'kemping|namiot|camping', do: 'na kemping', na: 'kemping', x: 95, z: 10, r: 12 },
   rondo: { s: 'rond', do: 'na rondo', na: 'rondo', x: 0, z: 0, r: 18 }, park: { s: 'park', do: 'do parku', na: 'park', x: -26, z: 40, r: 16 },
 };

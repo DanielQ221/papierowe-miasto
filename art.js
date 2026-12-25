@@ -105,7 +105,7 @@ function roofTex(col) { return pen(128, 128, g => { g.fillStyle = col; g.fillRec
 
 // Podłoga świata: R = [x1,z1,x2,z2] w jednostkach świata
 const HALF = 112;
-const ROADS = [[-76, -76, 76, -76], [76, -76, 76, 76], [76, 76, -76, 76], [-76, 76, -76, -76], [-76, 0, 76, 0], [0, -76, 0, 76], [-38, -76, -38, 0], [0, -38, 76, -38], [38, 0, 38, 76]];
+const ROADS = [[-76, -76, 76, -76], [76, -76, 76, 76], [76, 76, -76, 76], [-76, 76, -76, -76], [-112, 0, 112, 0], [0, -112, 0, 112], [-38, -76, -38, 0], [0, -38, 76, -38], [38, 0, 38, 76]];
 const ZEBRA = [[0, -24, 0], [0, 24, 0], [-24, 0, 1], [24, 0, 1]];
 function drawGround(size) {
   return pen(size, size, g => {
@@ -113,12 +113,9 @@ function drawGround(size) {
     const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
     const C = (x, y, a, b, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
     const blob = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i <= 24; i++) { const a = i / 24 * 6.283, q = r * (1 + .09 * Math.sin(a * 3 + x) + .06 * Math.sin(a * 5)); g.lineTo(x + Math.cos(a) * q * 1.25, y + Math.sin(a) * q); } g.fill(); };
-    R(-HALF, -HALF, 224, 224, '#f3e9c0');
-    R(-HALF, -HALF, 224, 30, '#cfdf9c'); R(-HALF, -HALF, 30, 224, '#cfdf9c'); R(82, -82, 30, 164, '#e4e3a6');
-    R(-71, 5, 66, 66, '#cde09a');
-    R(-HALF, 84, 224, 28, '#f6dc9c');
-    g.fillStyle = '#86cfdc'; g.beginPath(); g.moveTo(-HALF, 113); for (let x = -HALF; x <= HALF; x += 2) g.lineTo(x, 101 + Math.sin(x / 7) * 1.2); g.lineTo(HALF, 113); g.fill();
-    g.strokeStyle = '#fff'; g.lineWidth = .5; g.beginPath(); for (let x = -HALF; x <= HALF; x += 2) g.lineTo(x, 101 + Math.sin(x / 7) * 1.2); g.stroke();
+    R(-HALF, -HALF, 224, 224, '#bcdc88'); let q7 = 11; const rr = () => (q7 = q7 * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 70; i++) blob(rr() * 224 - 112, rr() * 224 - 112, 4 + rr() * 9, i % 2 ? '#b2d57d' : '#c8e498');
+    R(-71, 5, 66, 66, '#aed878'); R(6, -70, 64, 64, '#d9e2a6');
+    g.fillStyle = '#f7e0a4'; g.beginPath(); g.moveTo(-HALF, 113); for (let x = -HALF; x <= HALF; x += 2) g.lineTo(x, 88 + Math.sin(x / 11) * 2 + Math.abs(x) / 112 * 8); g.lineTo(HALF, 113); g.fill();
     // park
     g.strokeStyle = '#f7e8bd'; g.lineWidth = 3; path(g, 'M-6 6 Q-24 40 -20 70 M-70 20 Q-40 26 -6 30 M-60 70 Q-66 40 -40 24');
     blob(-42, 48, 12.5, '#f3e2ae'); blob(-42, 48, 11, '#7cc7d8'); g.strokeStyle = '#ffffffb0'; g.lineWidth = .35; path(g, 'M-50 46 q2-1.5 4 0 t4 0 M-42 53 q2-1.5 4 0 t4 0 M-38 43 q2-1.5 4 0');
@@ -127,21 +124,19 @@ function drawGround(size) {
     // budowa, farma
     blob(19, 40, 11, '#dcb983'); blob(19, 42, 6.5, '#a87a4f'); blob(19, 42.5, 4.8, '#7d573a');
     R(44, 44, 26, 26, '#b98a5a'); for (let i = 0; i < 9; i++) { R(45, 45.2 + i * 2.8, 24, 1.1, '#8fae4b'); }
-    R(44, 8, 26, 32, '#d6de94');
+    R(44, 8, 26, 32, '#c5dd84');
     // trawka
-    g.strokeStyle = '#9dbb6a'; g.lineWidth = .22; g.beginPath(); let sd = 7; const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 1300; i++) { const x = rn() * 224 - 112, z = rn() * 194 - 112; g.moveTo(x, z); g.lineTo(x - .3, z - .9); g.moveTo(x, z); g.lineTo(x + .5, z - .8); } g.stroke();
+    g.strokeStyle = '#8db95c'; g.lineWidth = .22; g.beginPath(); let sd = 7; const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 1300; i++) { const x = rn() * 224 - 112, z = rn() * 194 - 112; g.moveTo(x, z); g.lineTo(x - .3, z - .9); g.moveTo(x, z); g.lineTo(x + .5, z - .8); } g.stroke();
     // ulice
     const seg = (w, c, dash) => { g.lineWidth = w; g.strokeStyle = c; g.setLineDash(dash || []); g.lineCap = dash ? 'butt' : 'round'; for (const r of ROADS) { g.beginPath(); g.moveTo(r[0], r[1]); g.lineTo(r[2], r[3]); g.stroke(); } };
     seg(14.5, '#3a3230'); seg(14.1, '#e6ddd0'); seg(10.6, '#3a3230'); seg(10, '#55525c'); seg(.32, '#fffaf0', [2.2, 1.8]); g.setLineDash([]);
     C(0, 0, 19, 19, '#3a3230'); C(0, 0, 18.8, 18.8, '#e6ddd0'); C(0, 0, 16.5, 16.5, '#55525c');
     g.strokeStyle = '#fffaf0'; g.lineWidth = .32; g.setLineDash([2.2, 1.8]); g.beginPath(); g.arc(0, 0, 11.5, 0, 7); g.stroke(); g.setLineDash([]);
-    C(0, 0, 6.8, 6.8, '#3a3230'); C(0, 0, 6.5, 6.5, '#cfdf9c');
+    C(0, 0, 6.8, 6.8, '#3a3230'); C(0, 0, 6.5, 6.5, '#a9d873');
     for (const [a, b] of [[5, 0], [-5, 0], [0, 5], [0, -5]]) R(a ? (a > 0 ? 16 : -21) : -5, b ? (b > 0 ? 16 : -21) : -5, a ? 5 : 10, b ? 5 : 10, '#55525c');
     for (const [x, z, v] of [...ZEBRA, ...PASY]) for (let i = -4; i <= 4; i += 2) v ? R(x - 2, z + i - .5, 4, 1, '#fffaf0') : R(x + i - .5, z - 2, 1, 4, '#fffaf0');
     // parking
     R(28, -17, 32, 10, '#77737d'); g.strokeStyle = '#fffaf0'; g.lineWidth = .3; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(28 + i * 4, -17); g.lineTo(28 + i * 4, -11); g.stroke(); }
-    // brzegi sklejonych kartek
-    g.strokeStyle = '#3a323022'; g.lineWidth = .18; g.beginPath(); for (let x = -HALF; x < HALF; x += 32) { g.moveTo(x, -HALF); g.lineTo(x, HALF); } for (let z = -HALF; z < HALF; z += 44.8) { g.moveTo(-HALF, z); g.lineTo(HALF, z); } g.stroke();
   });
 }
 // Przykładowa kartka z rysunkami, na niej można sprawdzić wycinanie

@@ -30,23 +30,28 @@ const SIGNS = {
   'D-18': ['Parking', 'Miejsce do zostawiania samochodów. Uważaj na auta, które cofają.', g => blueQ(g, g => word(g, 'P', 104, 104, '#fff'))],
   'D-40': ['Strefa zamieszkania', 'Pieszy może tu iść całą szerokością drogi i ma pierwszeństwo. Auta jadą najwyżej 20 km/h.', g => { box(g, 4, 20, 132, 100, '#1c63b7'); path(g, 'M72 100 V58 L98 38 L124 58 V100Z', '#fff'); box(g, 90, 76, 16, 24, '#1c63b7'); man(g, 26, 78, .66, '#fff'); man(g, 52, 84, .5, '#fff'); }],
   'D-41': ['Koniec strefy zamieszkania', 'Kończy się strefa. Wyjeżdżając z niej, trzeba przepuścić wszystkich innych.', g => { SIGNS['D-40'][2](g); line(g, '#d8232a', 10, 'M8 116 L132 24'); }],
+  'D-42': ['Obszar zabudowany', 'Wjeżdżasz do miejscowości. Wolno jechać najwyżej 50 km/h.', g => { box(g, 4, 26, 132, 88, '#fff'); path(g, 'M16 100 V74 H34 V60 L46 48 L58 60 V74 H66 V40 L74 26 L82 40 V68 H92 V58 H122 V100Z', INK); }],
+  'D-43': ['Koniec obszaru zabudowanego', 'Wyjeżdżasz z miejscowości. Na zwykłej drodze poza nią auto może jechać najwyżej 90 km/h.', g => { SIGNS['D-42'][2](g); line(g, '#d8232a', 10, 'M10 110 L130 30'); }],
+  'A-18b': ['Zwierzęta dzikie', 'Uwaga, na drogę może wybiec sarna, jeleń albo dzik. Zwolnij i obserwuj pobocze.', g => tri(g, g => line(g, INK, 7, 'M46 102 L56 84 L52 74 L84 70 L96 54 L90 44 M96 54 L104 50 M84 70 L92 88 L88 102 M56 84 L64 102 M80 74 L76 100'))],
+  'A-18a': ['Zwierzęta gospodarskie', 'Uwaga, przez drogę mogą przechodzić krowy, owce lub konie.', g => tri(g, g => { path(g, 'M46 72 H86 L98 64 L104 74 L92 82 V88 H46Z', INK); line(g, INK, 6, 'M50 86 V104 M60 86 V104 M80 86 V104 M89 86 V104'); })],
 };
 const signCache = {}; const signPic = k => signCache[k] || (signCache[k] = pen(140, 138, SIGNS[k][2]));
 for (const k in SIGNS) pic['znak' + k] = () => sticker(pen(140, 300, g => { box(g, 63, 110, 14, 184, '#c8ccd0'); SIGNS[k][2](g); }));
 // znak, x, z, kierunek patrzenia kierowcy; stoją po prawej stronie jezdni
-const SIGN_AT = [['B-20', 44.6, 9, 0], ['A-7', -7.4, -30, 0], ['C-12', 7.4, 30, 0], ['C-12', -7.4, -33, 0], ['C-12', -31, 7.4, 1], ['A-17', 5.8, -47, 0], ['B-43', 9.5, -31.4, 1], ['B-43', 69, -44.6, 1], ['D-40', -44.6, -69, 0], ['D-40', -31.4, -8.2, 0], ['D-41', -31.4, -69, 0], ['D-41', -44.6, -8.2, 0], ['D-18', 26, -8.4, 1], ['D-15', -20, 8.2, 1], ['A-14', 31.4, 24, 0], ['B-41', 27, 36, 0], ['C-16', -9, 32.5, 1], ['C-13', -9, 62, 1], ['A-30', 82.6, 50, 0], ['B-33', 82.6, -50, 0]];
+const SIGN_AT = [['B-20', 44.6, 9, 0], ['A-7', -7.4, -30, 0], ['C-12', 7.4, 30, 0], ['C-12', -7.4, -33, 0], ['C-12', -31, 7.4, 1], ['A-17', 5.8, -47, 0], ['B-43', 9.5, -31.4, 1], ['B-43', 69, -44.6, 1], ['D-40', -44.6, -69, 0], ['D-40', -31.4, -8.2, 0], ['D-41', -31.4, -69, 0], ['D-41', -44.6, -8.2, 0], ['D-18', 26, -8.4, 1], ['D-15', -20, 8.2, 1], ['A-14', 31.4, 24, 0], ['B-41', 27, 36, 0], ['C-16', -9, 32.5, 1], ['C-13', -9, 62, 1], ['A-30', 82.6, 50, 0], ['B-33', 82.6, -50, 0], ['D-43', 106, 7.4, 1], ['D-43', -106, -7.4, 1], ['D-43', 7.4, -106, 0], ['D-43', -7.4, 96, 0], ['D-42', 106, -7.4, 1], ['D-42', -106, 7.4, 1], ['D-42', -7.4, -106, 0], ['D-42', 7.4, 96, 0]];
 
 // ---------- skrzyżowania, pasy, jezdnia ----------
 const PASY = [[0, -62, 0], [0, 52, 0], [38, -38, 1], [-54, 0, 1], [58, 0, 1], [38, 46, 0], [76, -20, 0], [76, 30, 0], [-76, -40, 0], [-76, 40, 0], [-22, -76, 1], [40, -76, 1], [-38, 76, 1], [18, 76, 1]];
 const NODES = [[-76, -76], [76, -76], [76, 76], [-76, 76], [0, -76], [0, 76], [-76, 0], [76, 0], [-38, -76], [-38, 0], [0, -38], [76, -38], [38, 0], [38, 76]];
+// poza środkiem miasta każdy kwadrat świata ma dwie drogi krzyżujące się w jego środku
+const TILE = 224, loc = v => v - TILE * Math.round(v / TILE), inCore = (x, z) => Math.abs(x) <= HALF && Math.abs(z) <= HALF;
 const Road = {
-  at(x, z) { let b = null, d = 1e9; for (const r of ROADS) { const v = r[0] === r[2], lo = v ? Math.min(r[1], r[3]) : Math.min(r[0], r[2]), hi = v ? Math.max(r[1], r[3]) : Math.max(r[0], r[2]), a = v ? z : x, e = Math.max(lo - a, a - hi, 0), q = Math.hypot(v ? x - r[0] : z - r[1], e); if (q < d) { d = q; b = { d: q, v, off: v ? x - r[0] : z - r[1] }; } } return b; },
-  node: (x, z, r = 9) => Math.hypot(x, z) < 18.5 || NODES.some(n => Math.abs(n[0] - x) < r && Math.abs(n[1] - z) < r),
+  at(x, z) { if (!inCore(x, z)) { const a = loc(x), b = loc(z), v = Math.abs(a) < Math.abs(b); return { d: Math.min(Math.abs(a), Math.abs(b)), v, off: v ? a : b }; } let b = null, d = 1e9; for (const r of ROADS) { const v = r[0] === r[2], lo = v ? Math.min(r[1], r[3]) : Math.min(r[0], r[2]), hi = v ? Math.max(r[1], r[3]) : Math.max(r[0], r[2]), a = v ? z : x, e = Math.max(lo - a, a - hi, 0), q = Math.hypot(v ? x - r[0] : z - r[1], e); if (q < d) { d = q; b = { d: q, v, off: v ? x - r[0] : z - r[1] }; } } return b; },
+  node: (x, z, r = 9) => inCore(x, z) ? Math.hypot(x, z) < 18.5 || NODES.some(n => Math.abs(n[0] - x) < r && Math.abs(n[1] - z) < r) : Math.abs(loc(x)) < r + 2 && Math.abs(loc(z)) < r + 2,
   home: (x, z) => Math.abs(x + 38) < 7.2 && z > -69 && z < -7, slow: (x, z) => Math.abs(z + 38) < 7.2 && x > 7 && x < 69,
-  limit(x, z) { return this.home(x, z) ? 20 : this.slow(x, z) ? 30 : 50; },
-  zebra(x, z, reach, along = 2.6) { for (const c of [...ZEBRA, ...PASY]) { const s = c[2] ? z - c[1] : x - c[0], l = c[2] ? x - c[0] : z - c[1]; if (Math.abs(s) < reach && Math.abs(l) < along) return { c, s, light: ZEBRA.includes(c) }; } return null; },
+  limit(x, z) { return this.home(x, z) ? 20 : this.slow(x, z) ? 30 : World.urban(x, z) ? 50 : 90; },
+  zebra(x, z, reach, along = 2.6) { if (inCore(x, z)) for (const c of [...ZEBRA, ...PASY]) { const s = c[2] ? z - c[1] : x - c[0], l = c[2] ? x - c[0] : z - c[1]; if (Math.abs(s) < reach && Math.abs(l) < along) return { c, s, light: ZEBRA.includes(c) }; } return null; },
 };
-// Cykl świateł 24 s: zielone, żółte, czerwone, czerwone z żółtym
 const Light = { t: 0, car(v) { const s = (this.t + (v ? 12 : 0)) % 24; return s < 10 ? 'g' : s < 12 ? 'y' : s < 22.5 ? 'r' : 'ry'; }, walk(v) { const s = (this.t + (v ? 12 : 0)) % 24; return s > 13 && s < 19 ? 'g' : s >= 19 && s < 21 ? 'm' : 'r'; } };
 
 // ---------- pytania: pierwsza odpowiedź jest dobra ----------
@@ -109,7 +114,7 @@ const Players = (() => {
 // ---------- statystyki ----------
 const FAULT = { redP: ['Wejście na czerwonym', ['p1', 'p2']], jay: ['Przechodzenie poza pasami', ['p7', 'p9']], redC: ['Jazda na czerwonym', ['a5', 'a6']], speed: ['Za szybka jazda', ['a3', 'a4']], ped: ['Nieustąpienie pieszemu', ['p11', 'a10']], side: ['Jazda lewą stroną', ['a9']], round: ['Rondo w złą stronę', ['zC-12']], stop: ['Brak zatrzymania na STOP', ['zB-20']], walk: ['Jazda po chodniku', ['zC-16']] };
 const Stats = (() => {
-  const blank = e => ({ v: 1, epoch: e || 0, time: 0, dist: 0, pts: 0, cross: 0, look: 0, yield: 0, bad: {}, signs: {}, q: {}, days: {}, exams: [] });
+  const blank = e => ({ v: 1, epoch: e || 0, time: 0, dist: 0, pts: 0, cross: 0, look: 0, yield: 0, lands: {}, bad: {}, signs: {}, q: {}, days: {}, exams: [] });
   const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   let s = blank(), doc = null, db = null, uid = null, turn = 0, busy = false, dirty = false, last = 0, where = 'local';
   const read = id => { try { const x = JSON.parse(localStorage.getItem(Players.key('stats', id))); if (x && x.v === 1) return { ...blank(), ...x }; } catch {} return blank(); };
@@ -131,6 +136,7 @@ const Stats = (() => {
     add(k, n = 1, pts = 0) { s[k] += n; s.pts += pts; save(); },
     bad(k) { s.bad[k] = (s.bad[k] || 0) + 1; today().bad++; save(); },
     sign(k) { if (s.signs[k]) return false; s.signs[k] = 1; s.pts += 10; save(); return true; },
+    land(k) { if (s.lands[k]) return false; s.lands[k] = 1; s.pts += 10; save(); return true; },
     answer(id, ok) { const a = s.q[id] || [0, 0, 0]; a[ok ? 0 : 1]++; a[2] = ok ? Math.min(3, a[2] + 1) : 0; s.q[id] = a; const t = today(); t.n++; if (ok) { t.ok++; s.pts += 5; } save(); },
     exam(good, n) { s.exams.push({ t: Date.now(), good, n }); s.exams = s.exams.slice(-20); save(); push(true); },
     time(sec, m) { s.time += sec; s.dist += m; today().t += sec; dirty = true; local(); push(); },
@@ -172,7 +178,7 @@ const Learn = (() => {
   function stats() {
     const s = Stats.s, b = $('statsB'), [rn, nx] = rank(s.pts), c = byCat(), tot = Object.values(c).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]); b.textContent = '';
     const wb = el('button', 'alt', 'Zmień gracza'), wr = el('div', 'row'); wb.onclick = () => { hook.hide(); who(); }; wr.append(el('b', 'nick', Players.me().name), wb); b.append(wr, el('p', 'score', `${s.pts} pkt`), el('p', 'mid', nx ? `${rn}. Do kolejnego poziomu: ${nx - s.pts} pkt` : rn));
-    const f = el('div', 'figs'); for (const [v, t] of [[hm(s.time), 'czas gry'], [tot[1] ? Math.round(100 * tot[0] / tot[1]) + '%' : '0', tot[1] ? `dobrych odpowiedzi (${tot[1]})` : 'odpowiedzi'], [s.cross, 'dobrych przejść'], [s.yield, 'razy ustąpiono pieszemu'], [`${Object.keys(s.signs).length}/${Object.keys(SIGNS).length}`, 'poznanych znaków'], [s.exams.filter(e => e.good >= 8).length, 'zdanych egzaminów']]) { const d = el('div'); d.append(el('b', '', v), el('span', '', t)); f.append(d); } b.append(f);
+    const f = el('div', 'figs'); for (const [v, t] of [[hm(s.time), 'czas gry'], [tot[1] ? Math.round(100 * tot[0] / tot[1]) + '%' : '0', tot[1] ? `dobrych odpowiedzi (${tot[1]})` : 'odpowiedzi'], [s.cross, 'dobrych przejść'], [s.yield, 'razy ustąpiono pieszemu'], [`${Object.keys(s.signs).length}/${Object.keys(SIGNS).length}`, 'poznanych znaków'], [s.exams.filter(e => e.good >= 8).length, 'zdanych egzaminów'], [`${Object.keys(s.lands).length}/${Object.keys(LANDS).length}`, 'odkrytych krain']]) { const d = el('div'); d.append(el('b', '', v), el('span', '', t)); f.append(d); } b.append(f);
     const bar = (n, p, t, col) => { const r = el('div', 'bar'), i = el('i'); i.append(el('em')); i.firstChild.style.width = p + '%'; if (col) i.firstChild.style.background = col; r.append(el('span', '', n), i, el('b', '', t)); return r; };
     b.append(el('h3', '', 'Co już umiesz')); for (const k in CATS) b.append(bar(CATS[k], c[k][1] ? 100 * c[k][0] / c[k][1] : 0, c[k][1] ? Math.round(100 * c[k][0] / c[k][1]) + '%' : 'brak'));
     b.append(el('h3', '', 'Dobre odpowiedzi, ostatnie 7 dni')); const ds = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [d.toLocaleDateString('pl-PL', { weekday: 'short' }), s.days[Stats.day(d)]?.ok || 0]; }), mx = Math.max(5, ...ds.map(d => d[1])), w = el('div', 'week'); for (const [n, v] of ds) { const d = el('div'), i = el('i'); i.style.height = v / mx * 84 + 'px'; d.append(el('b', '', v || ''), i, el('span', '', n)); w.append(d); } b.append(w);

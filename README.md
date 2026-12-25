@@ -1,10 +1,12 @@
 # Papierowe miasto
 
-Gra 3D w przeglądarce, w której dzieci uczą się polskich przepisów ruchu drogowego w mieście z papieru.
+Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego własne rysunki i uczą się polskich przepisów ruchu drogowego.
 
-- Chodzenie i jazda po otwartym mieście. Gra na bieżąco wyjaśnia przepisy.
+- Świat bez granic: miasto i 12 krain, między innymi las, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko.
+- Postacie, auta i zwierzęta w pełnym 3D. Zwierzęta można głaskać, a do aut wsiadać.
+- Auto prowadzi się strzałkami albo joystickiem, do wyboru w ustawieniach. Gra na bieżąco wyjaśnia przepisy.
 - 58 pytań, egzamin i atlas znaków.
-- Rysunki z kartki: zdjęcie rysunku zamienia się w postać, auto lub dom.
+- Rysunki: zdjęcie kartki albo rysunek na ekranie zamienia się w wypukłą postać, auto lub dom. Całe zdjęcie można powiesić w ramie.
 - Zasady gry pisane zwykłymi zdaniami, np. „Przejdź 3 razy przez pasy”.
 - Osobne profile i statystyki dla każdego dziecka.
 
@@ -19,7 +21,10 @@ Gra nie wymaga budowania. Otwórz `index.html` albo włącz GitHub Pages: Settin
 | Plik | Co zawiera |
 | --- | --- |
 | `index.html` | strona, okna i wygląd |
-| `game.js` | świat 3D, ruch i sterowanie |
+| `game.js` | ruch, sterowanie, kamera i zadania |
+| `world.js` | krainy, teren, niebo i zwierzęta |
+| `models.js` | modele 3D i animacje |
+| `sound.js` | dźwięki i muzyka |
 | `learn.js` | znaki, pytania, profile i statystyki |
 | `rules.js` | zamiana zdań na zadania |
 | `scan.js` | wycinanie rysunków ze zdjęcia |
