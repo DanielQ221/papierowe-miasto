@@ -2,10 +2,16 @@
 
 Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego własne rysunki i uczą się polskich przepisów ruchu drogowego.
 
-- Świat bez granic: miasto i 14 krain, między innymi Kraina Czarów, Cukierkowo, las, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko.
+- Świat bez granic: miasto i kolejne krainy bez końca, między innymi Kraina Czarów, Cukierkowo, dżungla, jesienny las, kwitnące wiśnie, plaża, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko. W świecie czekają niespodzianki, na przykład wrak statku i latający spodek.
 - Własny dom: wejście do środka, kupowanie i przestawianie mebli, tapety, powiększanie, ogródek.
 - Do prawie każdego budynku można wejść: sklep, szkoła, szpital, poczta, straż, biblioteka, zamek i domki w muchomorach.
 - Życie postaci: potrzeby (można je wyłączyć), pora dnia, przyjaciele, prośby, gotowanie, wędkowanie, skarby, zwierzak i praca w krótkich grach za monety.
+- Misje: 13 zadań o zaginionych kolorach i Szarym Baronie, a potem rajdy na trzech trasach.
+- Praca: kurier, taksówkarz, operator dźwigu, sprzątanie, strażak i policjant. Każdy zawód ma poziomy.
+- Działki i budowa: kupujesz działkę, projektujesz dom, willę, blok albo wieżę i stawiasz piętra dźwigiem.
+- Kupno i sprzedaż: domy, wynajem, firmy, auta, ubrania i meble.
+- Policja: gwiazdki, pościgi, blokady, śmigłowiec, lakiernia i mandaty. Poziom przestępczości (od wyłączonej do dużej) ustawia się w ustawieniach. W grze nie ma broni ani walki.
+- Pojazdy: auta, rower, skuter i śmigłowiec. W autach gra radio z kilkoma stacjami.
 - Kreator postaci: fryzury, kolory, korona, peleryna i skrzydła.
 - Postacie, auta i zwierzęta w pełnym 3D. Zwierzęta można głaskać, a do aut wsiadać.
 - Auto prowadzi się strzałkami albo joystickiem, do wyboru w ustawieniach. Gra na bieżąco wyjaśnia przepisy.
@@ -30,6 +36,9 @@ Gra nie wymaga budowania. Otwórz `index.html` albo włącz GitHub Pages: Settin
 | `models.js` | modele 3D i animacje |
 | `inside.js` | meble i wnętrza budynków |
 | `life.js` | dom, potrzeby, przyjaciele, praca i ogródek |
+| `tex.js`, `tex/` | tekstury |
+| `city.js` | prace, budowa, nieruchomości, sklepy i policja |
+| `story.js` | misje i rajdy |
 | `sound.js` | dźwięki i muzyka |
 | `learn.js` | znaki, pytania, profile i statystyki |
 | `rules.js` | zamiana zdań na zadania |
@@ -37,3 +46,7 @@ Gra nie wymaga budowania. Otwórz `index.html` albo włącz GitHub Pages: Settin
 | `art.js` | rysunki w grze |
 
 Przepisy sprawdzano w grudniu 2026. Gra pomaga w nauce, ale nie zastępuje tekstu ustawy ani nauczyciela.
+
+## Tekstury
+
+Tekstury w folderze `tex/` pochodzą z zestawu [aiboom-anime-cel-textures-2k-cc0](https://github.com/tenlyra-ai/aiboom-anime-cel-textures-2k-cc0) (licencja CC0). Zostały zmniejszone do formatu WebP. Tekstura asfaltu (`z-asfalt`) powstała na potrzeby tej gry.

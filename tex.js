@@ -1,0 +1,57 @@
+// Malowane tekstury HD (folder tex, licencja CC0) i szkła, które nakładają je na modele i ziemię.
+// Pliki k-* i z-* to sam detal: szary obrazek, który mnoży kolor z gry. Pliki o-* mają własne kolory.
+const Tex = (() => {
+  // nazwa: ile metrów ma jeden obrazek
+  const K = { tynk: 5, stiuk: 5, cegla: 2.8, luska: 2.6, dachowka: 3, jade: 3.2, deski: 3, boazeria: 2.6, kamien: 3, bruk: 3, kora: 2.4, skala: 6, liscie: 4.2, siatka: 3, dzianina: .34, paski: .46, kropki: .5, kratka: .5, gwiazdki: .66, serduszka: .6, kwiatki: .62, lakier: 1 };
+  const Z = { laka: 9, kwiaty: 9, jesien: 9, mech: 11, lawenda: 9, ziemia: 9, piasek: 8, wisnia: 9, plac: 7, skala: 13, asfalt: 5 }, KN = Object.keys(K), ZN = Object.keys(Z), OK = window.THREE;
+  const blankA = () => { const t = new TH.DataTexture2DArray(new Uint8Array([127, 127, 127, 255]), 1, 1, 1); t.format = TH.RGBAFormat; t.type = TH.UnsignedByteType; return t; };
+  const uK = { value: null }, uZ = { value: null }, uOn = { value: 0 }, imgs = {}, wait = []; let done = false;
+  const id = n => n ? KN.indexOf(n) + 1 : 0, f1 = v => v.toFixed(4);
+  // wzory ubrań: przezroczyste miejsca stają się kremowe
+  const CLOTH = {
+    dzianina: g => { for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.strokeStyle = '#8f8f8f'; g.lineWidth = 9; g.beginPath(); g.moveTo(x * 32 + 3, y * 32); g.lineTo(x * 32 + 16, y * 32 + 18); g.lineTo(x * 32 + 29, y * 32); g.stroke(); g.strokeStyle = '#6c6c6c'; g.lineWidth = 3; g.beginPath(); g.moveTo(x * 32, y * 32 + 10); g.lineTo(x * 32 + 16, y * 32 + 29); g.lineTo(x * 32 + 32, y * 32 + 10); g.stroke(); } },
+    paski: g => g.clearRect(0, 0, 256, 112), kropki: g => { g.globalCompositeOperation = 'destination-out'; for (const [x, y] of [[64, 64], [192, 192]]) { g.beginPath(); g.arc(x, y, 40, 0, 7); g.fill(); } },
+    kratka: g => { g.fillStyle = '#5a5a5a'; g.fillRect(0, 0, 128, 256); g.fillStyle = '#00000050'; g.fillRect(0, 0, 256, 128); g.clearRect(184, 0, 14, 256); g.clearRect(0, 184, 256, 14); },
+    gwiazdki: g => { g.globalCompositeOperation = 'destination-out'; for (const [x, y, r] of [[70, 70, 46], [196, 188, 46]]) { g.beginPath(); for (let q = 0; q < 10; q++) { const a = q * .6283 - 1.57, s = q % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * s, y - Math.sin(a) * s); } g.fill(); } },
+    serduszka: g => { g.globalCompositeOperation = 'destination-out'; for (const [x, y] of [[68, 80], [194, 206]]) { g.save(); g.translate(x, y); g.scale(1.9, -1.9); g.beginPath(); g.moveTo(0, 18); g.bezierCurveTo(-34, -6, -12, -28, 0, -10); g.bezierCurveTo(12, -28, 34, -6, 0, 18); g.fill(); g.restore(); } },
+    kwiatki: g => { g.globalCompositeOperation = 'destination-out'; for (const [x, y] of [[68, 68], [194, 194]]) for (let q = 0; q < 5; q++) { g.beginPath(); g.arc(x + Math.cos(q * 1.257) * 24, y + Math.sin(q * 1.257) * 24, 16, 0, 7); g.fill(); } },
+    lakier() {},
+  };
+  async function one(n) { try { const r = await fetch('tex/' + n + '.webp'); if (!r.ok) return null; const b = await r.blob(), u = URL.createObjectURL(b), i = new Image(); i.src = u; await i.decode(); URL.revokeObjectURL(u); return i; } catch { return null; } }
+  function pack(names, list, S, uni) { const D = new Uint8Array(S * S * 4 * names.length).fill(127), c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }); let ok = 0; names.forEach((n, i) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, S, S); if (list[i]) { g.drawImage(list[i], 0, 0, S, S); ok++; } else { g.fillStyle = '#7f7f7f'; g.fillRect(0, 0, S, S); if (CLOTH[n]) { g.save(); g.scale(S / 256, S / 256); CLOTH[n](g); g.restore(); } } const d = g.getImageData(0, 0, S, S).data; for (let y = 0; y < S; y++) D.set(d.subarray(y * S * 4, (y + 1) * S * 4), (i * S + (S - 1 - y)) * S * 4); }); const t = new TH.DataTexture2DArray(D, S, S, names.length); t.format = TH.RGBAFormat; t.type = TH.UnsignedByteType; t.wrapS = t.wrapT = TH.RepeatWrapping; t.minFilter = TH.LinearMipmapLinearFilter; t.magFilter = TH.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; uni.value = t; return ok; }
+  // pobiera obrazki w tle; gra działa też bez nich
+  async function load(gl2, small) {
+    const raw = ['woda', 'morze', 'jodelka', 'mozaika', 'kafle', 'deski', 'tatami', 'shoji', 'runy', 'cegla', 'boazeria'], q = [...KN.map(n => CLOTH[n] ? null : 'k-' + n), ...ZN.map(n => 'z-' + n), ...raw.map(n => 'o-' + n)], out = []; let i = 0;
+    await Promise.all([0, 1, 2, 3].map(async () => { while (i < q.length) { const j = i++; out[j] = q[j] ? await one(q[j]) : null; } })); raw.forEach((n, j) => { const m = out[KN.length + ZN.length + j]; if (m) imgs[n] = m; });
+    if (gl2) { pack(KN, out.slice(0, KN.length), 512, uK); await new Promise(r => setTimeout(r, 30)); pack(ZN, out.slice(KN.length, KN.length + ZN.length), small ? 512 : 1024, uZ); uOn.value = 1; }
+    done = true; for (const f of wait) f();
+  }
+  const head = `precision highp sampler2DArray; uniform float uOn;\n`, arr = (nm, o) => `const float ${nm}[${Object.keys(o).length}] = float[${Object.keys(o).length}](${Object.values(o).map(v => f1(1 / v)).join(', ')});\n`;
+  let gl2 = true;
+  // modele: każda bryła niesie własne współrzędne (tp, tn) i numer materiału
+  function solid(s) {
+    if (!gl2) return; s.uniforms.uKit = uK; s.uniforms.uOn = uOn;
+    s.vertexShader = 'attribute vec3 tp; attribute vec4 tn; varying vec3 vTp; varying vec3 vTn; flat varying float vTl;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTp = tp; vTn = tn.xyz; vTl = floor(tn.w * 127. + .5);');
+    s.fragmentShader = head + 'uniform sampler2DArray uKit; varying vec3 vTp; varying vec3 vTn; flat varying float vTl;\n' + arr('KS', K) + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      if (uOn > .5 && vTl > .5 && vTl < ${KN.length}.5) { int li = int(vTl) - 1; vec3 ta = abs(vTn), dx = dFdx(vTp) * KS[li], dy = dFdy(vTp) * KS[li], tq = vTp * KS[li]; vec4 td = ta.x > ta.y && ta.x > ta.z ? textureGrad(uKit, vec3(tq.zy, float(li)), dx.zy, dy.zy) : ta.y > ta.z ? textureGrad(uKit, vec3(tq.xz, float(li)), dx.xz, dy.xz) : textureGrad(uKit, vec3(tq.xy, float(li)), dx.xy, dy.xy); diffuseColor.rgb = mix(vec3(1., .97, .92), diffuseColor.rgb * td.rgb * 2., td.a); }`).replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );', `vec3 vv = normalize(vViewPosition); float rim = 1. - clamp(dot(normal, vv), 0., 1.); outgoingLight += diffuseColor.rgb * smoothstep(.55, 1., rim) * .22;
+      if (vTl > ${id('lakier')}.0 - .5 && vTl < ${id('lakier')}.5) { vec3 rr = reflect(-vv, normal); outgoingLight += vec3(.34) * smoothstep(.42, .5, rr.y) * (1. - smoothstep(.7, .78, rr.y)) + vec3(.16) * smoothstep(.84, .9, rr.y); }
+      gl_FragColor = vec4( outgoingLight, diffuseColor.a );`);
+  }
+  // ziemia: gA i gB mówią, ile jest której trawy; drogi i środek miasta poznajemy po kolorze
+  function ground(byColor) { return s => {
+    if (!gl2) return; s.uniforms.uZ = uZ; s.uniforms.uOn = uOn; const L = n => ZN.indexOf(n);
+    s.vertexShader = (byColor ? '' : 'attribute vec4 gA; attribute vec4 gB; varying vec4 vA; varying vec4 vB;\n') + 'varying vec3 vW; varying float vNy;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(position, 1.)).xyz; vNy = normal.y;' + (byColor ? '' : ' vA = gA; vB = gB;'));
+    s.fragmentShader = head + 'uniform sampler2DArray uZ; varying vec3 vW; varying float vNy;' + (byColor ? '' : ' varying vec4 vA; varying vec4 vB;') + '\n' + arr('ZS', Z) + `vec3 zt(int i, vec2 p) { vec3 a = texture(uZ, vec3(p * ZS[i], float(i))).rgb * 2.; vec2 q = mat2(.8, .6, -.6, .8) * p * ZS[i] * .23; vec3 b = texture(uZ, vec3(q, float(i))).rgb * 2.; return a * mix(vec3(1.), b, .3); }\n` + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\nif (uOn > .5) { vec3 zc = vec3(0.); vec2 zp = vW.xz;\n' + (byColor ? `
+      vec3 c = diffuseColor.rgb; float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), sat = (mx - mn) / max(mx, .01), gr = smoothstep(.02, .09, c.g - c.r), dk = 1. - smoothstep(.36, .46, mx), pv = (1. - gr) * (1. - dk) * (1. - smoothstep(.13, .2, sat)) * smoothstep(.7, .78, mx) * (1. - smoothstep(.93, .965, mn)), sd = max(0., 1. - gr - dk - pv) * smoothstep(.16, .24, sat);
+      if (gr > .01) zc += gr * zt(${L('kwiaty')}, zp); if (dk > .01) zc += dk * zt(${L('asfalt')}, zp); if (pv > .01) zc += pv * zt(${L('plac')}, zp); if (sd > .01) zc += sd * zt(${L('ziemia')}, zp); zc += max(0., 1. - gr - dk - pv - sd);
+      diffuseColor.rgb *= zc;` : `
+      float w8 = max(0., 1. - dot(vA + vB, vec4(1.))), rk = smoothstep(.86, .72, vNy) * smoothstep(1., 4., vW.y); ${[0, 1, 2, 3].map(i => `if (vA[${i}] > .01) zc += vA[${i}] * zt(${i}, zp); if (vB[${i}] > .01) zc += vB[${i}] * zt(${i + 4}, zp);`).join(' ')} if (w8 > .01) zc += w8 * zt(8, zp);
+      if (rk > .01) { zc = mix(zc, zt(9, zp + vW.y * .4), rk); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.78, .74, .7), rk * .75); }
+      diffuseColor.rgb *= zc;`) + ' }');
+  }; }
+  // woda: dwie płynące warstwy malowanych fal
+  function sea(s, time) { s.uniforms.uT = time; s.vertexShader = 'varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(position, 1.)).xyz;'); s.fragmentShader = 'varying vec3 vW; uniform float uT;\n' + s.fragmentShader.replace('#include <map_fragment>', 'vec2 wp = vW.xz / 9.; vec2 wb = vec2(sin(wp.y * 5. + uT * .9), cos(wp.x * 5. + uT * .8)) * .018; vec3 w1 = texture2D(map, wp + wb + vec2(uT * .014, uT * .008)).rgb, w2 = texture2D(map, wp * .61 - wb - vec2(uT * .011, 0.)).rgb; diffuseColor.rgb *= max(w1, w2) * .62 + min(w1, w2) * .46;'); }
+  return { K, KN, Z, ZN, id, imgs, uK, uZ, load, solid, ground, sea, blank() { uK.value = blankA(); uZ.value = blankA(); }, set gl2(v) { gl2 = v; }, get gl2() { return gl2; }, get done() { return done; }, ready(f) { done ? f() : wait.push(f); },
+    // obrazek z własnymi kolorami jako tekstura; do czasu pobrania zwykły kolor
+    pic(n, c = '#cccccc') { const t = new TH.Texture(imgs[n] || pen(8, 8, g => { g.fillStyle = c; g.fillRect(0, 0, 8, 8); })); t.wrapS = t.wrapT = TH.RepeatWrapping; t.anisotropy = 8; t.needsUpdate = true; if (!imgs[n]) wait.push(() => { if (imgs[n]) { t.image = imgs[n]; t.needsUpdate = true; } }); return t; } };
+})();
