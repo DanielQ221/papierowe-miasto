@@ -16,7 +16,7 @@ const Net = (() => {
   function mine() {
     const y = g.you, r = y.car, u = r && r.g.userData, inn = Life.inside, o = { v: 7, k: code, n: Players.me().name.slice(0, 16), l: look(g.hero.p) };
     o.p = [r2(y.x), r2(r ? r.g.position.y : (y.sy || 0) + y.y), r2(y.z), r2(r ? r.h : y.h), r2(r ? r.v : Math.hypot(y.x - (last.x ?? y.x), y.z - (last.z ?? y.z)) / Math.max(.05, last.dt || .1)), r ? r2(r.st || 0) : 0];
-    o.c = r ? u.tu ? [u.car || 'auto', hex(u.col) || '#ff8fa3', u.tu] : [u.car || 'auto', hex(u.col) || '#ff8fa3'] : null; o.f = (inn ? 1 : 0) | (r && r.siren ? 2 : 0) | (y.down || y.tum ? 4 : 0) | (u && u.hand ? 8 : 0); o.w = !r && y.how && y.howT > g.T ? word(y.how) : ''; last.x = y.x; last.z = y.z; return o;
+    o.c = r ? u.tu ? [u.car || 'auto', hex(u.col) || '#ff8fa3', u.tu] : [u.car || 'auto', hex(u.col) || '#ff8fa3'] : null; o.f = (inn ? 1 : 0) | (r && r.siren ? 2 : 0) | (y.down || y.tum ? 4 : 0) | (u && u.hand ? 8 : 0); o.w = !r && Dom.je ? 'eat' : !r && y.how && y.howT > g.T ? word(y.how) : ''; last.x = y.x; last.z = y.z; return o;
   }
   function push2(all) { const m = mine(), d = {}; Object.assign(m, out); for (const k in m) { const s = JSON.stringify(m[k]); if (all || last['_' + k] !== s) { last['_' + k] = s; d[k] = m[k]; } } if (link && Object.keys(d).length) link.send(d); }
 
