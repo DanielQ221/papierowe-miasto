@@ -2,6 +2,7 @@
 // Gest to krótka funkcja, która ustawia tułów, głowę i ręce. Nogi dalej liczy zwykły chód.
 const Gest = {
   // set(kość, x, y, z), s: stan postaci (s.t to czas), sn: faza kroku, A: jak szybko idzie
+  ubiera(set) { const t = Stroj.t; if (t < 1.75) { const w = Math.sin(Math.min(1, Math.max(0, (t - .35) / 1.3)) * Math.PI); set(1, .12 * w, 0, Math.sin(t * 7) * .06 * w); set(2, .18 * w); set(3, -.5 - 2.3 * w, 0, .1 + .35 * w); set(5, -.5 - 2.3 * w, 0, -.1 - .35 * w); set(4, -1.5 * w); set(6, -1.5 * w); } else { const q = Math.sin((t - 1.75) * 5.4), a = Math.max(0, q), b = Math.max(0, -q); set(1, .22, 0, (a - b) * .1); set(2, .3); set(3, -.7 - .3 * a, 0, -.08); set(5, -.7 - .3 * b, 0, .08); set(4, -.5); set(6, -.5); set(7, -1.25 * a); set(8, 1.5 * a); set(9, -1.25 * b); set(10, 1.5 * b); } },
   mowi(set, s) { const t = s.t, f = Math.sin(t * .37) > 0; set(1, .03, Math.sin(t * .9) * .1); set(2, Math.sin(t * 4.2) * .07, Math.sin(t * 1.1) * .2, Math.sin(t * .8) * .06); set(3, -.55 + Math.sin(t * 2.3) * .3, 0, f ? .3 : .08); set(4, -1.05 + Math.sin(t * 3.1) * .3); set(5, f ? -.15 : -.6 + Math.sin(t * 1.9 + 1) * .35, 0, f ? -.08 : -.3); set(6, f ? -.2 : -1 + Math.sin(t * 2.7) * .35); },
   kiwa(set, s) { const t = s.t; set(1, .04); set(2, .1 + Math.max(0, Math.sin(t * 6)) * .24, 0, .04); set(3, -.45, 0, -.3); set(4, -1.5); set(5, -.45, 0, .3); set(6, -1.55); },
   nie(set, s) { set(1, 0); set(2, .05, Math.sin(s.t * 7) * .35); set(3, 0, 0, .1); set(4, -.2); set(5, -.9, 0, -.15); set(6, -1.4 + Math.sin(s.t * 7) * .1, 0, Math.sin(s.t * 7) * .3); },

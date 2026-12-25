@@ -10,7 +10,7 @@ const Net = (() => {
   const codeOf = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6), fresh = () => { const r = crypto.getRandomValues(new Uint32Array(6)); return [...r].map(v => ABC[v % ABC.length]).join(''); };
 
   // ---------- co wysyłam o sobie ----------
-  const COLS = ['skin', 'hair', 'top', 'leg', 'cap', 'shoe', 'eye', 'tie', 'purse', 'coat', 'scarf', 'glasses', 'bag', 'bow', 'cape', 'vest', 'skirt'], WORDS = ['style', 'pat', 'lpat', 'hat', 'beard', 'badge', 'crown', 'wings'], FLAGS = ['dress', 'pearl', 'frec', 'sun', 'cane', 'short', 'old', 'skirt', 'vest', 'badge', 'crown', 'wings', 'bag', 'bow', 'cape', 'glasses'];
+  const COLS = ['skin', 'hair', 'top', 'leg', 'cap', 'shoe', 'eye', 'tie', 'purse', 'coat', 'scarf', 'glasses', 'bag', 'bow', 'cape', 'vest', 'skirt', 'apr'], WORDS = ['style', 'pat', 'lpat', 'hat', 'rob', 'beard', 'badge', 'crown', 'wings'], FLAGS = ['dress', 'pearl', 'frec', 'sun', 'cane', 'short', 'old', 'skirt', 'vest', 'badge', 'crown', 'wings', 'bag', 'bow', 'cape', 'glasses'];
   function look(p) { const o = {}; if (!p || typeof p !== 'object') p = PEOPLE[0]; for (const k of COLS) if (hex(p[k])) o[k] = p[k]; for (const k of WORDS) if (!(k in o) && word(p[k])) o[k] = p[k]; for (const k of FLAGS) if (!(k in o) && (p[k] === 1 || p[k] === true)) o[k] = 1; for (const k of ['skin', 'hair', 'top', 'leg']) o[k] = o[k] || PEOPLE[0][k]; o.style = o.style || 'jez'; if (/czapka|kask/.test(o.style) || o.hat) o.cap = o.cap || '#ffc93c'; o.fat = num(p.fat, .9, 1.35, 1); o.size = num(p.size, .7, 1.2, 1); return o; }
   const r2 = v => Math.round(v * 100) / 100;
   function mine() {
