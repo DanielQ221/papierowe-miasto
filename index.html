@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Papierowe miasto</title>
-<meta name="claude:search" content="Gra 3D dla dzieci z otwartym światem bez granic: rysunkowe miasto i kolejne krainy (farma, las, góry, śnieg, pustynia, safari, wesołe miasteczko, zamek, lotnisko). Chodzi się postacią 3D, jeździ autami, głaszcze zwierzęta. Dziecko fotografuje rysunek z kartki albo rysuje na ekranie, a gra zamienia go w wypukły model i stawia w świecie. Zasady gry pisze się na kartce. Dziecko uczy się polskich przepisów ruchu drogowego, zdaje egzamin i widzi postępy, a każde dziecko ma własny profil. Road safety learning game, open world, drawing sandbox.">
+<meta name="claude:search" content="Gra 3D dla dzieci z otwartym światem bez granic: rysunkowe miasto i kolejne krainy (farma, las, Kraina Czarów z jednorożcami i smokiem, Cukierkowo, góry, śnieg, pustynia, safari, wesołe miasteczko, zamek, lotnisko). Dziecko ma własny dom do urządzenia, dba o potrzeby postaci, wchodzi do budynków, gotuje, sadzi ogródek, pracuje w krótkich grach za monety, poznaje przyjaciół i tworzy wygląd postaci. Chodzi się postacią 3D, jeździ autami, głaszcze zwierzęta. Dziecko fotografuje rysunek z kartki albo rysuje na ekranie, a gra zamienia go w wypukły model i stawia w świecie. Zasady gry pisze się na kartce. Dziecko uczy się polskich przepisów ruchu drogowego, zdaje egzamin i widzi postępy, a każde dziecko ma własny profil. Road safety learning game, open world life sim, dollhouse, drawing sandbox.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&display=swap">
 <style>
@@ -40,13 +40,13 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #acts button{min-height:62px;border-radius:31px;padding:8px 22px;font-size:18px;touch-action:none}
 #place{position:fixed;left:50%;transform:translateX(-50%);bottom:166px;width:max-content;max-width:calc(100vw - 20px);background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:10px;text-align:center}
 #place p{margin:0 0 8px}#place div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-#say{position:fixed;left:50%;top:134px;transform:translateX(-50%);width:max-content;max-width:min(430px,calc(100vw - 24px));background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:8px 14px;font-size:16px;line-height:1.3;text-align:center;display:flex;gap:12px;align-items:center;z-index:2;pointer-events:none}#say button{pointer-events:auto}
+#say{position:fixed;left:50%;top:162px;transform:translateX(-50%);width:max-content;max-width:min(430px,calc(100vw - 132px));background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:8px 14px;font-size:16px;line-height:1.3;text-align:center;display:flex;gap:12px;align-items:center;z-index:2;pointer-events:none}#say button{pointer-events:auto}
 .full{position:fixed;inset:0;display:flex}
 #start{flex-direction:column;justify-content:space-between;align-items:center;padding:clamp(20px,6vh,64px) 16px 24px;text-align:center;pointer-events:none}
 #start>*{pointer-events:auto}
 h1{margin:0;font-weight:800;font-size:clamp(42px,11vw,84px);line-height:.95;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;padding:8px}
 #start section{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:14px 18px 18px;width:min(460px,100%)}
-#start p{margin:0 0 10px}
+#start p{margin:0 0 10px}#go2{display:flex;gap:10px}#go2 button{flex:1;min-height:56px;font-size:18px}#go2 .go{font-size:22px}#start{overflow:auto}
 #heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 #heroes button{padding:2px;height:86px;background:#dff1f3}#heroes button[aria-pressed=true]{background:var(--sun)}
 #heroes canvas{height:78px;width:auto;max-width:100%;object-fit:contain}
@@ -88,9 +88,27 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;min-height:120px}#kits button{flex-direction:column;padding:4px;gap:0;font-size:14px;background:#dff1f3}#kits canvas{width:100%;height:78px;object-fit:contain}
 #board{display:block;width:100%;aspect-ratio:3/2;border:2.5px solid var(--ink);border-radius:10px;touch-action:none;background:#fff;cursor:crosshair}#draw>div{width:min(860px,100%)}
 #cols,#tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#cols button{width:44px;height:44px;padding:0;border-radius:50%;box-shadow:none}#cols [aria-pressed=true]{outline:4px solid var(--teal);outline-offset:2px}#tools button{padding:6px 12px}#tools i{display:block;border-radius:50%;background:var(--ink)}
+#side{position:fixed;top:66px;left:10px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;pointer-events:none}#side>*{pointer-events:auto}#side #card{position:static}
+#wallet{min-height:34px;padding:4px 12px;font-size:15px;border-radius:17px;background:var(--sun);box-shadow:0 2px 0 var(--ink)}#bBuild{background:#c9b8f2;min-height:44px}
+#needs{position:fixed;top:134px;right:12px;display:flex;flex-direction:column;gap:6px}#needs button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;box-shadow:none;border-width:2.5px;position:relative;background:conic-gradient(var(--c) calc(var(--v)*1turn),#efe6d6 0)}#needs button::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--paper)}#needs svg{position:relative;width:21px;height:21px;color:var(--ink)}#needs .low{animation:pulse 1s infinite}#needs .low::before{background:#ffd2c9}
+@keyframes pulse{50%{transform:scale(1.13)}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes up{from{transform:translate(-50%,16px);opacity:0}}
+#hud.in #map,#hud.in #card{display:none}#hud.in #needs{top:12px}#hud.edit :is(#stick,#padW,#acts,#needs,#side,#top){display:none!important}
+#pie{position:fixed;left:50%;bottom:176px;transform:translateX(-50%);width:min(400px,calc(100vw - 20px));z-index:3;pointer-events:none}#pie p{margin:0 auto 8px;width:max-content;max-width:100%;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;padding:3px 14px;font-weight:700}#pie div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#pie button{pointer-events:auto;border-radius:26px;min-height:50px;padding:6px 18px;animation:pop .22s backwards}#pie button:nth-child(2){animation-delay:.03s}#pie button:nth-child(3){animation-delay:.06s}#pie button:nth-child(4){animation-delay:.09s}#pie button:nth-child(5){animation-delay:.12s}#pie .x{background:#e9e1d2}
+#build{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100vw - 16px));background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:8px 10px 10px;text-align:center}#build p{margin:0 0 6px;font-weight:700}#build div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#toast{position:fixed;left:50%;top:32%;transform:translateX(-50%);z-index:3;font-size:26px;font-weight:800;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;animation:up .25s;pointer-events:none;white-space:nowrap}
+#fade{position:fixed;inset:0;z-index:6;background:#6b5aa8;opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:800;text-align:center;padding:20px}#fade.on{opacity:1}#fade:not(.on){pointer-events:none}
+.grid b{line-height:1.2}.grid span{font-size:14px;line-height:1.25}.grid>div>button{margin-top:auto}.tiles small{font-size:13px;font-weight:500}.basket{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px 0;text-align:center}.basket canvas{height:84px;display:block;margin:0 auto}.big{min-width:78px;min-height:68px;font-size:30px;font-weight:800}
+.orb{width:104px;height:104px;border-radius:50%;transition:transform .12s,filter .12s}.orb.hot{transform:scale(1.14);filter:brightness(1.25);outline:6px solid #fff;outline-offset:-10px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px;margin:12px auto}.cards button{aspect-ratio:1;padding:4px;background:#c9b8f2}.cards .up{background:#fff}.cards canvas{width:100%;height:100%;object-fit:contain}
+.word{font-size:46px;font-weight:800;letter-spacing:.12em;text-align:center;line-height:1.1}.letter{width:200px;height:128px;margin:16px auto;background:#fff;border:9px dashed;border-radius:12px;display:flex;align-items:center;justify-content:center;transition:transform .35s,opacity .35s}.letter canvas{max-height:84px;max-width:120px}.letter.gone{transform:translateY(90px) scale(.3);opacity:0}.letter.shake{transform:rotate(9deg)}.slot{width:82px;height:82px;padding:6px}.slot canvas{max-width:100%;max-height:100%;height:auto;object-fit:contain}
+.fires{position:relative;height:320px;border:2.5px solid var(--ink);border-radius:14px;background:linear-gradient(#cfeaff 60%,#b9e58f 60%);overflow:hidden;touch-action:none}.fire{position:absolute;width:76px;height:84px;padding:0;border:0;background:none;box-shadow:none;animation:grow 2.1s linear}.fire svg{width:100%;height:100%}.fire.out{transform:scale(.1);opacity:0;transition:.25s}@keyframes grow{from{transform:scale(.45)}to{transform:scale(1.15)}}
+.meter{position:relative;height:46px;margin:14px 0;border:2.5px solid var(--ink);border-radius:23px;background:#f7c1b8;overflow:hidden}.meter i{position:absolute;inset-block:0;background:#8fd06a}.meter b{position:absolute;inset-block:0;width:9px;margin-left:-4px;background:var(--ink);border-radius:4px}
+.keys{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:14px}.keys button{height:170px;padding:0 0 12px;align-items:flex-end;border-radius:6px 6px 14px 14px;font-size:20px;touch-action:none}.keys .lit{outline:5px solid var(--red);outline-offset:-7px}.tale{font-size:22px;line-height:1.45;padding:6px 2px;min-height:190px}
+.dots{display:flex;flex-wrap:wrap;gap:8px}.dots button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;box-shadow:none}.dots [aria-pressed=true]{outline:4px solid var(--teal);outline-offset:2px}.pv{position:sticky;top:-16px;z-index:1;background:#dff1f3;border-radius:14px;text-align:center}.pv canvas{height:190px;display:block;margin:auto}
+@media(prefers-reduced-motion:reduce){#needs .low,#pie button,#toast,.fire{animation:none}}
 @media(max-width:600px){#top button span{display:inline}#stick{left:14px;bottom:18px}}
-@media(max-width:380px){#padL{grid-template-columns:68px 68px}#padL b{width:68px}#padR b{width:82px}#speed{width:96px}#speed b{font-size:24px}}
-@media(max-height:480px){#place{bottom:14px}#say{top:12px;max-width:calc(100vw - 480px);font-size:15px}#stick{width:112px;height:112px}#card{max-height:40vh;overflow:hidden}#map{width:92px;height:92px}#padR b{height:78px}#padR b+b{height:58px}#acts{bottom:14px;gap:8px}#acts button{min-height:52px}#start{padding-block:8px}h1{font-size:34px}h1 br{display:none}#start section{padding:8px 14px 10px}#heroes{grid-template-columns:repeat(8,1fr);margin-bottom:8px}#heroes button{height:58px}#heroes canvas{height:50px}}
+@media(max-width:380px){#heroes button{height:70px}#heroes canvas{height:62px}#start{padding-top:16px}#padL{grid-template-columns:68px 68px}#padL b{width:68px}#padR b{width:82px}#speed{width:96px}#speed b{font-size:24px}}
+@media(max-height:680px) and (min-width:600px){#start{padding-block:10px;gap:8px}h1{font-size:clamp(34px,9vh,60px)}h1 br{display:none}#start section{width:min(620px,100%);padding:10px 14px 12px}#heroes{grid-template-columns:repeat(8,1fr)}#heroes button{height:66px}#heroes canvas{height:58px}}
+@media(max-height:480px){#place{bottom:14px}#say{top:64px;max-width:calc(100vw - 480px);font-size:15px}#needs,#hud.in #needs{flex-direction:row;top:10px;right:114px}#hud.in #needs{right:12px}#needs button{width:40px;height:40px}#pie{bottom:14px;width:calc(100vw - 420px)}#pie button{min-height:44px;padding:4px 14px}#build{bottom:6px}.pv canvas{height:120px}.fires{height:200px}.keys button{height:110px}#stick{width:112px;height:112px}#card{max-height:40vh;overflow:hidden}#map{width:92px;height:92px}#padR b{height:78px}#padR b+b{height:58px}#acts{bottom:14px;gap:8px}#acts button{min-height:52px}#start{padding-block:8px}h1{font-size:34px}h1 br{display:none}#start section{padding:8px 14px 10px}#heroes{grid-template-columns:repeat(8,1fr);margin-bottom:8px}#heroes button{height:58px}#heroes canvas{height:50px}}
 </style></head><body>
 <canvas id="view" aria-label="Papierowe miasto w 3D"></canvas>
 <div id="hud" hidden>
@@ -100,7 +118,9 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  </div>
  <canvas id="map" width="224" height="224" aria-label="Mapa"></canvas>
  <div id="speed" hidden><b id="kmh">0</b><small>km/h</small><i id="lim">50</i></div>
- <button id="card" aria-label="Zwiń lub rozwiń zadania"></button>
+ <div id="side"><button id="card" aria-label="Zwiń lub rozwiń zadania"></button><button id="wallet" aria-label="Moje życie"></button><button id="bBuild" hidden><svg class="i"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>Urządź dom</button></div>
+ <div id="needs" aria-label="Potrzeby"></div>
+ <div id="build" hidden><p id="bBar">Wybierz mebel</p><div><button id="bCat" class="alt">Katalog</button><button id="bRot">Obróć</button><button id="bCol">Kolor</button><button id="bSell">Sprzedaj</button><button id="bDone" class="go">Gotowe</button></div></div>
  <div id="stick"><div id="knob"></div></div>
  <div id="padW" class="pad" hidden aria-label="Chodzenie"><b data-p="u"><svg viewBox="0 0 24 24"><path d="M12 4L21 18H3Z"/></svg></b><b data-p="l"><svg viewBox="0 0 24 24"><path d="M4 12L18 3V21Z"/></svg></b><b data-p="d"><svg viewBox="0 0 24 24"><path d="M12 20L21 6H3Z"/></svg></b><b data-p="r"><svg viewBox="0 0 24 24"><path d="M20 12L6 3V21Z"/></svg></b></div>
  <div id="padL" class="pad" hidden aria-label="Skręcanie"><b data-p="l"><svg viewBox="0 0 24 24"><path d="M4 12L18 3V21Z"/></svg></b><b data-p="r"><svg viewBox="0 0 24 24"><path d="M20 12L6 3V21Z"/></svg></b></div>
@@ -109,18 +129,22 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  <div id="place" hidden><p>Idź tam, gdzie ma stanąć</p><div>
   <button id="pOk" class="go">Postaw</button><button id="pRot">Obróć</button><button id="pFlip">Odwróć</button><button id="pMin" aria-label="Mniejsze">−</button><button id="pMax" aria-label="Większe">+</button><button id="pNo">Schowaj</button></div></div>
 </div>
+<div id="pie" hidden role="group" aria-label="Co robimy?"></div><div id="toast" hidden role="status"></div><div id="fade" hidden><span id="fadeT"></span></div>
 <div id="say" hidden role="status"><span id="sayT"></span><button id="undo" hidden>Cofnij</button></div>
-<div id="start" class="full"><h1>Papierowe<br>miasto</h1><section><p id="load">Buduję świat z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><button id="play" class="go" style="width:100%;min-height:56px;font-size:22px">Graj</button></div></section></div>
+<div id="start" class="full"><h1>Papierowe<br> miasto</h1><section><p id="load">Buduję świat z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><div id="go2"><button id="bWear">Stwórz postać</button><button id="play" class="go">Graj</button></div></div></section></div>
 
 <div id="menu" class="full panel" hidden><div role="dialog" aria-label="Menu">
  <div class="head"><h2>Menu</h2><button data-x>Zamknij</button></div>
  <div class="tiles">
+  <button id="bLife" class="go"><svg class="i"><path d="M12 20s-8-5-8-11a4.300 4.300 0 018-2.200A4.300 4.300 0 0120 9c0 6-8 11-8 11z"/></svg>Moje życie</button>
+  <button id="bLook"><svg class="i"><path d="M8 4l4 3 4-3 5 4-3 4-1-1v9H7v-9l-1 1-3-4z"/></svg>Wygląd postaci</button>
+  <button id="bFly"><svg class="i"><path d="M12 3a6.500 6.500 0 016.500 6.500C18.500 13 15 15 14 17h-4c-1-2-4.500-4-4.500-7.500A6.500 6.500 0 0112 3zM10 21h4M10 17v4M14 17v4"/></svg>Podróż balonem</button>
   <button id="bRules" class="alt"><svg class="i"><path d="M5 3h10l4 4v14H5zM9 11h6M9 15h6"/></svg>Zasady z kartki</button>
   <button id="bQuiz"><svg class="i"><circle cx="12" cy="12" r="9"/><path d="M9 9.5a3 3 0 115 2.2c-1.3 1-2 1.4-2 2.8M12 17.5v.1"/></svg>Egzamin</button>
   <button id="bStat"><svg class="i"><path d="M5 20v-7M12 20V5M19 20v-10M3 20h18"/></svg>Postępy</button>
   <button id="bSet"><svg class="i"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg>Ustawienia</button>
   <button id="bWho2"><svg class="i"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Zmień gracza</button>
-  <button id="bHome"><svg class="i"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Wróć do miasta</button>
+  <button id="bHome"><svg class="i"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Wróć do domu</button>
   <button id="bSnd" aria-pressed="true"><svg class="i"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wav" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg>Dźwięk</button>
  </div>
 </div></div>
@@ -149,6 +173,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  <div class="set"><h3>Sterowanie autem</h3><div class="opt" id="o-car"></div></div>
  <div class="set"><h3>Chodzenie</h3><div class="opt" id="o-foot"></div></div>
  <div class="set"><h3>Pomoc w jeździe</h3><div class="opt" id="o-help"></div><p>Pilnuje prędkości ze znaków i trzyma auto na prawym pasie. Bez niej jedziesz całkiem sam.</p></div>
+ <div class="set"><h3>Potrzeby postaci</h3><div class="opt" id="o-needs"></div><p>Jedzenie, sen, czystość, zabawa i przyjaciele. Wyłączone znikają z ekranu i niczego nie wymagają.</p></div>
  <div class="set"><h3>Pora dnia</h3><div class="opt" id="o-day"></div></div>
  <div class="set"><h3><label for="vFx">Głośność dźwięków</label></h3><input id="vFx" type="range" min="0" max="100"></div>
  <div class="set"><h3><label for="vMus">Głośność muzyki</label></h3><input id="vMus" type="range" min="0" max="100"></div>
@@ -186,9 +211,10 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  <h3>Gotowe modele 3D</h3><div id="kits"></div>
  <h3>Gotowe rysunki</h3><div id="lib"></div>
 </div></div>
+<div id="life" class="full panel" hidden><div role="dialog" aria-labelledby="lifeH"><div class="head"><h2 id="lifeH"></h2><button data-x>Zamknij</button></div><div id="lifeB"></div></div></div>
 <div id="who" class="full panel" hidden><div role="dialog" aria-label="Kto gra"><div class="head"><h2>Kto gra?</h2><button data-x>Zamknij</button></div><div id="whoB"></div></div></div>
 <div id="quiz" class="full panel" hidden><div role="dialog" aria-label="Pytania z przepisów"><div class="head"><h2>Pytania z przepisów</h2><button data-x>Zamknij</button></div><div id="quizB"></div></div></div>
 <div id="stats" class="full panel" hidden><div role="dialog" aria-label="Moje postępy"><div class="head"><h2>Moje postępy</h2><button data-x>Zamknij</button></div><div id="statsB"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="models.js"></script><script src="sound.js"></script><script src="world.js"></script><script src="game.js"></script>
+<script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="models.js"></script><script src="sound.js"></script><script src="world.js"></script><script src="inside.js"></script><script src="life.js"></script><script src="game.js"></script>
 </body></html>

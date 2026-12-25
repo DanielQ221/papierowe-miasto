@@ -121,7 +121,7 @@ const Stats = (() => {
   s = read(Players.me().id);
   const ref = id => db.doc(`data/users/${uid}/stats${id === 'a' ? '' : '-' + id}`), plain = x => JSON.parse(JSON.stringify(x));
   const max = (a, b) => { const o = { ...a }; for (const k in b) o[k] = !(k in a) ? b[k] : typeof b[k] === 'number' ? Math.max(a[k], b[k]) : Array.isArray(b[k]) ? b[k].map((x, i) => Math.max(x, a[k][i] || 0)) : b[k] && typeof b[k] === 'object' ? max(a[k], b[k]) : a[k]; return o; };
-  const merge = (a, b) => { if ((b.epoch || 0) !== (a.epoch || 0)) return (b.epoch || 0) > (a.epoch || 0) ? { ...blank(), ...b } : a; const ex = [...a.exams]; for (const e of b.exams || []) if (!ex.some(x => x.t === e.t)) ex.push(e); const m = max({ ...a, exams: 0 }, { ...b, exams: 0 }); m.exams = ex.sort((x, y) => x.t - y.t).slice(-20); return m; };
+  const merge = (a, b) => { if ((b.epoch || 0) !== (a.epoch || 0)) return (b.epoch || 0) > (a.epoch || 0) ? { ...blank(), ...b } : a; const ex = [...a.exams]; for (const e of b.exams || []) if (!ex.some(x => x.t === e.t)) ex.push(e); const m = max({ ...a, exams: 0 }, { ...b, exams: 0 }); m.exams = ex.sort((x, y) => x.t - y.t).slice(-20); const l = [a.life, b.life].filter(q => q && q.d).sort((x, y) => y.u - x.u)[0]; if (l) m.life = l; else delete m.life; return m; };
   function local() { s = merge(read(Players.me().id), s); try { localStorage.setItem(Players.key('stats'), JSON.stringify(s)); if (where === 'none') where = 'local'; } catch { if (where === 'local') where = 'none'; } }
   async function push(force) { if (!doc || busy || !dirty || (!force && Date.now() - last < 20000)) return; busy = true; dirty = false; last = Date.now(); const to = doc; try { await to.set(plain(s)); where = 'cloud'; } catch { if (doc === to) doc = null; where = 'local'; } busy = false; }
   // wyniki gracza z konta łączą się z tymi z przeglądarki
@@ -143,7 +143,7 @@ const Stats = (() => {
     reset() { s = blank(Date.now()); save(); push(true); },
     peek: id => id === Players.me().id ? s : read(id), people,
     swap(id) { local(); push(true); turn++; doc = null; dirty = false; Players.pick(id); s = read(id); if (!db) where = 'local'; link(); },
-    async forget(id) { for (const k of ['stats', 'hero', 'card', 'prog']) try { localStorage.removeItem(Players.key(k, id)); } catch {} people(); if (db) try { await ref(id).delete(); } catch {} },
+    async forget(id) { for (const k of ['stats', 'hero', 'card', 'prog', 'life']) try { localStorage.removeItem(Players.key(k, id)); } catch {} people(); if (db) try { await ref(id).delete(); } catch {} },
   };
 })();
 

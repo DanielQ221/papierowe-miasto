@@ -123,7 +123,7 @@ function drawGround(size) {
     g.strokeStyle = '#d98a72'; g.lineWidth = 3.4; path(g, 'M-7 65 Q-36 71 -69 66');
     // budowa, farma
     blob(19, 40, 11, '#dcb983'); blob(19, 42, 6.5, '#a87a4f'); blob(19, 42.5, 4.8, '#7d573a');
-    R(44, 44, 26, 26, '#b98a5a'); for (let i = 0; i < 9; i++) { R(45, 45.2 + i * 2.8, 24, 1.1, '#8fae4b'); }
+    R(44, 44, 26, 26, '#b9e58f'); for (const [x, z] of [[62, 66], [48, 66], [66, 48]]) blob(x, z, 3.2, '#c8ee9f'); g.fillStyle = '#d9b48a'; g.beginPath(); g.roundRect ? g.roundRect(45.4, 44.7, 8.2, 9.8, 1) : g.rect(45.4, 44.7, 8.2, 9.8); g.fill(); g.strokeStyle = '#f2dcae'; g.lineWidth = 3; path(g, 'M44 57 H56'); g.strokeStyle = '#fff6dd'; g.lineWidth = .5; for (let x = 45; x < 56; x += 1.8) path(g, `M${x} 56 q.7 1 0 2`);
     R(44, 8, 26, 32, '#c5dd84');
     // trawka
     g.strokeStyle = '#8db95c'; g.lineWidth = .22; g.beginPath(); let sd = 7; const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 1300; i++) { const x = rn() * 224 - 112, z = rn() * 194 - 112; g.moveTo(x, z); g.lineTo(x - .3, z - .9); g.moveTo(x, z); g.lineTo(x + .5, z - .8); } g.stroke();
