@@ -18,13 +18,17 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Wypadki bez krwi: potrącona osoba leży i widzi gwiazdki, można zadzwonić pod 112 i pomóc. Karetka zabiera ją do szpitala. Gdy trafi tam gracz, zostaje na leczeniu i ogląda pracę lekarzy albo wypisuje się na własne życzenie.
 - Mandaty, punkty karne, kontrole drogowe, patrole z radarem i fotoradary. Po 24 punktach prawo jazdy wraca po zdanym egzaminie.
 - Przechodnie chodzą po chodnikach do swoich celów, czekają na zielone i uskakują przed autem. Kierowcy hamują z wyprzedzeniem, ustępują pieszym i karetce, omijają stojące auta.
+- Pościg za prędkość: radiowóz jedzie na sygnale, każe zjechać na pobocze, a policjant podchodzi do okna z mandatem. Ucieczka kończy się pościgiem.
+- Gra razem: pokój z kodem dla najwyżej dwunastu osób. Widać postacie i pojazdy znajomych, można mówić gotowymi zdaniami i ścigać się do gwiazdy. Ruch uliczny, monety i zadania każdy ma własne.
+- Ponad sto różnych postaci mieszkańców.
+- Telefon w pionie i w poziomie, komputer (klawiatura i mysz) oraz pad.
 - Auto prowadzi się strzałkami albo joystickiem, do wyboru w ustawieniach. Gra na bieżąco wyjaśnia przepisy.
 - 58 pytań, egzamin i atlas znaków.
 - Rysunki: zdjęcie kartki albo rysunek na ekranie zamienia się w wypukłą postać, auto lub dom. Całe zdjęcie można powiesić w ramie.
 - Zasady gry pisane zwykłymi zdaniami, np. „Przejdź 3 razy przez pasy”.
 - Osobne profile i statystyki dla każdego dziecka.
 
-Imiona, wyniki i rysunki zapisują się tylko w przeglądarce gracza.
+Na tej stronie wyniki i rysunki zapisują się tylko w przeglądarce gracza. Podczas gry razem inni w pokoju widzą imię gracza, wygląd postaci i jej położenie. Przeglądarki łączą się wtedy bezpośrednio, więc poznają też swoje adresy IP, a połączenie zestawia publiczny serwer [PeerJS](https://peerjs.com). Bez wejścia do pokoju gra nic nie wysyła. Dowolnych wiadomości nie można pisać.
 
 ## Uruchomienie
 
@@ -37,7 +41,10 @@ Gra nie wymaga budowania. Otwórz `index.html` albo włącz GitHub Pages: Settin
 | `index.html` | strona, okna i wygląd |
 | `game.js` | ruch, sterowanie, kamera i zadania |
 | `world.js` | krainy, teren, niebo i zwierzęta |
-| `models.js` | modele 3D i animacje |
+| `models.js` | postacie, zwierzęta, rośliny i animacje |
+| `cars.js` | pojazdy, koła i kierowanie |
+| `view.js` | obrót ekranu, pełny ekran, mysz |
+| `net.js` | gra razem |
 | `inside.js` | meble i wnętrza budynków |
 | `life.js` | dom, potrzeby, przyjaciele, praca i ogródek |
 | `tex.js`, `tex/` | tekstury |
