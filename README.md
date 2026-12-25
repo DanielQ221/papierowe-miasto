@@ -36,6 +36,8 @@ Na tej stronie wyniki i rysunki zapisują się tylko w przeglądarce gracza. Pod
 
 Gra nie wymaga budowania. Otwórz `index.html` albo włącz GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`.
 
+Ze strony na GitHub Pages grę można zainstalować na telefonie (menu Chrome → Dodaj do ekranu głównego). Uruchomiona z ikony działa na całym ekranie, bez pasków przeglądarki.
+
 ## Pliki
 
 | Plik | Co zawiera |

@@ -3,7 +3,8 @@
 <title>Doodle Zoom</title>
 <meta name="claude:search" content="Gra 3D dla dzieci z otwartym światem bez granic: rysunkowe miasto i kolejne krainy. Dziecko chodzi postacią 3D, prowadzi auta z poślizgami, skacze ze skoczni i na spadochronie, przechodzi misje, pracuje, buduje i kupuje domy, firmy, auta i ubrania. Jest karetka i szpital, mandaty i pościgi policyjne za prędkość, bez broni. Gra wieloosobowa z kodem pokoju. Działa na telefonie i komputerze. Rysunek z kartki zamienia się w model, a zasady gry pisze się na kartce. Nauka polskich przepisów ruchu drogowego, egzamin, profile. Kids open world multiplayer game, road safety.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fffaf0">
+<meta name="theme-color" content="#fffaf0"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikony/ikona-192.png"><link rel="apple-touch-icon" href="ikony/ikona-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2f2a33;--paper:#fffaf0;--red:#e5483a;--teal:#1f8a8c;--sun:#ffc93c;--line:#bcd8e6}
@@ -54,6 +55,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #start{flex-direction:column;justify-content:space-between;align-items:center;padding:clamp(20px,6cqh,64px) 16px 24px;text-align:center;pointer-events:none}
 #start>*{pointer-events:auto}
 h1{margin:0;font-weight:800;font-size:clamp(42px,11cqw,84px);line-height:.95;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;padding:8px}
+#go3{display:flex;gap:10px}
 #start section{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:14px 18px 18px;width:min(460px,100%)}
 #start p{margin:0 0 10px}#go2{display:flex;gap:10px}#go2 button{flex:1;min-height:56px;font-size:18px}#go2 .go{font-size:22px}#start{overflow:auto}
 #heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
@@ -170,7 +172,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 </div>
 <div id="pie" hidden role="group" aria-label="Co robimy?"></div><div id="toast" hidden role="status"></div><div id="fade" hidden><span id="fadeT"></span></div>
 <div id="say" hidden role="status"><span id="sayT"></span><button id="undo" hidden>Cofnij</button></div>
-<div id="start" class="full"><h1>Doodle<br> Zoom</h1><section><p id="load">Buduję świat z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><div id="go2"><button id="bWear">Stwórz postać</button><button id="play" class="go">Graj</button></div><button id="bTurn2" class="wide">Graj w poziomie</button></div></section></div>
+<div id="start" class="full"><h1>Doodle<br> Zoom</h1><section><p id="load">Buduję świat z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><div id="go2"><button id="bWear">Stwórz postać</button><button id="play" class="go">Graj</button></div><div id="go3"><button id="bTurn2" class="wide">Graj w poziomie</button><button id="bInst" class="alt wide" hidden>Zainstaluj grę</button></div></div></section></div>
 
 <div id="menu" class="full panel" hidden><div role="dialog" aria-label="Menu">
  <div class="head"><h2>Menu</h2><button data-x>Zamknij</button></div>
@@ -186,6 +188,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   <button id="bWho2"><svg class="i"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Zmień gracza</button>
   <button id="bHome"><svg class="i"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Wróć do domu</button>
   <button id="bSnd" aria-pressed="true"><svg class="i"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wav" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg>Dźwięk</button>
+  <button id="bFull"><svg class="i"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Pełny ekran</button>
  </div>
 </div></div>
 

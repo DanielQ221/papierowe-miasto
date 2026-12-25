@@ -10,13 +10,13 @@ const View = (() => {
     rect(el) { const r = el.getBoundingClientRect(), [a, b, c, d] = (rot ? [r.top, innerWidth - r.right, r.height, r.width] : [r.left, r.top, r.width, r.height]).map(q => q / S); return { left: a, top: b, width: c, height: d, right: a + c, bottom: b + d }; },
     // kąt kamery: w pionie szerszy, na bardzo szerokich ekranach węższy, żeby boki się nie rozciągały
     kat(a) { const t = Math.min(1, Math.max(0, (a - .6) / .6)), f = 64 - 9 * t * t * (3 - 2 * t); return a > 1.9 ? Math.max(34, 2 * Math.atan(Math.tan(f * Math.PI / 360) * 1.9 / a) * 180 / Math.PI) : f; },
-    on(f) { L.push(f); }, fit, turn, graj, full, skala,
+    on(f) { L.push(f); }, fit, turn, graj, caly: () => caly(), full, skala,
   };
   // wielkość przycisków i napisów: telefon, tablet, laptop i duży monitor dostają układ tej samej wielkości, powiększony do ekranu
   function skala(w, h) { const c = (v, a, b) => Math.min(b, Math.max(a, v)); return Math.round(100 * (w < h ? w < 520 ? c(w / 400, .75, 1.2) : c(w / 640, 1, 2.4) : h < 520 ? c(Math.min(h / 420, w / 640), .7, 1.2) : c(Math.min(h / 760, w / 1180), 1, 3))) / 100; }
   // ile miejsca przy krawędziach ekranu zajmują paski telefonu i aplikacji: góra, prawo, dół, lewo
   const sonda = document.createElement('div'); sonda.id = 'sonda'; document.body.append(sonda);
-  const wApce = () => !!window.claude || parent !== window, caly = () => !!document.fullscreenElement;
+  const wApce = () => !!window.claude || parent !== window, caly = () => !!document.fullscreenElement || matchMedia('(display-mode:fullscreen)').matches;
   function brzegi() {
     const c = getComputedStyle(sonda), b = [c.paddingTop, c.paddingRight, c.paddingBottom, c.paddingLeft].map(x => parseFloat(x) || 0);
     // aplikacja rysuje swoje przyciski na stronie, ale nie zawsze podaje ich wysokość
@@ -36,7 +36,7 @@ const View = (() => {
   // najpierw prosimy telefon o prawdziwy obrót, a gdy odmówi, obracamy samą grę
   async function turn() { const wide = V.w > V.h; want = !wide; save(); if (wide) { try { screen.orientation.unlock(); } catch {} if (document.fullscreenElement) await full(false); } else if (await full(true)) { try { await screen.orientation.lock('landscape'); } catch {} } fit(); return !wide; }
   // na telefonie gra zaczyna się na pełnym ekranie, jeśli telefon na to pozwala
-  async function graj() { if (mouse || caly() || !await full(true)) return; if (want) try { await screen.orientation.lock('landscape'); } catch {} fit(); }
+  async function graj() { if (mouse || !caly() && !await full(true)) return; if (want) try { await screen.orientation.lock('landscape'); } catch {} fit(); }
   addEventListener('load', fit); addEventListener('resize', fit); document.addEventListener('fullscreenchange', () => setTimeout(fit, 60)); try { screen.orientation.addEventListener('change', () => setTimeout(fit, 60)); } catch {}
   // przeniesienie okna na inny monitor albo powiększenie strony
   const gesto = () => { matchMedia(`(resolution:${devicePixelRatio}dppx)`).addEventListener('change', () => { fit(); gesto(); }, { once: true }); }; try { gesto(); } catch {}
