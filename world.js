@@ -202,7 +202,7 @@ const World = (() => {
     const wing = new TH.CircleGeometry(.3, 8); wing.scale(.5, .7, 1).translate(.15, 0, 0).rotateX(-PI / 2); for (let i = 0; i < 8; i++) { const m = new TH.MeshBasicMaterial({ color: ['#ffc93c', '#ff8fa3', '#8fd3ff', '#fff'][i % 4], side: TH.DoubleSide }), g = new TH.Group(), a = new TH.Mesh(wing, m), b = new TH.Mesh(wing, m); b.scale.x = -1; g.add(a, b); S.add(g); flies.push({ g, a, b, x: 1e9, z: 0, t: i * 2, hx: 0, hz: 0 }); }
   }
   const SKY = { dzien: ['#62bffb', '#ffeaf3', '#b3cdf2', '#bfe6c6'], zachod: ['#7f7fe4', '#ffc6ae', '#d6a3c4', '#c79fb4'], noc: ['#1b1b58', '#6355a8', '#332f78', '#2a3c70'], chmury: ['#9aaecb', '#e2e4ee', '#b0bdd2', '#b4c8c4'] }; let cur, from, goal, sk = 1, bow;
-  function paintSky() { const p = sky.geometry.attributes.position, k = sky.geometry.attributes.color, q = new TH.Color(); for (let i = 0; i < p.count; i++) { q.copy(cur[1]).lerp(cur[0], sm(.02, .7, p.getY(i) / 400)); k.setXYZ(i, q.r, q.g, q.b); } k.needsUpdate = true; hills.children[0].material.color.copy(cur[2]); hills.children[1].material.color.copy(cur[3]); World.fog.copy(cur[1]); }
+  function paintSky() { const p = sky.geometry.attributes.position, k = sky.geometry.attributes.color, q = new TH.Color(); for (let i = 0; i < p.count; i++) { q.copy(cur[1]).lerp(cur[0], sm(.02, .7, p.getY(i) / 400)); k.setXYZ(i, q.r, q.g, q.b); } k.needsUpdate = true; hills.children[0].material.color.copy(cur[2]); hills.children[1].material.color.copy(cur[3]); { const w = World.pora && World.pora(); if (w) for (const [i, m] of [[0, .25], [1, .62]]) { const c = hills.children[i].material.color, l = .299 * c.r + .587 * c.g + .114 * c.b; q.set(w).multiplyScalar(.35 + l * .8); c.lerp(q, m); } } World.fog.copy(cur[1]); }
   function dress(mode) { if (mode === World.mode && cur) return; goal = SKY[mode].map(q => new TH.Color(q)); if (!cur) { cur = goal.map(q => q.clone()); sk = 1; paintSky(); } else { from = cur.map(q => q.clone()); sk = 0; } World.mode = mode; sun3.visible = mode === 'dzien' || mode === 'zachod'; sun3.userData.e = mode === 'zachod' ? .16 : .62; moon.visible = stars.visible = mode === 'noc'; }
 
   function moveBeasts(dt, you) {
@@ -220,7 +220,7 @@ const World = (() => {
     mode: '', fog: new (TH ? TH.Color : Object)(), rainbow: true, WONDER, where(k) { for (const n in near) if (near[n] === k) return n.split(',').map(Number); return [0, 0]; }, kind, at, y, wet, surf, river, tiles, beasts, LAKE, get jobs() { return jobs.length; }, dress, disc: (...a) => disc(...a), get mats() { return mats; },
     urban: (x, z) => !!LANDS[at(x, z)][3], tile: (x, z) => tiles.get(tix(x) + ',' + tix(z)),
     waterNear(x, z) { let d = Math.abs(z - river(x)) - 4; if (inCore(x, z)) d = Math.min(d, Math.hypot(x + 42, z - 48) - 11); else for (const [a, b, r] of LAKE[at(x, z)] || []) d = Math.min(d, Math.hypot(loc(x) - a, loc(z) - b) - r); return clamp(1 - d / 24, 0, 1); },
-    trawa() { lawnAt = [1e9, 0]; }, set lawn(n) { lawnN = n; lawnAt = [1e9, 0]; },
+    trawa() { lawnAt = [1e9, 0]; if (cur) paintSky(); }, set lawn(n) { lawnN = n; lawnAt = [1e9, 0]; },
     init(scene, h) { S = scene; hook = h; setup(); sow(); heaven(); frus = new TH.Frustum(); pm = new TH.Matrix4(); build(0, 0); while (jobs.length) jobs.shift()(); },
     // dokłada i usuwa kwadraty wokół gracza, po kawałku w każdej klatce
     update(dt, you, cam, ms = 4) {
