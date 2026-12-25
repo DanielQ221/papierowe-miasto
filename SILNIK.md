@@ -84,6 +84,18 @@ Dopisz ją do tabeli `KRUCHE` w `zniszczenia.js`: nazwa, prędkość potrzebna d
 
 Dopisz obiekt do `LISTA` w `zdarzenia.js`. Do sprawdzenia uruchom je w konsoli: `Zdarzenia.zacznij('piesek')`.
 
+### Kopanie w ziemi
+
+`ziemia.js` trzyma pola wysokości. `Lopata.pole(x, z)` daje pole w danym miejscu, a `kop`, `bierz` i `syp` zwracają objętość ziemi w metrach sześciennych, więc z dołu na kopiec trafia tyle samo, ile wybrano. Zbocza osypują się same. Warstwa `T` to twardy beton albo asfalt: trzeba go skuć metodą `kuj`.
+
+### Mebel, lampa i jedzenie
+
+Dopisz mebel do `FURN` w `meble.js`. Pole `light: [x, y, z, kolor, moc]` robi z niego lampę, `dz` dodaje drzwiczki na zawiasach, a `suf` wiesza go pod sufitem. Jedzenie i picie to wpisy w `GOODS` i `RECIPES`.
+
+### Strój do pracy
+
+Dopisz wygląd do `STROJE` w `stroj.js` i wywołaj `Stroj.praca('nazwa')`, gdy zaczyna się praca.
+
 ## Podgląd
 
 Otwórz grę z dopiskiem `?silnik` w adresie albo wpisz w konsoli `Silnik.podglad(true)`. Zobaczysz liczbę klatek, czas fizyki, sprężyny aut i punkty ragdolla.

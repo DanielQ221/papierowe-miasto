@@ -8,7 +8,7 @@ W tym katalogu jest wszystko do strony gry w sklepie. Plik `.aab` do wysłania p
 | Krótki opis | Narysuj, wskocz i jedź! Bajkowy otwarty świat 3D dla dzieci. |
 | Ikona | `ikona-512.png` |
 | Grafika główna | `grafika-1024x500.png` |
-| Zrzuty ekranu telefonu | `zrzut-1.png` … `zrzut-7.png` |
+| Zrzuty ekranu telefonu | `zrzut-1.png` … `zrzut-8.png` |
 | Polityka prywatności | https://danielq221.github.io/papierowe-miasto/prywatnosc.html |
 | Kategoria | Gra → Symulacje |
 
@@ -22,11 +22,14 @@ Wonderdoodle to bajkowy, rysunkowy świat, w którym twoje rysunki ożywają!
 • Uważaj na drodze! Blacha się gnie, latarnie się przewracają, a w warsztacie naprawisz i zatankujesz auto.
 • Kup auto i zmień je po swojemu: lakier, felgi, spojler, neon i nitro.
 • Zbuduj dom z pustaków i cegieł, od fundamentu po dach.
-• Weź łopatę, wykop grządkę, posadź i zbierz własne plony.
+• Weź łopatę i kop, gdzie chcesz. Beton rozkujesz młotem udarowym!
+• Usiądź za sterami koparki i wywrotki na placu budowy.
+• Przebierz się do pracy: kask, czapka kucharza albo strój strażaka.
 • Pogadaj z mieszkańcami i pomóż im w małych sprawach.
 • Wybierz porę roku: wiosnę, lato, jesień albo zimę.
 • Pomagaj, gdy coś się dzieje: zgubiony piesek, stłuczka, drzewo na drodze.
-• Urządź własny dom, gotuj, łów ryby, załóż ogródek i zaprzyjaźnij się z mieszkańcami.
+• Urządź własny dom: meble, lampy, dywany, szafa z ubraniami i lodówka pełna jedzenia.
+• Gotuj, łów ryby, załóż ogródek i zaprzyjaźnij się z mieszkańcami.
 • Pracuj, zbieraj monety i kupuj ubrania, meble i pojazdy.
 • Ucz się polskich znaków i przepisów: pasy, światła, pierwszeństwo i egzamin.
 • Graj razem ze znajomymi po wpisaniu kodu pokoju.

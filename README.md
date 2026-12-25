@@ -3,7 +3,7 @@
 Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego własne rysunki i uczą się polskich przepisów ruchu drogowego.
 
 - Świat bez granic: miasto i kolejne krainy bez końca, między innymi Kraina Czarów, Cukierkowo, dżungla, jesienny las, kwitnące wiśnie, plaża, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko. W świecie czekają niespodzianki, na przykład wrak statku i latający spodek.
-- Własny dom: wejście do środka, kupowanie i przestawianie mebli, tapety, powiększanie, ogródek.
+- Własny dom: 80 mebli do kupienia, przestawiania i malowania, tapety, powiększanie i ogródek. Lampy naprawdę świecą, każdą można włączyć i wyłączyć osobno. W szafie wiszą kupione ubrania, a lodówka się otwiera i ma w środku jedzenie. Postać je kanapkę, płatki łyżką i pije z butelki albo kubka.
 - Do prawie każdego budynku można wejść: sklep, szkoła, szpital, poczta, straż, biblioteka, zamek i domki w muchomorach.
 - Życie postaci: potrzeby (można je wyłączyć), pora dnia, przyjaciele, prośby, gotowanie, wędkowanie, skarby, zwierzak i praca w krótkich grach za monety.
 - Misje: 13 zadań o zaginionych kolorach i Szarym Baronie, a potem rajdy na trzech trasach.
@@ -23,13 +23,16 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Tuning z podglądem na żywo: felgi, spojlery, naklejki, neon, zawieszenie, silnik, hamulce, opony, nitro i klaksony. Auta kupuje się w salonie i maluje na dowolny kolor.
 - Różne pojazdy: małe auta, sedany, kombi, SUV-y, jeepy, pick-upy i motocykle. Policja ma osobówki, jeepy i motocykle. Drzwi się otwierają, a postać naprawdę wsiada i wysiada.
 - Prawdziwa budowa: fundament, pustaki, cegły, zaprawa, okna, strop, dach i tynk. Postać podnosi, niesie i muruje każdy element. Można postawić gotowy projekt z ekipą albo układać klocki po swojemu.
-- Kopanie naprawdę wybiera ziemię. W ogródku kopie się grządki, grabi, sadzi, podlewa i zbiera plony.
+- Kopanie naprawdę wybiera ziemię, prawie wszędzie: na trawie, piasku i śniegu łopatą, a beton i asfalt trzeba najpierw rozkuć kilofem albo młotem udarowym na baterię. Ziemia leci na kopiec i można nią dół zasypać. W ogródku kopie się grządki, grabi, sadzi, podlewa i zbiera plony.
+- Place budowy, które co jakiś czas pojawiają się w świecie: ogrodzenie, barakowóz, robotnicy, koparka, wywrotka i rosnący dom. Można tam pracować, a koparką i wywrotką także jeździć i kopać.
+- Strój do pracy: przed pracą gra proponuje przebranie, na przykład kask i kamizelkę, a po pracy powrót do codziennego ubrania. Postać przebiera się za parawanem.
 - Praca społeczna zamiast mandatu: kopanie rowu, sadzenie, murowanie, malowanie płotu, żywopłot, zamiatanie i odśnieżanie.
 - Cztery pory roku. W telefonie w grze wybiera się porę i czas jej trwania.
 - Rozmowy z mieszkańcami: portret, odpowiedzi do wyboru, pytania o drogę i małe zlecenia, na przykład zgubione klucze, podwózka albo wyścig pieszy. Mieszkańcy gadają ze sobą, siadają na ławkach, bawią się w berka i noszą parasole.
-- Losowe zdarzenia: stłuczka innych aut, drzewo na drodze, roboty drogowe, zgubiony piesek, znaleziony portfel, babcia przy przejściu i inne. Uczą, co wtedy zrobić, i można je wyłączyć.
+- Losowe zdarzenia: stłuczka innych aut, drzewo na drodze, roboty drogowe, zgubiony piesek, znaleziony portfel, babcia przy przejściu, kotek na drzewie, pęknięta rura, rozsypane paczki, uliczny muzyk i inne. Uczą, co wtedy zrobić, i można je wyłączyć.
 - Mandaty, punkty karne, kontrole drogowe, patrole z radarem i fotoradary. Po 24 punktach prawo jazdy wraca po zdanym egzaminie.
 - Przechodnie chodzą po chodnikach do swoich celów, czekają na zielone i uskakują przed autem. Kierowcy hamują z wyprzedzeniem, ustępują pieszym i karetce, omijają stojące auta.
+- Dźwięki: każdy rodzaj pojazdu ma własny silnik i biegi, traktor terkocze po swojemu, a policja, straż i karetka mają osobne sygnały.
 - Pościg za prędkość: radiowóz jedzie na sygnale, każe zjechać na pobocze, a policjant podchodzi do okna z mandatem. Ucieczka kończy się pościgiem.
 - Gra razem: pokój z kodem dla najwyżej dwunastu osób. Widać postacie i pojazdy znajomych, można mówić gotowymi zdaniami i ścigać się do gwiazdy. Ruch uliczny, monety i zadania każdy ma własne.
 - Ponad sto różnych postaci mieszkańców.
@@ -80,6 +83,10 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `policja.js` | zachowanie policji |
 | `pory.js` | pory roku |
 | `ziemia.js`, `narzedzia.js`, `prace.js` | kopanie, ruch z narzędziami, prace społeczne |
+| `lopata.js` | łopata, kilof i młot udarowy: kopanie w dowolnym miejscu |
+| `maszyny.js`, `plac.js` | koparka, wywrotka i losowe place budowy |
+| `stroj.js` | przebieranie się do pracy |
+| `meble.js`, `dom.js` | nowe meble i jedzenie, światło lamp, lodówka, szafa, jedzenie i picie |
 | `buduj.js` | budowanie z pustaków i cegieł |
 | `rozmowy.js`, `zycie.js` | rozmowy, zlecenia i zajęcia mieszkańców |
 | `rysunki.js` | działanie dodanych rysunków |
