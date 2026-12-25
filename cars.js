@@ -81,12 +81,13 @@ function carKit(kind, col, driver, tu) {
   }
   return k;
 }
-function car(kind, col, label, driver, tu) {
+function car(kind, col, label, driver, tun) {
+  const tu = tun && Tun.wyglad(tun, kind);
   if (/^policja/.test(kind)) col = '#dde2e7';
   if (!CARS[kind].L) { const d = Auta.dane(kind); CARS[kind].L = d.L; CARS[kind].seat = d.seat; CARS[kind].hip = 1; }
   const k = memo(`c${kind}${col}${driver ? 1 : 0}${tu ? JSON.stringify(tu) : ''}`, () => carKit(kind, col, driver, tu)), g = rigged(k, k.bones, Mat.inkCar), u = g.userData, b = u.bones[0]; Object.assign(u, { kind: 'car', car: kind, len: CARS[kind].L, at: k.at, wr: k.at.map(a => a[3]), spec: CARS[kind], spin: 0, ro: k.at.map(() => Math.random() * 6) }); for (let i = 1; i < 5; i++) u.bones[i].rotation.order = 'YXZ';
-  if (k.drz) { u.drz = [u.bones[6], u.bones[7]]; u.sam = k.sam; for (const e of u.drz) e.rotation.order = 'YXZ'; } u.tu = tu;
-  u.by = k.bones[0][2]; for (const e of k.glass) if (e.g) { const m = new TH.Mesh(memo('szyba' + e.g, () => { const q = e.f(); return q; }), tu && tu.sz ? Mat.glassC : Mat.glass), q = k.bones[e.b]; m.position.set(-q[1], -q[2], -q[3]); m.renderOrder = 2; u.bones[e.b].add(m); }
+  if (k.drz) { u.drz = [u.bones[6], u.bones[7]]; u.sam = k.sam; for (const e of u.drz) e.rotation.order = 'YXZ'; }
+  u.by = k.bones[0][2]; Tun.zaloz(g, u, tun); for (const e of k.glass) if (e.g) { const m = new TH.Mesh(memo('szyba' + e.g, () => { const q = e.f(); return q; }), tu && tu.sz ? Mat.glassC : Mat.glass), q = k.bones[e.b]; m.position.set(-q[1], -q[2], -q[3]); m.renderOrder = 2; u.bones[e.b].add(m); }
   for (const e of k.nak || []) for (const s of e.c ? [1] : [1, -1]) { const M = Auta.napis(...e.m), i = e.d ? s > 0 ? 6 : 7 : 0, m = new TH.Mesh(memo('nak' + e.g + s, () => e.f(s)), M), q = k.bones[i]; m.position.set(-q[1], -q[2], -q[3]); u.bones[i].add(m); }
   for (const [w, h, d, x, y, z, tx, tz] of k.glass.filter(e => !e.g)) { const r = geo3(typeof w === 'object' ? w : G3.rbox(w, h, d, .09, tx, tz)), m = new TH.Mesh(r, Mat.glass); typeof w === 'object' ? m.position.set(0, -.5, 0) : m.position.set(x, y - .5, z); m.renderOrder = 2; b.add(m); }
   if (kind === 'heli') { u.rotor = still(memo('smiglo', () => { const q = new Kit(); q.box('#fffaf0', .3, .06, 7.4, 0, 0, 0); q.box('#fffaf0', 7.4, .06, .3, 0, 0, 0); for (const [x, z] of [[0, 3.4], [0, -3.4], [3.4, 0], [-3.4, 0]]) q.box('#e5483a', z ? .32 : .6, .07, z ? .6 : .32, x, 0, z); q.cyl('#8f8a90', .22, .24, 0, 0, 0, { n: 10 }); return q; }), Mat.inkFine); u.rotor.position.set(0, 2.82, -.3); b.add(u.rotor); }

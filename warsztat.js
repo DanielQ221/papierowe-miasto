@@ -24,7 +24,7 @@ const Warsztat = (() => {
   // ---------- warsztat ----------
   function menu(r) {
     const L = [], z = zepsute(r), n = z ? koszt(r) : 0; if (z) L.push([`Napraw za ${n}`, () => { if (Life.d.coin < n) return K.pie(`Naprawa kosztuje ${money(n)}, a masz ${money(Life.d.coin)}.`, [['Pomogę mechanikowi', () => { Life.d.t += 60; napraw(r, 'Pracujesz z mechanikiem…', 'Naprawiliście auto razem. Za pomoc naprawa jest za darmo!'); K.xp('praca', 2); }, 'go']]); if (K.buy(n)) napraw(r, 'Naprawiamy…', 'Auto jak nowe! Blacha wyklepana, szyby wstawione.'); }, 'go']);
-    if (r.g.userData.lod && !/policja|karetka|straz/.test(r.kind)) L.push(['Nowy lakier za 15', () => lakier(r)]); if (paliwo() && maBak(r) && r.pal < 92) L.push(['Zatankuj', () => tankuj(r)]);
+    if (r.g.userData.lod && Tun.ok(r)) L.push(['Tuning i lakier', () => Tun.otworz(r)]); else if (Tun.ok(r)) L.push(['Tuning i lakier', () => Tun.otworz(r)]); if (paliwo() && maBak(r) && r.pal < 92) L.push(['Zatankuj', () => tankuj(r)]);
     if (!polisa()) L.push(['Ubezpieczenie za 25', () => { if (!K.buy(25)) return; c().oc = Life.d.day + 6; Snd.get(); K.save(true); City.mail('Polisa OC i AC', 'Auto jest ubezpieczone na 7 dni. Za przewrócone znaki i latarnie płaci ubezpieczenie, a naprawy w warsztacie są o połowę tańsze.'); }]);
     if (!L.length) return g.say('Mechanik: Auto jest w świetnym stanie. Szerokiej drogi!', 3500); K.pie(z ? 'Mechanik: „Widzę wgniecenia. Co robimy?”' : 'Mechanik: „W czym pomóc?”', L);
   }
@@ -83,7 +83,7 @@ const Warsztat = (() => {
   }
   // najważniejsza czynność w aucie
   function drive() {
-    const r = you.car; if (!r || !r.g.userData.bones || r.alt > .5 || praca) return null; const v = Math.abs(r.v); if (r.fire) return null;
+    const r = you.car; if (!r || !r.g.userData.bones || r.alt > .5 || praca) return null; const v = Math.abs(r.v); if (r.fire) return null; if (v > 5 && r.g.userData.tu && r.g.userData.tu.ni && !(r.nit > 0) && !(r.nitL > 0)) return { t: 'Nitro', f: Tun.nitro };
     if (v < 3 && D(...MIEJSCE) < 6) return { t: 'Warsztat', f: () => { const w = City.state.W; if (w && w.near < 14) return g.say('Policja jest tuż obok i wszystko widzi! Najpierw zgub pościg.', 4000); menu(r); } };
     if (v < 3 && maBak(r) && stacja() && (r.pal ?? 100) < 96) return { t: 'Zatankuj', f: () => paliwo() ? tankuj(r) : (r.pal = 100, g.say('Bak pełny!', 2000)) };
     if (v < 2 && (r.dead || pusty(r)) && !ekipy.some(e => e.label === 'POMOC DROGOWA')) return { t: 'Pomoc', f: () => pomoc(r) }; if (v < 1 && flak(r)) return { t: 'Zmień koło', f: () => K.pie('Pękła opona', [['Zmienię sam', () => { g.leave(); setTimeout(() => kolo(r), 60); }, 'go'], ['Pomoc drogowa', () => pomoc(r)], ['Wysiądź', () => g.leave()]]) }; return null;
