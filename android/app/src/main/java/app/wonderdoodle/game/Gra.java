@@ -10,6 +10,7 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.view.DisplayCutout;
 import android.view.View;
@@ -43,6 +44,7 @@ public class Gra extends Activity {
 
     private WebView web;
     private ValueCallback<Uri[]> czeka;
+    private long padla;
     private volatile String brzegi = "0,0,0,0";
 
     @Override protected void onCreate(Bundle b) {
@@ -128,12 +130,13 @@ public class Gra extends Activity {
     }
 
     @Override public void onWindowFocusChanged(boolean jest) { super.onWindowFocusChanged(jest); if (jest) calyEkran(); }
-    @Override protected void onPause() { web.onPause(); super.onPause(); }
-    @Override protected void onResume() { super.onResume(); web.onResume(); calyEkran(); }
-    @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    @Override protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); calyEkran(); }
+    @Override protected void onDestroy() { if (web != null) web.destroy(); super.onDestroy(); }
 
     // Wstecz najpierw zamyka okna w grze, a dopiero z menu wychodzi
     private void wstecz() {
+        if (web == null) return;
         web.evaluateJavascript("!!(window.wstecz&&wstecz())", r -> { if (!"true".equals(r)) moveTaskToBack(true); });
     }
     // od Androida 13 działa wywołanie zarejestrowane w onCreate, to jest dla starszych
@@ -166,7 +169,11 @@ public class Gra extends Activity {
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
         // gdy telefonowi zabraknie pamięci, gra wstaje od nowa z ostatniego zapisu
         @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-            ((ViewGroup) v.getParent()).removeView(v); v.destroy(); pokaz(); return true;
+            ((ViewGroup) v.getParent()).removeView(v); v.destroy();
+            // dwa razy w ciągu pół minuty oznacza, że telefon nie daje rady: lepiej wyjść, niż próbować bez końca
+            long teraz = SystemClock.elapsedRealtime();
+            if (padla > 0 && teraz - padla < 30000) { web = null; finish(); } else { padla = teraz; pokaz(); }
+            return true;
         }
     }
 
