@@ -1,0 +1,12 @@
+// Silnik gry, część 8: podgląd dla twórcy gry. Włącza go adres z „?silnik” albo Silnik.podglad(true) w konsoli.
+// Pokazuje liczby silnika, punkty ragdolla, sprężyny auta i obrys przedmiotów w ruchu.
+Silnik.podglad = (() => {
+  const N = 1500; let on = false, line, pos, box, klatki = 0, t = 0; const P = [], ln = (a, b) => { if (P.length < N * 6) P.push(a.x, a.y, a.z, b.x, b.y, b.z); }, V = () => new TH.Vector3(), a = V(), b = V();
+  function wlacz(v = true) { on = v; if (!Silnik.env) return; if (!line) { const g = new TH.BufferGeometry(); pos = new TH.BufferAttribute(new Float32Array(N * 6), 3); g.setAttribute('position', pos); line = new TH.LineSegments(g, new TH.LineBasicMaterial({ color: 0xff00aa, depthTest: false })); line.frustumCulled = false; line.renderOrder = 99; Silnik.env.scena.add(line); box = document.createElement('pre'); box.style.cssText = 'position:absolute;left:8px;bottom:70px;margin:0;padding:8px;background:#000b;color:#fff;font:12px/1.4 monospace;z-index:9;pointer-events:none'; (document.getElementById('hud') || document.body).append(box); } line.visible = v; box.hidden = !v; }
+  Silnik.system('podglad', { order: 99, start() { if (Silnik.env.scena && /[?&]silnik\b/.test(location.search)) wlacz(); }, klatka(dt) {
+    if (!on) return; P.length = 0; klatki++; t += dt; for (const l of Silnik.ragdoll.wszystkie) for (const [i, j] of l.pret) ln(l.p[i], l.p[j]); for (const o of Silnik.rzeczy.wszystkie) if (!o.spi) { ln(a.copy(o.p).setY(o.p.y + o.t.r), b.copy(o.p).setY(o.p.y - o.t.r)); ln(o.p, a.copy(o.p).addScaledVector(o.v, .2)); }
+    const auta = new Set(Silnik.pojazdy.wolne), moje = Silnik.env.auto && Silnik.env.auto(); if (moje && moje.b) auta.add(moje.b); for (const c of auta) { for (const k of c.kola) { a.set(k.x, k.y + c.d.gora - c.d.srodek, k.z).applyQuaternion(c.q).add(c.p); ln(a, b.set(a.x, k.gy, a.z)); } ln(c.p, a.copy(c.p).addScaledVector(c.v, .3)); }
+    pos.array.set(P); pos.needsUpdate = true; line.geometry.setDrawRange(0, P.length / 3); if (t > .5) { const s = Silnik.stat; box.textContent = `klatki/s ${Math.round(klatki / t)}\nfizyka ${s.ms.toFixed(2)} ms, kroki ${s.kroki}\nauta luzem ${s.ciala}\nragdolle ${Silnik.ragdoll.wszystkie.size}\nprzedmioty ${Silnik.rzeczy.wszystkie.filter(o => !o.spi).length}/${Silnik.rzeczy.wszystkie.length}\nskocznie ${Silnik.kolizje.rampy.size}\nsystemy: ${Silnik.systemy.join(', ')}`; klatki = t = 0; }
+  } });
+  return wlacz;
+})();

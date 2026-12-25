@@ -1,0 +1,69 @@
+# Silnik Papierowego miasta
+
+Silnik to folder `silnik/`. Liczy ruch, zderzenia, upadki i animacje. Obraz rysuje biblioteka Three.js. Kod powstał od zera na potrzeby tej gry. Wzorem był sposób działania gier z otwartym światem z epoki GTA San Andreas: dane pojazdów w jednej tabeli, świat wczytywany kwadratami, animacje jako osobne klipy. Nie ma w nim kodu ani plików z tamtej gry.
+
+## Części
+
+| Plik | Co robi |
+| --- | --- |
+| `rdzen.js` | stały krok fizyki (120 razy na sekundę), lista systemów, zdarzenia |
+| `kolizje.js` | wysokość terenu, skocznie, wypychanie z przeszkód |
+| `pojazdy.js` | nadwozie z masą, cztery sprężyny, opony, stłuczki, dachowanie |
+| `ragdoll.js` | bezwładne ciało z 14 punktów, stawy, lądowanie |
+| `animacje.js` | klipy z klatek kluczowych i płynne przejścia |
+| `rzeczy.js` | kartony, pachołki, beczki, opony, piłki |
+| `place.js` | rozstawianie skoczni i przedmiotów w świecie |
+| `podglad.js` | podgląd dla twórcy |
+
+`game.js` łączy silnik z grą w funkcji `Silnik.start({...})`: podaje wysokość terenu, przeszkody i scenę.
+
+## Jak dodać coś nowego
+
+**Pojazd.** Dopisz wiersz w `DANE` w `silnik/pojazdy.js`:
+
+```js
+terenowka: { masa: 2, srodek: .7, naped: '4', dol: .28, gora: .3, tlum: .3, przechyl: .4, strata: .9, bh: .6, wys: 2, szer: 2.1 },
+```
+
+`masa` w tonach, `srodek` to wysokość środka ciężkości, `naped` to `'P'` (przód), `'T'` (tył) albo `'4'`, `dol` i `gora` to skok sprężyn, `tlum` tłumienie, `przechyl` kładzenie się w zakrętach, `strata` przyczepność w poślizgu, `bh` udział przednich hamulców. Przyspieszenie, hamowanie, przyczepność i skręt są w `CARS` w `cars.js`, w polu `hd`. Tam też dodaje się wygląd auta.
+
+**Przedmiot.** Dopisz wpis w `RODZAJE` w `silnik/rzeczy.js` (rozmiar, masa, odbicie, tarcie, wygląd), a potem postaw go w świecie:
+
+```js
+Silnik.rzeczy.dodaj('beczka', x, z);
+```
+
+**Skocznia.**
+
+```js
+Silnik.kolizje.ramp({ x, z, h: 0, w: 5, l: 10, up: 3 });
+```
+
+`h` to kierunek wjazdu w radianach, `w` szerokość, `l` długość, `up` wysokość. To sama kolizja, a deski rysuje `place.js`.
+
+**Animacja.** Klip to same liczby: czas i obrót każdej kości.
+
+```js
+Silnik.animacje.klip('salut', { len: 1, k: { 5: [[0, 0, 0, -.1], [.3, -2.4, 0, -.4], [1, 0, 0, -.1]] } });
+```
+
+Potem `you.how = 'salut'; you.howT = T + 1;`.
+
+**Nowy system**, na przykład wiatr:
+
+```js
+Silnik.system('wiatr', {
+  krok(h) { /* fizyka, 120 razy na sekundę */ },
+  klatka(dt) { /* raz na klatkę obrazu */ },
+});
+```
+
+**Zdarzenia.** `Silnik.on('uderzenie', e => { ... })`. Dostępne: `uderzenie`, `ladowanie`, `podniesione`, `zgrzyt`, `stuk`.
+
+## Podgląd
+
+Otwórz grę z dopiskiem `?silnik` w adresie albo wpisz w konsoli `Silnik.podglad(true)`. Zobaczysz liczbę klatek, czas fizyki, sprężyny aut i punkty ragdolla.
+
+## Szybkość
+
+Przedmioty, które leżą, nie są liczone. Kartony i pachołki rysują się jednym wywołaniem na rodzaj. Pełną fizykę mają auto gracza i auta po stłuczce, pozostałe jadą po prostych torach.

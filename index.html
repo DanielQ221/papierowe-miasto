@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Papierowe miasto</title>
-<meta name="claude:search" content="Gra 3D dla dzieci z otwartym światem bez granic: rysunkowe miasto i kolejne krainy. Dziecko chodzi postacią 3D, prowadzi auta z poślizgami i hamulcem ręcznym, przechodzi misje, pracuje, buduje i kupuje domy, firmy, auta i ubrania. Jest karetka i szpital, mandaty i pościgi policyjne za prędkość, bez broni. Gra wieloosobowa z kodem pokoju. Działa na telefonie i komputerze. Rysunek z kartki zamienia się w model, a zasady gry pisze się na kartce. Nauka polskich przepisów ruchu drogowego, egzamin, profile. Kids open world multiplayer game, road safety.">
+<meta name="claude:search" content="Gra 3D dla dzieci z otwartym światem bez granic: rysunkowe miasto i kolejne krainy. Dziecko chodzi postacią 3D, prowadzi auta z poślizgami, skacze ze skoczni i na spadochronie, przechodzi misje, pracuje, buduje i kupuje domy, firmy, auta i ubrania. Jest karetka i szpital, mandaty i pościgi policyjne za prędkość, bez broni. Gra wieloosobowa z kodem pokoju. Działa na telefonie i komputerze. Rysunek z kartki zamienia się w model, a zasady gry pisze się na kartce. Nauka polskich przepisów ruchu drogowego, egzamin, profile. Kids open world multiplayer game, road safety.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&display=swap">
 <style>
@@ -150,7 +150,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  <div id="padL" class="pad" hidden aria-label="Skręcanie"><b data-p="l"><svg viewBox="0 0 24 24"><path d="M4 12L18 3V21Z"/></svg></b><b data-p="r"><svg viewBox="0 0 24 24"><path d="M20 12L6 3V21Z"/></svg></b></div>
  <div id="padR" class="pad" hidden aria-label="Gaz i hamulec"><b data-p="u"><svg viewBox="0 0 24 24"><path d="M12 4L21 18H3Z"/></svg></b><b data-p="d"><svg viewBox="0 0 24 24"><path d="M12 20L21 6H3Z"/></svg></b></div>
  <div id="padH" class="pad" hidden aria-label="Hamulec ręczny"><b data-p="h">Ręczny</b></div>
- <div id="acts"><button id="pace" hidden>Tempo 50</button><button id="act" class="go" data-k="E" hidden></button><button id="jump" class="alt" data-k="Spacja">Skok</button></div>
+ <div id="acts"><button id="dive" class="go" hidden>Skacz</button><button id="pace" hidden>Tempo 50</button><button id="act" class="go" data-k="E" hidden></button><button id="jump" class="alt" data-k="Spacja">Skok</button></div>
  <div id="keys2"></div>
  <div id="place" hidden><p>Idź tam, gdzie ma stanąć</p><div>
   <button id="pOk" class="go">Postaw</button><button id="pRot">Obróć</button><button id="pFlip">Odwróć</button><button id="pMin" aria-label="Mniejsze">−</button><button id="pMax" aria-label="Większe">+</button><button id="pNo">Schowaj</button></div></div>
@@ -245,5 +245,5 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 <div id="stats" class="full panel" hidden><div role="dialog" aria-label="Moje postępy"><div class="head"><h2>Moje postępy</h2><button data-x>Zamknij</button></div><div id="statsB"></div></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="view.js"></script><script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="tex.js"></script><script src="models.js"></script><script src="cars.js"></script><script src="sound.js"></script><script src="world.js"></script><script src="inside.js"></script><script src="life.js"></script><script src="city.js"></script><script src="story.js"></script><script src="street.js"></script><script src="net.js"></script><script src="game.js"></script>
+<script src="view.js"></script><script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="tex.js"></script><script src="models.js"></script><script src="silnik/rdzen.js"></script><script src="silnik/kolizje.js"></script><script src="silnik/pojazdy.js"></script><script src="silnik/ragdoll.js"></script><script src="silnik/animacje.js"></script><script src="silnik/rzeczy.js"></script><script src="silnik/place.js"></script><script src="silnik/podglad.js"></script><script src="cars.js"></script><script src="sound.js"></script><script src="world.js"></script><script src="inside.js"></script><script src="life.js"></script><script src="city.js"></script><script src="story.js"></script><script src="street.js"></script><script src="net.js"></script><script src="game.js"></script>
 </body></html>

@@ -11,6 +11,8 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Działki i budowa: kupujesz działkę, projektujesz dom, willę, blok albo wieżę i stawiasz piętra dźwigiem.
 - Kupno i sprzedaż: domy, wynajem, firmy, auta, ubrania i meble.
 - Policja: gwiazdki, pościgi, blokady, śmigłowiec, lakiernia i mandaty. Poziom przestępczości (od wyłączonej do dużej) ustawia się w ustawieniach. W grze nie ma broni ani walki.
+- Własny silnik fizyki: auta stoją na sprężynach, przechylają się i skaczą, postacie upadają bezwładnie i same wstają, a kartony, beczki, pachołki, opony i piłki można przewracać i kopać. Opis: [SILNIK.md](SILNIK.md).
+- Skocznie z nagrodą za długość skoku, skok ze śmigłowca z papierowym spadochronem i chodzenie po dachach.
 - Pojazdy: auta, rower, skuter i śmigłowiec. W autach gra radio z kilkoma stacjami.
 - Kreator postaci: fryzury, kolory, korona, peleryna i skrzydła.
 - Postacie, auta i zwierzęta w pełnym 3D. Zwierzęta można głaskać, a do aut wsiadać.
@@ -40,6 +42,7 @@ Gra nie wymaga budowania. Otwórz `index.html` albo włącz GitHub Pages: Settin
 | --- | --- |
 | `index.html` | strona, okna i wygląd |
 | `game.js` | ruch, sterowanie, kamera i zadania |
+| `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty (opis w `SILNIK.md`) |
 | `world.js` | krainy, teren, niebo i zwierzęta |
 | `models.js` | postacie, zwierzęta, rośliny i animacje |
 | `cars.js` | pojazdy, koła i kierowanie |
