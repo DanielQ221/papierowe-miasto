@@ -464,6 +464,9 @@ document.addEventListener('click', e => { if (e.target.closest('button') && !e.t
 // ustawienia
 const OPT = { car: [['arrows', 'Strzałki'], ['joy', 'Joystick']], foot: [['joy', 'Joystick'], ['arrows', 'Strzałki']], help: [[false, 'Jak w prawdziwym aucie'], [true, 'Łatwe: gra pomaga']], needs: [[true, 'Włączone'], [false, 'Wyłączone']], day: [['auto', 'Zmienia się sama'], ['dzien', 'Dzień'], ['zachod', 'Zachód słońca'], ['noc', 'Noc']], gfx: [['auto', 'Sama dobiera'], ['ladna', 'Ładna'], ['szybka', 'Szybka']], crime: [[0, 'Wyłączony'], [1, 'Mały'], [2, 'Średni'], [3, 'Duży']] };
 for (const i of ['bTurn', 'bTurn2']) $(i).onclick = async () => { $(i).blur(); if (View.mouse) await View.full(); else await View.turn(); loop.w = 0; names2(); };
+// przycisk Wstecz w telefonie: zamyka okno, potem otwiera menu, a z menu i z ekranu startowego wychodzi z gry
+window.dopasuj = View.fit; window.wstecz = () => { if (Life.pie) { Life.closePie(); return true; } if (open) { if (!$('menu').hidden) return false; hide(); return true; } if (!started) return false; $('bMenu').click(); return true; };
+if (View.nat) { $('bFull').hidden = true; $('fr').hidden = true; $('rst').textContent = ''; $('how').textContent = 'Napisz zasady, każdą w nowej linijce, albo wylosuj kartkę.'; }
 // pełny ekran: w przeglądarce i po zainstalowaniu działa, a w niektórych aplikacjach jest zablokowany
 $('bFull').onclick = async () => { const ok = await View.full(); $('bFull').blur(); document.querySelector('#menu [data-x]').click(); if (!ok && !View.caly()) say('Ta aplikacja nie pozwala na pełny ekran. Otwórz grę w przeglądarce, na przykład w Chrome.', 6000); };
 // instalacja na telefonie albo komputerze: gra dostaje ikonę i działa bez pasków

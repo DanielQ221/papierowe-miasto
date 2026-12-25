@@ -1,4 +1,4 @@
-# Silnik gry Doodle Zoom
+# Silnik gry Wonderdoodle
 
 Silnik to folder `silnik/`. Liczy ruch, zderzenia, upadki i animacje. Obraz rysuje biblioteka Three.js. Kod powstał od zera na potrzeby tej gry. Wzorem był sposób działania gier z otwartym światem z epoki GTA San Andreas: dane pojazdów w jednej tabeli, świat wczytywany kwadratami, animacje jako osobne klipy. Nie ma w nim kodu ani plików z tamtej gry.
 

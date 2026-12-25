@@ -1,4 +1,4 @@
-# Doodle Zoom
+# Wonderdoodle
 
 Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego własne rysunki i uczą się polskich przepisów ruchu drogowego.
 
@@ -37,6 +37,12 @@ Na tej stronie wyniki i rysunki zapisują się tylko w przeglądarce gracza. Pod
 Gra nie wymaga budowania. Otwórz `index.html` albo włącz GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`.
 
 Ze strony na GitHub Pages grę można zainstalować na telefonie (menu Chrome → Dodaj do ekranu głównego). Uruchomiona z ikony działa na całym ekranie, bez pasków przeglądarki.
+
+## Aplikacja na Androida
+
+Katalog `android/` zawiera projekt aplikacji. Gra działa w niej na całym ekranie i bez internetu, z tych samych plików co strona. Otwórz katalog w Android Studio albo zbuduj `gradle :app:assembleRelease`. Podpis czyta z pliku `android/klucz.properties`, którego nie ma w repozytorium. Teksty i grafiki do Sklepu Play są w `sklep/`.
+
+Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 
 ## Pliki
 

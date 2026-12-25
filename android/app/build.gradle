@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+// klucz do podpisu trzymaj poza repozytorium: android/klucz.properties (plik, haslo, alias)
+def klucz = new Properties()
+def kluczPlik = rootProject.file('klucz.properties')
+if (kluczPlik.exists()) kluczPlik.withInputStream { klucz.load(it) }
+
+android {
+    namespace 'app.wonderdoodle.game'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.wonderdoodle.game'   // po wydaniu w Sklepie Play nie wolno tego zmieniać
+        minSdk 26
+        targetSdk 36
+        versionCode 1                            // przy każdej nowej wersji o 1 więcej
+        versionName '1.0'
+    }
+    signingConfigs {
+        wydanie {
+            if (kluczPlik.exists()) {
+                storeFile rootProject.file(klucz['plik'])
+                storePassword klucz['haslo']
+                keyAlias klucz['alias']
+                keyPassword klucz['haslo']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (kluczPlik.exists()) signingConfig signingConfigs.wydanie
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir('gra')]
+}
+
+// gra jest w katalogu wyżej: te same pliki trafiają na stronę i do aplikacji
+def gra = tasks.register('gra', Sync) {
+    from(rootProject.file('..')) {
+        include 'index.html', '*.js', 'tex/**', 'silnik/**', 'lib/**', 'ikony/ikona-192.png', 'manifest.webmanifest'
+    }
+    into layout.buildDirectory.dir('gra/gra')
+}
+tasks.named('preBuild') { dependsOn gra }

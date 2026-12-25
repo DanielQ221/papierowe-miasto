@@ -1,0 +1,211 @@
+package app.wonderdoodle.game;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageInfo;
+import android.graphics.Insets;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.view.DisplayCutout;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+import android.window.OnBackInvokedDispatcher;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.Locale;
+
+/** Okno gry: cały ekran bez pasków, a w środku te same pliki, co na stronie, czytane z telefonu bez internetu. */
+public class Gra extends Activity {
+    // ta domena jest zarezerwowana dla plików w aplikacji, więc zapis gry ma stały adres
+    private static final String HOST = "appassets.androidplatform.net";
+    private static final String START = "https://" + HOST + "/gra/index.html";
+    private static final int WYBOR = 1;
+
+    private WebView web;
+    private ValueCallback<Uri[]> czeka;
+    private volatile String brzegi = "0,0,0,0";
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams p = getWindow().getAttributes();
+            p.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= 30
+                ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(p);
+        }
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::wstecz);
+        }
+        pokaz();
+        PackageInfo w = WebView.getCurrentWebViewPackage();
+        if (w != null && w.versionName != null) {
+            try {
+                if (Integer.parseInt(w.versionName.split("\\.")[0]) < 105) Toast.makeText(this, R.string.stary, Toast.LENGTH_LONG).show();
+            } catch (NumberFormatException ignored) { }
+        }
+    }
+
+    private void pokaz() {
+        FrameLayout tlo = new FrameLayout(this);
+        web = new WebView(this);
+        web.setBackgroundColor(getColor(R.color.papier));
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setHapticFeedbackEnabled(false);
+        web.setOnLongClickListener(v -> true);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setTextZoom(100); // powiększone litery w telefonie nie psują układu, bo gra sama dobiera wielkość
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(true);
+        s.setSupportZoom(false);
+        web.addJavascriptInterface(new Telefon(), "Telefon");
+        web.setWebViewClient(new Pliki());
+        web.setWebChromeClient(new Okna());
+        tlo.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        tlo.setOnApplyWindowInsetsListener((v, i) -> {
+            wciecie(i);
+            // klawiatura zasłania dół, więc okno wpisywania ma się zmieścić nad nią
+            v.setPadding(0, 0, 0, Build.VERSION.SDK_INT >= 30 ? i.getInsets(WindowInsets.Type.ime()).bottom : 0);
+            return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : i.consumeSystemWindowInsets();
+        });
+        setContentView(tlo);
+        calyEkran();
+        web.loadUrl(START);
+    }
+
+    /** Miejsce zajęte przez aparat w ekranie, żeby żaden przycisk pod nim nie zniknął. */
+    private void wciecie(WindowInsets i) {
+        int l = 0, g = 0, p = 0, d = 0;
+        if (Build.VERSION.SDK_INT >= 30) {
+            Insets q = i.getInsets(WindowInsets.Type.displayCutout());
+            l = q.left; g = q.top; p = q.right; d = q.bottom;
+        } else if (Build.VERSION.SDK_INT >= 28) {
+            DisplayCutout c = i.getDisplayCutout();
+            if (c != null) { l = c.getSafeInsetLeft(); g = c.getSafeInsetTop(); p = c.getSafeInsetRight(); d = c.getSafeInsetBottom(); }
+        }
+        float k = getResources().getDisplayMetrics().density;
+        String n = String.format(Locale.US, "%.1f,%.1f,%.1f,%.1f", g / k, p / k, d / k, l / k);
+        if (!n.equals(brzegi)) { brzegi = n; web.evaluateJavascript("window.dopasuj&&dopasuj()", null); }
+    }
+
+    @SuppressWarnings("deprecation")
+    private void calyEkran() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c == null) return;
+            c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            c.hide(WindowInsets.Type.systemBars());
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        }
+    }
+
+    @Override public void onWindowFocusChanged(boolean jest) { super.onWindowFocusChanged(jest); if (jest) calyEkran(); }
+    @Override protected void onPause() { web.onPause(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); web.onResume(); calyEkran(); }
+    @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+
+    // Wstecz najpierw zamyka okna w grze, a dopiero z menu wychodzi
+    private void wstecz() {
+        web.evaluateJavascript("!!(window.wstecz&&wstecz())", r -> { if (!"true".equals(r)) moveTaskToBack(true); });
+    }
+    // od Androida 13 działa wywołanie zarejestrowane w onCreate, to jest dla starszych
+    @android.annotation.SuppressLint("GestureBackNavigation")
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() { wstecz(); }
+
+    /** To, o co gra może poprosić telefon. */
+    private class Telefon {
+        @JavascriptInterface public String brzegi() { return brzegi; }
+        @JavascriptInterface public void obrot(boolean poziom) {
+            runOnUiThread(() -> setRequestedOrientation(poziom ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT));
+        }
+    }
+
+    private class Pliki extends WebViewClient {
+        @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            Uri u = r.getUrl();
+            if (!HOST.equals(u.getHost())) return null;
+            String p = u.getPath() == null ? "" : u.getPath().substring(1);
+            try {
+                WebResourceResponse o = new WebResourceResponse(typ(p), tekst(p) ? "utf-8" : null, getAssets().open(p));
+                o.setResponseHeaders(Collections.singletonMap("Cache-Control", "no-cache"));
+                return o;
+            } catch (IOException e) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+            }
+        }
+        // gra nie otwiera żadnych innych stron
+        @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
+        // gdy telefonowi zabraknie pamięci, gra wstaje od nowa z ostatniego zapisu
+        @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+            ((ViewGroup) v.getParent()).removeView(v); v.destroy(); pokaz(); return true;
+        }
+    }
+
+    private static boolean tekst(String p) { return p.endsWith(".html") || p.endsWith(".js") || p.endsWith(".webmanifest") || p.endsWith(".txt"); }
+    private static String typ(String p) {
+        switch (p.substring(p.lastIndexOf('.') + 1)) {
+            case "html": return "text/html";
+            case "js": return "text/javascript";
+            case "webp": return "image/webp";
+            case "png": return "image/png";
+            case "jpg": return "image/jpeg";
+            case "woff2": return "font/woff2";
+            case "webmanifest": return "application/manifest+json";
+            default: return "text/plain";
+        }
+    }
+
+    // zdjęcie rysunku: aparat albo galeria, bez żadnych uprawnień dla gry
+    private class Okna extends WebChromeClient {
+        @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> f, FileChooserParams p) {
+            if (czeka != null) czeka.onReceiveValue(null);
+            czeka = f;
+            Zdjecia.plik(Gra.this).delete();
+            Intent aparat = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, Zdjecia.ADRES)
+                .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            aparat.setClipData(ClipData.newRawUri("", Zdjecia.ADRES));
+            Intent galeria = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+            Intent razem = Intent.createChooser(galeria, getString(R.string.zdjecie)).putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[] { aparat });
+            try { startActivityForResult(razem, WYBOR); return true; }
+            catch (ActivityNotFoundException e) { czeka = null; return false; }
+        }
+    }
+
+    @Override protected void onActivityResult(int kod, int wynik, Intent dane) {
+        super.onActivityResult(kod, wynik, dane);
+        if (kod != WYBOR || czeka == null) return;
+        Uri u = null;
+        if (wynik == RESULT_OK) u = dane != null && dane.getData() != null ? dane.getData() : Zdjecia.plik(this).length() > 0 ? Zdjecia.ADRES : null;
+        czeka.onReceiveValue(u == null ? null : new Uri[] { u });
+        czeka = null;
+    }
+}

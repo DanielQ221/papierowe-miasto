@@ -1,7 +1,7 @@
 // Gra razem: pokój z kodem. Każdy widzi postacie i pojazdy znajomych, a rozmawia się tylko gotowymi zdaniami.
 // W aplikacji Claude łączy to „room”, a na zwykłej stronie przeglądarki łączą się ze sobą bezpośrednio (PeerJS).
 const Net = (() => {
-  const MAX = 12, ABC = 'ABCDEFGHJKLMNPRSTUWXYZ23456789', SDK = 'https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js', SRI = 'sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu', PRE = 'papierowe-miasto-7-';
+  const MAX = 12, ABC = 'ABCDEFGHJKLMNPRSTUWXYZ23456789', SDK = 'lib/peerjs.min.js', PRE = 'papierowe-miasto-7-';
   const TALK = [['Cześć!', 'wave'], ['Chodź za mną!', 'wave'], ['Poczekaj!', 'stop'], ['Super!', 'cheer'], ['Dziękuję!', 'wave'], ['Pomożesz mi?', 'wave'], ['Tańczymy!', 'dance'], ['Uwaga, pasy!', 'stop'], ['Zapraszam do domu!', 'wave'], ['Muszę kończyć. Pa!', 'wave']], DOT = ['#e5483a', '#3f8fd2', '#7fb74e', '#8e5aa8', '#f08a24', '#1f8a8c', '#c86f8e', '#a5532f', '#5d5f6b', '#2f4a7d', '#4fae9a', '#d1495b'];
   const TALL = { bus: 3.9, straz: 3.5, karetka: 3.3, van: 2.9, heli: 3.3, traktor: 3.2, koparka: 3.4, rower: 2.9, motor: 2.8 };
   const angDiff = (a, b) => { const d = (a - b) % 6.283185307; return d > PI ? d - 6.283185307 : d < -PI ? d + 6.283185307 : d; };
@@ -30,7 +30,7 @@ const Net = (() => {
   }
 
   // ---------- połączenie na zwykłej stronie: gwiazda, w środku ten, kto pierwszy wszedł ----------
-  const lib = () => window.Peer ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = SDK; s.integrity = SRI; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = () => { s.remove(); no(Error('lib')); }; document.head.append(s); });
+  const lib = () => window.Peer ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = SDK; s.onload = ok; s.onerror = () => { s.remove(); no(Error('lib')); }; document.head.append(s); });
   const opt = () => ({ debug: 0, ...(window.graNet || {}) });
   function newPeer(id) { return new Promise((ok, no) => { const p = id ? new Peer(id, opt()) : new Peer(opt()), t = setTimeout(() => { p.destroy(); no(Error('net')); }, 12000); p.on('open', () => { clearTimeout(t); ok(p); }); p.on('error', e => { clearTimeout(t); if (!p.open) { p.destroy(); no(e); } }); }); }
   const box = (max = 60) => { let n = 0, t = 0; return d => { const q = performance.now(); if (q - t > 1000) { t = q; n = 0; } if (++n > max || !d || typeof d !== 'object' || Array.isArray(d)) return null; try { return JSON.stringify(d).length < 6000 ? d : null; } catch { return null; } }; };

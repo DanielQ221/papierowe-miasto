@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wonderdoodle</string>
+    <string name="zdjecie">Skąd wziąć zdjęcie rysunku?</string>
+    <string name="stary">Zaktualizuj w Sklepie Play „Android System WebView” i Chrome, żeby gra działała dobrze.</string>
+</resources>

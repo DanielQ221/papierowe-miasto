@@ -1,0 +1,40 @@
+# Wonderdoodle w Sklepie Play
+
+W tym katalogu jest wszystko do strony gry w sklepie. Plik `.aab` do wysłania powstaje poleceniem `gradle :app:bundleRelease` w katalogu `android`.
+
+| Pole w Play Console | Co wpisać lub wgrać |
+| --- | --- |
+| Nazwa | Wonderdoodle |
+| Krótki opis | Narysuj, wskocz i jedź! Bajkowy otwarty świat 3D dla dzieci. |
+| Ikona | `ikona-512.png` |
+| Grafika główna | `grafika-1024x500.png` |
+| Zrzuty ekranu telefonu | `zrzut-1.png` … `zrzut-5.png` |
+| Polityka prywatności | https://danielq221.github.io/papierowe-miasto/prywatnosc.html |
+| Kategoria | Gra → Symulacje |
+
+## Pełny opis
+
+Wonderdoodle to bajkowy, rysunkowy świat, w którym twoje rysunki ożywają!
+
+• Narysuj zwierzaka, auto albo potwora na ekranie lub na kartce, a stanie w świecie jako model 3D.
+• Zwiedzaj miasto i kolejne krainy bez końca: Krainę Czarów, Cukierkowo, zamek, dżunglę, śnieg i pustynię.
+• Jeździj autem, autobusem, motorem i rowerem. Lataj śmigłowcem i skacz ze spadochronem.
+• Urządź własny dom, gotuj, łów ryby, załóż ogródek i zaprzyjaźnij się z mieszkańcami.
+• Pracuj, zbieraj monety i kupuj ubrania, meble i pojazdy.
+• Ucz się polskich znaków i przepisów: pasy, światła, pierwszeństwo i egzamin.
+• Graj razem ze znajomymi po wpisaniu kodu pokoju.
+
+Bez reklam. Bez zakupów za prawdziwe pieniądze. Bez zakładania konta. Działa bez internetu (oprócz wspólnej gry).
+
+## Odpowiedzi w formularzach
+
+- **Reklamy:** nie. **Zakupy w aplikacji:** nie. **Logowanie:** nie jest potrzebne.
+- **Bezpieczeństwo danych:** gra nie ma własnego serwera, reklam ani statystyk. W „Graj razem” pseudonim, wygląd i położenie postaci idą do innych urządzeń w pokoju, szyfrowanym połączeniem i tylko po wpisaniu kodu.
+- **Ocena treści:** łagodne, rysunkowe potrącenia i upadki bez krwi. Jest policja, pościgi i kradzieże aut (można je wyłączyć w ustawieniach). Nie ma broni, hazardu, alkoholu ani straszenia. Gracze widzą pseudonimy innych i gotowe zdania, nie ma pisania wiadomości.
+- **Grupa docelowa:** jeśli zaznaczysz dzieci, obowiązują też zasady programu dla rodzin.
+
+## Nowa wersja
+
+1. W `android/app/build.gradle` zwiększ `versionCode` o 1 i zmień `versionName`.
+2. Zbuduj plik `.aab` podpisany tym samym kluczem (`android/klucz.properties` i plik `.jks` nie są w repozytorium).
+3. W Play Console: Wydania → Utwórz nową wersję.
