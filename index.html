@@ -134,7 +134,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @container app (min-width:600px){.car #say{bottom:98px}}
 @container app (min-width:600px) and (max-height:480px){.car #say{bottom:80px}#speed{left:50%}#top button{min-height:40px;padding:5px 11px}#srow button{min-height:38px}#side{top:58px;gap:6px}}
 #pie:not([hidden])~#say,#hud.edit~#say,#hud:has(#place:not([hidden]),#bud:not([hidden]),#kop:not([hidden]))~#say{bottom:auto;top:216px}
-@container app (max-height:480px){#pie:not([hidden])~#say,#hud.edit~#say,#hud:has(#place:not([hidden]),#bud:not([hidden]),#kop:not([hidden]))~#say{top:62px}}
+@container app (max-height:480px){#pie:not([hidden])~#say,#hud.edit~#say,#hud:has(#place:not([hidden]),#bud:not([hidden]),#kop:not([hidden]))~#say{top:62px}#hud:has(#kop:not([hidden]))~#say{left:334px;transform:none;top:58px;max-width:calc(100cqw - 454px)}}
 #bTurn{padding:8px 11px}.mouse #bTurn svg:first-child,html:not(.mouse) #bTurn svg:last-child{display:none}#go2+button{margin-top:10px}
 /* komputer: bez gałek na ekranie, za to z podpowiedziami klawiszy */
 .mouse :is(#stick,#padW,#padL,#padR,#padH,#pace){display:none!important}.mouse .car.arrows #acts,.mouse #acts{left:auto;right:20px;bottom:24px;flex-direction:column;gap:12px}.mouse .car.arrows #acts button{min-height:56px;font-size:18px;padding:8px 22px}.mouse #speed{left:50%}

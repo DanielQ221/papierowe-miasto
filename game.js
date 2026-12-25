@@ -43,7 +43,10 @@ const noRide = r => { if (you.car === r) return; Silnik.pojazdy.zabierz(r); S.re
 // osoba: opis postaci 3D albo wycięty rysunek
 function person(p, x, z, name, lines, size) { const soft = p instanceof HTMLCanvasElement, g = soft ? inflate(p, size, size * .11, 'soft', p.width > p.height * 1.05 ? 'animal' : 'person') : human(p, size || LUDZ); if (!soft) g.userData.tempo = 1.2; g.position.set(x, 0, z); S.add(g); const n = { g, u: g.userData, p: soft ? null : p, x, z, hx: x, hz: z, tx: x, tz: z, wait: rnd(0, 4), sp: rnd(1.5, 2.2), h: rnd(0, 6), ph: 0, amp: 0, name, lines, side: soft && p.width > p.height * 1.05, v: 0 }; g.userData.os = n; return n; }
 function pose(n, v, y, dt, how) {
-  const u = n.u; how = Zycie.domyslna(n, v, how); if (n.rh === undefined) n.rh = n.h; else { const q = angDiff(n.h, n.rh) * Math.min(1, dt * 11), mx = dt * (v > 3 ? 11 : 8); n.rh += clamp(q, -mx, mx); } n.g.position.set(n.x, y, n.z); n.g.rotation.y = n.rh;
+  const u = n.u; how = Zycie.domyslna(n, v, how); if (n.rh === undefined) n.rh = n.h; else { const q = angDiff(n.h, n.rh) * Math.min(1, dt * 11), mx = dt * (v > 3 ? 11 : 8); n.rh += clamp(q, -mx, mx); }
+  // nagłe odsunięcie od auta albo ściany widać jako szybki krok w bok, a nie przeskok
+  if (n === hero || n.wx === undefined || !n.g.visible) { n.wx = n.x; n.wz = n.z; } else { const a = n.x - n.wx, b = n.z - n.wz, d = Math.hypot(a, b), kr = Math.max(Math.abs(v) * 1.5, 2.4) * dt + .015; if (d > kr && d < 2.4) { const k = Math.min(1, Math.max(kr, d * dt * 9) / d); n.wx += a * k; n.wz += b * k; } else { n.wx = n.x; n.wz = n.z; } }
+  n.g.position.set(n.wx, y, n.wz); n.g.rotation.y = n.rh;
   if (u.kind === 'human') { if (n === hero && !how && Prace.nosi) return Prace.chod(u, dt, v); if (n === hero && !how && Lopata.on && Lopata.chod(u, dt, v)) return; if (how && Silnik.animacje.KLIPY[how]) return Silnik.animacje.graj(u, how, dt); Silnik.animacje.stop(u); return moveHuman(u, dt, v, how); }
   if (n.side) n.g.rotation.y += n.flip ? Math.PI / 2 : -Math.PI / 2; n.ph += dt * (v > .3 ? 6 + v * .7 : 0); n.amp += ((v > .3 ? 1 : 0) - n.amp) * Math.min(1, dt * 8); u.u.ph.value = n.ph; u.u.amp.value = n.amp; n.g.position.y += Math.abs(Math.sin(n.ph)) * n.amp * .16; n.g.rotation.z = Math.sin(n.ph) * n.amp * .05 + (how === 'wave' ? Math.sin(T * 9) * .12 : 0);
 }
