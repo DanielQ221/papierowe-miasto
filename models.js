@@ -95,11 +95,9 @@ function materials() {
 }
 function still(kit, ink = Mat.ink) { const g = new TH.Group(), a = new TH.Mesh(kit.geo(), Mat.toon); a.castShadow = a.receiveShadow = true; g.add(a); if (ink) { const b = new TH.Mesh(kit.line(), ink); g.add(b); g.userData.ink = b; } return g; }
 // model ze szkieletem; bones: [rodzic, x, y, z] w pozycji spoczynkowej
-// im dalej, tym prostszy model: najpierw znikają drobiazgi, potem obrys i cień
-function detail(g, d) { const q = g.userData.lod; if (!q) return; const l = d < 24 ? 0 : d < 50 ? 1 : 2; if (l === q.l) return; q.l = l; q.a.geometry = l ? q.k.far() : q.k.geo(true); q.b.geometry = l ? q.k.far() : q.k.line(true); q.b.visible = l < 2; }
 function rigged(kit, bones, ink = Mat.inkSkin) {
   const g = new TH.Group(), geo = kit.geo(true), a = new TH.SkinnedMesh(geo, Mat.skin), B = bones.map(() => new TH.Bone()); bones.forEach(([p, x, y, z], i) => { const q = p < 0 ? [0, 0, 0] : bones[p].slice(1); B[i].position.set(x - q[0], y - q[1], z - q[2]); p < 0 ? a.add(B[i]) : B[p].add(B[i]); });
-  a.updateMatrixWorld(true); const sk = new TH.Skeleton(B); a.bind(sk); g.add(a); const b = new TH.SkinnedMesh(kit.line(true), ink); b.bind(sk, a.bindMatrix); b.castShadow = true; g.add(b); g.userData.bones = B; g.userData.lod = { a, b, k: kit, l: 0 }; kit.slim(); return g;
+  a.updateMatrixWorld(true); const sk = new TH.Skeleton(B); Silnik.scena.slownik.wpisz(sk); a.bind(sk); g.add(a); const b = new TH.SkinnedMesh(kit.line(true), ink); b.bind(sk, a.bindMatrix); b.castShadow = true; g.add(b); g.userData.bones = B; g.userData.lod = { a, b, k: kit, l: 0 }; kit.slim(); return g;
 }
 
 // ---------- ludzie ----------

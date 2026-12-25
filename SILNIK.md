@@ -13,6 +13,8 @@ Silnik to folder `silnik/`. Liczy ruch, zderzenia, upadki i animacje. Obraz rysu
 | `animacje.js` | klipy z klatek kluczowych i płynne przejścia |
 | `rzeczy.js` | kartony, pachołki, beczki, opony, piłki |
 | `zniszczenia.js` | wgniecenia, odpadające części, opony i przewracanie latarni, znaków, płotów |
+| `bryly.js` | auta i przedmioty jako obrócone prostokąty, budynki i schody z bloków |
+| `scena.js` | sektory świata, stopnie szczegółów, punkty modeli, słownik grafiki |
 | `place.js` | rozstawianie skoczni i przedmiotów w świecie |
 | `podglad.js` | podgląd dla twórcy |
 
@@ -60,6 +62,15 @@ Silnik.system('wiatr', {
 ```
 
 **Zdarzenia.** `Silnik.on('uderzenie', e => { ... })`. Dostępne: `uderzenie`, `ladowanie`, `podniesione`, `zgrzyt`, `stuk`.
+
+### Scena: sektory, szczegóły i punkty modelu
+
+`scena.js` układa obraz podobnie jak RenderWare:
+
+- `Silnik.scena.sektory(kit, materiał, obrys)` dzieli dużą siatkę na kwadraty 56 na 56 metrów. Rysują się tylko te, które widać. Daleki sektor traci drobiazgi, obrys i cień.
+- Postacie i auta mają trzy stopnie szczegółów. Zmieniają się same, gdy kamera się oddala.
+- `Silnik.scena.punkt(auto.g, 'wydech')` podaje miejsce w świecie. Inne punkty: `przod`, `tyl`, `wydech2`, `dach`, `maska`, `bak`, `kolo0` do `kolo3`. Nowy punkt dopisz do `Silnik.scena.PKT`.
+- `Silnik.scena.slownik` co 24 sekundy zwalnia z karty graficznej modele, których nie ma w scenie. Wspólny model wczyta się sam, gdy wróci. Obrazek albo szkielet spoza sceny można dopisać przez `wpisz(zasób)`.
 
 ### Rzecz, którą można przewrócić
 
