@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Papierowe miasto</title>
+<meta name="claude:search" content="Gra 3D dla dzieci z otwartym światem: miasto z papieru na stole, po którym się chodzi i jeździ autami. Dziecko fotografuje własne rysunki z kartki, a gra wycina je i stawia w mieście jako postacie, auta i domy. Zasady gry pisze się na kartce. Dziecko uczy się polskich przepisów ruchu drogowego, zdaje egzamin i widzi swoje postępy, a każde dziecko ma własny profil. Road safety learning game, paper city sandbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2f2a33;--paper:#fffaf0;--red:#e5483a;--teal:#1f8a8c;--sun:#ffc93c;--line:#bcd8e6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#9fd6e8;color:var(--ink);font:500 16px/1.4 Grandstander,"Comic Sans MS","Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button,select,.file{font:700 16px/1.1 Grandstander,"Comic Sans MS","Trebuchet MS",sans-serif;color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;min-height:44px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 3px 0 var(--ink)}
+button:active,.file:active{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible,.file:focus-within{outline:3px solid var(--teal);outline-offset:3px}
+.go{background:var(--red);color:#fff}.alt{background:var(--sun)}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+#top{position:fixed;top:10px;left:10px;right:134px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+#top button{pointer-events:auto}
+#map{position:fixed;top:10px;right:10px;width:112px;height:112px;border-radius:50%;border:3px solid var(--ink);background:#f3e9c4}
+#card{position:fixed;top:66px;left:10px;width:min(250px,calc(100vw - 146px));background:var(--paper) repeating-linear-gradient(transparent 0 26px,var(--line) 26px 27px);border-radius:4px;padding:4px 12px 8px;transform:rotate(-1deg);box-shadow:0 4px 10px #0004;font-size:15px;line-height:27px;min-height:0;border:0;display:block;text-align:left;font-weight:500}
+#card b{display:flex;justify-content:space-between;gap:8px;color:var(--red)}
+#card span{display:block;line-height:20px;padding:3px 0 4px}
+#card .ok{text-decoration:line-through;color:#4d7a4f}
+#stick{position:fixed;left:20px;bottom:24px;width:124px;height:124px;border-radius:50%;background:#fffaf099;border:3px solid var(--ink);touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+#acts{position:fixed;right:16px;bottom:24px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#acts button{min-height:62px;border-radius:31px;padding:8px 22px;font-size:18px;touch-action:none}
+#place{position:fixed;left:50%;transform:translateX(-50%);bottom:166px;width:max-content;max-width:calc(100vw - 20px);background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:10px;text-align:center}
+#place p{margin:0 0 8px}#place div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#say{position:fixed;left:50%;bottom:166px;transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100vw - 32px));background:var(--paper);border:2.5px solid var(--ink);border-radius:18px;padding:10px 16px;font-size:17px;text-align:center;display:flex;gap:12px;align-items:center}
+.car #say{bottom:250px}
+@media(max-height:480px){.car #say{bottom:14px}}
+.full{position:fixed;inset:0;display:flex}
+#start{flex-direction:column;justify-content:space-between;align-items:center;padding:clamp(20px,6vh,64px) 16px 24px;text-align:center;pointer-events:none}
+#start>*{pointer-events:auto}
+h1{margin:0;font-weight:800;font-size:clamp(42px,11vw,84px);line-height:.95;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;padding:8px}
+#start section{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:14px 18px 18px;width:min(460px,100%)}
+#start p{margin:0 0 10px}
+#heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+#heroes button{padding:4px;height:96px;background:#dff1f3}#heroes button[aria-pressed=true]{background:var(--sun)}
+#heroes canvas{height:82px;width:auto;max-width:100%;object-fit:contain}
+.panel{background:#2f2a3380;align-items:center;justify-content:center;padding:12px;z-index:5}
+.panel>div{background:var(--paper);border-radius:20px;border:2.5px solid var(--ink);width:min(680px,100%);max-height:100%;overflow:auto;padding:16px;user-select:text;-webkit-user-select:text}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+h2{margin:0;font-size:26px;line-height:1.1}
+h3{margin:16px 0 8px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.panel p{margin:6px 0}
+#shot{display:block;max-width:100%;max-height:42vh;margin:8px auto;border:2px solid var(--ink);border-radius:8px;touch-action:none;cursor:crosshair}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px}
+.grid>div{background:#dff1f3;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.grid>div.off{opacity:.45}
+.grid img,.grid canvas{height:96px;width:100%;object-fit:contain}
+.grid button,.grid select{width:100%;font-size:15px;padding:6px 8px}
+#lib{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+#lib button{flex:none;width:92px;height:92px;padding:6px}#lib img{max-width:100%;max-height:100%}
+#txt{width:100%;height:216px;border:0;border-radius:6px;padding:0 14px 0 44px;font:500 18px/36px Grandstander,"Comic Sans MS",sans-serif;color:#23408f;resize:vertical;background:linear-gradient(90deg,transparent 34px,#e5483a88 34px 36px,transparent 36px),repeating-linear-gradient(#fff 0 34px,var(--line) 34px 36px);box-shadow:0 2px 8px #0003;background-attachment:local}
+#read{list-style:none;padding:0;margin:8px 0}
+#read li{padding:4px 0 4px 30px;position:relative}
+#read li::before{content:"";position:absolute;left:6px;top:7px;width:7px;height:13px;border:solid #2f7d4a;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#read li.no{color:#a5321f}#read li.no::before{border:0;content:"?";transform:none;font-weight:800;top:4px}
+input[type=range]{accent-color:var(--red);width:180px;height:44px}
+label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#speed{position:fixed;top:132px;right:10px;width:112px;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:4px 8px}
+#speed b{font-size:28px;line-height:1;font-weight:800}#speed small{grid-row:2;font-size:13px}#speed i{grid-area:1/2/3/3;font:800 18px/34px Grandstander,sans-serif;width:44px;height:44px;border:5px solid #d8232a;border-radius:50%;text-align:center;background:#fff}#speed.fast b{color:#d8232a}
+.nick{font-size:20px;line-height:1.2;overflow-wrap:anywhere}.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#dff1f3;border-radius:14px;padding:10px 12px;margin-bottom:10px}.player.on{background:#ffe49a}.player>div{flex:1 1 150px}.player span{display:block;font-size:14px}.name{font:500 18px Grandstander,sans-serif;min-height:46px;flex:1 1 170px;border:2.5px solid var(--ink);border-radius:14px;padding:6px 12px;background:#fff;color:var(--ink)}
+.cats,.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.opts{grid-template-columns:1fr}.opts button{min-height:56px;text-align:left;justify-content:flex-start;font-size:18px;line-height:1.25}
+.opts button:disabled{opacity:1}.opts .yes{background:#bfe5b4}.opts .nope{background:#f7c1b8}.wide{width:100%;min-height:54px;margin-top:12px;font-size:19px}
+.why{margin-top:12px;padding:12px 14px;border-radius:14px;background:#dff1f3}.ask{font-size:22px;line-height:1.2}.num{color:#6a6270}.bigsign{display:block;height:150px;margin:6px auto}
+.score{font-size:52px;font-weight:800;line-height:1;text-align:center;color:var(--red);margin:10px 0!important}.mid{text-align:center}.small{font-size:14px;margin-top:14px!important}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}.figs div{background:#dff1f3;border-radius:14px;padding:10px 12px}.figs b{display:block;font-size:24px;line-height:1.15}.figs span{font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:7px 0;line-height:1.2}.bar i{height:16px;border-radius:8px;background:#e9e1d2;overflow:hidden}.bar em{display:block;height:100%;background:var(--teal);border-radius:8px}.bar b{text-align:right}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:134px;text-align:center;font-size:14px}.week div{display:flex;flex-direction:column;justify-content:flex-end}.week i{background:var(--sun);border-radius:6px 6px 0 0;border-bottom:2px solid var(--ink)}
+.atlas span{font-size:14px;line-height:1.3}.atlas b{line-height:1.2;font-size:15px}.atlas .off canvas{filter:grayscale(1)}.rep{width:100%;height:180px;font-size:16px}
+@media(max-width:760px){#card{top:122px}}
+@media(max-width:600px){#top button span{display:none}#top button{padding:8px 11px}#stick{left:14px;bottom:18px}}
+@media(max-height:480px){#place,#say{bottom:14px}#stick{width:104px;height:104px}#card{max-height:44vh;overflow:hidden}#start{padding-block:8px}h1{font-size:40px}#heroes button{height:64px}#heroes canvas{height:52px}}
+</style></head><body>
+<canvas id="view" aria-label="Papierowe miasto w 3D"></canvas>
+<div id="hud" hidden>
+ <div id="top">
+  <button id="bPhoto" class="go" aria-label="Zdjęcie rysunku"><svg class="i"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Zdjęcie</span></button>
+  <button id="bRules" class="alt" aria-label="Kartka z zasadami"><svg class="i"><path d="M5 3h10l4 4v14H5zM9 11h6M9 15h6"/></svg><span>Zasady</span></button>
+  <button id="bAlbum" aria-label="Album"><svg class="i"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg><span>Album</span></button>
+  <button id="bQuiz" aria-label="Egzamin z przepisów"><svg class="i"><circle cx="12" cy="12" r="9"/><path d="M9 9.5a3 3 0 115 2.2c-1.3 1-2 1.4-2 2.8M12 17.5v.1"/></svg><span>Egzamin</span></button>
+  <button id="bStat" aria-label="Moje postępy"><svg class="i"><path d="M5 20v-7M12 20V5M19 20v-10M3 20h18"/></svg><span>Postępy</span></button>
+  <button id="bSnd" aria-label="Dźwięk" aria-pressed="true"><svg class="i"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wav" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg></button>
+ </div>
+ <canvas id="map" width="224" height="224" aria-label="Mapa"></canvas>
+ <div id="speed" hidden><b id="kmh">0</b><small>km/h</small><i id="lim">50</i></div>
+ <button id="card" aria-label="Zwiń lub rozwiń zadania"></button>
+ <div id="stick"><div id="knob"></div></div>
+ <div id="acts"><button id="pace" hidden>Tempo 50</button><button id="act" class="go" hidden></button><button id="jump" class="alt">Skok</button></div>
+ <div id="place" hidden><p>Idź tam, gdzie ma stanąć</p><div>
+  <button id="pOk" class="go">Postaw</button><button id="pRot">Obróć</button><button id="pFlip">Odwróć</button><button id="pMin" aria-label="Mniejsze">−</button><button id="pMax" aria-label="Większe">+</button><button id="pNo">Schowaj</button></div></div>
+</div>
+<div id="say" hidden role="status"><span id="sayT"></span><button id="undo" hidden>Cofnij</button></div>
+<div id="start" class="full"><h1>Papierowe<br>miasto</h1><section><p id="load">Wycinam domki z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><button id="play" class="go" style="width:100%;min-height:56px;font-size:22px">Graj</button></div></section></div>
+
+<div id="photo" class="full panel" hidden><div role="dialog" aria-label="Rysunek z kartki">
+ <div class="head"><h2>Rysunek z kartki do gry</h2><button data-x>Zamknij</button></div>
+ <p>Narysuj coś ciemnym flamastrem na białej kartce i zrób zdjęcie z góry, w jasnym miejscu. Na jednej kartce może być kilka rysunków, byle z odstępem.</p>
+ <div class="row"><label class="file go">Zrób lub wybierz zdjęcie<input id="fPic" type="file" accept="image/*"></label><button id="demo">Wypróbuj przykład</button></div>
+ <div id="work" hidden><p>Przeciągnij palcem po zdjęciu, żeby zaznaczyć tylko jego część.</p><canvas id="shot"></canvas>
+  <div class="row"><label class="r">Dokładność <input id="tol" type="range" min="1" max="10" value="6"></label><button id="whole">Całe zdjęcie</button></div>
+  <h3 id="found"></h3><div id="pieces" class="grid"></div>
+  <div class="row"><button id="ins" class="go">Wstaw do miasta</button></div></div>
+ <p style="font-size:14px">Rysunki zostają tylko w tej przeglądarce i nigdzie nie są wysyłane.</p>
+</div></div>
+
+<div id="rules" class="full panel" hidden><div role="dialog" aria-label="Zasady gry">
+ <div class="head"><h2>Zasady gry z kartki</h2><button data-x>Zamknij</button></div>
+ <p id="how">Napisz zasady na kartce, każdą w nowej linijce. Zrób zdjęcie albo przepisz je tutaj.</p>
+ <div class="row"><label class="file alt" id="fr">Zdjęcie kartki z zasadami<input id="fRule" type="file" accept="image/*"></label><button id="rnd">Wylosuj kartkę</button></div>
+ <p id="rst" role="status" style="font-size:14px">Zdjęcie kartki czyta Claude, więc tylko ono jest do niego wysyłane.</p>
+ <textarea id="txt" spellcheck="false" aria-label="Zasady gry"></textarea>
+ <ul id="read"></ul>
+ <button id="useR" class="go">Graj według tej kartki</button>
+ <h3>Co gra rozumie</h3>
+ <p>Zbierz 5 gwiazdek (też kwiatki, jabłka, grzyby, serca). Odwiedź sklep, szkołę, plażę lub inne miejsce. Zawieź paczkę do szpitala. Porozmawiaj z 3 osobami. Przejedź 300 metrów. Postaw 2 rysunki. Czas 5 minut.</p>
+ <p>Zadania z przepisów: Przejdź 3 razy przez pasy. Poznaj 5 znaków. Odpowiedz na 5 pytań. Ustąp 2 razy pieszemu.</p>
+ <p>Świat też się zmienia: jest noc, pada śnieg, pada deszcz, szybkie auta, wysoki skok, bez aut.</p>
+</div></div>
+
+<div id="album" class="full panel" hidden><div role="dialog" aria-label="Album">
+ <div class="head"><h2>Album</h2><button data-x>Zamknij</button></div>
+ <h3 style="margin-top:4px">Gotowe wycinanki</h3><div id="lib"></div>
+ <h3>Twoje rzeczy w mieście</h3><p id="none">Jeszcze pusto. Zrób zdjęcie rysunku albo wybierz wycinankę powyżej.</p><div id="mine" class="grid"></div>
+</div></div>
+<div id="who" class="full panel" hidden><div role="dialog" aria-label="Kto gra"><div class="head"><h2>Kto gra?</h2><button data-x>Zamknij</button></div><div id="whoB"></div></div></div>
+<div id="quiz" class="full panel" hidden><div role="dialog" aria-label="Pytania z przepisów"><div class="head"><h2>Pytania z przepisów</h2><button data-x>Zamknij</button></div><div id="quizB"></div></div></div>
+<div id="stats" class="full panel" hidden><div role="dialog" aria-label="Moje postępy"><div class="head"><h2>Moje postępy</h2><button data-x>Zamknij</button></div><div id="statsB"></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="game.js"></script>
+</body></html>
