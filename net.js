@@ -3,7 +3,7 @@
 const Net = (() => {
   const MAX = 12, ABC = 'ABCDEFGHJKLMNPRSTUWXYZ23456789', SDK = 'lib/peerjs.min.js', PRE = 'papierowe-miasto-7-';
   const TALK = [['Cześć!', 'wave'], ['Chodź za mną!', 'wave'], ['Poczekaj!', 'stop'], ['Super!', 'cheer'], ['Dziękuję!', 'wave'], ['Pomożesz mi?', 'wave'], ['Tańczymy!', 'dance'], ['Uwaga, pasy!', 'stop'], ['Zapraszam do domu!', 'wave'], ['Muszę kończyć. Pa!', 'wave']], DOT = ['#e5483a', '#3f8fd2', '#7fb74e', '#8e5aa8', '#f08a24', '#1f8a8c', '#c86f8e', '#a5532f', '#5d5f6b', '#2f4a7d', '#4fae9a', '#d1495b'];
-  const TALL = { bus: 3.9, straz: 3.5, karetka: 3.3, van: 2.9, heli: 3.3, traktor: 3.2, koparka: 3.4, rower: 2.9, motor: 2.8 };
+  const TALL = { bus: 3.9, straz: 3.5, karetka: 3.3, van: 2.9, heli: 3.3, traktor: 3.2, koparka: 3.6, wywrotka: 3.4, rower: 2.9, motor: 2.8 };
   const angDiff = (a, b) => { const d = (a - b) % 6.283185307; return d > PI ? d - 6.283185307 : d < -PI ? d + 6.283185307 : d; };
   const num = (v, a, b, d = 0) => typeof v === 'number' && isFinite(v) ? Math.min(b, Math.max(a, v)) : d, word = (v, n = 12) => typeof v === 'string' && v.length <= n && /^[\wąćęłńóśźż-]*$/i.test(v) ? v : '', hex = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : null;
   let g = null, link = null, code = '', state = 'off', note = '', out = {}, last = {}, sendT = 0, sayN = 0, hornN = 0, race = null, rt = 0, tries = 0, epoch = 0; const who = new Map();
