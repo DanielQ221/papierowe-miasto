@@ -215,6 +215,7 @@ const World = (() => {
     }
   }
   return {
+    koszenie() { lawnAt = [1e9, 0]; thinAt[2] = 1e9; }, // trawa rośnie od nowa: ktoś przekopał ziemię
     get beasts() { return beasts; },
     adopt(n, x, z, s) { const g = beast(n, s), a = g.userData.spec, b = { g, u: g.userData, n: a.n, k: a.s, x, z, hx: x, hz: z, tx: x, tz: z, R: 9, h: Math.random() * 6, sp: a.v * .55, wait: 2, s }; S.add(g); beasts.push(b); return b; }, release(b) { S.remove(b.g); const i = beasts.indexOf(b); if (i >= 0) beasts.splice(i, 1); },
     mode: '', fog: new (TH ? TH.Color : Object)(), rainbow: true, WONDER, where(k) { for (const n in near) if (near[n] === k) return n.split(',').map(Number); return [0, 0]; }, kind, at, y, wet, surf, river, tiles, beasts, LAKE, get jobs() { return jobs.length; }, dress, disc: (...a) => disc(...a), get mats() { return mats; },
