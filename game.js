@@ -196,14 +196,17 @@ function startCard(text, resume) {
   drawCard(true);
 }
 function pickup(k, x, z, t) { const g = token(k); g.position.set(x, World.y(x, z) + .6, z); S.add(g); pickups.push({ g, x, z, t }); }
-let folded = View.w < 700 || View.h < 480;
+// na małym ekranie kartka z zasadami jest zwinięta, na dużym rozwinięta, chyba że gracz sam ją przestawił
+const ciasno = () => View.w < 700 || View.h < 480;
+let folded = ciasno(), sam3 = false;
 function drawCard() {
-  const c = $('card'); c.textContent = ''; const b = document.createElement('b'), n = document.createElement('i'); b.append('Zasady', n); n.style.fontStyle = 'normal'; c.append(b); G.clock = n;
+  const c = $('card'); c.textContent = ''; c.className = folded ? 'mini' : ''; const b = document.createElement('b'), n = document.createElement('i'); b.append('Zasady', n); n.style.fontStyle = 'normal'; c.append(b); G.clock = n;
   if (!folded) { for (const t of G.tasks) { const s = document.createElement('span'); if (t.have >= t.need) s.className = 'ok'; s.textContent = (t.need > 1 ? t.label.replace(/: \d+$/, '') : t.label) + (t.need > 1 ? ` (${Math.floor(t.have)}/${t.need})` : t.held ? ' (masz ją)' : t.type === 'deliver' && !t.have ? ` (weź ją: ${t.spot === 'poczta' ? 'sklep' : 'poczta'})` : ''); c.append(s); } if (!G.tasks.length) { const s = document.createElement('span'); s.textContent = 'Zwiedzaj krainy, jeździj i stawiaj rysunki.'; c.append(s); } }
   clock();
 }
 const clock = () => { const d = G.tasks.filter(t => t.have >= t.need).length; G.clock.textContent = G.left > 0 && !G.done ? `${G.left / 60 | 0}:${String(G.left % 60 | 0).padStart(2, '0')}` : `${d}/${G.tasks.length}`; };
-$('card').onclick = () => { folded = !folded; drawCard(); };
+$('card').onclick = () => { folded = !folded; sam3 = true; drawCard(); };
+View.on(() => { if (!sam3 && G && folded !== ciasno()) { folded = ciasno(); drawCard(); } });
 function step(type, by = 1, extra) {
   if (!G || G.done || G.over) return; let hit = false;
   for (const t of G.tasks) if (t.type === type && t.have < t.need && (!extra || extra(t))) { const was = Math.floor(t.have / 10); t.have = Math.min(t.need, t.have + by); if (t.have >= t.need) { say('Zrobione: ' + t.label); sfx.win(); hit = true; } if (type !== 'drive' || hit || Math.floor(t.have / 10) !== was) { ls.set('prog', JSON.stringify(G.tasks.map(q => q.have))); drawCard(); } }
@@ -417,25 +420,27 @@ function context() {
   $('act').hidden = !near; if (near && $('act').textContent !== near.t) $('act').textContent = near.t;
 }
 function minimap() {
-  const c = $('map').getContext('2d'), k = 1.5; c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#c9dfa0'; c.fillRect(0, 0, 224, 224); c.translate(112, 112); c.rotate(you.yaw + Math.PI); c.scale(k, k); c.translate(-you.x, -you.z);
+  const m0 = $('map'), c = m0.getContext('2d'), k = 1.5, os = Math.min(3, Math.max(1, Math.ceil(m0.offsetWidth * View.s * (devicePixelRatio || 1) / 112) / 2)); if (m0.width !== 224 * os) m0.width = m0.height = 224 * os; c.setTransform(os, 0, 0, os, 0, 0); c.fillStyle = '#c9dfa0'; c.fillRect(0, 0, 224, 224); c.translate(112, 112); c.rotate(you.yaw + Math.PI); c.scale(k, k); c.translate(-you.x, -you.z);
   const ci = Math.round(you.x / TILE), cj = Math.round(you.z / TILE); for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) { const X = i * TILE, Z = j * TILE, kd = World.kind(i, j); if (!i && !j) c.drawImage(mapImg, -HALF, -HALF, 224, 224); else { c.fillStyle = LANDS[kd][1]; c.fillRect(X - 112.5, Z - 112.5, 225, 225); c.fillStyle = kd === 'zima' ? '#c9ecf7' : '#74cfe0'; for (const [a, b, r] of World.LAKE[kd] || []) { c.beginPath(); c.arc(X + a, Z + b, r, 0, 7); c.fill(); } c.strokeStyle = '#55525c'; c.lineWidth = 10; c.beginPath(); c.moveTo(X - 112, Z); c.lineTo(X + 112, Z); c.moveTo(X, Z - 112); c.lineTo(X, Z + 112); c.stroke(); } if (!j) { c.strokeStyle = '#74cfe0'; c.lineWidth = 9; c.beginPath(); c.moveTo(X - 112, 106); c.lineTo(X - 7, 106); c.moveTo(X + 7, 106); c.lineTo(X + 112, 106); c.stroke(); } }
   c.strokeStyle = '#3a3230'; c.lineWidth = 1; const D = (x, z, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, z, r, 0, 7); c.fill(); c.stroke(); }; for (const s of lists(you.x, you.z).solid) { if (s.a < 2 || s.b < 2) continue; c.fillStyle = '#c8553d'; c.fillRect(s.x - s.a, s.z - s.b, s.a * 2, s.b * 2); } for (const o of mine) D(o.x, o.z, 2.6, '#ff8fa3'); for (const r of rides) D(r.x, r.z, 2.4, '#3f8fd2');
   const pin = (x, z, f) => { const dx = x - you.x, dz = z - you.z, d = Math.hypot(dx, dz), L = 66, s = d > L ? L / d : 1; D(you.x + dx * s, you.z + dz * s, 5, f); }; for (const p of pickups) p.t.type === 'deliver' ? pin(p.x, p.z, '#d9a066') : Math.hypot(p.x - you.x, p.z - you.z) < 70 && D(p.x, p.z, 3.4, '#ffc93c');
   if (pickups.length) { const p = pickups.reduce((a, b) => Math.hypot(a.x - you.x, a.z - you.z) < Math.hypot(b.x - you.x, b.z - you.z) ? a : b); pin(p.x, p.z, '#ffc93c'); } if (G) for (const t of G.tasks) if (t.have < t.need && t.spot && (t.type === 'visit' || t.held)) pin(PLACES[t.spot].x, PLACES[t.spot].z, '#e5483a');
   for (const [x, z, col, ch] of [...City.pins(), ...Street.pins(), ...Net.pins()]) { pin(x, z, col); if (ch) { const dx = x - you.x, dz = z - you.z, d = Math.hypot(dx, dz), s = d > 66 ? 66 / d : 1; c.save(); c.translate(you.x + dx * s, you.z + dz * s); c.rotate(-you.yaw - Math.PI); c.fillStyle = '#2f2a33'; c.font = '800 8px sans-serif'; c.textAlign = 'center'; c.fillText(ch, 0, 2.8); c.restore(); } }
   for (const p of [...City.cops, ...(Street.amb ? [Street.amb] : [])]) D(p.x, p.z, 3.6, T % .5 < .25 ? '#3f6fd2' : '#e5483a'); { const q = City.tgt(); if (q) pin(q[0], q[1], '#ffd23f'); }
-  c.setTransform(1, 0, 0, 1, 112, 112); c.fillStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -13); c.lineTo(9, 9); c.lineTo(0, 4); c.lineTo(-9, 9); c.closePath(); c.fill(); c.stroke();
+  c.setTransform(os, 0, 0, os, 112 * os, 112 * os); c.fillStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -13); c.lineTo(9, 9); c.lineTo(0, 4); c.lineTo(-9, 9); c.closePath(); c.fill(); c.stroke();
 }
 // jakość obrazu dopasowuje się do telefonu
 const LEVELS = [[2, 1, 1300], [1.6, 1, 1000], [1.3, 1, 800], [1.1, 1, 500], [1, 1, 300], [1, 0, 200], [.75, 0, 0]];
+// najwięcej punktów obrazu (w milionach) na każdym poziomie, żeby duży monitor nie spowalniał gry
+const PUNKTY = [5.2, 3.7, 2.8, 2.1, 1.6, 1.3, .8];
 const perf = { dpr: 1, t: 0, n: 0, sh: true, lv: 1, good: 0, no: 0 };
 function quality() { perf.lv = set.gfx === 'szybka' ? 5 : set.gfx === 'ladna' ? 0 : 1; perf.t = perf.n = perf.good = perf.no = 0; applyQ(); }
-function applyQ() { const [d, sh, gr] = LEVELS[perf.lv]; perf.dpr = Math.min(devicePixelRatio || 1, d); perf.sh = !!sh; ren.setPixelRatio(perf.dpr); sun.castShadow = perf.sh; World.lawn = gr; loop.w = 0; }
+function applyQ(same) { const [d, sh, gr] = LEVELS[perf.lv]; { const s = View.s, W = View.w * s, H = View.h * s; perf.dpr = s * Math.min(devicePixelRatio || 1, d, Math.sqrt(PUNKTY[perf.lv] * 1e6 / (W * H))); } perf.sh = !!sh; ren.setPixelRatio(perf.dpr); sun.castShadow = perf.sh; World.lawn = gr; if (!same) loop.w = 0; }
 // gdy telefon nie nadąża, obraz robi się lżejszy, a gdy jest zapas, znów ładniejszy
 function tune(raw) { perf.t += raw; perf.no -= raw; if (++perf.n < 60) return; const a = perf.t / perf.n; perf.t = perf.n = 0; if (a > .031) { perf.good = 0; perf.no = 45; if (perf.lv < LEVELS.length - 1) { perf.lv += a > .05 && perf.lv < 4 ? 2 : 1; applyQ(); } } else if (a < .021 && perf.lv > 0 && perf.no <= 0) { if (++perf.good >= 4) { perf.good = 0; perf.lv--; applyQ(); } } else perf.good = 0; }
 let last = 0, frame = 0;
 function loop(t) {
-  requestAnimationFrame(loop); const raw = (t - last) / 1000 || 0, dt = Math.min(.05, raw); last = t; const w = View.w, h = View.h; if (loop.w !== w || loop.h !== h) { loop.w = w; loop.h = h; ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 64 : 55; w < h ? cam.setViewOffset(w, h, 0, h * .07, w, h) : cam.clearViewOffset(); cam.updateProjectionMatrix(); puff.m.uniforms.px.value = glows.m.uniforms.px.value = h * perf.dpr / 2 / Math.tan(cam.fov * Math.PI / 360); }
+  requestAnimationFrame(loop); const raw = (t - last) / 1000 || 0, dt = Math.min(.05, raw); last = t; const w = View.w, h = View.h; if (loop.w !== w || loop.h !== h) { loop.w = w; loop.h = h; applyQ(1); ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = View.kat(w / h); w < h ? cam.setViewOffset(w, h, 0, h * .07, w, h) : cam.clearViewOffset(); cam.updateProjectionMatrix(); puff.m.uniforms.px.value = glows.m.uniforms.px.value = h * perf.dpr / 2 / Math.tan(cam.fov * Math.PI / 360); }
   if (started) { gamepad(); Net.tick(dt); } if (!open || !started) { tick(dt); if (!Life.inside) World.update(dt, you, cam); } if (frame++ % 6 === 0 && started) { context(); if (!Life.inside) { minimap(); for (const o of S.children) if (o.userData.lod) detail(o, o === hero.g ? 0 : Math.hypot(o.position.x - cam.position.x, o.position.z - cam.position.z)); } } if (!(open && started && frame % 8)) { ren.shadowMap.needsUpdate = !coarse || frame % 2 === 0; ren.render(Life.scene(), cam); }
   if (started && !open && set.gfx === 'auto' && raw < .5) tune(raw); if (frame % 40 === 0 && raw < .04) (window.requestIdleCallback || (f => setTimeout(f, 5)))(() => warm());
 }

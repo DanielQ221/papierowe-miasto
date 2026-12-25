@@ -1,19 +1,32 @@
 // Ekran: obrót do poziomu (także wtedy, gdy telefon sam nie obraca strony), pełny ekran, mysz i pad.
 const View = (() => {
   const app = document.getElementById('app'), root = document.documentElement, L = []; let rot = false, want = false, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches; try { want = localStorage.getItem('pm-obrot') === '1'; } catch {}
+  let S = 1;
   const V = {
-    app, get w() { return rot ? innerHeight : innerWidth; }, get h() { return rot ? innerWidth : innerHeight; }, get rot() { return rot; }, get mouse() { return mouse; }, get touch() { return !mouse; },
+    // w i h to rozmiar układu gry, a s mówi, ile razy jest on powiększony na tym ekranie
+    app, get s() { return S; }, get w() { return (rot ? innerHeight : innerWidth) / S; }, get h() { return (rot ? innerWidth : innerHeight) / S; }, get rot() { return rot; }, get mouse() { return mouse; }, get touch() { return !mouse; },
     // punkt i prostokąt przeliczone na układ gry
-    x: e => rot ? e.clientY : e.clientX, y: e => rot ? innerWidth - e.clientX : e.clientY,
-    rect(el) { const r = el.getBoundingClientRect(); return rot ? { left: r.top, top: innerWidth - r.right, width: r.height, height: r.width, right: r.bottom, bottom: innerWidth - r.left } : r; },
-    on(f) { L.push(f); }, fit, turn, full,
+    x: e => (rot ? e.clientY : e.clientX) / S, y: e => (rot ? innerWidth - e.clientX : e.clientY) / S,
+    rect(el) { const r = el.getBoundingClientRect(), [a, b, c, d] = (rot ? [r.top, innerWidth - r.right, r.height, r.width] : [r.left, r.top, r.width, r.height]).map(q => q / S); return { left: a, top: b, width: c, height: d, right: a + c, bottom: b + d }; },
+    // kąt kamery: w pionie szerszy, na bardzo szerokich ekranach węższy, żeby boki się nie rozciągały
+    kat(a) { const t = Math.min(1, Math.max(0, (a - .6) / .6)), f = 64 - 9 * t * t * (3 - 2 * t); return a > 1.9 ? Math.max(34, 2 * Math.atan(Math.tan(f * Math.PI / 360) * 1.9 / a) * 180 / Math.PI) : f; },
+    on(f) { L.push(f); }, fit, turn, full, skala,
   };
-  function fit() { rot = want && innerWidth < innerHeight && !mouse; app.classList.toggle('rot', rot); root.classList.toggle('mouse', mouse); app.style.width = V.w + 'px'; app.style.height = V.h + 'px'; app.style.transform = rot ? `translateX(${innerWidth}px) rotate(90deg)` : ''; for (const f of L) f(); }
+  // wielkość przycisków i napisów: telefon, tablet, laptop i duży monitor dostają układ tej samej wielkości, powiększony do ekranu
+  function skala(w, h) { const c = (v, a, b) => Math.min(b, Math.max(a, v)); return Math.round(100 * (w < h ? w < 520 ? c(w / 400, .75, 1.2) : c(w / 640, 1, 2.4) : h < 520 ? c(Math.min(h / 420, w / 640), .7, 1.2) : c(Math.min(h / 760, w / 1180), 1, 3))) / 100; }
+  let lw = 0;
+  function fit() {
+    // klawiatura na ekranie zmniejsza okno, ale nie zmienia wtedy układu ani obrotu
+    const pisze = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '') && !mouse && innerWidth === lw; lw = innerWidth; if (!pisze) { rot = want && innerWidth < innerHeight && !mouse; S = 1; S = skala(V.w, V.h); }
+    app.classList.toggle('rot', rot); root.classList.toggle('mouse', mouse); app.style.width = V.w + 'px'; app.style.height = V.h + 'px'; app.style.transform = (rot ? `translateX(${innerWidth}px) rotate(90deg) ` : '') + (S === 1 ? '' : `scale(${S})`); for (const f of L) f();
+  }
   const save = () => { try { localStorage.setItem('pm-obrot', want ? '1' : '0'); } catch {} };
   async function full(on) { try { if (on === false || document.fullscreenElement && on !== true) await document.exitFullscreen(); else if (!document.fullscreenElement) await root.requestFullscreen({ navigationUI: 'hide' }); return true; } catch { return false; } }
   // najpierw prosimy telefon o prawdziwy obrót, a gdy odmówi, obracamy samą grę
   async function turn() { const wide = V.w > V.h; want = !wide; save(); if (wide) { try { screen.orientation.unlock(); } catch {} if (document.fullscreenElement) await full(false); } else if (await full(true)) { try { await screen.orientation.lock('landscape'); } catch {} } fit(); return !wide; }
   addEventListener('resize', fit); document.addEventListener('fullscreenchange', () => setTimeout(fit, 60)); try { screen.orientation.addEventListener('change', () => setTimeout(fit, 60)); } catch {}
+  // przeniesienie okna na inny monitor albo powiększenie strony
+  const gesto = () => { matchMedia(`(resolution:${devicePixelRatio}dppx)`).addEventListener('change', () => { fit(); gesto(); }, { once: true }); }; try { gesto(); } catch {}
   // laptop z ekranem dotykowym: liczy się to, czego ktoś właśnie używa
   addEventListener('pointerdown', e => { const m = e.pointerType === 'mouse'; if (m !== mouse) { mouse = m; fit(); } }, true); addEventListener('keydown', e => { if (!mouse && e.isTrusted && /^(Key|Arrow|Space)/.test(e.code) && matchMedia('(any-pointer:fine)').matches) { mouse = true; fit(); } });
   fit(); return V;
