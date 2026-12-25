@@ -20,6 +20,13 @@ Silnik.pojazdy = (() => {
       this.I = V(m * (h * h + 4 * L * L) / 12 * 1.25, m * (w * w + 4 * L * L) / 12 * 1.35, m * (w * w + h * h) / 12 * 2.1); this.p = V(); this.v = V(); this.o = V(); this.q = new TH.Quaternion(); this.styk = 4; this.air = 0; this.spi = 0; this.rogi = []; for (const x of [-1, 1]) for (const y of [.28, h]) for (const z of [-1, 1]) this.rogi.push(V(x * w * .46, y - d.srodek, z * L * .95));
       this.postaw();
     }
+    // skrzynia biegów: moment zależy od obrotów, a przy zmianie biegu napęd na chwilę puszcza i przód lekko opada
+    skrzynia(v, gaz, dt) {
+      const K = this.bg ||= (typeof Snd !== 'undefined' && Snd.biegi && Snd.biegi(this.u.car)) || [5.5, 11, 18, 26, 36, 60], q = Math.abs(v), kr = this.d.masa > 4 ? .42 : this.d.dwa ? .13 : .22; this.bieg ??= 0; this.zmT = Math.max(0, (this.zmT || 0) - dt); if (this.styk < 1) { this.obr = (this.obr || 0) + ((gaz ? 1 : .15) - (this.obr || 0)) * Math.min(1, dt * 5); return; }
+      if (!this.zmT) { if (this.bieg < K.length - 1 && q > K[this.bieg] * (gaz ? .97 : .8)) { this.bieg++; this.zmT = kr; } else if (this.bieg && q < K[this.bieg - 1] * (gaz ? .74 : .66)) { this.bieg--; this.zmT = kr * .6; } }
+      const k0 = this.bieg ? K[this.bieg - 1] * .45 : 0; let o = cl((q - k0) / (K[this.bieg] - k0), 0, 1.05); if (gaz && !this.bieg && q < K[0] * .5) o = Math.max(o, .34); if (this.zmT) o *= .72; this.obr = (this.obr || 0) + (o - (this.obr || 0)) * Math.min(1, dt * (this.zmT ? 11 : 7));
+    }
+    get moment() { if (!this.d || this.bieg === undefined) return 1; const o = this.obr || 0; return (this.zmT ? .12 : 1) * (.84 + .36 * Math.sin(Math.min(1, o * 1.1) * 2.6)) * (this.bieg ? 1 : 1.08); }
     osie() { f.set(0, 0, 1).applyQuaternion(this.q); l.set(1, 0, 0).applyQuaternion(this.q); u.set(0, 1, 0).applyQuaternion(this.q); }
     // ustawia nadwozie na kołach w miejscu, które podaje gra
     postaw() { const r = this.r; this.q.setFromAxisAngle(ax, r.h); const y = K.ziemia(r.x, r.z, (r.gy ?? 1e3) + .8); this.p.set(r.x, y + this.d.srodek + .02, r.z); this.osie(); this.v.copy(f).multiplyScalar(r.v || 0).addScaledVector(l, r.sl || 0); this.o.set(0, 0, 0); this.zapisz(); }
@@ -34,7 +41,7 @@ Silnik.pojazdy = (() => {
     // e: gaz 0..1, ham 0..1, skret -1..1, reczny, cap prędkość największa, chwyt, luz (bez kierowcy), tocz (prędkość ustala gra, auto tylko się toczy)
     jedz(e, dt) {
       this.wczytaj(); this.osie(); const d = this.d; this.gleba = K.ziemia(this.p.x, this.p.z, this.p.y); for (const k of this.kola) { t1.set(k.x, 0, k.z).applyQuaternion(this.q).add(this.p); k.gx = t1.x; k.gz = t1.z; k.gy = K.ziemia(t1.x, t1.z, this.p.y + .2); K.normalna(t1.x, t1.z, this.p.y + .2, k.n); }
-      this.vy0 = this.v.y; Silnik.kroki(dt, h => this.krok(e, h)); this.sciany(e); const was = this.air; if (this.styk === 0) { if (!this.air) { this.x0 = this.p.x; this.z0 = this.p.z; this.top = 0; } this.air += dt; this.top = Math.max(this.top, this.p.y - this.gleba); } else if (was) { if (was > .28) Silnik.emit('ladowanie', { auto: this, czas: was, daleko: Math.hypot(this.p.x - this.x0, this.p.z - this.z0), sila: Math.max(0, -this.vy0), wysoko: this.top }); this.air = 0; }
+      if (!e.luz && !e.tocz) this.skrzynia(this.v.dot(f), e.gaz, dt); this.moc = (e.moc ?? 1) * (e.tocz || e.luz ? 1 : this.moment); this.vy0 = this.v.y; Silnik.kroki(dt, h => this.krok(e, h)); this.sciany(e); const was = this.air; if (this.styk === 0) { if (!this.air) { this.x0 = this.p.x; this.z0 = this.p.z; this.top = 0; } this.air += dt; this.top = Math.max(this.top, this.p.y - this.gleba); } else if (was) { if (was > .28) Silnik.emit('ladowanie', { auto: this, czas: was, daleko: Math.hypot(this.p.x - this.x0, this.p.z - this.z0), sila: Math.max(0, -this.vy0), wysoko: this.top }); this.air = 0; }
       if (u.y < .35 && this.v.length() < 2.2) { if ((this.bok = (this.bok || 0) + dt) > 1.5) this.podnies(); } else this.bok = 0; if (!d.dwa || Math.abs(this.v.y) < 60) this.zapisz(); else this.postaw(); return this;
     }
     podnies() { this.bok = 0; this.q.setFromAxisAngle(ax, this.r.h); this.p.y = K.ziemia(this.p.x, this.p.z, this.p.y + 1) + this.d.srodek + .9; this.v.set(0, 0, 0); this.o.set(0, 0, 0); Silnik.emit('podniesione', { auto: this }); }
@@ -42,7 +49,7 @@ Silnik.pojazdy = (() => {
       const d = this.d, m = this.m, G = Silnik.G, hd = this.u.spec.hd, [Ac, Br, Gr, Tn] = hd; this.osie(); const vx = this.v.dot(f), q = Math.abs(vx), Nst = m * G / 4, chw = e.chwyt; let styk = 0; const rev = vx < -.3;
       // skręt kół liczony tak, żeby auto zakręcało z ustaloną szybkością, a opony pilnowały granicy
       const spin = Math.min(2.1 * Tn * Math.min(1, q / 5), Gr * chw * 1.18 / Math.max(q, 1)) * (e.reczny && q > 4 ? 1.75 : 1) * e.skret, beta = q > 4 ? cl(Math.atan2(this.v.dot(l), q), -.6, .6) : 0, sk = cl(Math.atan(this.rozstaw * spin / Math.max(q, 1.6)) + (rev ? 0 : beta * .45), -.85, .85), cs = Math.cos(sk), ss = Math.sin(sk);
-      const nap = d.naped === '4' ? 4 : 2; let gaz = 0; if (e.gaz) gaz = rev ? Br * .8 : vx < e.cap ? Ac * (e.off ? .75 : 1) * Math.max(.06, 1 - (Math.max(0, vx) / e.cap) ** 1.7) : -Math.min(5, vx - e.cap); let ham = 0; if (e.ham) { if (vx > .4) ham = Br * e.ham; else gaz = vx > -7 ? -Ac * .7 : 0; } if (vx > e.cap + 1 && !e.gaz) ham = Math.max(ham, 5); if (!e.gaz && !e.ham && q < .5) ham = 6; if (e.luz) ham = 5; if (e.tocz) gaz = ham = 0;
+      const nap = d.naped === '4' ? 4 : 2; let gaz = 0; if (e.gaz) gaz = rev ? Br * .8 : vx < e.cap ? Ac * this.moc * (e.off ? .75 : 1) * Math.max(.06, 1 - (Math.max(0, vx) / e.cap) ** 1.7) : -Math.min(5, vx - e.cap); let ham = 0; if (e.ham) { if (vx > .4) ham = Br * e.ham; else gaz = vx > -7 ? -Ac * .7 : 0; } if (vx > e.cap + 1 && !e.gaz) ham = Math.max(ham, 5); if (!e.gaz && !e.ham && q < .5) ham = 6; if (e.luz) ham = 5; if (e.tocz) gaz = ham = 0;
       this.v.y -= G * h;
       for (const k of this.kola) {
         n.fromArray(k.n); A.set(k.x, k.y + d.gora - d.srodek, k.z).applyQuaternion(this.q).add(this.p); const un = u.dot(n), len = d.gora + d.dol, dist = un > .25 ? ((A.x - k.gx) * n.x + (A.y - k.gy) * n.y + (A.z - k.gz) * n.z) / un - k.r : 9, x = len - dist;

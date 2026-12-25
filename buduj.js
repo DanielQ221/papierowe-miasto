@@ -2,7 +2,7 @@
 // Budowa to siatka co 0,25 m. Dom z planu powstaje etapami (fundament, ściany, okna, strop, dach, tynk),
 // a w trybie „buduj sam” każdy element stawiasz tam, gdzie chcesz. Wszystko, co stoi, jest twarde.
 const Bud = (() => {
-  const TH = window.THREE, PI = Math.PI, U = .25, SK = .68, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = l => l[Math.random() * l.length | 0], rnd = (a, b) => a + Math.random() * (b - a);
+  const TH = window.THREE, PI = Math.PI, U = .25, SK = LUDZ, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = l => l[Math.random() * l.length | 0], rnd = (a, b) => a + Math.random() * (b - a);
   // materiał: nazwa, wymiary, cena sztuki, kolor, ile na palecie (0: tylko w planie)
   const MAT = {
     pustak: ['Pustak', [1, .5, .5], .4, '#c9c3b8', 30], cegla: ['Cegła', [.5, .25, .25], .12, '#c4583c', 80], polpustak: ['Pół pustaka', [.5, .5, .5], .25, '#c9c3b8', 30], beton: ['Płyta betonowa', [1, .25, 1], .6, '#b9b4aa', 16],
