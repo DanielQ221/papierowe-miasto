@@ -16,18 +16,18 @@ const Prace = (() => {
 
   // ---------- jeden ruch bohatera ----------
   // o: { n klip, x, z, h gdzie stanąć, ile razy, w ustawienia, zd(nazwa, który raz), po() }
-  function zacznij(o) { if (robi) return; if (g.hero.u.kind !== 'human') { for (let i = 0; i < (o.ile || 1); i++) { for (const [, z] of Narz.K[o.n].zd || []) o.zd && o.zd(z, i); } o.po && o.po(); return; } robi = { ...o, S0: { t: 0, i: 0, szyb: o.szyb || 1.1 }, dojscie: 1, tt: 0 }; }
-  function przerwij() { const r = robi; robi = null; const u = g.hero.u; if (u.kind === 'human' && !nosi) Narz.pusc(g.hero.g); if (r && r.stop) r.stop(); }
+  function zacznij(o) { if (robi) return; o.dy = o.dy || 0; if (g.hero.u.kind !== 'human') { for (let i = 0; i < (o.ile || 1); i++) { for (const [, z] of Narz.K[o.n].zd || []) o.zd && o.zd(z, i); } o.po && o.po(); return; } robi = { ...o, S0: { t: 0, i: 0, szyb: o.szyb || 1.1 }, dojscie: 1, tt: 0 }; }
+  let tempo = 1, dyN = 0; function przerwij() { const r = robi; robi = null; if (dyN > .1) { you.y = dyN; you.by = Y(you.x, you.z); dyN = 0; } const u = g.hero.u; if (u.kind === 'human' && !nosi) Narz.pusc(g.hero.g); if (r && r.stop) r.stop(); }
   let nosi = null; // rzecz niesiona swobodnie: { n:'rzecz'|'taczka', g, szer }
   function wez(gm, szer, co) { nosi = { g: gm, co }; Narz.daj(g.hero.g, null); Narz.wez(g.hero.g, gm, szer / SK); }
   function odloz() { nosi = null; if (g.hero.u.kind === 'human') Narz.pusc(g.hero.g); }
   // woła to pętla gry; true, gdy postać jest zajęta
   function trzyma(dt, mag) {
-    if (!robi) return false; const r = robi, h = g.hero, u = h.u; if (you.car || you.down || you.tum || Life.inside || mag > .35 && r.tt > .35 && !r.twardo) { przerwij(); return false; } r.tt += dt;
-    if (r.dojscie) { const dx = r.x - you.x, dz = r.z - you.z, q = Math.hypot(dx, dz); if (q > .06 && r.tt < 1.6) { const s = Math.min(q, 4.6 * dt); you.x += dx / q * s; you.z += dz / q * s; you.h = q > .35 ? Math.atan2(dx, dz) : obr(you.h, r.h, Math.min(1, dt * 12)); baza(h, dt); if (nosi) Narz.nies(u, dt, 4.6); else moveHuman(u, dt, 4.6); return true; } you.h = obr(you.h, r.h, Math.min(1, dt * 14)); baza(h, dt); if (Math.abs(Math.atan2(Math.sin(r.h - you.h), Math.cos(r.h - you.h))) > .12 && r.tt < 2) { if (nosi) Narz.nies(u, dt, 0); else moveHuman(u, dt, 0); return true; } r.dojscie = 0; you.x = r.x; you.z = r.z; you.h = r.h; }
-    baza(h, dt); for (const z of Narz.graj(h.g, r.n, r.S0, dt, r.w || {})) { if (z === 'koniec') { if (r.S0.i >= (r.ile || 1)) { robi = null; if (!r.zostaw && !nosi) Narz.pusc(h.g); r.po && r.po(); return true; } } else { DZW[z] && DZW[z](); r.zd && r.zd(z, r.S0.i); } } return true;
+    if (!robi) return false; const r = robi, h = g.hero, u = h.u; if (you.car || you.down || you.tum || Life.inside || mag > .35 && r.tt > .35 && !r.twardo) { przerwij(); return false; } r.tt += dt; dt *= tempo;
+    if (r.dojscie) { const cel = r.via && r.via.length ? r.via[0] : [r.x, r.z], dx = cel[0] - you.x, dz = cel[1] - you.z, q = Math.hypot(dx, dz), poDrodze = cel[0] !== r.x || cel[1] !== r.z; dyN += clamp((poDrodze || q > 3 ? 0 : r.dy) - dyN, -dt * 6, dt * 5); if (poDrodze && q < .2) { r.via.shift(); if (!r.via.length && r.staniecie) r.staniecie(); return true; } if (q > .06 && r.tt < (r.wBud ? 14 : 1.6)) { const s = Math.min(q, 4.6 * dt); you.x += dx / q * s; you.z += dz / q * s; you.h = q > .35 ? Math.atan2(dx, dz) : obr(you.h, r.h, Math.min(1, dt * 12)); baza(h, dt); if (nosi) Narz.nies(u, dt, 4.6); else moveHuman(u, dt, 4.6); return true; } you.h = obr(you.h, r.h, Math.min(1, dt * 14)); baza(h, dt); if (Math.abs(Math.atan2(Math.sin(r.h - you.h), Math.cos(r.h - you.h))) > .12 && r.tt < 2) { if (nosi) Narz.nies(u, dt, 0); else moveHuman(u, dt, 0); return true; } r.dojscie = 0; dyN = r.dy; you.x = r.x; you.z = r.z; you.h = r.h; }
+    baza(h, dt); for (const z of (tempo = Math.max(1, tempo - dt * .04), Narz.graj(h.g, r.n, r.S0, dt, r.w || {}))) { if (z === 'koniec') { if (r.S0.i >= (r.ile || 1)) { robi = null; const dy0 = dyN; if (!r.zostaw && !nosi) Narz.pusc(h.g); r.po && r.po(); if (!robi && dy0 > .1) { you.y = dy0; you.by = Y(you.x, you.z); dyN = 0; } return true; } } else { DZW[z] && DZW[z](); r.zd && r.zd(z, r.S0.i); } } return true;
   }
-  function baza(h) { const y = Silnik.kolizje.ziemia(you.x, you.z, Y(you.x, you.z) + .9); you.sy = you.by = y; you.y = you.vy = 0; h.x = you.x; h.z = you.z; h.h = you.h; h.rh = you.h; h.g.position.set(you.x, y, you.z); h.g.rotation.set(0, you.h, 0); }
+  function baza(h) { const y = Silnik.kolizje.ziemia(you.x, you.z, Y(you.x, you.z) + .9); you.sy = y + dyN; you.by = y; you.y = you.vy = 0; h.x = you.x; h.z = you.z; h.h = you.h; h.rh = you.h; h.g.position.set(you.x, y + dyN, you.z); h.g.rotation.set(0, you.h, 0); }
   // chód z rzeczą w rękach (zastępuje zwykłą pozę)
   function chod(u, dt, v) { if (!nosi) return false; if (nosi.co === 'taczka') Narz.pchaj(u, dt, v); else Narz.nies(u, dt, v); return true; }
 
@@ -130,7 +130,7 @@ const Prace = (() => {
 
   // ---------- przyciski i czas ----------
   function nearby() {
-    if (robi) return [[-8, 'Szybciej', () => { robi.S0.szyb = Math.min(2.2, robi.S0.szyb + .3); Snd.tap(); }]]; const L = []; if (you.car) return L; if (P && !P.gotowe) { cel(); const e = P.et[P.e], s = e && e.st[P.nr]; if (s && D(s.x, s.z) < (nosi ? 2.6 : 3.4)) return [[-6, e.b, zrob]]; if (nosi) return [[-6, 'Zanieś dalej', () => g.say('Idź z nim pod strzałkę.', 2200)]]; }
+    if (robi) return [[-8, 'Szybciej', () => { tempo = Math.min(2.2, tempo + .3); Snd.tap(); }]]; const L = []; if (you.car) return L; if (P && !P.gotowe) { cel(); const e = P.et[P.e], s = e && e.st[P.nr]; if (s && D(s.x, s.z) < (nosi ? 2.6 : 3.4)) return [[-6, e.b, zrob]]; if (nosi) return [[-6, 'Zanieś dalej', () => g.say('Idź z nim pod strzałkę.', 2200)]]; }
     for (const o of OGR) if (D(o.x, o.z) < 5) { const q = o.dol ? wDolku(o) : wOgrodku(o); if (q) L.push([.4, ...q]); } return L;
   }
   function tick(dt) {
@@ -138,5 +138,5 @@ const Prace = (() => {
     for (const o of OGR) if (!o.dol) o.st.forEach((s, i) => { if (s.e !== 3) return; const f0 = Math.floor(s.t); if (s.t < 100) s.t += dt * (s.w > 0 ? 1 : .22) * Pory.wzrost; s.w = Math.max(0, s.w - dt * .9); if (Math.floor(s.t) !== f0) rosnij(o, i); }); if (OGR.length && (saveT += dt) > 40) { saveT = 0; zapiszO(); }
     const h = g.hero.g, w = Ziemia.h(you.x, you.z); Ziemia.wDole(h, w < -.02 || !!robi && /kop|zasyp/.test(robi.n)); if (h.userData.dol && g.hero.u.narz) g.hero.u.narz.traverse(m => { if (m.isMesh) m.renderOrder = 4; });
   }
-  return { RODZ, MA: k => k in RODZ, init(G) { g = G; you = G.you; S = G.S; K = Life.kit; Ziemia.init(S); }, start, koniec, wczytaj, menu, nearby, tick, trzyma, chod, zacznij, wez, odloz, miejsce, przerwij, get nosi() { return nosi; }, get robi() { return robi; }, get P() { return P; }, get text() { return P && P.et[P.e] ? P.et[P.e].t : ''; }, grudki, get ogr() { return OGR; } };
+  return { RODZ, MA: k => k in RODZ, init(G) { g = G; you = G.you; S = G.S; K = Life.kit; Ziemia.init(S); }, start, koniec, wczytaj, menu, nearby, tick, trzyma, chod, zacznij, wez, odloz, miejsce, przerwij, get nosi() { return nosi; }, get robi() { return robi; }, set tempo(v) { tempo = v; }, get P() { return P; }, get text() { return P && P.et[P.e] ? P.et[P.e].t : ''; }, grudki, get ogr() { return OGR; } };
 })();
