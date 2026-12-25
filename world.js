@@ -1,6 +1,6 @@
 // Świat bez granic: środek miasta i dookoła kwadraty 224 m, budowane z ziarna, gdy gracz się zbliża.
 const LANDS = {
-  centrum: ['Papierowe miasto', '#bcdc88', 0, 1], farma: ['Wesoła farma', '#c6dd84', 5], las: ['Szumiący las', '#8fc46a', 9], wies: ['Wioska Kredkowo', '#b9dc82', 4, 1], jezioro: ['Kraina jezior', '#b4dc8c', 5], miasto: ['Duże miasto', '#cfd3c4', 0, 1], gory: ['Wysokie góry', '#a5cb7c', 34],
+  centrum: ['Miasto Doodle', '#bcdc88', 0, 1], farma: ['Wesoła farma', '#c6dd84', 5], las: ['Szumiący las', '#8fc46a', 9], wies: ['Wioska Kredkowo', '#b9dc82', 4, 1], jezioro: ['Kraina jezior', '#b4dc8c', 5], miasto: ['Duże miasto', '#cfd3c4', 0, 1], gory: ['Wysokie góry', '#a5cb7c', 34],
   zima: ['Śnieżna kraina', '#f3f7fb', 12], pustynia: ['Piaskowa pustynia', '#f3d592', 9], lunapark: ['Wesołe miasteczko', '#cfe39a', 0, 1], zoo: ['Safari', '#dcd68a', 4], bajka: ['Kraina Czarów', '#b5e6b0', 6], slodycze: ['Cukierkowo', '#ffd0e4', 3, 1], zamek: ['Zamek na wzgórzach', '#addb8a', 7], lotnisko: ['Lotnisko', '#c3dc92', 0],
   osiedle: ['Nowe Osiedle', '#c2de90', 0, 1], jesien: ['Złota jesień', '#e6c98a', 9], wisnie: ['Dolina wiśni', '#cbe6ae', 6], plaza: ['Słoneczna plaża', '#f7e3ae', 0], dzungla: ['Zielona dżungla', '#86c46c', 8],
 };

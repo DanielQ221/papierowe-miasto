@@ -1,4 +1,4 @@
-# Papierowe miasto
+# Doodle Zoom
 
 Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego własne rysunki i uczą się polskich przepisów ruchu drogowego.
 
@@ -23,7 +23,7 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Pościg za prędkość: radiowóz jedzie na sygnale, każe zjechać na pobocze, a policjant podchodzi do okna z mandatem. Ucieczka kończy się pościgiem.
 - Gra razem: pokój z kodem dla najwyżej dwunastu osób. Widać postacie i pojazdy znajomych, można mówić gotowymi zdaniami i ścigać się do gwiazdy. Ruch uliczny, monety i zadania każdy ma własne.
 - Ponad sto różnych postaci mieszkańców.
-- Telefon w pionie i w poziomie, komputer (klawiatura i mysz) oraz pad. Wielkość przycisków, widok kamery i ostrość obrazu same dopasowują się do ekranu: od małego telefonu po duży monitor.
+- Telefon w pionie i w poziomie, komputer (klawiatura i mysz) oraz pad. Wielkość przycisków, widok kamery i ostrość obrazu same dopasowują się do ekranu: od małego telefonu po duży monitor. Świat wypełnia cały ekran, a przyciski omijają paski telefonu i aplikacji.
 - Auto prowadzi się strzałkami albo joystickiem, do wyboru w ustawieniach. Gra na bieżąco wyjaśnia przepisy.
 - 58 pytań, egzamin i atlas znaków.
 - Rysunki: zdjęcie kartki albo rysunek na ekranie zamienia się w wypukłą postać, auto lub dom. Całe zdjęcie można powiesić w ramie.
