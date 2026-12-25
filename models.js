@@ -9,7 +9,7 @@ function ready(g) { // numeruje wierzchołki i liczy wygładzone normalne dla ko
   const p = g.attributes.position, n = g.attributes.normal, m = {}, sn = new Float32Array(p.count * 3), key = i => `${Math.round(p.getX(i) * 500)},${Math.round(p.getY(i) * 500)},${Math.round(p.getZ(i) * 500)}`;
   for (let i = 0; i < p.count; i++) { const k = key(i), a = m[k] || (m[k] = [0, 0, 0]); a[0] += n.getX(i); a[1] += n.getY(i); a[2] += n.getZ(i); }
   for (let i = 0; i < p.count; i++) { const a = m[key(i)], l = Math.hypot(...a) || 1; sn.set([a[0] / l, a[1] / l, a[2] / l], i * 3); }
-  g.computeBoundingBox(); const bb = g.boundingBox; return { ext: [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z], p: p.array, n: n.array, sn, i: g.index ? g.index.array : Uint16Array.from({ length: p.count }, (_, i) => i), c: p.count };
+  g.computeBoundingBox(); const bb = g.boundingBox; return { ext: [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z], mid: [(bb.max.x + bb.min.x) / 2, (bb.max.y + bb.min.y) / 2, (bb.max.z + bb.min.z) / 2], p: p.array, n: n.array, sn, i: g.index ? g.index.array : Uint16Array.from({ length: p.count }, (_, i) => i), c: p.count };
 }
 const geo = (k, f) => geos[k] || (geos[k] = ready(f()));
 const G3 = {
@@ -19,7 +19,7 @@ const G3 = {
   tile: () => geo('tile', () => { const g = new TH.CylinderGeometry(1, 1, 1, 5, 1, false, -PI / 2, PI); return g; }),
   box: () => geo('box', () => new TH.BoxGeometry(1, 1, 1)),
   cyl: (t = 1, n = 10) => geo(`c${t},${n}`, () => new TH.CylinderGeometry(t, 1, 1, n)),
-  ring: (t = .2, arc = 2 * PI, n = 14) => geo(`t${t},${arc},${n}`, () => new TH.TorusGeometry(1, t, 5, n, arc)),
+  ring: (t = .2, arc = 2 * PI, n = 14) => { const d = geo(`t${t},${arc},${n}`, () => new TH.TorusGeometry(1, t, 5, n, arc)); d.pusty = 1; return d; },
   prism: () => geo('prism', () => { const s = new TH.Shape(); s.moveTo(-.5, 0); s.lineTo(.5, 0); s.lineTo(0, 1); const g = new TH.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false }); g.translate(0, 0, -.5); return g; }),
   // pudełko z zaokrąglonymi krawędziami
   rbox: (w, h, d, r, tx = 1, tz = 1) => geo(`r${w},${h},${d},${r},${tx},${tz}`, () => {
@@ -37,11 +37,12 @@ const rgb = c => cols[c] || (cols[c] = (k => [k.r, k.g, k.b])(new TH.Color(c)));
 // kolor podpowiada materiał: brązy to drewno, szarości to kamień
 const MATC = { '#c98d5b': 'deski', '#8f6040': 'deski', '#d9a066': 'deski', '#8a5a3a': 'deski', '#6b4a3a': 'deski', '#a9744c': 'deski', '#b98a5a': 'deski', '#8f5a3c': 'deski', '#e2b07c': 'deski', '#7d573a': 'deski', '#b9835a': 'deski', '#d8d2c8': 'kamien', '#bdb6ab': 'kamien', '#c9c2d0': 'kamien', '#b9b0c4': 'kamien', '#d9cfe6': 'kamien', '#e9ddcf': 'bruk', '#b9b4ae': 'skala', '#a9a49e': 'skala', '#e8c566': 'siatka' };
 class Kit {
-  constructor() { this.tp = []; this.tn = []; this.p = []; this.n = []; this.sn = []; this.c = []; this.b = []; this.i = []; this.j = []; this.sm = []; this.bone = 0; }
+  constructor() { this.tp = []; this.tn = []; this.p = []; this.n = []; this.sn = []; this.c = []; this.b = []; this.i = []; this.j = []; this.sm = []; this.br = []; this.bone = 0; }
   // o: r=[rx,ry,rz], s=skala lub [sx,sy,sz], b=kość
   add(g, col, x = 0, y = 0, z = 0, o = {}) {
     const s = o.s == null ? [1, 1, 1] : typeof o.s === 'number' ? [o.s, o.s, o.s] : o.s, r = o.r || [0, 0, 0], b = o.b ?? this.bone, k = rgb(col), at = this.p.length / 3, mt = o.mt ?? (this.mt ? this.mt[col] ?? this.base : MATC[col] ?? this.base), ml = Tex.id(mt), ax = mt === 'deski' && s[1] * g.ext[1] > s[0] * g.ext[0] && s[1] * g.ext[1] >= s[2] * g.ext[2] ? 1 : mt === 'deski' && s[2] * g.ext[2] > s[0] * g.ext[0] ? 2 : 0, of = mt === 'deski' ? at * .37 % 3 : 0;
     _m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(r[0], r[1], r[2])), _s.set(s[0], s[1], s[2])); const e = _m.elements, iv = [1 / s[0] / s[0], 1 / s[1] / s[1], 1 / s[2] / s[2]];
+    if (!o.f && !g.pusty && Math.max(s[0] * g.ext[0], s[2] * g.ext[2], s[1] * g.ext[1]) > .3) this.obrys(g, e, s, r);
     for (let i = 0; i < g.c; i++) {
       const X = g.p[i * 3], Y = g.p[i * 3 + 1], Z = g.p[i * 3 + 2]; this.p.push(e[0] * X + e[4] * Y + e[8] * Z + e[12], e[1] * X + e[5] * Y + e[9] * Z + e[13], e[2] * X + e[6] * Y + e[10] * Z + e[14]);
       for (const [src, out] of [[g.n, this.n], [g.sn, this.sn]]) { const a = src[i * 3] * iv[0], c = src[i * 3 + 1] * iv[1], d = src[i * 3 + 2] * iv[2], nx = e[0] * a + e[4] * c + e[8] * d, ny = e[1] * a + e[5] * c + e[9] * d, nz = e[2] * a + e[6] * c + e[10] * d, l = Math.hypot(nx, ny, nz) || 1; out.push(nx / l, ny / l, nz / l); }
@@ -49,6 +50,11 @@ class Kit {
       if (ml) { const tx = X * s[0], ty = Y * s[1], tz = Z * s[2], a = g.n[i * 3] * iv[0] * s[0], c = g.n[i * 3 + 1] * iv[1] * s[1], q = g.n[i * 3 + 2] * iv[2] * s[2], l = Math.hypot(a, c, q) || 1; ax === 1 ? (this.tp.push(ty + of, tx + of, tz + of), this.tn.push(c / l * 127, a / l * 127, q / l * 127, ml)) : ax === 2 ? (this.tp.push(tz + of, ty + of, tx + of), this.tn.push(q / l * 127, c / l * 127, a / l * 127, ml)) : (this.tp.push(tx + of, ty + of, tz + of), this.tn.push(a / l * 127, c / l * 127, q / l * 127, ml)); } else { this.tp.push(0, 0, 0); this.tn.push(0, 127, 0, 0); }
     }
     const flip = s[0] * s[1] * s[2] < 0, I = o.f || (this.fine && [...s].sort((a, b) => a - b)[1] < this.fine) ? this.j : this.i; if (I === this.i && Math.max(s[0] * g.ext[0], s[1] * g.ext[1], s[2] * g.ext[2]) < .34) this.sm.push([I.length, I.length + g.i.length]); for (let i = 0; i < g.i.length; i += 3) flip ? I.push(at + g.i[i], at + g.i[i + 2], at + g.i[i + 1]) : I.push(at + g.i[i], at + g.i[i + 1], at + g.i[i + 2]); return this; // j: drobiazgi bez obrysu
+  }
+  // obrys części do kolizji: prostokąt na ziemi, dół i góra; części przechylone dostają prostokąt opisany
+  obrys(g, e, s, r) {
+    const [X, Y, Z] = g.mid, a = Math.abs(s[0]) * g.ext[0] / 2, h = Math.abs(s[1]) * g.ext[1] / 2, b = Math.abs(s[2]) * g.ext[2] / 2, x = e[0] * X + e[4] * Y + e[8] * Z + e[12], y = e[1] * X + e[5] * Y + e[9] * Z + e[13], z = e[2] * X + e[6] * Y + e[10] * Z + e[14];
+    if (!r[0] && !r[2]) this.br.push([x, z, a, b, r[1], y - h, y + h]); else { const A = Math.abs(s[0]) * g.ext[0] / 2 / s[0], H = h / s[1], B = b / s[2]; this.br.push([x, z, Math.abs(e[0] * A) + Math.abs(e[4] * H) + Math.abs(e[8] * B), Math.abs(e[2] * A) + Math.abs(e[6] * H) + Math.abs(e[10] * B), 0, y - (Math.abs(e[1] * A) + Math.abs(e[5] * H) + Math.abs(e[9] * B)), y + (Math.abs(e[1] * A) + Math.abs(e[5] * H) + Math.abs(e[9] * B))]); }
   }
   box(c, w, h, d, x, y, z, o = {}) { return this.add(G3.box(), c, x, y, z, { ...o, s: [w, h, d] }); }
   rb(c, w, h, d, r, x, y, z, o = {}) { return this.add(G3.rbox(w, h, d, r, o.tx, o.tz), c, x, y, z, o); }
@@ -58,6 +64,7 @@ class Kit {
   // dokłada gotowy model, obrócony wokół osi pionowej
   put(k, x, z, ry = 0, s = 1, y = 0, tint) {
     const at = this.p.length / 3, C = Math.cos(ry), D = Math.sin(ry), t = tint && rgb(tint);
+    for (const q of k.br) this.br.push([(q[0] * C + q[1] * D) * s + x, (-q[0] * D + q[1] * C) * s + z, q[2] * s, q[3] * s, q[4] + ry, q[5] * s + y, q[6] * s + y]);
     for (let i = 0; i < k.p.length; i += 3) { this.p.push((k.p[i] * C + k.p[i + 2] * D) * s + x, k.p[i + 1] * s + y, (-k.p[i] * D + k.p[i + 2] * C) * s + z); this.n.push(k.n[i] * C + k.n[i + 2] * D, k.n[i + 1], -k.n[i] * D + k.n[i + 2] * C); this.sn.push(k.sn[i] * C + k.sn[i + 2] * D, k.sn[i + 1], -k.sn[i] * D + k.sn[i + 2] * C); const w = t && k.c[i] === 1 && k.c[i + 1] === 0 && k.c[i + 2] === 1; w ? this.c.push(t[0], t[1], t[2]) : this.c.push(k.c[i], k.c[i + 1], k.c[i + 2]); this.b.push(0); }
     for (let i = 0; i < k.tp.length; i++) this.tp.push(k.tp[i] * s); for (let i = 0; i < k.tn.length; i++) this.tn.push(k.tn[i]);
     for (const q of k.i) this.i.push(q + at); for (const q of k.j) this.j.push(q + at); return this;

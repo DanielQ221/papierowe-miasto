@@ -57,7 +57,7 @@ const World = (() => {
       solid(x, z, w, d, ry, hh) { const sw = Math.abs(Math.sin(ry || 0)) > .7; t.solid.push({ x: X + x, z: Z + z, a: (sw ? d : w) / 2, b: (sw ? w : d) / 2, h: hh }); }, round(x, z, rr, o) { t.round.push({ x: X + x, z: Z + z, r: rr, ...o }); },
       put(n, x, z, ry = 0, s = 1, rr) { const o = B.kruchy(n, x, z, ry, () => k.put(typeof n === 'string' ? prop(n) : n, x, z, ry, s, h(x, z))); if (rr) { B.round(x, z, rr); if (o) o.c = t.round[t.round.length - 1]; } if (n === 'latarnia') { const l = [X + x, 5.2, Z + z]; t.lights.push(l); if (o) o.lampa = l; } },
       // zapamiętuje, które punkty wspólnej siatki należą do rzeczy, żeby silnik mógł ją wyrwać
-      kruchy(n, x, z, ry, f) { const d = Silnik.zniszczenia.KRUCHE[n]; if (!d) { f(); return null; } const o = { n, x: X + x, y: h(x, z), z: Z + z, ry, pa: k.p.length / 3, ia: k.i.length, ja: k.j.length }; f(); o.pb = k.p.length / 3; o.ib = k.i.length; o.jb = k.j.length; t.kr.push(o); return o; },
+      kruchy(n, x, z, ry, f) { const d = Silnik.zniszczenia.KRUCHE[n]; if (!d) { f(); return null; } const o = { n, x: X + x, y: h(x, z), z: Z + z, ry, pa: k.p.length / 3, ia: k.i.length, ja: k.j.length }, br = k.br.length; f(); for (let i = br; i < k.br.length; i++) k.br[i].o = o; o.pb = k.p.length / 3; o.ib = k.i.length; o.jb = k.j.length; t.kr.push(o); return o; },
       fence(x, z, w, d, gate, mocny) { const n = Math.round(w / 4), m = Math.round(d / 4), P = (a, b, r) => { const f = () => k.put(prop('plot'), a, b, r, 1, h(a, b)); mocny ? f() : B.kruchy('plot', a, b, r, f); }; for (let i = 0; i < n; i++) for (const s of [-1, 1]) if (!(gate && s < 0 && i === (n >> 1))) P(x + (i + .5 - n / 2) * 4, z + s * d / 2, 0); for (let i = 0; i < m; i++) for (const s of [-1, 1]) P(x + s * w / 2, z + (i + .5 - m / 2) * 4, PI / 2); },
       beast(n, x, z, rad = 9, s = 1, o = {}) { const g = beast(n, s), a = g.userData.spec, b = { g, u: g.userData, n: a.n, k: a.s, x: X + x, z: Z + z, hx: X + x, hz: Z + z, R: rad, h: r() * 6.28, sp: a.v * .55, wait: r() * 4, s, ...o }; b.tx = b.x; b.tz = b.z; b.u.swim = o.swim; g.position.set(b.x, h(x, z), b.z); g.rotation.y = b.h; t.beasts.push(b); beasts.push(b); S.add(g); return b; },
       person(x, z, lines, p = someone(r), name) { const n = hook.person(p, X + x, Z + z, name || B.pick(['Pani Ola', 'Pan Staś', 'Ania', 'Franek', 'Pani Zofia', 'Maciek', 'Julka', 'Pan Wojtek', 'Tosia', 'Ignacy']), lines); t.people.push(n); return n; },
@@ -74,7 +74,7 @@ const World = (() => {
       plot(x, z, ry) { t.plots.push({ id: Math.round(X + x) + ',' + Math.round(Z + z), x: X + x, z: Z + z, ry, t }); t.round.push({ x: X + x, z: Z + z, r: 9.5, plot: 1 }); },
       done() {
         t.round = t.round.filter(c => !c.plot);
-        jobs.unshift(...Object.keys(veg).map(n => () => { const sml = /trawa|kwiatek|grzybek/.test(n); t.group.add(many(n, veg[n], { sway: 1, ink: n !== 'trawa', shadow: !sml, small: sml })); }), ...[...homes].map(([kt, l]) => () => t.group.add(many(kt, l, { pad: 26 }))), () => { if (k.p.length) { t.group.add(still(k, Mat.inkFine)); t.geo = k.geo(); t.ni = k.i.length; } }, () => { if (signs.length) { const m = signMesh(signs); t.gs = m.isMesh ? m : m.children[0]; t.group.add(m); } });
+        jobs.unshift(...Object.keys(veg).map(n => () => { const sml = /trawa|kwiatek|grzybek/.test(n); t.group.add(many(n, veg[n], { sway: 1, ink: n !== 'trawa', shadow: !sml, small: sml })); }), ...[...homes].map(([kt, l]) => () => t.group.add(many(kt, l, { pad: 26 }))), () => { if (k.p.length) { t.group.add(still(k, Mat.inkFine)); t.geo = k.geo(); t.ni = k.i.length; Silnik.bryly.kwadrat(t, k.br, X, Z, t.core ? () => 0 : y, (x, z, e) => Road.at(x, z).d < 5.4 && !t.core || t.solid.some(s => Math.abs(x - s.x) < s.a - .1 && Math.abs(z - s.z) < s.b - .1) || t.round.some(c => c.r > .3 && Math.hypot(x - c.x, z - c.z) + Math.hypot(e[2], e[3]) < c.r + .15)); k.br = []; } }, () => { if (signs.length) { const m = signMesh(signs); t.gs = m.isMesh ? m : m.children[0]; t.group.add(m); } });
       },
     }; return B;
   }
@@ -215,6 +215,7 @@ const World = (() => {
     }
   }
   return {
+    get beasts() { return beasts; },
     adopt(n, x, z, s) { const g = beast(n, s), a = g.userData.spec, b = { g, u: g.userData, n: a.n, k: a.s, x, z, hx: x, hz: z, tx: x, tz: z, R: 9, h: Math.random() * 6, sp: a.v * .55, wait: 2, s }; S.add(g); beasts.push(b); return b; }, release(b) { S.remove(b.g); const i = beasts.indexOf(b); if (i >= 0) beasts.splice(i, 1); },
     mode: '', fog: new (TH ? TH.Color : Object)(), rainbow: true, WONDER, where(k) { for (const n in near) if (near[n] === k) return n.split(',').map(Number); return [0, 0]; }, kind, at, y, wet, surf, river, tiles, beasts, LAKE, get jobs() { return jobs.length; }, dress, disc: (...a) => disc(...a), get mats() { return mats; },
     urban: (x, z) => !!LANDS[at(x, z)][3], tile: (x, z) => tiles.get(tix(x) + ',' + tix(z)),
