@@ -14,6 +14,10 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Pojazdy: auta, rower, skuter i śmigłowiec. W autach gra radio z kilkoma stacjami.
 - Kreator postaci: fryzury, kolory, korona, peleryna i skrzydła.
 - Postacie, auta i zwierzęta w pełnym 3D. Zwierzęta można głaskać, a do aut wsiadać.
+- Prowadzenie jak w prawdziwym aucie: każdy pojazd inaczej przyspiesza i skręca, są poślizgi, hamulec ręczny, ślady opon i uszkodzenia. W ustawieniach jest też łatwe prowadzenie z pomocą gry.
+- Wypadki bez krwi: potrącona osoba leży i widzi gwiazdki, można zadzwonić pod 112 i pomóc. Karetka zabiera ją do szpitala. Gdy trafi tam gracz, zostaje na leczeniu i ogląda pracę lekarzy albo wypisuje się na własne życzenie.
+- Mandaty, punkty karne, kontrole drogowe, patrole z radarem i fotoradary. Po 24 punktach prawo jazdy wraca po zdanym egzaminie.
+- Przechodnie chodzą po chodnikach do swoich celów, czekają na zielone i uskakują przed autem. Kierowcy hamują z wyprzedzeniem, ustępują pieszym i karetce, omijają stojące auta.
 - Auto prowadzi się strzałkami albo joystickiem, do wyboru w ustawieniach. Gra na bieżąco wyjaśnia przepisy.
 - 58 pytań, egzamin i atlas znaków.
 - Rysunki: zdjęcie kartki albo rysunek na ekranie zamienia się w wypukłą postać, auto lub dom. Całe zdjęcie można powiesić w ramie.
@@ -39,13 +43,14 @@ Gra nie wymaga budowania. Otwórz `index.html` albo włącz GitHub Pages: Settin
 | `tex.js`, `tex/` | tekstury |
 | `city.js` | prace, budowa, nieruchomości, sklepy i policja |
 | `story.js` | misje i rajdy |
+| `street.js` | wypadki, karetka, szpital, mandaty, patrole i przechodnie |
 | `sound.js` | dźwięki i muzyka |
 | `learn.js` | znaki, pytania, profile i statystyki |
 | `rules.js` | zamiana zdań na zadania |
 | `scan.js` | wycinanie rysunków ze zdjęcia |
 | `art.js` | rysunki w grze |
 
-Przepisy sprawdzano w grudniu 2026. Gra pomaga w nauce, ale nie zastępuje tekstu ustawy ani nauczyciela.
+Przepisy i taryfikator za prędkość sprawdzano w grudniu 2026. Pozostałe mandaty w grze to umowne kwoty w monetach. Gra pomaga w nauce, ale nie zastępuje tekstu ustawy ani nauczyciela.
 
 ## Tekstury
 

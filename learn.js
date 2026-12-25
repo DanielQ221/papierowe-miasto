@@ -151,9 +151,10 @@ const Stats = (() => {
 const Learn = (() => {
   const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  let hook = {}, set = [], at = 0, good = 0, cat = '', exam = false;
+  let hook = {}, set = [], at = 0, good = 0, cat = '', exam = false, after = null;
   const weight = q => { const a = Stats.s.q[q.id]; return Math.random() + (!a ? 1.2 : a[2] === 0 ? 2 : 1 - a[2] * .5); };
   function menu() {
+    after = null;
     const b = $('quizB'); b.textContent = ''; b.append(el('p', '', 'Pytania dotyczą prawdziwych polskich przepisów. Te, na których się mylisz, wracają częściej.'));
     const g = el('div', 'cats'); for (const [k, n] of [['', 'Wszystko'], ...Object.entries(CATS)]) { const x = el('button', '', n); x.onclick = () => begin(k, 5); g.append(x); } b.append(el('h3', '', 'Ćwicz po 5 pytań'), g);
     const e = el('button', 'go wide', 'Egzamin: 10 pytań'); e.onclick = () => begin('', 10); b.append(el('h3', '', 'Sprawdź się'), el('p', '', 'Żeby zdać, odpowiedz dobrze na co najmniej 8.'), e);
@@ -168,7 +169,7 @@ const Learn = (() => {
   }
   function done() {
     const b = $('quizB'), pass = good >= Math.ceil(set.length * .8); if (exam) Stats.exam(good, set.length); Stats.push(true); b.textContent = '';
-    b.append(el('p', 'score', `${good} / ${set.length}`), el('h3', 'ask', exam ? (pass ? 'Egzamin zdany!' : 'Jeszcze nie tym razem') : pass ? 'Świetnie ci idzie!' : 'Dobra próba!'), el('p', '', pass ? 'Teraz sprawdź się na ulicach miasta.' : 'Trudne pytania wrócą następnym razem. Spróbuj znowu.')); if (pass) hook.sfx.win();
+    b.append(el('p', 'score', `${good} / ${set.length}`), el('h3', 'ask', exam ? (pass ? 'Egzamin zdany!' : 'Jeszcze nie tym razem') : pass ? 'Świetnie ci idzie!' : 'Dobra próba!'), el('p', '', pass ? 'Teraz sprawdź się na ulicach miasta.' : 'Trudne pytania wrócą następnym razem. Spróbuj znowu.')); if (pass) hook.sfx.win(); if (pass && exam && after) { const f = after; after = null; setTimeout(f, 900); }
     const r = el('div', 'row'), a = el('button', 'go', 'Jeszcze raz'), m = el('button', '', 'Inne pytania'), s = el('button', '', 'Moje postępy'); a.onclick = () => begin(cat, exam ? 10 : 5); m.onclick = menu; s.onclick = () => { hook.hide(); stats(); }; r.append(a, m, s); b.append(r);
   }
   const hm = t => t < 3600 ? `${Math.round(t / 60)} min` : `${t / 3600 | 0} godz. ${Math.round(t % 3600 / 60)} min`;
@@ -203,5 +204,5 @@ const Learn = (() => {
     if ($('who').hidden) hook.show('who');
   }
   const field = (v, id) => { const i = el('input', 'name'); i.id = id; i.maxLength = 16; i.value = v; i.autocomplete = 'off'; i.setAttribute('aria-label', 'Imię gracza'); return i; };
-  return { who, init(h) { hook = h; }, quiz() { menu(); hook.show('quiz'); }, stats };
+  return { who, init(h) { hook = h; }, quiz() { menu(); hook.show('quiz'); }, exam(f) { menu(); hook.show('quiz'); begin('', 10); after = f; }, stats };
 })();
