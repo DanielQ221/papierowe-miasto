@@ -38,7 +38,9 @@ const Life = (() => {
   // ---------- zapis ----------
   function save(now) { d.u = Date.now(); const s = JSON.stringify(d); g.ls.set('life', s); try { Stats.s.life = { u: d.u, d: s }; if (now) Stats.save(); } catch {} saveT = 0; }
   function load() { let a = null, b = null; try { a = JSON.parse(g.ls.get('life', 'null')); } catch {} try { b = Stats.s.life ? JSON.parse(Stats.s.life.d) : null; } catch {} const x = !a ? b : !b ? a : (b.u || 0) > (a.u || 0) ? b : a, z = blank(); d = x && x.v === 1 ? { ...z, ...x, need: { ...z.need, ...x.need }, home: { ...z.home, ...x.home } } : z; if (inside()) exit(true); for (const c of coins) S.remove(c.g); coins = []; if (chest) { S.remove(chest.g); chest = null; } chestK = ''; beds(); petBack(); hud(); City.loaded(); }
-  const inside = () => !!out, hour = () => d.t / 60 % 24, clock = () => `${String(hour() | 0).padStart(2, '0')}:${String((d.t % 60 / 10 | 0) * 10).padStart(2, '0')}`;
+  const inside = () => !!out, hour = () => d.t / 60 % 24, 
+    // karta albo ustawienia mogą zatrzymać porę dnia: zegar pokazuje wtedy godzinę zgodną z niebem
+    zegar = () => { const W = g && g.world, f = W && W.night ? 'noc' : g && g.set.day !== 'auto' ? g.set.day : null; if (!f || f === phase()) return d.t; return f === 'noc' ? 22 * 60 + d.t % 420 : f === 'zachod' ? 18.5 * 60 + d.t % 150 : 8 * 60 + d.t % 600; }, clock = () => { const t = zegar(); return `${String((t / 60 | 0) % 24).padStart(2, '0')}:${String((t % 60 / 10 | 0) * 10).padStart(2, '0')}`; };
   const phase = () => { const h = hour(); return h < 5.5 || h >= 21 ? 'noc' : h < 7 || h >= 18.5 ? 'zachod' : 'dzien'; }, dark = () => World.mode === 'noc';
   // ---------- potrzeby, monety, umiejętności ----------
   const needOn = () => g.set.needs !== false, mood = () => { const v = Object.values(d.need); return (v.reduce((a, b) => a + b, 0) / v.length + Math.min(...v)) / 2; };

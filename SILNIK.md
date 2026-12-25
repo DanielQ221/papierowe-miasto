@@ -12,6 +12,7 @@ Silnik to folder `silnik/`. Liczy ruch, zderzenia, upadki i animacje. Obraz rysu
 | `ragdoll.js` | bezwładne ciało z 14 punktów, stawy, lądowanie |
 | `animacje.js` | klipy z klatek kluczowych i płynne przejścia |
 | `rzeczy.js` | kartony, pachołki, beczki, opony, piłki |
+| `zniszczenia.js` | wgniecenia, odpadające części, opony i przewracanie latarni, znaków, płotów |
 | `place.js` | rozstawianie skoczni i przedmiotów w świecie |
 | `podglad.js` | podgląd dla twórcy |
 
@@ -59,6 +60,18 @@ Silnik.system('wiatr', {
 ```
 
 **Zdarzenia.** `Silnik.on('uderzenie', e => { ... })`. Dostępne: `uderzenie`, `ladowanie`, `podniesione`, `zgrzyt`, `stuk`.
+
+### Rzecz, którą można przewrócić
+
+Dopisz ją do tabeli `KRUCHE` w `zniszczenia.js`: nazwa, prędkość potrzebna do przewrócenia, masa, opór, cena i dźwięk. W `world.js` postaw model przez `B.put`, a gra sama zapamięta, które punkty wspólnej siatki do niego należą. `Silnik.zniszczenia.zlam` chowa te punkty i tworzy w ich miejscu przedmiot z fizyką, a `postaw` przywraca oryginał.
+
+### Uszkodzenie auta
+
+`Silnik.zniszczenia.uderz(r, punkt, kierunek, sila)` wgniata blachę, `napraw(r.g)` cofa wszystko, a `stan` i `odtworz` służą do zapisu. Części, które mają odpadać, oznacza się w `cars.js` w `k.cz`.
+
+### Losowe zdarzenie
+
+Dopisz obiekt do `LISTA` w `zdarzenia.js`. Do sprawdzenia uruchom je w konsoli: `Zdarzenia.zacznij('piesek')`.
 
 ## Podgląd
 

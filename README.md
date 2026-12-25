@@ -10,7 +10,7 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Praca: kurier, taksówkarz, operator dźwigu, sprzątanie, strażak i policjant. Każdy zawód ma poziomy.
 - Działki i budowa: kupujesz działkę, projektujesz dom, willę, blok albo wieżę i stawiasz piętra dźwigiem.
 - Kupno i sprzedaż: domy, wynajem, firmy, auta, ubrania i meble.
-- Policja: gwiazdki, pościgi, blokady, śmigłowiec, lakiernia i mandaty. Poziom przestępczości (od wyłączonej do dużej) ustawia się w ustawieniach. W grze nie ma broni ani walki.
+- Policja: gwiazdki, pościgi, blokady, śmigłowiec i mandaty. Poziom przestępczości (od wyłączonej do dużej) ustawia się w ustawieniach. W grze nie ma broni ani walki.
 - Własny silnik fizyki: auta stoją na sprężynach, przechylają się i skaczą, postacie upadają bezwładnie i same wstają, a kartony, beczki, pachołki, opony i piłki można przewracać i kopać. Opis: [SILNIK.md](SILNIK.md).
 - Skocznie z nagrodą za długość skoku, skok ze śmigłowca z papierowym spadochronem i chodzenie po dachach.
 - Pojazdy: auta, rower, skuter i śmigłowiec. W autach gra radio z kilkoma stacjami.
@@ -18,13 +18,16 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Postacie, auta i zwierzęta w pełnym 3D. Zwierzęta można głaskać, a do aut wsiadać.
 - Prowadzenie jak w prawdziwym aucie: każdy pojazd inaczej przyspiesza i skręca, są poślizgi, hamulec ręczny, ślady opon i uszkodzenia. W ustawieniach jest też łatwe prowadzenie z pomocą gry.
 - Wypadki bez krwi: potrącona osoba leży i widzi gwiazdki, można zadzwonić pod 112 i pomóc. Karetka zabiera ją do szpitala. Gdy trafi tam gracz, zostaje na leczeniu i ogląda pracę lekarzy albo wypisuje się na własne życzenie.
+- Zniszczenia i naprawy: blacha się gnie, szyby pękają, odpadają zderzaki i lusterka, łapie się gumę. Latarnie, znaki, płoty, ławki i hydranty można przewrócić, a za szkody przychodzi rachunek. Po pewnym czasie służby stawiają je z powrotem.
+- Auto na co dzień: warsztat, stacje paliw, ubezpieczenie, pomoc drogowa, zmiana koła i gaszenie silnika gaśnicą. Paliwo można wyłączyć w ustawieniach.
+- Losowe zdarzenia: stłuczka innych aut, drzewo na drodze, roboty drogowe, zgubiony piesek, znaleziony portfel, babcia przy przejściu i inne. Uczą, co wtedy zrobić, i można je wyłączyć.
 - Mandaty, punkty karne, kontrole drogowe, patrole z radarem i fotoradary. Po 24 punktach prawo jazdy wraca po zdanym egzaminie.
 - Przechodnie chodzą po chodnikach do swoich celów, czekają na zielone i uskakują przed autem. Kierowcy hamują z wyprzedzeniem, ustępują pieszym i karetce, omijają stojące auta.
 - Pościg za prędkość: radiowóz jedzie na sygnale, każe zjechać na pobocze, a policjant podchodzi do okna z mandatem. Ucieczka kończy się pościgiem.
 - Gra razem: pokój z kodem dla najwyżej dwunastu osób. Widać postacie i pojazdy znajomych, można mówić gotowymi zdaniami i ścigać się do gwiazdy. Ruch uliczny, monety i zadania każdy ma własne.
 - Ponad sto różnych postaci mieszkańców.
 - Telefon w pionie i w poziomie, komputer (klawiatura i mysz) oraz pad. Wielkość przycisków, widok kamery i ostrość obrazu same dopasowują się do ekranu: od małego telefonu po duży monitor. Świat wypełnia cały ekran, a przyciski omijają paski telefonu i aplikacji.
-- Auto prowadzi się strzałkami albo joystickiem, do wyboru w ustawieniach. Gra na bieżąco wyjaśnia przepisy.
+- Na telefonie gałka do chodzenia jest z prawej, w aucie skręca się lewą ręką, a gaz i hamulec są z prawej. Stronę gałki i joystick w aucie wybiera się w ustawieniach. Gra na bieżąco wyjaśnia przepisy.
 - 58 pytań, egzamin i atlas znaków.
 - Rysunki: zdjęcie kartki albo rysunek na ekranie zamienia się w wypukłą postać, auto lub dom. Całe zdjęcie można powiesić w ramie.
 - Zasady gry pisane zwykłymi zdaniami, np. „Przejdź 3 razy przez pasy”.
@@ -50,7 +53,7 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | --- | --- |
 | `index.html` | strona, okna i wygląd |
 | `game.js` | ruch, sterowanie, kamera i zadania |
-| `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty (opis w `SILNIK.md`) |
+| `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty, zniszczenia (opis w `SILNIK.md`) |
 | `world.js` | krainy, teren, niebo i zwierzęta |
 | `models.js` | postacie, zwierzęta, rośliny i animacje |
 | `cars.js` | pojazdy, koła i kierowanie |
@@ -62,6 +65,8 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `city.js` | prace, budowa, nieruchomości, sklepy i policja |
 | `story.js` | misje i rajdy |
 | `street.js` | wypadki, karetka, szpital, mandaty, patrole i przechodnie |
+| `warsztat.js` | paliwo, naprawy, ubezpieczenie, pomoc drogowa |
+| `zdarzenia.js` | losowe zdarzenia |
 | `sound.js` | dźwięki i muzyka |
 | `learn.js` | znaki, pytania, profile i statystyki |
 | `rules.js` | zamiana zdań na zadania |
