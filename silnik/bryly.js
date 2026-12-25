@@ -34,6 +34,6 @@ Silnik.bryly = (() => {
   }
   const PUSTE = [], stale = (t, x, zz) => t.siatka && t.siatka.get(klucz(x, zz)) || PUSTE;
   // najwyższy wierzch rzeczy, na którym da się stanąć (ławka, murek, dach auta)
-  function gora(L, x, zz, y, r = .2) { let g = -99; for (const q of L) { if (q.o && q.o.off || q.y1 > y || q.y1 <= g || Math.min(q.a || q.r, q.b || q.r) < .16) continue; if (q.r ? Math.hypot(x - q.x, zz - q.z) < q.r + r : wsrod(q, [x, zz], r)) g = q.y1; } return g; }
+  function gora(L, x, zz, y, r = .2) { let g = -99; for (const q of L) { if (q.o && q.o.off || q.y1 - (q.st || 0) > y || q.y1 <= g || !q.st && Math.min(q.a || q.r, q.b || q.r) < .16) continue; if (q.r ? Math.hypot(x - q.x, zz - q.z) < q.r + r : wsrod(q, [x, zz], r)) g = q.y1; } return g; }
   return { z, kolo, styk, kwadrat, stale, gora, wsrod, rogi };
 })();

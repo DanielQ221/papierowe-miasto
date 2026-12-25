@@ -20,6 +20,13 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Wypadki bez krwi: potrącona osoba leży i widzi gwiazdki, można zadzwonić pod 112 i pomóc. Karetka zabiera ją do szpitala. Gdy trafi tam gracz, zostaje na leczeniu i ogląda pracę lekarzy albo wypisuje się na własne życzenie.
 - Zniszczenia i naprawy: blacha się gnie, szyby pękają, odpadają zderzaki i lusterka, łapie się gumę. Latarnie, znaki, płoty, ławki i hydranty można przewrócić, a za szkody przychodzi rachunek. Po pewnym czasie służby stawiają je z powrotem.
 - Auto na co dzień: warsztat, stacje paliw, ubezpieczenie, pomoc drogowa, zmiana koła i gaszenie silnika gaśnicą. Paliwo można wyłączyć w ustawieniach.
+- Tuning z podglądem na żywo: felgi, spojlery, naklejki, neon, zawieszenie, silnik, hamulce, opony, nitro i klaksony. Auta kupuje się w salonie i maluje na dowolny kolor.
+- Różne pojazdy: małe auta, sedany, kombi, SUV-y, jeepy, pick-upy i motocykle. Policja ma osobówki, jeepy i motocykle. Drzwi się otwierają, a postać naprawdę wsiada i wysiada.
+- Prawdziwa budowa: fundament, pustaki, cegły, zaprawa, okna, strop, dach i tynk. Postać podnosi, niesie i muruje każdy element. Można postawić gotowy projekt z ekipą albo układać klocki po swojemu.
+- Kopanie naprawdę wybiera ziemię. W ogródku kopie się grządki, grabi, sadzi, podlewa i zbiera plony.
+- Praca społeczna zamiast mandatu: kopanie rowu, sadzenie, murowanie, malowanie płotu, żywopłot, zamiatanie i odśnieżanie.
+- Cztery pory roku. W telefonie w grze wybiera się porę i czas jej trwania.
+- Rozmowy z mieszkańcami: portret, odpowiedzi do wyboru, pytania o drogę i małe zlecenia, na przykład zgubione klucze, podwózka albo wyścig pieszy. Mieszkańcy gadają ze sobą, siadają na ławkach, bawią się w berka i noszą parasole.
 - Losowe zdarzenia: stłuczka innych aut, drzewo na drodze, roboty drogowe, zgubiony piesek, znaleziony portfel, babcia przy przejściu i inne. Uczą, co wtedy zrobić, i można je wyłączyć.
 - Mandaty, punkty karne, kontrole drogowe, patrole z radarem i fotoradary. Po 24 punktach prawo jazdy wraca po zdanym egzaminie.
 - Przechodnie chodzą po chodnikach do swoich celów, czekają na zielone i uskakują przed autem. Kierowcy hamują z wyprzedzeniem, ustępują pieszym i karetce, omijają stojące auta.
@@ -53,7 +60,7 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | --- | --- |
 | `index.html` | strona, okna i wygląd |
 | `game.js` | ruch, sterowanie, kamera i zadania |
-| `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty, zniszczenia (opis w `SILNIK.md`) |
+| `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty, zniszczenia, scena (opis w `SILNIK.md`) |
 | `world.js` | krainy, teren, niebo i zwierzęta |
 | `models.js` | postacie, zwierzęta, rośliny i animacje |
 | `cars.js` | pojazdy, koła i kierowanie |
@@ -69,6 +76,13 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `zdarzenia.js` | losowe zdarzenia |
 | `sound.js` | dźwięki i muzyka |
 | `learn.js` | znaki, pytania, profile i statystyki |
+| `auta.js`, `wsiadanie.js`, `tuning.js` | wygląd aut, wsiadanie i wysiadanie, tuning |
+| `policja.js` | zachowanie policji |
+| `pory.js` | pory roku |
+| `ziemia.js`, `narzedzia.js`, `prace.js` | kopanie, ruch z narzędziami, prace społeczne |
+| `buduj.js` | budowanie z pustaków i cegieł |
+| `rozmowy.js`, `zycie.js` | rozmowy, zlecenia i zajęcia mieszkańców |
+| `rysunki.js` | działanie dodanych rysunków |
 | `rules.js` | zamiana zdań na zadania |
 | `scan.js` | wycinanie rysunków ze zdjęcia |
 | `art.js` | rysunki w grze |

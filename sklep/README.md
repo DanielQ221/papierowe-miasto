@@ -8,7 +8,7 @@ W tym katalogu jest wszystko do strony gry w sklepie. Plik `.aab` do wysłania p
 | Krótki opis | Narysuj, wskocz i jedź! Bajkowy otwarty świat 3D dla dzieci. |
 | Ikona | `ikona-512.png` |
 | Grafika główna | `grafika-1024x500.png` |
-| Zrzuty ekranu telefonu | `zrzut-1.png` … `zrzut-6.png` |
+| Zrzuty ekranu telefonu | `zrzut-1.png` … `zrzut-7.png` |
 | Polityka prywatności | https://danielq221.github.io/papierowe-miasto/prywatnosc.html |
 | Kategoria | Gra → Symulacje |
 
@@ -18,8 +18,13 @@ Wonderdoodle to bajkowy, rysunkowy świat, w którym twoje rysunki ożywają!
 
 • Narysuj zwierzaka, auto albo potwora na ekranie lub na kartce, a stanie w świecie jako model 3D.
 • Zwiedzaj miasto i kolejne krainy bez końca: Krainę Czarów, Cukierkowo, zamek, dżunglę, śnieg i pustynię.
-• Jeździj autem, autobusem, motorem i rowerem. Lataj śmigłowcem i skacz ze spadochronem.
+• Jeździj autem, jeepem, autobusem, motocyklem i rowerem. Lataj śmigłowcem i skacz ze spadochronem.
 • Uważaj na drodze! Blacha się gnie, latarnie się przewracają, a w warsztacie naprawisz i zatankujesz auto.
+• Kup auto i zmień je po swojemu: lakier, felgi, spojler, neon i nitro.
+• Zbuduj dom z pustaków i cegieł, od fundamentu po dach.
+• Weź łopatę, wykop grządkę, posadź i zbierz własne plony.
+• Pogadaj z mieszkańcami i pomóż im w małych sprawach.
+• Wybierz porę roku: wiosnę, lato, jesień albo zimę.
 • Pomagaj, gdy coś się dzieje: zgubiony piesek, stłuczka, drzewo na drodze.
 • Urządź własny dom, gotuj, łów ryby, załóż ogródek i zaprzyjaźnij się z mieszkańcami.
 • Pracuj, zbieraj monety i kupuj ubrania, meble i pojazdy.
