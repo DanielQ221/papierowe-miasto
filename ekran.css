@@ -1,0 +1,57 @@
+/* Ekran gry. Zasada: środek zostaje pusty. Lewy górny róg to małe przyciski, zadanie i napisy,
+   prawa strona to mapa, gwiazdki, pieniądze i paski, a sterowanie trzyma się dolnych rogów. */
+#lewo,#prawo{position:absolute;top:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:2}
+#lewo{left:8px;right:150px;align-items:flex-start}
+#prawo{right:8px;align-items:flex-end;gap:4px}
+#lewo>*,#prawo>*,#rzad>*{pointer-events:auto}
+#rzad{display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#rzad button{width:42px;height:42px;min-height:0;padding:0;border-width:2px;border-radius:13px;box-shadow:0 2px 0 var(--ink);background:#fffaf0d9;gap:0;flex:none}
+#rzad button span{display:none}#rzad svg.i{width:22px;height:22px;margin:auto}
+#rzad #bAdd{background:#e5483ae0;color:#fff}#rzad #bRadio{background:#c9b8f2e0}#rzad #bSwiatlo{background:#d9d4e6e0}#rzad #bSwiatlo[aria-pressed=true]{background:#ffe27a}
+.foot #bRadio{display:none}#bNet:not(.on){display:none}#rzad #bNet.on{background:#b9e58f;width:auto;padding:0 10px;gap:5px;font-size:15px}
+#bPhone{position:relative}#bPhone.new::after{content:"";position:absolute;right:-5px;top:-5px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+/* kartka z zasadami: zwinięta to mały licznik, rozwinięta zajmuje osobną linię */
+#rzad #card{width:auto;height:auto;display:block;text-align:left;font-weight:500;font-size:14px;line-height:22px;padding:5px 11px 7px;border-radius:4px;border:0;box-shadow:0 2px 6px #0003;background:#fffaf0e6 repeating-linear-gradient(transparent 0 26px,var(--line) 26px 27px);max-width:min(230px,60cqw)}
+#rzad #card.mini{height:42px;line-height:32px}#rzad #card.mini b i{margin-left:0}#rzad #card:not(.mini){order:9;margin-right:calc(100% - 230px)}
+#card b{display:flex;justify-content:space-between;gap:8px;color:var(--red)}#card span{display:block!important;line-height:18px;padding:2px 0 3px}#card .ok{text-decoration:line-through;color:#4d7a4f}
+.bezzasad #card{display:none!important}
+#bBuild,#bBuy{min-height:42px;font-size:15px;padding:4px 12px}#bBuild{background:#c9b8f2}
+/* zadanie: jedna krótka linijka */
+#task{min-height:32px;max-width:min(330px,100%);text-align:left;padding:3px 12px;border-width:2px;border-radius:16px;box-shadow:0 2px 0 var(--ink);background:#fff3c4e8;font-size:14.5px;line-height:1.15;gap:9px}#task b{white-space:nowrap}
+/* napisy: ciemny, półprzezroczysty dymek w lewym górnym rogu */
+#say{max-width:min(420px,100%);background:#17141dbd;color:#fff;border-radius:12px;padding:7px 12px;font-size:15px;line-height:1.28;text-align:left;display:flex;gap:10px;align-items:center;pointer-events:none;animation:napis .18s ease-out}
+#say button{pointer-events:auto;min-height:36px;font-size:14px;padding:4px 10px}#say .kto{color:#ffd566;font-weight:700}
+@keyframes napis{from{transform:translateX(-10px);opacity:0}}
+/* prawa strona */
+#map{width:104px;height:104px;border-radius:50%;border:3px solid var(--ink);background:#f3e9c4;cursor:pointer}
+#gw{display:flex;gap:1px;padding:0 2px;font-size:0;line-height:0;filter:drop-shadow(0 1px 1px #0008)}#gw svg{width:19px;height:19px;fill:#1c1a22a8;stroke:#17141d;stroke-width:1.6;stroke-linejoin:round}#gw .on{fill:#ffcf33}#gw.szuka .on{animation:mruga .8s steps(2) infinite}@keyframes mruga{50%{fill:#1c1a22a8}}
+#wallet{min-height:26px;padding:1px 10px;font-size:14px;border-radius:13px;border-width:2px;background:#ffc93ce0;box-shadow:none;white-space:nowrap}
+#needs{display:flex;gap:4px;position:relative}#needs::after{content:"";position:absolute;inset:-6px -8px -10px}
+#needs button{width:27px;height:27px;min-height:0;padding:0;border-radius:50%;box-shadow:none;border-width:2px;position:relative;background:conic-gradient(var(--c) calc(var(--v)*1turn),#efe6d6 0);opacity:.92}#needs button::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--paper)}#needs svg.i{position:relative;width:13px;height:13px;color:var(--ink);stroke-width:2.8}#needs .low{animation:pulse 1s infinite}#needs .low::before{background:#ffd2c9}
+#hud.in #prawo #map{display:none}
+/* sterowanie: mniejsze, półprzezroczyste i przy samych krawędziach */
+#stick{position:fixed;left:16px;bottom:16px;width:118px;height:118px;border-radius:50%;background:#fffaf05c;border:2.5px solid #2f2a33b0;touch-action:none}#knob{opacity:.9}
+.pad{bottom:14px;gap:8px}.pad b{border-width:2.5px;border-radius:18px;background:#fffaf0ad;box-shadow:0 3px 0 #2f2a33b0;width:68px;height:66px;border-color:#2f2a33d0}.pad svg{width:34px;height:34px}
+#padL{left:12px;grid-template-columns:68px 68px}#padR{right:12px;justify-items:end}#padR b{width:74px;height:78px;background:#bfe5b4b8}#padR b.on{background:#8fd06a}#padR b+b{height:56px;background:#f7c1b8b8}#padR b+b.on{background:#ef8a7b}
+#padH{right:96px;bottom:14px}#padH b{width:66px;height:46px;border-radius:15px;background:#ffe08ab8;font-size:13.5px;font-weight:800;color:var(--ink)}#padH b.on{background:#ffb84d}
+#padW{left:12px;grid-template-columns:repeat(3,56px);gap:4px}#padW b{width:56px;height:56px;border-radius:16px}#padW svg{width:28px;height:28px}#padW b:nth-child(1){grid-area:1/2}#padW b:nth-child(2){grid-area:2/1}#padW b:nth-child(3){grid-area:2/2}#padW b:nth-child(4){grid-area:2/3}
+#acts{position:fixed;right:14px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}#acts button{min-height:48px;border-radius:24px;padding:5px 17px;font-size:16px;border-width:2.5px;touch-action:none;opacity:.93}#acts #jump{background:#ffc93cd0}
+.car.arrows #acts{right:auto;left:12px;bottom:92px;flex-direction:row-reverse;gap:7px}.car.arrows #acts button{min-height:42px;padding:4px 13px;font-size:15px}
+html:not(.mouse) body.foot:not(.lewa) :is(#stick,#padW),html:not(.mouse) body.car.joy:not(.lewa) #stick{left:auto;right:16px}html:not(.mouse) body:is(.foot,.car.joy):not(.lewa) #acts{right:auto;left:14px;align-items:flex-start}
+body.car.joy #padH{left:146px;right:auto}html:not(.mouse) body.car.joy:not(.lewa) #padH{left:auto;right:146px}
+/* komputer */
+.mouse :is(.car.arrows #acts,#acts){left:auto;right:18px;bottom:20px;flex-direction:column;gap:10px}.mouse #acts [data-k]{gap:10px}.mouse #rzad button::after{display:none}
+.mouse #bTurn{display:none!important}
+.tuning #say{position:relative}
+@media(prefers-reduced-motion:reduce){#needs .low,#say,#gw .on{animation:none!important}}
+/* tablet i komputer: większe, ale dalej przy krawędziach */
+@container app (min-width:900px) and (min-height:620px){#lewo{top:14px;left:14px;gap:8px;right:240px}#prawo{top:14px;right:14px;gap:6px}#map{width:168px;height:168px}#rzad button{width:48px;height:48px}#rzad #card.mini{height:48px;line-height:38px}#rzad svg.i{width:25px;height:25px}#say{font-size:18px;padding:9px 16px;max-width:min(560px,100%)}#task{font-size:17px;min-height:38px;max-width:420px}#gw svg{width:27px;height:27px}#wallet{font-size:17px;min-height:32px}#needs button{width:34px;height:34px}#needs svg.i{width:17px;height:17px}#acts button{min-height:54px;font-size:18px}}
+/* wąski telefon w pionie */
+@container app (max-width:599px){#lewo{right:136px}#say,#task{max-width:min(420px,calc(100cqw - 150px))}#map{width:98px;height:98px}#wallet{font-size:12.5px;padding:1px 8px}#needs{flex-wrap:wrap;justify-content:flex-end;max-width:92px}.car:not(.joy) #padH{right:14px;bottom:164px}}
+@container app (max-width:380px){#lewo{right:120px}#say{font-size:14px}#padL{grid-template-columns:62px 62px}#padL b{width:62px}#padR b{width:68px}}
+/* gdy na dole coś się wybiera, przyciski sterowania ustępują miejsca */
+#ui:has(#pie:not([hidden])) #acts{visibility:hidden}
+#hud.edit #lewo>:not(#say){display:none!important}#hud.edit #prawo{display:none!important}
+/* mapa na cały panel */
+.panel>div:has(.duza){width:min(1100px,100%);max-width:none;height:100%;display:flex;flex-direction:column}.panel>div:has(.duza)>#lifeB{flex:1;min-height:0;display:flex;flex-direction:column}.wmap.duza{flex:1;min-height:150px;max-width:none;width:100%;height:0;margin:0;touch-action:none;cursor:grab}.mapaO{margin:7px 0 6px!important;font-size:15px;line-height:1.25}.mapaP button{flex:0 1 auto;min-width:48px;font-size:15px;min-height:42px;padding:5px 13px}
+@container app (max-height:480px){.panel>div:has(.duza){padding:8px 12px}.panel>div:has(.duza) h2{font-size:20px}.panel>div:has(.duza) .head{margin-bottom:5px}.panel>div:has(.duza) .head button{min-height:36px}.mapaO{font-size:13.5px;margin:4px 0!important}.mapaP button{min-height:36px}}
