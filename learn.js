@@ -144,7 +144,7 @@ const Stats = (() => {
     reset() { s = blank(Date.now()); save(); push(true); },
     peek: id => id === Players.me().id ? s : read(id), people,
     swap(id) { local(); push(true); turn++; doc = null; dirty = false; Players.pick(id); s = read(id); if (!db) where = 'local'; link(); },
-    async forget(id) { for (const k of ['stats', 'hero', 'card', 'prog', 'life']) try { localStorage.removeItem(Players.key(k, id)); } catch {} people(); if (db) try { await ref(id).delete(); } catch {} },
+    async forget(id) { for (const k of ['stats', 'hero', 'card', 'prog', 'life']) try { localStorage.removeItem(Players.key(k, id)); } catch {} try { Zapisy.zapomnij(id); } catch {} people(); if (db) try { await ref(id).delete(); } catch {} },
   };
 })();
 

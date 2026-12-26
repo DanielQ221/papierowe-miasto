@@ -36,7 +36,7 @@ const Klucze = (() => {
   // za kierownicą: silnik rusza sam albo czeka na kluczyk
   const pasow = r => !r.pasaz && !r.g.userData.two && !r.g.userData.lodz && !r.g.userData.spec.fly && r.kind !== 'traktor' && r.kind !== 'own';
   function zapnij() { you.pasy = true; Snd.click(); }
-  function zasiada(r) { const k = stan(r); r.siln = 0; you.pasy = !pasow(r) || !!Poz.w.pasy || !!g.set.help; if (you.pasy && pasow(r)) setTimeout(() => you.car === r && Snd.click(), 420); if (r.pasaz || r.kind === 'rower' || r.kind === 'own' || r.g.userData.lodz) { r.siln = r.pasaz ? 0 : 1; return; } if (!k.klucz) { lekko('Nie ma kluczyków.'); return; } if (Poz.w.silnika) setTimeout(() => you.car === r && !r.pasaz && odpal(r), 160); }
+  function zasiada(r) { const k = stan(r); r.siln = 0; if (!r.pasaz) r.uz = g.T + 1; you.pasy = !pasow(r) || !!Poz.w.pasy || !!g.set.help; if (you.pasy && pasow(r)) setTimeout(() => you.car === r && Snd.click(), 420); if (r.pasaz || r.kind === 'rower' || r.kind === 'own' || r.g.userData.lodz) { r.siln = r.pasaz ? 0 : 1; return; } if (!k.klucz) { lekko('Nie ma kluczyków.'); return; } if (Poz.w.silnika) setTimeout(() => you.car === r && !r.pasaz && odpal(r), 160); }
   function odpal(r) { if (r.siln || !stan(r).klucz) return; r.siln = 1; if (typeof Podz !== 'undefined') return Podz.rozruch(r); Snd.start(); }
   let szuk = null;
   function szukaj(r) { szuk = { r, t: 2.4, co: 'klucz' }; you.how = 'use'; you.howT = g.T + 2.4; Snd.papier ? Snd.papier() : Snd.click(); }
