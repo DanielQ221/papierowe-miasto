@@ -24,10 +24,10 @@ Rozpakuj `Wonderdoodle-3.0-caly-projekt.zip`, utwórz nowe puste repozytorium na
 
 | Wersja | Gdzie |
 | --- | --- |
-| 3.0, bieżąca | gałąź `main`, znacznik `v3.0`, `Wonderdoodle-3.0-caly-projekt.zip` |
-| 2.2, poprzednia stabilna | znacznik `v2.2` (commit `e866e0b`), `Wonderdoodle-2.2-caly-projekt.zip` |
+| 3.0, bieżąca | gałąź `main` na GitHubie, `Wonderdoodle-3.0-caly-projekt.zip`, znacznik `v3.0` w pliku z historią |
+| 2.2, poprzednia stabilna | commit `e866e0b` na GitHubie, `Wonderdoodle-2.2-caly-projekt.zip`, znacznik `v2.2` w pliku z historią |
 
-Powrót do wersji 2.2 na próbę: `git switch --detach v2.2`.
+Powrót do wersji 2.2 na próbę: `git switch --detach e866e0b`, a potem `git switch main`. Znaczników nie ma na GitHubie: sesja Claude nie miała prawa ich tam dodać.
 
 ## Co jest gotowe
 
