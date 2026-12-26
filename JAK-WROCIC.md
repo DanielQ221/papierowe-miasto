@@ -13,7 +13,7 @@ Cała gra to zwykłe pliki tekstowe, obrazki i dźwięki. Nie trzeba nic instalo
 2. Wybierz repozytorium `papierowe-miasto`.
 3. Napisz, co zmienić, na przykład: „Wracamy do gry Wonderdoodle. Przeczytaj README.md, SILNIK.md i JAK-WROCIC.md, a potem dodaj…”.
 
-Bez GitHuba też się da: w nowej rozmowie dołącz plik ZIP i napisz to samo.
+Plik ZIP to kopia zapasowa. Jest duży, więc może się nie dać dołączyć do rozmowy. Gdyby repozytorium zniknęło, rozpakuj ZIP i wgraj jego zawartość do nowego repozytorium na GitHubie.
 
 ## Uruchomienie na komputerze
 
