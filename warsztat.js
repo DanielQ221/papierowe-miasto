@@ -9,7 +9,7 @@ const Warsztat = (() => {
   function start(r) { if (r.pal === undefined) { const q = moje(r); r.pal = q ? q.pal ?? 100 : rnd(45, 95); } }
   const pusty = r => { if (!paliwo() || !maBak(r)) return false; start(r); return r.pal <= 0; };
   function jazda(r, dt, m, gas) {
-    if (!maBak(r)) return; start(r); if (paliwo() && r.pal > 0) { const was = r.pal; r.pal = Math.max(0, r.pal - (m / 130 + (gas ? dt * .05 : dt * .01)) * (BAK[r.kind] || 1)); if (was > 18 && r.pal <= 18) { Snd.beep(); g.say('Świeci się rezerwa. Stacja paliw jest na mapie, czerwona litera S.', 5500); } if (!r.pal) { Snd.bad(); g.say('Skończyło się paliwo! Stań na poboczu i wezwij pomoc drogową.', 6000); } }
+    if (!maBak(r)) return; start(r); if (paliwo() && r.pal > 0) { const was = r.pal; r.pal = Math.max(0, r.pal - (m / 130 + (gas ? dt * .05 : dt * .01)) * (BAK[r.kind] || 1) * Poz.w.paliwo); if (was > 18 && r.pal <= 18) { Snd.beep(); g.say('Świeci się rezerwa. Stacja paliw jest na mapie, czerwona litera S.', 5500); } if (!r.pal) { Snd.bad(); g.say('Skończyło się paliwo! Stań na poboczu i wezwij pomoc drogową.', 6000); } }
     if (r.own && (zapT += dt) > 12) { zapT = 0; zapisz(r); }
   }
   function zapisz(r) { const q = r && moje(r); if (!q) return; const s = Z().stan(r.g); q.hp = Math.round(r.hp ?? 100); q.sz = s.h; q.fl = s.flak; q.zb = s.zb; if (r.pal !== undefined) q.pal = Math.round(r.pal); K.save(); }
@@ -33,7 +33,7 @@ const Warsztat = (() => {
 
   // ---------- paliwo ----------
   const stacja = () => { const t = World.tile(you.x, you.z); return t && t.stacje.find(q => D(q[0], q[1]) < 5.4); };
-  function tankuj(r) { start(r); const n = Math.max(1, Math.round((100 - r.pal) * .1)); K.pie(`Do pełna: ${money(n)}`, [[`Tankuj za ${n}`, () => { if (Math.abs(r.v) > 1) return g.say('Najpierw się zatrzymaj i wyłącz silnik.', 3000); let k = n; if (Life.d.coin < n) k = Life.d.coin; if (!k) { r.pal = Math.max(r.pal, 25); return g.say('Nie masz monet, więc obsługa nalała ci trochę paliwa za uśmiech.', 4500); } if (!K.buy(k)) return; Snd.pour(); const do_ = r.pal + (100 - r.pal) * k / n, p0 = r.pal; praca = { t: 0, len: 2.6, f(q) { r.pal = p0 + (do_ - p0) * q; }, end() { zapisz(r); Snd.get(); g.say('Bak pełny. Szerokiej drogi!', 2500); } }; }, 'go']]); }
+  function tankuj(r) { start(r); const n = Math.max(1, Math.round((100 - r.pal) * .1 * Poz.w.cpal)); K.pie(`Do pełna: ${money(n)}`, [[`Tankuj za ${n}`, () => { if (Math.abs(r.v) > 1) return g.say('Najpierw się zatrzymaj i wyłącz silnik.', 3000); let k = n; if (Life.d.coin < n) k = Life.d.coin; if (!k) { r.pal = Math.max(r.pal, 25); return g.say('Nie masz monet, więc obsługa nalała ci trochę paliwa za uśmiech.', 4500); } if (!K.buy(k)) return; Snd.pour(); const do_ = r.pal + (100 - r.pal) * k / n, p0 = r.pal; praca = { t: 0, len: 2.6, f(q) { r.pal = p0 + (do_ - p0) * q; }, end() { zapisz(r); Snd.get(); g.say('Bak pełny. Szerokiej drogi!', 2500); } }; }, 'go']]); }
 
   // ---------- pomoc drogowa ----------
   function pomoc(r) {

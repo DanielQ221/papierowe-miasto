@@ -235,24 +235,20 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  <button id="dOk" class="go wide">Wytnij i wybierz, co to jest</button>
 </div></div>
 
-<div id="sets" class="full panel" hidden><div role="dialog" aria-label="Ustawienia">
- <div class="head"><h2>Ustawienia</h2><button data-x>Zamknij</button></div>
- <div class="set"><h3>Napisy na ekranie</h3><div class="opt" id="o-napisy"></div><p>„Tylko ważne” zostawia zadania i pytania. Wyłączone: ekran jest czysty, a postacie i tak mówią na głos.</p></div>
- <div class="set"><h3>Przepisy ruchu</h3><div class="opt" id="o-przepisy"></div><p>„Swobodna gra” to otwarty świat bez pouczeń, kartki z zasadami, fotoradarów i mandatów za prędkość. Policja reaguje wtedy tylko na stłuczki, potrącenia i kradzieże.</p></div>
- <div class="set"><h3>Sterowanie autem</h3><div class="opt" id="o-car"></div></div>
- <div class="set"><h3>Chodzenie</h3><div class="opt" id="o-foot"></div></div>
- <div class="set"><h3>Gałka chodzenia</h3><div class="opt" id="o-hand"></div></div>
- <div class="set"><h3>Prowadzenie</h3><div class="opt" id="o-help"></div><p>W prawdziwym aucie są poślizgi, hamulec ręczny i uszkodzenia. W łatwym gra pilnuje prędkości i pasa.</p></div>
- <div class="set"><h3>Paliwo</h3><div class="opt" id="o-pal"></div><p>Auto zużywa paliwo i trzeba je tankować na stacji. W łatwym prowadzeniu bak jest zawsze pełny.</p></div>
- <div class="set"><h3>Losowe zdarzenia</h3><div class="opt" id="o-zd"></div><p>Stłuczki, zgubione psy, roboty drogowe i inne sprawy, w których możesz pomóc.</p></div>
- <div class="set"><h3>Potrzeby postaci</h3><div class="opt" id="o-needs"></div><p>Jedzenie, sen, czystość, zabawa i przyjaciele. Wyłączone znikają z ekranu i niczego nie wymagają.</p></div>
- <div class="set"><h3>Poziom przestępczości</h3><div class="opt" id="o-crime"></div><p>Od niego zależy, jak często w mieście kradną auta i jak szybko ściga policja. Wyłączony: żadnych złodziei, a każdym autem można jeździć bez pytania.</p></div>
- <div class="set"><h3>Pora dnia</h3><div class="opt" id="o-day"></div></div>
- <div class="set"><h3>Pora roku</h3><div class="opt"><button id="bPora">Wybierz porę i czas trwania</button></div></div>
- <div class="set"><h3><label for="vFx">Głośność dźwięków</label></h3><input id="vFx" type="range" min="0" max="100"></div>
- <div class="set"><h3><label for="vMus">Głośność muzyki</label></h3><input id="vMus" type="range" min="0" max="100"></div>
- <div class="set"><h3>Jak często ludzie się odzywają</h3><div class="opt" id="o-czest"></div><p>„Realistyczny”: ludzie mówią tylko wtedy, gdy mają powód. „Minimalny” jest najspokojniejszy, „Rozbudowany” ma więcej rozmów i głosów.</p></div>
- <details class="set" id="dzw"><summary>Zaawansowane ustawienia dźwięku</summary>
+<div id="sets" class="full panel" hidden><div role="dialog" aria-label="Ustawienia" class="ust">
+ <div class="head"><h2>Ustawienia</h2><input id="uSz" type="search" placeholder="Szukaj" aria-label="Szukaj ustawienia" autocomplete="off"><button data-x>Zamknij</button></div>
+ <div id="uW"><nav id="uNav" aria-label="Grupy ustawień"></nav><div id="uTr"><div id="uPoz"></div><div id="uStare">
+ <div class="set" data-k="napisy"><h3>Napisy na ekranie</h3><div class="opt" id="o-napisy"></div><p>„Tylko ważne” zostawia zadania i pytania. Wyłączone: ekran jest czysty, a postacie i tak mówią na głos.</p></div>
+ <div class="set" data-k="gra"><h3>Przepisy ruchu</h3><div class="opt" id="o-przepisy"></div><p>„Swobodna gra” to otwarty świat bez pouczeń, kartki z zasadami, fotoradarów i mandatów za prędkość. Policja reaguje wtedy tylko na stłuczki, potrącenia i kradzieże.</p></div>
+ <div class="set" data-k="ster"><h3>Sterowanie autem</h3><div class="opt" id="o-car"></div></div>
+ <div class="set" data-k="ster"><h3>Chodzenie</h3><div class="opt" id="o-foot"></div></div>
+ <div class="set" data-k="ster"><h3>Gałka chodzenia</h3><div class="opt" id="o-hand"></div></div>
+ <div class="set" data-k="pogoda"><h3>Pora dnia</h3><div class="opt" id="o-day"></div></div>
+ <div class="set" data-k="pogoda"><h3>Pora roku</h3><div class="opt"><button id="bPora">Wybierz porę i czas trwania</button></div></div>
+ <div class="set" data-k="dzwiek"><h3><label for="vFx">Głośność dźwięków</label></h3><input id="vFx" type="range" min="0" max="100"></div>
+ <div class="set" data-k="dzwiek"><h3><label for="vMus">Głośność muzyki</label></h3><input id="vMus" type="range" min="0" max="100"></div>
+ <div class="set" data-k="dzwiek"><h3>Jak często ludzie się odzywają</h3><div class="opt" id="o-czest"></div><p>„Realistyczny”: ludzie mówią tylko wtedy, gdy mają powód. „Minimalny” jest najspokojniejszy, „Rozbudowany” ma więcej rozmów i głosów.</p></div>
+ <details class="set" data-k="dzwiek" id="dzw"><summary>Zaawansowane ustawienia dźwięku</summary>
   <div class="pole"><h4><label for="gDial">Rozmowy i zadania</label></h4><input id="gDial" type="range" min="0" max="100"></div>
   <div class="pole"><h4><label for="gBol">Odgłosy bólu</label></h4><input id="gBol" type="range" min="0" max="100"></div>
   <div class="pole"><h4><label for="gNpc">Przechodnie, kierowcy i policja</label></h4><input id="gNpc" type="range" min="0" max="100"></div>
@@ -262,11 +258,13 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   <div class="pole"><h4>Siła emocji</h4><div class="opt" id="o-emo"></div><p>Od niej zależy, jak często i jak mocno ludzie okazują ból i strach głosem.</p></div>
   <div class="opt"><button id="bDzw">Przywróć ustawienia dźwięku</button></div>
  </details>
- <div class="set"><h3>Styl grafiki</h3><div class="opt" id="o-styl"></div></div>
- <div class="set"><h3>Tryb grafiki</h3><div class="opt" id="o-gfx"></div><p id="gfxOp"></p></div>
- <details class="set" id="zaaw"><summary>Zaawansowane ustawienia grafiki</summary><div id="o-zaaw"></div></details>
- <div class="set" id="restart" hidden><p>Ta zmiana zadziała po ponownym uruchomieniu gry. Postęp jest zapisany.</p><div class="opt"><button id="bRestart" class="go">Uruchom ponownie</button></div></div>
- <div class="set" id="dla18"><h3>Dla dorosłych</h3><div class="opt"><button id="b18">Tryb 18+</button></div><p>Osobna gra akcji dla osób pełnoletnich, z własnym zapisem. Jest wyłączona, a otwiera ją PIN, który ustawia dorosły.</p></div>
+ <div class="set" data-k="graf"><h3>Styl grafiki</h3><div class="opt" id="o-styl"></div></div>
+ <div class="set" data-k="graf"><h3>Tryb grafiki</h3><div class="opt" id="o-gfx"></div><p id="gfxOp"></p></div>
+ <details class="set" data-k="graf" id="zaaw"><summary>Zaawansowane ustawienia grafiki</summary><div id="o-zaaw"></div></details>
+ <div class="set" data-k="graf" id="restart" data-brak="1" hidden><p>Ta zmiana zadziała po ponownym uruchomieniu gry. Postęp jest zapisany.</p><div class="opt"><button id="bRestart" class="go">Uruchom ponownie</button></div></div>
+ <div class="set" data-k="inne" id="dla18"><h3>Dla dorosłych</h3><div class="opt"><button id="b18">Tryb 18+</button></div><p>Osobna gra akcji dla osób pełnoletnich, z własnym zapisem. Jest wyłączona, a otwiera ją PIN, który ustawia dorosły.</p></div>
+ </div></div></div>
+ <div id="uSt" hidden><span id="uIle"></span><button id="uNie">Anuluj</button><button id="uTak" class="go">Zastosuj</button></div>
 </div></div>
 
 <div id="photo" class="full panel" hidden><div role="dialog" aria-label="Rysunek z kartki">
@@ -307,13 +305,13 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 </div>
 </div>
 <script src="lib/three.min.js"></script>
-<script src="dorosli.js"></script><script src="jakosc.js"></script><script src="view.js"></script><script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="grafika.js"></script><script src="tex.js"></script><script src="silnik/skora.js"></script><script src="real.js"></script><script src="models.js"></script><script src="siadanie.js"></script><script src="otoczenie.js"></script><script src="fauna.js"></script><script src="silnik/rdzen.js"></script><script src="silnik/kolizje.js"></script><script src="silnik/pojazdy.js"></script><script src="silnik/ragdoll.js"></script><script src="silnik/animacje.js"></script><script src="silnik/rzeczy.js"></script><script src="silnik/zniszczenia.js"></script><script src="silnik/rozpad.js"></script>
+<script src="dorosli.js"></script><script src="poziomy.js"></script><script src="jakosc.js"></script><script src="view.js"></script><script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="grafika.js"></script><script src="tex.js"></script><script src="silnik/skora.js"></script><script src="real.js"></script><script src="models.js"></script><script src="siadanie.js"></script><script src="otoczenie.js"></script><script src="fauna.js"></script><script src="silnik/rdzen.js"></script><script src="silnik/kolizje.js"></script><script src="silnik/pojazdy.js"></script><script src="silnik/ragdoll.js"></script><script src="silnik/animacje.js"></script><script src="silnik/rzeczy.js"></script><script src="silnik/zniszczenia.js"></script><script src="silnik/rozpad.js"></script>
 <script src="silnik/tasma.js"></script><script src="ogien.js"></script>
 <script src="silnik/zderzenia.js"></script><script src="silnik/nawierzchnie.js"></script>
-<script src="silnik/droga.js"></script><script src="silnik/bryly.js"></script><script src="silnik/scena.js"></script><script src="silnik/place.js"></script><script src="silnik/podglad.js"></script><script src="cars.js"></script><script src="kierowcy.js"></script><script src="auta.js"></script><script src="maszyny.js"></script><script src="wsiadanie.js"></script><script src="policja.js"></script><script src="pory.js"></script><script src="ziemia.js"></script><script src="narzedzia.js"></script><script src="lopata.js"></script><script src="buduj.js"></script><script src="prace.js"></script>
+<script src="silnik/droga.js"></script><script src="silnik/bryly.js"></script><script src="silnik/scena.js"></script><script src="silnik/place.js"></script><script src="silnik/podglad.js"></script><script src="cars.js"></script><script src="kierowcy.js"></script><script src="auta.js"></script><script src="maszyny.js"></script><script src="wsiadanie.js"></script><script src="policja.js"></script><script src="swiat.js"></script><script src="pory.js"></script><script src="ziemia.js"></script><script src="narzedzia.js"></script><script src="lopata.js"></script><script src="buduj.js"></script><script src="prace.js"></script>
 <script src="dom.js"></script><script src="stroj.js"></script><script src="halda.js"></script><script src="plac.js"></script><script src="budowy.js"></script><script src="tuning.js"></script><script src="zycie.js"></script><script src="poscig.js"></script><script src="drzwi.js"></script><script src="rozmowy.js"></script><script src="rysunki.js"></script><script src="sound.js"></script>
 <script src="glosy/spis.js"></script>
 <script src="dzwiek.js"></script><script src="glosy.js"></script><script src="world.js"></script><script src="inside.js"></script>
 <script src="leczenie.js"></script><script src="life.js"></script><script src="meble.js"></script><script src="city.js"></script><script src="mapa.js"></script><script src="story.js"></script><script src="street.js"></script><script src="warsztat.js"></script><script src="zdarzenia.js"></script><script src="kraksy.js"></script>
-<script src="potracenia.js"></script><script src="reakcje.js"></script><script src="interwencje.js"></script><script src="net.js"></script><script src="game.js"></script>
+<script src="potracenia.js"></script><script src="reakcje.js"></script><script src="interwencje.js"></script><script src="net.js"></script><script src="ustawienia.js"></script><script src="game.js"></script>
 </body></html>

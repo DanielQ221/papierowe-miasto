@@ -77,9 +77,11 @@ const Zycie = (() => {
     if (n.spi === 1) { n.g.visible = false; n.bud ??= Math.random() * 14; if ((n.bud -= dt) > 0) return true; if (g.kryte(n.hx, n.hz)) { n.x = n.tx = n.hx; n.z = n.tz = n.hz; n.spi = 0; n.bud = undefined; n.g.visible = true; return false; } if (!n.domK) return true; n.spi = 2; n.bud = undefined; }
     n.g.visible = true; if (Drzwi.przejdz(n, n.domK, dt, false)) { n.spi = 0; n.tx = n.x; n.tz = n.z; n.wait = 1; } return true;
   }
+  // o tej porze i przy tym ustawieniu część przechodniów siedzi w domu; znikają i wracają tylko poza wzrokiem gracza
+  function pusto(n, dy) { const p = Swiat.piesi(), chce = n.tlum > p + (n.niema ? -.04 : .04); if (chce === !!n.niema) return n.niema; if (n.sw || n.talk > T || n.buddy || n.down || n.zl || n.siedzi) return false; if (dy > 50 && g.kryte(n.x, n.z) || dy > 110) { n.niema = chce; if (chce && n.zaj) koniec(n); } return !!n.niema; }
   // zwraca prawdę, gdy zajęcie samo ustawiło postać
   function npc(n, dt, dy) {
-    if (n.u.kind !== 'human' || n.cop) return false; if (n.zl) return Zlecenia.npc(n, dt, dy);
+    if (n.u.kind !== 'human' || n.cop) return false; if (n.tlum !== undefined && pusto(n, dy)) { n.g.visible = false; return true; } if (n.zl) return Zlecenia.npc(n, dt, dy);
     // wieczorem mieszkańcy wracają do domów
     if ((n.spi || noc() && !(n.sowa ??= Math.random() < .25)) && !n.zb && !n.buddy && doDomu(n, dt)) return true;
     if (n.talk > T) { if (n.zaj) koniec(n); return false; }

@@ -1,7 +1,7 @@
 // Ekran: obrót do poziomu (także wtedy, gdy telefon sam nie obraca strony), pełny ekran, mysz i pad.
 const View = (() => {
   const app = document.getElementById('app'), root = document.documentElement, L = []; let rot = false, want = false, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches; try { want = localStorage.getItem('pm-obrot') === '1'; } catch {}
-  let S = 1;
+  let S = 1, dod = 1; // dod: wielkość przycisków z ustawień
   // w aplikacji na Androida pełny ekran i obrót robi sam telefon
   const nat = window.Telefon || null; if (nat) { mouse = false; try { want = localStorage.getItem('pm-obrot') !== '0'; } catch { want = true; } }
   // Wygląd z osobnego pliku. Gdy telefon go nie przyjmie (zerwana sieć, zły typ pliku), treść trafia na stronę wprost.
@@ -21,7 +21,7 @@ const View = (() => {
     rect(el) { const r = el.getBoundingClientRect(), [a, b, c, d] = (rot ? [r.top, innerWidth - r.right, r.height, r.width] : [r.left, r.top, r.width, r.height]).map(q => q / S); return { left: a, top: b, width: c, height: d, right: a + c, bottom: b + d }; },
     // kąt kamery: w pionie szerszy, na bardzo szerokich ekranach węższy, żeby boki się nie rozciągały
     kat(a) { const t = Math.min(1, Math.max(0, (a - .6) / .6)), f = 64 - 9 * t * t * (3 - 2 * t); return a > 1.9 ? Math.max(34, 2 * Math.atan(Math.tan(f * Math.PI / 360) * 1.9 / a) * 180 / Math.PI) : f; },
-    on(f) { L.push(f); }, fit, turn, graj, caly: () => caly(), full, skala,
+    on(f) { L.push(f); }, fit, turn, graj, caly: () => caly(), full, skala, powieksz(v) { v = v || 1; if (v !== dod) { dod = v; fit(); } },
   };
   // wielkość przycisków i napisów: telefon, tablet, laptop i duży monitor dostają układ tej samej wielkości, powiększony do ekranu
   function skala(w, h) { const c = (v, a, b) => Math.min(b, Math.max(a, v)); return Math.round(100 * (w < h ? w < 520 ? c(w / 400, .75, 1.2) : c(w / 640, 1, 2.4) : h < 520 ? c(Math.min(h / 420, w / 640), .7, 1.2) : c(Math.min(h / 760, w / 1180), 1, 3))) / 100; }
@@ -38,7 +38,7 @@ const View = (() => {
   let lw = 0;
   function fit() {
     // klawiatura na ekranie zmniejsza okno, ale nie zmienia wtedy układu ani obrotu
-    const pisze = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '') && !mouse && innerWidth === lw; lw = innerWidth; if (!pisze) { rot = !nat && want && innerWidth < innerHeight && !mouse; S = 1; } const b = brzegi(), [g, p, d, l] = rot ? [b[1], b[2], b[3], b[0]] : b; if (!pisze) S = skala(V.w - l - p, V.h - g - d);
+    const pisze = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '') && !mouse && innerWidth === lw; lw = innerWidth; if (!pisze) { rot = !nat && want && innerWidth < innerHeight && !mouse; S = 1; } const b = brzegi(), [g, p, d, l] = rot ? [b[1], b[2], b[3], b[0]] : b; if (!pisze) S = Math.round(100 * skala(V.w - l - p, V.h - g - d) * dod) / 100;
     for (const [k, x] of [['--g', g], ['--p', p], ['--d', d], ['--l', l]]) app.style.setProperty(k, x / S + 'px'); app.classList.toggle('rama', !mouse && !caly() && wApce() && innerWidth < innerHeight && b.every(x => x < 1));
    
     app.classList.toggle('rot', rot); root.classList.toggle('mouse', mouse); app.style.width = V.w + 'px'; app.style.height = V.h + 'px'; app.style.transform = (rot ? `translateX(${innerWidth}px) rotate(90deg) ` : '') + (S === 1 ? '' : `scale(${S})`); for (const f of L) f();

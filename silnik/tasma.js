@@ -9,7 +9,7 @@ Silnik.tasma = (() => {
     const t = new TH.CanvasTexture(c); t.wrapS = TH.RepeatWrapping; t.anisotropy = 4; return mat[k] = new TH.MeshLambertMaterial({ map: t, side: TH.DoubleSide, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .18 });
   }
   // podmuchy: powolna fala, która idzie przez okolicę; siła zależy od pogody
-  let moc = 1; function wiatr(x, z, o) { const f = T * .55 - x * .045 - z * .03, p = .45 + .4 * Math.sin(f) + .28 * Math.sin(f * 2.7 + 1.3) + .16 * Math.sin(T * 4.3 + x * .4), q = Math.sin(T * .07) * .9 + .6, s = Math.max(.05, p) * 5.2 * moc; o.x = Math.sin(q) * s; o.z = Math.cos(q) * s; o.y = Math.sin(T * 3.1 + x + z) * .5 * moc; return o; }
+  let moc = 1; function wiatr(x, z, o) { const f = T * .55 - x * .045 - z * .03, p = .45 + .4 * Math.sin(f) + .28 * Math.sin(f * 2.7 + 1.3) + .16 * Math.sin(T * 4.3 + x * .4), q = Math.sin(T * .07) * .9 + .6, t0 = 0; let s = Math.max(.05, p) * 5.2 * moc; s *= typeof Pogoda !== 'undefined' ? .4 + Pogoda.s.wiatr * .16 : 1; o.x = Math.sin(q) * s; o.z = Math.cos(q) * s; o.y = Math.sin(T * 3.1 + x + z) * .5 * moc; return o; }
   const w3 = V();
   class Tasma {
     // P: miejsca zaczepienia; każde to [x, y, z], słupek z fizyką { rz, h } albo funkcja () => [x, y, z]
