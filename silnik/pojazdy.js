@@ -71,9 +71,15 @@ Silnik.pojazdy = (() => {
     // ściany, drzewa, inne auta: trzy koła wzdłuż nadwozia, dzięki temu uderzenie rogiem obraca auto
     sciany(e) {
       this.osie(); const rad = Math.min(this.w, 1.25), k = Math.max(0, this.L - rad * .9), y = this.p.y - this.d.srodek; this.hit = 0; for (const s of k > .3 ? [1, -1, 0] : [0]) {
-        const cx = this.p.x + f.x * k * s, cz = this.p.z + f.z * k * s, [px, pz] = K.push(cx, cz, rad, this.r, y, 1), dx = px - cx, dz = pz - cz, dep = Math.hypot(dx, dz); if (dep < .002) continue; const nx = dx / dep, nz = dz / dep; this.p.x += dx; this.p.z += dz; n.set(nx, 0, nz); C.set(px - nx * rad, this.p.y, pz - nz * rad); this.wPunkcie(C, vc); const vn = vc.x * nx + vc.z * nz; if (vn >= 0) continue; const rest = -vn > 5 ? .22 : 0, j = -(1 + rest) * vn / this.opor(n, C); t1.set(nx * j, 0, nz * j); this.pchnij(t1, C); const tx = -nz, tz = nx, vt = vc.x * tx + vc.z * tz; t2.set(tx, 0, tz); const jt = cl(-vt / this.opor(t2, C), -j * .22, j * .22); t1.set(tx * jt, 0, tz * jt); this.pchnij(t1, C); if (-vn > this.hit) { this.hit = -vn; this.hx = C.x; this.hz = C.z; this.hn = [nx, nz]; }
+        const cx = this.p.x + f.x * k * s, cz = this.p.z + f.z * k * s, [px, pz] = K.push(cx, cz, rad, this.r, y, 1), dx = px - cx, dz = pz - cz, dep = Math.hypot(dx, dz); if (dep < .002) continue; this.odbij(dx / dep, dz / dep, dep, px - dx / dep * rad, pz - dz / dep * rad);
       }
+      // słupy, narożniki domów, ławki: liczy się dokładny obrys nadwozia, a nie koła
+      const q = Silnik.bryly.z({ x: this.p.x, z: this.p.z, h: Math.atan2(f.x, f.z), g: this.r.g, gy: y }); if (!q.r && !this.lezy) for (let i = 0; i < 3; i++) { const s = K.wejscie(q); if (!s || s[2] < .01) break; this.odbij(s[0], s[1], Math.min(s[2], .5), s[3], s[4]); q.x = this.p.x; q.z = this.p.z; }
       if (this.hit > 2.5) Silnik.emit('uderzenie', { auto: this, sila: this.hit, x: this.hx, z: this.hz, n: this.hn });
+    }
+    // przeszkoda stoi: auto cofa się o głębokość dep i traci prędkość w jej stronę, a trafione rogiem obraca się
+    odbij(nx, nz, dep, ux, uz) {
+      this.p.x += nx * dep; this.p.z += nz * dep; n.set(nx, 0, nz); C.set(ux, this.p.y, uz); this.wPunkcie(C, vc); const vn = vc.x * nx + vc.z * nz; if (vn >= 0) return; const rest = -vn > 5 ? .22 : 0, j = -(1 + rest) * vn / this.opor(n, C); t1.set(nx * j, 0, nz * j); this.pchnij(t1, C); const tx = -nz, tz = nx, vt = vc.x * tx + vc.z * tz; t2.set(tx, 0, tz); const jt = cl(-vt / this.opor(t2, C), -j * .22, j * .22); t1.set(tx * jt, 0, tz * jt); this.pchnij(t1, C); if (-vn > this.hit) { this.hit = -vn; this.hx = C.x; this.hz = C.z; this.hn = [nx, nz]; }
     }
     // położenie modelu: nadwozie buja się na sprężynach, a koła zostają na ziemi
     pokaz() { const g = this.r.g, q = this.u; this.osie(); g.quaternion.copy(this.q); g.position.copy(this.p).addScaledVector(u, -this.d.srodek); q.fiz = 1; if (!d2(this)) for (let i = 0; i < 4; i++) { const k = this.kola[i], b = q.bones[i + 1]; if (b) b.position.y = k.y + k.s; } }
