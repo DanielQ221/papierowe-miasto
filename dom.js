@@ -23,7 +23,7 @@ const Dom = (() => {
     const A = Life.act; if (A && A.o.k === 'tv') L.push({ id: A.o, x: A.o.x + Math.sin(A.o.r * PI / 2) * .8, y: 1.6, z: A.o.z + Math.cos(A.o.r * PI / 2) * .8, c: '#8fc4ff', m: .7 + Math.sin(T * 6.1) * Math.sin(T * 2.3) * .35 }); if (G && !Inn.its.some(o => o.f.suf)) L.push({ id: 'sufit', x: 0, y: 3.9, z: 0, c: '#ffeccb', m: .5 });
     const moc = n ? G ? .55 : 1.2 : z ? G ? .3 : .75 : .08, dal = q => q.m / (1 + Math.hypot(q.x - you.x, q.z - you.z) * .12); L.sort((a, b) => dal(b) - dal(a)); L.length = Math.min(L.length, sloty.length);
     for (const s of sloty) { let q = s.o && L.find(q => q.id === s.o); if (!q && s.v < .02) { q = L.find(q => !sloty.some(w => w.o === q.id)); s.o = q ? q.id : null; } const t = q ? q.m * moc : 0; s.v += (t - s.v) * Math.min(1, dt * (t > s.v ? 14 : 9)); s.l.intensity = s.v; if (q) { s.l.position.set(q.x, q.y, q.z); s.l.color.set(q.c); } }
-    const h = n ? G ? .68 : .36 + Math.min(.12, ile * .03) : z ? G ? .74 : .55 : G ? .76 : .62; hemi.intensity += (h - hemi.intensity) * k; hemi.color.lerp(hemiC.set(n ? G ? '#ffe8c8' : '#8d9ae6' : z ? G ? '#fff0dc' : '#ffd2b4' : '#ffffff'), k); sun.intensity += ((n ? .2 : z ? .34 : .36) - sun.intensity) * k; sun.color.lerp(sunC.set(n && !G ? '#a9bcff' : z ? '#ffb98a' : '#fff1d8'), k);
+    const h = n ? G ? .68 : .36 + Math.min(.12, ile * .03) : z ? G ? .74 : .55 : G ? .76 : .62; hemi.intensity += (h * .66 - hemi.intensity) * k; hemi.color.lerp(hemiC.set(n ? G ? '#ffe8c8' : '#8d9ae6' : z ? G ? '#fff0dc' : '#ffd2b4' : '#ffffff'), k); sun.intensity += ((n ? .3 : z ? .9 : 1.05) - sun.intensity) * k; sun.color.lerp(sunC.set(n && !G ? '#a9bcff' : z ? '#ffb98a' : '#fff1d8'), k);
     gwiazdy(dt);
   }
   // projektor rzuca na ściany powoli płynące gwiazdki
