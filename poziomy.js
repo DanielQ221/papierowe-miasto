@@ -31,6 +31,7 @@ const Poz = (() => {
   N('npcpam', 'ludzie', 'Pamięć NPC', ['Krótka', 'Średnia', 'Długa'], [2, 6, 20], 'Po ilu dniach ludzie zapominają o drobnych sprawach.', { zak: [1, 60, 1], jed: ' dni' });
   N('npcwzr', 'ludzie', 'Wzrok', ['Słaby', 'Średni', 'Bystry'], [.7, 1, 1.35], 'Z jak daleka ludzie coś zauważą. Ciemność i mgła dodatkowo skracają wzrok.', { zak: [.4, 2, .05] });
   N('npcslu', 'ludzie', 'Słuch', ['Słaby', 'Średni', 'Czuły'], [.7, 1, 1.35], 'Z jak daleka ludzie odwracają się na hałas.', { zak: [.4, 2, .05] });
+  N('swiad', 'ludzie', 'Gotowość świadków do zgłoszeń', NSW, [.5, 1, 1.6], 'Jak chętnie ktoś, kto widział coś złego, dzwoni pod 112. Zwykłe wsiadanie do auta nikogo nie dziwi.');
   B('plan', 'ludzie', 'Plan dnia mieszkańców', true, 'Rano praca i szkoła, w południe zakupy, wieczorem lokale, nocą sen.');
 
   N('crime', 'crime', 'Przestępczość', NSW, [.5, 1, 1.75], 'Jak często mieszkańcy łamią prawo. Bez losowych przestępstw policja dalej reaguje na to, co zrobisz ty.', { wyl: 1 });

@@ -50,12 +50,12 @@ const Policja = (() => {
   // ---------- pościg ----------
   let drogaT = -1, radioT = -99; const radio = (t, odst = 13) => { if (g.T - radioT < odst) return; radioT = g.T; Glosy.odNapisu('Radio policyjne', t); };
   const NAZWY = { '#e5483a': 'czerwone', '#c8452e': 'czerwone', '#8f1f24': 'bordowe', '#7fb74e': 'zielone', '#2f5a44': 'zielone', '#ffc93c': 'żółte', '#f2b632': 'żółte', '#3f8fd2': 'niebieskie', '#1f3f6e': 'granatowe', '#3f6fd2': 'granatowe', '#22252b': 'czarne', '#2b2f36': 'czarne', '#b9bec6': 'srebrne', '#fffaf0': 'białe', '#e9ebee': 'białe', '#4b5560': 'szare' };
-  const opis = () => { const r = you.car; if (!r) return 'uciekinier pieszo'; const c = NAZWY[(r.g.userData.col || '').toLowerCase()]; return (c ? c + ' ' : '') + (r.g.userData.two ? (r.kind === 'rower' ? 'rower' : 'jednoślad') : 'auto'); };
+  const opis = () => { const r = you.car; if (!r) return 'uciekinier pieszo'; return `${Wiedza.model(r)}, kolor ${Wiedza.kolor(r.g.userData.col)}`; };
   const naDroge = (x, z) => { const q = Road.at(x, z); if (q.d > 40) return [x, z]; return q.v ? [x - q.off + clamp(q.off, -2.5, 2.5), z] : [x, z - q.off + clamp(q.off, -2.5, 2.5)]; };
   function dodaj(w, miejsce) {
     const T0 = w.trail; let p = null, i = -1; const z = w.wie; if (w.cops.length % 2 === 0 && T0.length > 18 && w.widac) { i = T0.length - 16; p = T0[i]; if (D(p[0], p[1]) < 26) { p = null; i = -1; } }
-    if (!p && you.car && Math.abs(you.car.v) > 9) for (let k = 0; k < 14 && !p; k++) { const q = rnd(62, 92), a = you.car.h + rnd(-.5, .5), [x, zz] = naDroge(you.x + Math.sin(a) * q, you.z + Math.cos(a) * q); if (Road.at(x, zz).d < 3.4 && !World.wet(x, zz) && g.free(x, zz, 2)) p = [x, zz]; } // z przodu, z sąsiedniej ulicy
-    if (!p) p = miejsce(46, 72); if (!p) return; const m = Auta.radiowoz(1, sklad(w.stars)); S.add(m); w.cops.push({ pol: 1, g: m, x: p[0], z: p[1], h: Math.atan2(z.x - p[0], z.z - p[1]), v: 8, i, stuck: 0, id: w.nr = (w.nr || 0) + 1 });
+    if (!p && w.widac && you.car && Math.abs(you.car.v) > 9) for (let k = 0; k < 14 && !p; k++) { const q = rnd(62, 92), a = you.car.h + rnd(-.5, .5), [x, zz] = naDroge(you.x + Math.sin(a) * q, you.z + Math.cos(a) * q); if (Road.at(x, zz).d < 3.4 && !World.wet(x, zz) && g.free(x, zz, 2)) p = [x, zz]; } // z przodu, z sąsiedniej ulicy
+    if (!p) p = w.widac ? miejsce(46, 72) : miejsce(20, 72, z); if (!p) return; const m = Auta.radiowoz(1, sklad(w.stars)); S.add(m); w.cops.push({ pol: 1, g: m, x: p[0], z: p[1], h: Math.atan2(z.x - p[0], z.z - p[1]), v: 8, i, stuck: 0, id: w.nr = (w.nr || 0) + 1 });
   }
   function blokada(w) {
     const h = you.car ? you.car.h : you.h; for (let q = 58; q < 92; q += 3) { const x = you.x + Math.sin(h) * q, z = you.z + Math.cos(h) * q, a = Road.at(x, z); if (a.d > 5 || Road.node(x, z, 16) || World.wet(x, z)) continue; const cx = a.v ? x - a.off : x, cz = a.v ? z : z - a.off, luka = w.stars < 4 ? 1 : 0;
@@ -130,5 +130,5 @@ const Policja = (() => {
       if (w.c) jedz(p, w.c[0], w.c[1], 9.5, dt, null, false); }
   }
   function koniec(w) { for (const p of w.cops) { zdejmij(p.no); p.no = null; } for (const b of w.blocks) if (b.stoi) zdejmij(b.stoi); }
-  return { odjazd, wracajcie, wracaja, jedz, stoj, kurs, naGracza, init(G) { g = G; you = G.you; S = G.S; }, goni, koniec, wysadz, wsadz, zdejmij, zamien, nowy, linia, radio };
+  return { naDroge, odjazd, wracajcie, wracaja, jedz, stoj, kurs, naGracza, init(G) { g = G; you = G.you; S = G.S; }, goni, koniec, wysadz, wsadz, zdejmij, zamien, nowy, linia, radio };
 })();

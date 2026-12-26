@@ -164,7 +164,8 @@ const Walka = (() => {
   // ---------- przestępstwa ----------
   let krT = -9, krN = 0; function przestepstwo(co, x, z) {
     if (Zlec.legalne && Zlec.legalne(co)) return; const W = City.state.W, ile = W ? W.stars : 0, blisko = ludzie().some(n => !n.trup && (n.cop ? tyl(n, x, z) < 60 : !n.fr && tyl(n, x, z) < 24)) || pojazdy(x, z, 45).some(c => c.pol); const T = { strzal: [1, 2, 'Strzały na ulicy! Ktoś dzwoni po policję.'], cywil: [1, 3, 'Świadkowie widzieli wszystko. Policja jedzie!'], glina: [1, 3, 'Strzelasz do policji! Wzywają wsparcie.'], glinaP: [1, 5, 'Funkcjonariusz ranny! Jedzie cała policja.'], wybuch: [1, 4, 'Wybuch w mieście! Policja rusza do akcji.'] }[co]; if (!T || !blisko) return;
-    if (co === 'strzal') { if (++krN < 4 && !W) return; krN = 0; } if (ile >= T[1] || g.T - krT < (co === 'strzal' ? 14 : 5) && W) return; krT = g.T; City.crime(T[0], W ? null : T[2]); if (W && T[2] && ile < T[1]) Policja.radio(T[2], 8);
+    if (co === 'strzal') { if (++krN < 4 && !W) return; krN = 0; } if (ile >= T[1] || g.T - krT < (co === 'strzal' ? 14 : 5) && W) return; krT = g.T; // bez policjanta na miejscu ktoś musi najpierw zadzwonić
+    const pol = W || co === 'glina' || co === 'glinaP' || ludzie().some(n => n.cop && !n.trup && tyl(n, x, z) < 60 && Percepcja.linia(n.x, n.z, x, z)) || pojazdy(x, z, 45).some(c => c.pol); if (!pol) { Wiedza.zajscie('strzaly', { r: you.car, halas: co === 'wybuch' ? 95 : 60, dl: 1 }); return; } City.crime(T[0], W ? null : T[2]); if (W && T[2] && ile < T[1]) Policja.radio(T[2], 8);
   }
 
   // ---------- celowanie i spust ----------

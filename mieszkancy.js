@@ -1,0 +1,41 @@
+// Mieszkańcy: cechy, pamięć o graczu, reputacja i plan dnia. Każdy ma stały charakter, który wynika z jego imienia i wyglądu.
+const Mieszk = (() => {
+  const PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.random() * l.length | 0]; let g = null, you = null, T0 = 0;
+  const los = (s, k) => { let h = 2166136261 ^ k * 7919; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return ((h ^ h >>> 15) >>> 0) / 4294967296; };
+  // zawód: [nazwa, od godziny, do godziny, gdzie, zarobek dzienny]
+  const ZAW = [['piekarz', 5, 13, 'PIEKARNIA', 34], ['sprzedawca', 8, 17, 'SKLEP', 30], ['lekarka', 7, 15, 'SZPITAL', 60], ['mechanik', 8, 16, 'WARSZTAT', 42], ['nauczyciel', 7.5, 15, 'SZKOŁA', 38], ['urzędniczka', 8, 16, 'URZĄD', 40], ['kelner', 11, 20, 'KAWIARNIA', 28], ['listonosz', 7, 14, 'POCZTA', 32], ['budowlaniec', 6.5, 15, '', 40], ['ogrodnik', 7, 15, '', 30], ['informatyk', 9, 17, '', 58], ['emeryt', 0, 0, '', 20]], UCZEN = ['uczeń', 8, 14, 'SZKOŁA', 2];
+  const id = n => n.name && !/^(Pieszy|Kierowca|Pasażer|Policjant|Ratownik|Strażak|Mechanik|Robotnik|Przechodzień)/.test(n.name) ? n.name : 'os' + (n.mid ||= (Math.random() * 1e6 | 0).toString(36));
+  const C = new Map();
+  // stałe cechy 0–1, osobno od ustawień poziomu; poziom działa dopiero w cecha()
+  function wzor(n) {
+    const k = id(n); let c = C.get(k); if (c) return c; const L = i => los(k, i), dz = Zycie.dziecko(n), st = /Babcia|Dziadek/.test(k), wiek = dz ? 7 + L(1) * 9 | 0 : st ? 66 + L(1) * 18 | 0 : 21 + L(1) * 44 | 0;
+    c = { k, wiek, zaw: dz ? UCZEN : wiek > 65 ? ZAW[11] : ZAW[L(2) * 11 | 0], int: .25 + L(3) * .75, odw: dz ? L(4) * .5 : .15 + L(4) * .85, agr: L(5) * L(6), ucz: .2 + L(7) * .8, cier: .2 + L(8) * .8, emp: .2 + L(9) * .8, tow: L(10), kasa: Math.round(20 + L(11) * 180), stres: L(12) * .4, en: .6 + L(13) * .4, dom: L(14), zna: L(15) }; C.set(k, c); if (C.size > 160) C.delete(C.keys().next().value); return c;
+  }
+  const MN = { int: 'npcint', agr: 'npcagr', odw: 'npcodw', emp: 'npcemp' }, cecha = (n, k) => clamp(wzor(n)[k] * (MN[k] ? Poz.w[MN[k]] : 1), 0, 1.4);
+  // ---------- pamięć: co kto przeżył z graczem ----------
+  const pam = () => Life.d ? Life.d.city.pam ||= {} : {}; const CO = { pomoc: [18, 14, 8, 0, -10], rozmowa: [2, 4, 1, -1, -1], prezent: [6, 12, 2, 0, -4], zadanie: [14, 8, 10, 0, -5], potracenie: [-22, -16, -8, 14, 18], uderzenie: [-26, -24, -10, 22, 26], kradziez: [-40, -26, -12, 10, 32], oddanie: [16, 6, 8, -4, -14], przeprosiny: [8, 6, 4, -6, -12], szkoda: [-14, -10, -6, 2, 12], straszy: [-8, -10, -2, 16, 8] };
+  const imienny = n => !/^os/.test(id(n));
+  function wpis(k) { return pam()[k] ||= { q: [0, 0, 0, 0, 0], z: [] }; } // zaufanie, sympatia, szacunek, strach, wrogość
+  function zapamietaj(n, co, sila = 1, plotka) {
+    const W = CO[co]; if (!W || !Life.d) return; const k = typeof n === 'string' ? n : id(n), o = wpis(k); W.forEach((v, i) => { o.q[i] = clamp(Math.round((o.q[i] + v * sila) * 10) / 10, i < 3 ? -100 : 0, 100); }); if (Math.abs(sila * W[0]) > 5) { o.z.unshift([co, Life.d.day, plotka ? 1 : 0]); o.z.length = Math.min(6, o.z.length); } o.d = Life.d.day; const L = pam(), Kl = Object.keys(L); if (Kl.length > 60) { let a = null; for (const q of Kl) if (!a || (L[q].d || 0) < (L[a].d || 0)) a = q; delete L[a]; }
+    if (!plotka && Math.abs(sila * W[0]) > 9) { const imiona = [...new Set(g.npcs.filter(m => m.name && imienny(m) && id(m) !== k).map(m => id(m)))], ile = 1 + (los(k, 21) * 2.9 | 0); for (let i = 0; i < ile && imiona.length; i++) plotki.push([imiona.splice(los(k + co, 22 + i) * imiona.length | 0, 1)[0], co, sila * .35, Life.d.day]); }
+  }
+  let plotki = []; // wieści idą przez znajomych i docierają dopiero następnego dnia
+  const opinia = n => { const o = pam()[id(n)]; const fr = Life.d ? (Life.d.fr[n.name] || 0) * .35 : 0, rep = Life.d ? clamp((Life.d.city.resp || 0) * .15, -18, 18) : 0; return clamp((o ? o.q[0] * .35 + o.q[1] * .3 + o.q[2] * .2 - o.q[4] * .55 : 0) + fr + rep, -100, 100); };
+  const strach = n => { const o = pam()[id(n)]; return o ? o.q[3] : 0; }, wrogosc = n => { const o = pam()[id(n)]; return o ? o.q[4] : 0; };
+  // drobne sprawy bledną; poważne zostają kilka razy dłużej
+  function nowyDzien(ile = 1) { const f = Math.pow(.5, ile / Poz.w.npcpam), L = pam(); for (const k in L) { const o = L[k], ciez = o.z.some(z => /kradziez|uderzenie|pomoc/.test(z[0]) && !z[2]), e = ciez ? Math.pow(f, .3) : f; o.q = o.q.map(v => Math.abs(v * e) < .6 ? 0 : Math.round(v * e * 10) / 10); o.z = o.z.filter(z => Life.d.day - z[1] < Poz.w.npcpam * (ciez ? 5 : 2)); if (!o.z.length && o.q.every(v => !v)) delete L[k]; } const P = plotki; plotki = []; for (const [k, co, s, d] of P) if (d < Life.d.day) zapamietaj(k, co, s, 1); else plotki.push([k, co, s, d]); for (const c of C.values()) { const pr = !Swiat.weekend() && c.zaw[1]; c.kasa = clamp(c.kasa + (pr ? c.zaw[4] : 0) - 24 * Poz.w.ceny, 0, 900); c.stres = clamp(c.stres * .7 + (c.kasa < 20 ? .25 : 0), 0, 1); } }
+  // pierwsze zdanie rozmowy, gdy jest co wspominać; forma do gracza jest neutralna
+  function wita(n) { const o = pam()[id(n)]; if (!o || !o.z.length) return null; const z = o.z[0]; if (z[2]) return z[0] === 'kradziez' || z[0] === 'uderzenie' ? 'Sąsiedzi mówili o tobie. Podobno były kłopoty.' : z[0] === 'pomoc' ? 'Znajomi mówią, że umiesz pomóc. Miło cię poznać!' : null; return { pomoc: 'Pamiętam twoją pomoc. Jeszcze raz dziękuję!', prezent: 'Prezent od ciebie wciąż stoi na półce.', zadanie: 'Ostatnio świetna robota! Dobrze cię widzieć.', potracenie: 'Ostatnio mało brakowało, a skończyłoby się w szpitalu. Uważaj, proszę.', uderzenie: 'Nadal pamiętam to uderzenie. Lepiej zachowaj odległość.', kradziez: 'Moje auto zniknęło razem z tobą. Czego chcesz?', oddanie: 'Dobrze, że auto wróciło. Zapomnijmy o tym.', przeprosiny: 'Już się nie gniewam. Co słychać?', szkoda: 'Kto teraz naprawi te szkody?', straszy: 'Tylko spokojnie, dobrze?' }[z[0]] || null; }
+  // ---------- plan dnia ----------
+  // 'sen' | 'praca' | 'zakupy' | 'spacer' | 'dom' | 'lokal'
+  function plan(n, h = Swiat.godz()) {
+    if (!Poz.w.plan) return Math.random() < .3 ? 'spacer' : 'zakupy'; const c = wzor(n), prz = (c.dom - .5) * 1.4, t = (h + prz + 24) % 24, [, a, b] = c.zaw; if (t < 6 || t > 22.6 - (c.wiek > 60 ? 1 : 0)) return a && t > a - .4 && t < b ? 'praca' : 'sen'; const wol = Swiat.weekend() || !a;
+    if (!wol && t > a - .35 && t < b) return t > 12 && t < 12.7 ? 'lokal' : 'praca'; if (Pogoda.s.opad > .5 && c.odw < .8) return 'dom'; if (t < 9) return 'dom'; if (wol && t < 13) return c.kasa > 25 && c.dom < .6 ? 'zakupy' : 'spacer'; if (t < 18.5) return c.kasa > 25 && (t + c.dom * 3) % 3 < 1.4 ? 'zakupy' : 'spacer'; return c.tow > .55 && c.kasa > 40 ? 'lokal' : 'dom';
+  }
+  const MIEJ = { zakupy: /SKLEP|PIEKARNIA|KSIĘG|KWIAC|UBRAN|TARG/, lokal: /KAWIAR|RESTAUR|PIZZ|KINO|LODY|BAR/ };
+  // drzwi, do których ktoś teraz idzie, i jak długo tam zostanie (w sekundach gry)
+  function cel(n, D0) { const co = plan(n), c = wzor(n), dom = D0.filter(o => o.kind === 'dom'), I = D0.filter(o => o.kind !== 'dom' && o.kind !== 'moj'), st = (L, i) => L.length ? L[los(c.k, i) * L.length | 0] : null; let o = null, t = rnd(8, 26); if (co === 'praca') { o = I.find(q => c.zaw[3] && q.kind.startsWith(c.zaw[3])) || st(I, 31) || st(D0, 31); t = rnd(45, 90); } else if (co === 'sen' || co === 'dom') { o = st(dom, 30) || st(D0, 30); t = co === 'sen' ? rnd(80, 160) : rnd(25, 60); } else if (co !== 'spacer') { const L = I.filter(q => MIEJ[co].test(q.kind)); o = pick(L.length ? L : I.length ? I : D0); if (o && c.kasa > 6) c.kasa -= co === 'lokal' ? 6 : 9; } return { co, o, t }; }
+  const OPIS = { sen: 'wraca się wyspać', praca: 'idzie do pracy', zakupy: 'idzie na zakupy', lokal: 'idzie coś zjeść', dom: 'wraca do domu', spacer: 'spaceruje' };
+  return { zaraz: n => OPIS[plan(n)], id, wzor, cecha, zapamietaj, opinia, strach, wrogosc, wita, nowyDzien, plan, cel, los, pam, ZAW, init(G) { g = G; you = G.you; }, get plotki() { return plotki; }, tick() { if (Life.d && Life.d.day !== T0) { if (T0 && Life.d.day > T0) nowyDzien(Math.min(9, Life.d.day - T0)); T0 = Life.d.day; } } };
+})();

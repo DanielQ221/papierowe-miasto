@@ -32,7 +32,7 @@ const Wsiad = (() => {
     const [sx, sz] = P.stoi; naSw(g, sx, 0, sz, a);
     if (tryb === 'wsiada') { // obejście auta dookoła, gdy trzeba
       const l = g.worldToLocal(b.set(E.x, E.y, E.z)).clone(), wd = Math.abs(sx) + .15, len = P.u.len + .75; if (l.x * P.st < Math.abs(sx) - .9 && Math.abs(l.z) < len + .4 && !P.dwa || P.dwa && l.x < 0) { const e = Math.abs(l.z - len) < Math.abs(l.z + len) ? 1 : -1; if (l.x * P.st < 0) E.tras.push([-P.st * wd, e * len]); E.tras.push([P.st * wd, e * len]); } E.tras.push([sx, sz]); E.tras = E.tras.map(([x, z]) => { const p = naSw(g, x, 0, z, V()); return [p.x, p.z]; }); E.dl = 0;
-    } else { E.faza = 1; dismount(g); m.parent && m.parent.remove(m); g.parent && g.parent.add(m); m.visible = true; }
+    } else { E.faza = 1; dismount(g, o.pas); m.parent && m.parent.remove(m); g.parent && g.parent.add(m); m.visible = true; }
     L.push(E); return E;
   }
   const FZ = { otw: .42, sia: .95, zam: .4 }; // czasy ruchów w sekundach
@@ -70,7 +70,7 @@ const Wsiad = (() => {
       if (E.faza === 0) { // dojście
         const [x, z] = E.tras[0] || [m.position.x, m.position.z], dx = x - m.position.x, dz = z - m.position.z, d = Math.hypot(dx, dz), v = E.o.bieg || (E.t > .5 ? 7 : 5), s = Math.min(d, v * dt); if (d > .05 && E.t < 3.2) { m.position.x += dx / d * s; m.position.z += dz / d * s; m.rotation.y = obr(m.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 14)); m.position.y = ziemia(m.position.x, m.position.z); moveHuman(m.userData, dt, v); return; } E.tras.shift(); if (E.tras.length && E.t < 3.2) return; E.faza = 1; E.t = 0; E.x = m.position.x; E.z = m.position.z; E.h = m.rotation.y; return;
       }
-      if (E.faza === 1) { const k = Math.min(1, E.t / (P.dwa ? .22 : FZ.otw)); if (!P.dwa) { E.kat = gladko(Math.max(0, (k - .3) / .7)); if (E.kat > 0 && !E.d1) { E.d1 = 1; slysz && Snd.door(); } uchyl(g, E.kat, P.st); } ustaw(E, 0, dt, Math.min(1, k * 3)); const w = 1 - Math.min(1, k * 3); m.position.x = lerp(m.position.x, E.x, w); m.position.z = lerp(m.position.z, E.z, w); m.rotation.y = obr(m.rotation.y, E.h, w); if (k >= 1) { E.faza = 2; E.t = 0; } return; }
+      if (E.faza === 1 && E.o.tylko) { ustaw(E, 0, dt, Math.min(1, E.t * 4)); if (E.t > .3) koniec(E); return; } if (E.faza === 1) { const k = Math.min(1, E.t / (P.dwa ? .22 : FZ.otw)); if (!P.dwa) { E.kat = gladko(Math.max(0, (k - .3) / .7)); if (E.kat > 0 && !E.d1) { E.d1 = 1; slysz && Snd.door(); } uchyl(g, E.kat, P.st); } ustaw(E, 0, dt, Math.min(1, k * 3)); const w = 1 - Math.min(1, k * 3); m.position.x = lerp(m.position.x, E.x, w); m.position.z = lerp(m.position.z, E.z, w); m.rotation.y = obr(m.rotation.y, E.h, w); if (k >= 1) { E.faza = 2; E.t = 0; } return; }
       if (E.faza === 2) { const k = Math.min(1, E.t / (P.dwa ? .7 : FZ.sia)); ustaw(E, k, dt); if (k >= 1) { E.faza = 3; E.t = 0; if (P.dwa || !P.uchwyt) koniec(E); } return; }
       const k = Math.min(1, E.t / FZ.zam); E.kat = 1 - gladko(k); uchyl(g, E.kat, P.st); ustaw(E, 1, dt, 1 - k * .6); if (k > .8 && !E.d2) { E.d2 = 1; slysz && Snd.door(); } if (k >= 1) koniec(E); return;
     }
