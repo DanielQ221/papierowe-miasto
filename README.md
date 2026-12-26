@@ -10,7 +10,7 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Praca: kurier, taksówkarz, operator dźwigu, sprzątanie, strażak i policjant. Każdy zawód ma poziomy.
 - Działki i budowa: kupujesz działkę, projektujesz dom, willę, blok albo wieżę i stawiasz piętra dźwigiem.
 - Kupno i sprzedaż: domy, wynajem, firmy, auta, ubrania i meble.
-- Policja: gwiazdki, pościgi, blokady, śmigłowiec i mandaty. Poziom przestępczości (od wyłączonej do dużej) ustawia się w ustawieniach. W grze nie ma broni ani walki.
+- Policja: gwiazdki, pościgi, blokady, śmigłowiec i mandaty. Poziom przestępczości (od wyłączonej do dużej) ustawia się w ustawieniach. W zwykłej grze nie ma broni ani walki.
 - Własny silnik fizyki: auta stoją na sprężynach, przechylają się i skaczą, postacie upadają bezwładnie i same wstają, a kartony, beczki, pachołki, opony i piłki można przewracać i kopać. Opis: [SILNIK.md](SILNIK.md).
 - Skocznie z nagrodą za długość skoku, skok ze śmigłowca z papierowym spadochronem i chodzenie po dachach.
 - Pojazdy: auta, rower, skuter i śmigłowiec. W autach gra radio z kilkoma stacjami.
@@ -51,8 +51,24 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Rysunki: zdjęcie kartki albo rysunek na ekranie zamienia się w wypukłą postać, auto lub dom. Całe zdjęcie można powiesić w ramie.
 - Zasady gry pisane zwykłymi zdaniami, np. „Przejdź 3 razy przez pasy”.
 - Osobne profile i statystyki dla każdego dziecka.
+- Tryb 18+ dla dorosłych, opisany niżej. Domyślnie jest wyłączony i nie widać go w grze poza ustawieniami.
 
 Na tej stronie wyniki i rysunki zapisują się tylko w przeglądarce gracza. Podczas gry razem inni w pokoju widzą imię gracza, wygląd postaci i jej położenie. Przeglądarki łączą się wtedy bezpośrednio, więc poznają też swoje adresy IP, a połączenie zestawia publiczny serwer [PeerJS](https://peerjs.com). Bez wejścia do pokoju gra nic nie wysyła. Dowolnych wiadomości nie można pisać.
+
+## Tryb 18+
+
+Osobna gra akcji w tym samym mieście, tylko dla osób pełnoletnich. Włącza się ją w ustawieniach („Dla dorosłych”), a otwiera ją czterocyfrowy PIN, który trzeba podać przy każdym wejściu. PIN zostaje na urządzeniu jako skrót. Kto go zapomni, ustawi nowy dopiero po 24 godzinach. Tryb ma własny zapis i własne pokoje, a w mieście są sami dorośli.
+
+- Broń biała, pistolety, strzelby, karabiny, snajperka z lunetą, granaty, butelki zapalające i wyrzutnia. Broń wybiera się z koła po stuknięciu w postać.
+- Celowanie, przeładowanie, kucanie, chowanie się za autami, murami i drzewami, strzelanie z auta, walka wręcz. Kamizelka, hełm, pasek życia, apteczki.
+- Gangi, złodzieje, najemnicy i ochrona, którzy się chowają, wychylają, flankują i uciekają. Policja od trzech gwiazdek strzela.
+- Zdarzenia w mieście: strzelaniny gangów, napady, bójki, zamieszki, płonące auta i domy, które gasi straż.
+- Zbrojownia, apteka i handlarze przy drogach, strzelnica, sześć zleceń i przejmowanie terenów gangów.
+- Krew można wyłączyć, a pomoc w celowaniu ustawić.
+
+Gracze w jednym pokoju widzą swoje postacie, ale nie walczą ze sobą.
+
+Kod trybu leży w folderze `akcja` i wczytuje się dopiero po podaniu PIN-u. Wydanie dla dzieci może go nie mieć: wystarczy usunąć ten folder i w `index.html` zmienić `data-wydanie="pelne"` na `data-wydanie="dzieci"`.
 
 ## Uruchomienie
 

@@ -6,7 +6,8 @@ const Dorosli = (() => {
   const czyt = k => { try { return st.getItem(k); } catch { return null; } }, pisz = (k, v) => { try { v === null ? st.removeItem(k) : st.setItem(k, v); } catch {} };
   // wejście jest jednorazowe: znacznik z godziną żyje dwie minuty i znika przy starcie
   const swiezy = v => { const t = +v; return t > 0 && Math.abs(Date.now() - t) < WAZNE; };
-  let on = false; { const a = czyt(WEJSCIE), b = /^pm18:(\d+)$/.exec(window.name || ''); if (swiezy(a) || b && swiezy(b[1])) on = true; if (a) pisz(WEJSCIE, null); if (b) window.name = ''; }
+  // wydanie do sklepu dla dzieci ma w index.html data-wydanie="dzieci" i nie zawiera folderu „akcja”
+  const DZIECI = document.documentElement.dataset.wydanie === 'dzieci'; let on = false; if (!DZIECI) { const a = czyt(WEJSCIE), b = /^pm18:(\d+)$/.exec(window.name || ''); if (swiezy(a) || b && swiezy(b[1])) on = true; if (a) pisz(WEJSCIE, null); if (b) window.name = ''; }
   window.TRYB18 = on;
   const dane = () => { try { return JSON.parse(czyt(DANE)) || {}; } catch { return {}; } }, zapisz = o => pisz(DANE, JSON.stringify(o));
 
@@ -59,5 +60,5 @@ const Dorosli = (() => {
   const MOWA = { Nina: ['Po zmroku trzymaj się oświetlonych ulic.', 'Wczoraj znowu strzelali przy rondzie.'], Kamil: ['Dobre auto trzymaj w garażu, bo zniknie.', 'Zbrojownia? Czerwony szyld, blisko komendy.'], Daria: ['Policja nie nadąża. Miej oczy dookoła głowy.', 'Słyszałam syreny całą noc.'], Oskar: ['Jak zaczną strzelać, chowaj się za autem.', 'Kamizelka to najlepszy zakup w tym mieście.'], Monika: ['Straż gasi dziś trzeci pożar.', 'Uważaj na ludzi w czerwonych bluzach.'] };
   const ludzie = L => { if (on) for (const i in NOWE) L[i] = NOWE[i]; return L; };
 
-  return { get on() { return on; }, PRE: on ? 'pm18-' : 'pm-', menu, wejdz, wyjdz, jest, wczytaj, ludzie, imie: n => on && IMIE[n] || n, mowa: n => MOWA[n], gotowe: () => !!dane().pin, init(w) { okno = w; }, skrot };
+  return { DZIECI, get on() { return on; }, PRE: on ? 'pm18-' : 'pm-', menu, wejdz, wyjdz, jest, wczytaj, ludzie, imie: n => on && IMIE[n] || n, mowa: n => MOWA[n], gotowe: () => !!dane().pin, init(w) { okno = w; }, skrot };
 })();

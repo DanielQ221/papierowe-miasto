@@ -1,6 +1,8 @@
 # Wonderdoodle w Sklepie Play
 
-W tym katalogu jest wszystko do strony gry w sklepie. Plik `.aab` do wysłania powstaje poleceniem `gradle :app:bundleRelease` w katalogu `android`.
+W tym katalogu jest wszystko do strony gry w sklepie. Plik `.aab` do wysłania powstaje poleceniem `gradle -Pdzieci :app:bundleRelease` w katalogu `android`. To wydanie dla dzieci: nie ma w nim trybu 18+.
+
+**Nie wysyłaj do sklepu pliku z trybem 18+ jako gry dla dzieci.** Wydanie pełne (bez `-Pdzieci`) ma broń i krew. Gdyby miało trafić do sklepu, trzeba zaznaczyć to w ankiecie o treści, przyjąć ocenę dla dorosłych i nie wybierać dzieci w grupie docelowej. Najlepiej wydać je wtedy jako osobną aplikację.
 
 | Pole w Play Console | Co wpisać lub wgrać |
 | --- | --- |
@@ -44,11 +46,11 @@ Bez reklam. Bez zakupów za prawdziwe pieniądze. Bez zakładania konta. Działa
 
 - **Reklamy:** nie. **Zakupy w aplikacji:** nie. **Logowanie:** nie jest potrzebne.
 - **Bezpieczeństwo danych:** gra nie ma własnego serwera, reklam ani statystyk. W „Graj razem” pseudonim, wygląd i położenie postaci idą do innych urządzeń w pokoju, szyfrowanym połączeniem i tylko po wpisaniu kodu.
-- **Ocena treści:** łagodne, rysunkowe potrącenia i upadki bez krwi. Jest policja, pościgi i kradzieże aut (można je wyłączyć w ustawieniach). Nie ma broni, hazardu, alkoholu ani straszenia. Gracze widzą pseudonimy innych i gotowe zdania, nie ma pisania wiadomości.
+- **Ocena treści** (wydanie dla dzieci)**:** łagodne, rysunkowe potrącenia i upadki bez krwi. Jest policja, pościgi i kradzieże aut (można je wyłączyć w ustawieniach). Nie ma broni, hazardu, alkoholu ani straszenia. Gracze widzą pseudonimy innych i gotowe zdania, nie ma pisania wiadomości.
 - **Grupa docelowa:** jeśli zaznaczysz dzieci, obowiązują też zasady programu dla rodzin.
 
 ## Nowa wersja
 
 1. W `android/app/build.gradle` zwiększ `versionCode` o 1 i zmień `versionName`.
-2. Zbuduj plik `.aab` podpisany tym samym kluczem (`android/klucz.properties` i plik `.jks` nie są w repozytorium).
+2. Zbuduj plik `.aab` (z `-Pdzieci`) podpisany tym samym kluczem (`android/klucz.properties` i plik `.jks` nie są w repozytorium).
 3. W Play Console: Wydania → Utwórz nową wersję.

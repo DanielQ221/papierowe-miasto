@@ -12,8 +12,8 @@ android {
         applicationId 'app.wonderdoodle.game'   // po wydaniu w Sklepie Play nie wolno tego zmieniać
         minSdk 26
         targetSdk 36
-        versionCode 6                            // przy każdej nowej wersji o 1 więcej
-        versionName '1.5'
+        versionCode 7                            // przy każdej nowej wersji o 1 więcej
+        versionName '2.0'
     }
     signingConfigs {
         wydanie {
@@ -39,7 +39,11 @@ android {
 def gra = tasks.register('gra', Sync) {
     from(rootProject.file('..')) {
         include 'index.html', '*.js', '*.css', 'tex/**', 'glosy/**', 'silnik/**', 'lib/**', 'ikony/ikona-192.png', 'manifest.webmanifest'
+        // -Pdzieci: wydanie do sklepu dla dzieci, bez trybu 18+ (nie ma w nim broni, krwi ani ich nagrań)
+        if (project.hasProperty('dzieci')) filesMatching('index.html') { filter { it.replace('data-wydanie="pelne"', 'data-wydanie="dzieci"').replace(' Osobny tryb 18+ (broń, krew) jest wyłączony i otwiera go tylko PIN dorosłego.', '') } }
+        else include 'akcja/**'
     }
+    inputs.property('dzieci', project.hasProperty('dzieci'))
     into layout.buildDirectory.dir('gra/gra')
 }
 tasks.named('preBuild') { dependsOn gra }
