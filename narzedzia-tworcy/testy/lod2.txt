@@ -1,0 +1,1 @@
+out(await E(()=>{let n=0;const S=gra.S.children;const o=S.filter(q=>q.userData.lod);const far=o.map(q=>[Math.hypot(q.position.x-gra.cam.position.x,q.position.z-gra.cam.position.z)|0,q.userData.lod.l]).sort((a,b)=>b[0]-a[0]).slice(0,8);try{Silnik.scena.szczegol(o[0],80)}catch(e){return e.stack}return JSON.stringify([S.length,o.length,far,o[0].userData.lod.l])}));

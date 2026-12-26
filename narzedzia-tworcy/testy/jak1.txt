@@ -1,0 +1,1 @@
+out(await E(()=>JSON.stringify({gpu:Jakosc.karta(),sprzet:Jakosc.sprzet,q:Jakosc.q,start:Jakosc.start.nazwa})));

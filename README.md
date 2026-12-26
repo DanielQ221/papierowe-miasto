@@ -1,6 +1,16 @@
 # Wonderdoodle
 
-Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego własne rysunki i uczą się polskich przepisów ruchu drogowego.
+Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 3.0.
+
+| Dokument | Co w nim jest |
+| --- | --- |
+| [CONTINUE_PROJECT.md](CONTINUE_PROJECT.md) | jak wznowić pracę, gotowe polecenie dla nowej rozmowy |
+| [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | cele, wymagania, decyzje |
+| [GAME_DESIGN.md](GAME_DESIGN.md) | zasady i mechaniki gry |
+| [ARCHITECTURE.md](ARCHITECTURE.md), [SILNIK.md](SILNIK.md) | budowa kodu i silnik |
+| [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md) | uruchomienie, Android, Windows, testy |
+| [CHANGELOG.md](CHANGELOG.md), [KNOWN_BUGS.md](KNOWN_BUGS.md), [ROADMAP.md](ROADMAP.md) | historia, znane błędy, plan |
+| [PROJECT_MANIFEST.json](PROJECT_MANIFEST.json) | wersje, zależności i sumy najważniejszych plików |
 
 - Świat bez granic: miasto i kolejne krainy bez końca, między innymi Kraina Czarów, Cukierkowo, dżungla, jesienny las, kwitnące wiśnie, plaża, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko. W świecie czekają niespodzianki, na przykład wrak statku i latający spodek.
 - Własny dom: 80 mebli do kupienia, przestawiania i malowania, tapety, powiększanie i ogródek. Lampy naprawdę świecą, każdą można włączyć i wyłączyć osobno. W szafie wiszą kupione ubrania, a lodówka się otwiera i ma w środku jedzenie. Postać je kanapkę, płatki łyżką i pije z butelki albo kubka.
@@ -15,8 +25,10 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Skocznie z nagrodą za długość skoku, skok ze śmigłowca z papierowym spadochronem i chodzenie po dachach.
 - Pojazdy: auta, rower, skuter i śmigłowiec. W autach gra radio z kilkoma stacjami.
 - Kreator postaci: fryzury, kolory, korona, peleryna i skrzydła.
-- Postacie, auta i zwierzęta w pełnym 3D. Zwierzęta można głaskać, a do aut wsiadać.
-- Realistyczna grafika: światło słońca i nieba, chmury, góry we mgle, fotograficzne tekstury, woda z odbiciami. W ustawieniach można wrócić do stylu rysunkowego.
+- Postacie, auta i zwierzęta w pełnym 3D, w prawdziwych rozmiarach. Zwierzęta chodzą, siadają i kładą się jak w naturze, można je głaskać, a do aut wsiadać.
+- Cztery style grafiki: realistyczny, bajkowy, rysunkowy i pluszowy, w którym ludzie i zwierzęta są uszyci jak maskotki.
+- Tryby jakości od bardzo słabego telefonu po mocny komputer. Gra sama dobiera jakość do sprzętu, a w ustawieniach zaawansowanych można zmienić cienie, zasięg widzenia, tekstury, ruch uliczny i limit klatek.
+- Dźwięk przestrzenny: słychać, skąd i z jak daleka ktoś mówi, a ściana go tłumi. Osobne głośności rozmów, mieszkańców, zwierząt i otoczenia.
 - Sto różnych polskich głosów, mimika twarzy i reakcje ludzi na to, co się dzieje: uskakują, wołają, nagrywają telefonem, pomagają.
 - Prawdziwy ogień i dym, które można ugasić gaśnicą albo wodą z węża.
 - Taśma ostrzegawcza, która faluje na wietrze, pęka i ciągnie się za autem, a robotnicy potem zakładają ją od nowa.
@@ -85,6 +97,10 @@ Ze strony na GitHub Pages grę można zainstalować na telefonie (menu Chrome �
 
 Katalog `android/` zawiera projekt aplikacji. Gra działa w niej na całym ekranie i bez internetu, z tych samych plików co strona. Otwórz katalog w Android Studio albo zbuduj `gradle :app:assembleRelease`. Podpis czyta z pliku `android/klucz.properties`, którego nie ma w repozytorium. Teksty i grafiki do Sklepu Play są w `sklep/`.
 
+## Program dla Windows
+
+Katalog `pc/` zawiera program na komputer: tę samą grę w osobnym oknie, z instalatorem po polsku. Buduje go `node buduj.mjs win`, opis jest w [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md). Gotowy instalator ma około 140 MB, więc nie ma go w repozytorium.
+
 Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 
 ## Pliki
@@ -95,7 +111,16 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `game.js` | ruch, sterowanie, kamera i zadania |
 | `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty, zniszczenia, zderzenia, nawierzchnie, scena (opis w `SILNIK.md`) |
 | `world.js` | krainy, teren, niebo i zwierzęta |
-| `models.js` | postacie, zwierzęta, rośliny i animacje |
+| `models.js` | postacie, rośliny i animacje |
+| `real.js`, `silnik/skora.js`, `siadanie.js` | sylwetki ludzi, gładka skóra, siadanie i leżenie |
+| `fauna.js` | zwierzęta: rozmiary, chód, zachowanie |
+| `jakosc.js` | tryby grafiki i ustawienia zaawansowane |
+| `dzwiek.js` | kto i kiedy może się odezwać, dźwięk przestrzenny |
+| `otoczenie.js` | budynki, drzewa i rzeczy przy ulicach w stylu realistycznym |
+| `kierowcy.js` | kierowcy w autach |
+| `dorosli.js`, `akcja/` | tryb 18+ i jego PIN |
+| `pc/`, `android/` | program dla Windows i aplikacja na Androida |
+| `narzedzia-tworcy/` | testy oraz skrypty głosów i tekstur, niepotrzebne do gry |
 | `cars.js` | pojazdy, koła i kierowanie |
 | `view.js` | dopasowanie do ekranu, obrót, pełny ekran, mysz |
 | `net.js` | gra razem |

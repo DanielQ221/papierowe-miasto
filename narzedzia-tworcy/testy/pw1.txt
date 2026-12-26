@@ -1,0 +1,4 @@
+await p.waitForTimeout(1500);
+await E(()=>{const y=gra.you;const L=['pies','kot','krowa','swinka','owca','krolik','lis'];L.forEach((n,i)=>{const g=beast(n,1);const a=-1.1+i*.36,d=5.5+i%2*1.2;g.position.set(y.x+Math.sin(a+3.7)*d,0,y.z+Math.cos(a+3.7)*d);g.position.y=World.y(g.position.x,g.position.z);g.rotation.y=.7+i*.3;gra.S.add(g);const u=g.userData;for(let k=0;k<20;k++)moveBeast(u,1/30,0)});for(let i=0;i<6;i++){const g=human([...FOLK.M,...FOLK.W][i*3],LUDZ);const a=-.9+i*.34,d=3.6+i%2*.9;g.position.set(y.x+Math.sin(a+3.7)*d,0,y.z+Math.cos(a+3.7)*d);g.position.y=World.y(g.position.x,g.position.z);g.rotation.y=.5+i*.1;gra.S.add(g);for(let k=0;k<20;k++)moveHuman(g.userData,1/30,0,i%3?'':'wave')}});
+await E(()=>Z(.55,4.6,2.0,.8));await S('pw1');
+await E(()=>Z(.55,14,6,1));await S('pw2');

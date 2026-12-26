@@ -1,0 +1,8 @@
+await p.reload();await graj0();
+out(await E(()=>{const o=[],you=gra.you;const D=(b)=>Math.hypot(b.x-you.x,b.z-you.z);const kr=(n)=>{for(let i=0;i<n;i++){gra.tick(1/30);World.update(1/30,you,gra.cam)}};
+ let X0=0,Z0=0;for(let i=0;i<4000;i++){const x=Math.random()*180-90,z=Math.random()*180-90;let ok=1;for(let a=0;a<8&&ok;a++)for(const r of [0,6,12,18])if(Road.at(x+Math.cos(a*.785)*r,z+Math.sin(a*.785)*r).d<9||!gra.api.free(x+Math.cos(a*.785)*r,z+Math.sin(a*.785)*r,.5)||World.wet(x+Math.cos(a*.785)*r,z+Math.sin(a*.785)*r)){ok=0;break}if(ok){X0=x;Z0=z;break}}o.push('miejsce '+X0.toFixed(0)+','+Z0.toFixed(0));for(const b of [...World.beasts])if(Math.hypot(b.x-X0,b.z-Z0)<40)World.release(b);
+ // reakcja na idącego i biegnącego
+ for(const n of ['kot','krolik','sarna','owca','pies','lis','jezyk','golab','kura','krowa','mis']){const x=X0,z=Z0;you.car=null;you.x=x;you.z=z-26;kr(2);const b=World.adopt(n,x,z,1);b.R=3;Fauna.stan(b,'stoi',1);kr(20);const lg=[];let last='';for(let i=0;i<150&&you.z<z-1.2;i++){you.z+=1.6/30;you.run=false;const pz=you.z;gra.tick(1/30);you.z=pz;you.x=x;World.update(1/30,you,gra.cam);if(b.st!==last){lg.push(b.st+'@'+D(b).toFixed(1));last=b.st}if(i===149&&you.z<z-20)you.z=z-9}
+  const d1=D(b);let i=0;lg.push('| z bliska');you.z=b.z-9;you.x=b.x;for(;i<140;i++){const dx=b.x-you.x,dz=b.z-you.z,q=Math.hypot(dx,dz)||1;if(q>1){you.x+=dx/q*1.6/30;you.z+=dz/q*1.6/30}const px=you.x,pz=you.z;gra.tick(1/30);you.x=px;you.z=pz;World.update(1/30,you,gra.cam);if(b.st!==last){lg.push(b.st+'@'+D(b).toFixed(1));last=b.st}}
+  o.push(n+': '+lg.join(' '));World.release(b)}
+ return o.join('\n')}));

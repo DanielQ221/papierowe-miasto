@@ -1,0 +1,2 @@
+await p.waitForTimeout(1200);
+await ZD('kie2',()=>{const L=[];for(const [k,r,kam] of [['sport',3,[.6,.6,.9]],['auto',1,[.35,.15,1]],['policja',1,[-.2,.15,1]],['bus',2.6,[.2,.1,1]]]){const g=car(k,'#3f6f9e','',1),u=g.userData;if(u.kierM){u.kierM.m.geometry=u.kierM.R[0]}moveCar(u,1/30,.5,0,0,0,1);const s=u.spec.seat;L.push({g,h:0,r,ty:s[1]+.35,kam,po:G=>{G.position.x=-s[0];G.position.z=-s[2]}})}return ST(L,{W:1600,H:800,kol:4})});

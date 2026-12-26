@@ -1,0 +1,13 @@
+out(await E(()=>{Ark.nowy(6,220,240,24);const y=gra.you,h=gra.hero,A=Walka.A,L=[];window.fo=(t,a=.5,d=4,hh=1.4)=>{ZZ(y,a,d,hh,.6);Ark.foto(t)};const J=Walka.J;J.bron.karabin={m:30,z:300};J.bron.pistolet={m:15,z:145};Walka.przelacz('karabin');J.porO=1;
+ const inf=()=>{const o=Styl.O;return o?`al ${o.al.toFixed(2)} len ${o.len.toFixed(2)} kk ${(+o.kk).toFixed(2)} wy ${o.wy.toFixed(2)} w ${Styl.wys(o).toFixed(2)} od ${((y.x-o.q.x)*o.n[0]+(y.z-o.q.z)*o.n[1]-o.dep).toFixed(2)}`:'brak'};
+ for(const [zz,key,sg] of [[5.2,'KeyA',1],[-5.2,'KeyD',-1]]){naPlac(-97+4.7,-56+zz);y.yaw=-Math.PI/2;y.h=y.yaw;KK(6);L.push('schowaj '+Styl.schowaj(1.8)+' '+inf());KK(14);if(sg>0){fo('sciana',1.2);fo('sciana gora',.2,4,3)}
+ gra.keys.add(key);KK(9);if(sg>0)fo('idzie',1.4);KK(20);gra.keys.clear();KK(6);L.push('przy rogu '+inf());fo('rog',1.2);
+ const m0=J.bron.karabin.m;A.klik=1;KK(4);fo('na slepo',.9);L.push('strzaly '+(m0-J.bron.karabin.m));KK(40);
+ A.on=1;KK(12);L.push('cel '+inf()+' poz '+y.x.toFixed(2)+','+y.z.toFixed(2)+' ram '+A.ram.toFixed(2));fo('wychylenie',1);gra.frame(1,.033);Ark.foto('kamera gracza');A.on=0;KK(15);L.push('powrot '+inf());if(sg>0)fo('powrot',1.2);
+ gra.keys.add('KeyS');KK(14);gra.keys.clear();L.push('odejscie '+inf());KK(5);}
+ const c=[...gra.api.rides].filter(r=>r.g.visible&&r.g.userData.bones&&!r.g.userData.spec.r&&!r.g.userData.spec.fly).sort((p,q)=>Math.hypot(p.x-y.x,p.z-y.z)-Math.hypot(q.x-y.x,q.z-y.z));const r=c.find(r=>{const s=Math.sin(r.h),k=Math.cos(r.h);return [1,-1].some(j=>{for(const e of [-1.5,0,1.5])if(!gra.api.free(r.x+k*1.6*j+s*e,r.z-s*1.6*j+k*e,.4))return 0;r.jj=j;return 1})});L.push('auto '+(r&&r.kind));
+ if(r){const s=Math.sin(r.h),k=Math.cos(r.h),b=1.6*r.jj;for(const [e,t] of [[1.6,'maska'],[0,'kabina']]){naPlac(r.x+k*b+s*e,r.z-s*b+k*e);y.yaw=Math.atan2(-k*b,s*b);y.h=y.yaw;KK(6);L.push(t+' '+Styl.schowaj(1.8)+' '+inf()+' auto '+!!(Styl.O&&Styl.O.auto));KK(14);const w=y.yaw+Math.PI;fo(t,w+.9);A.klik=1;KK(4);fo(t+' slepo',w+.9);KK(30);A.on=1;KK(14);L.push('cel '+inf());fo(t+' celuje',w+.9);gra.frame(1,.033);Ark.foto('kamera gracza');A.on=0;KK(14)}
+ // przeskok przez maskę
+ naPlac(r.x+k*b+s*(r.g.userData.len*.75),r.z-s*b+k*(r.g.userData.len*.75));y.yaw=Math.atan2(-k*b,s*b);y.h=y.yaw;KK(5);Styl.schowaj(1.8);KK(5);const pr=Styl.skok(0,0,0);L.push('przez maske '+pr);if(pr){KK(7);fo('przez maske',y.yaw+1.5,4.5)}KK(20)}
+ return L.join('\n')}));
+await ark('os3');

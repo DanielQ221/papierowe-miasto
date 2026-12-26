@@ -1,0 +1,3 @@
+(async()=>{const [b,p]=await require('./lib2')({width:1000,height:1000},false);await p.click('#play');await p.waitForFunction(()=>Tex.done,null,{timeout:25000});
+await p.evaluate(()=>{const c=gra.cam;requestAnimationFrame=()=>0;const s=Life.scene();s.fog.near=900;s.fog.far=1000;c.clearViewOffset();c.aspect=1;c.fov=50;c.far=900;c.updateProjectionMatrix();c.position.set(0,245,.01);c.lookAt(0,0,0);c.updateMatrixWorld();document.querySelector('#hud').style.display='none';window.__r=1});
+await p.evaluate(()=>{const s=Life.scene();s.traverse(o=>o.visible=true);gra.render?gra.render():0});await p.waitForTimeout(500);await p.screenshot({path:'top.jpg',type:'jpeg'});await b.close()})()

@@ -1,0 +1,3 @@
+await p.reload();await p.waitForFunction(()=>!document.getElementById('ready').hidden,{timeout:40000});
+out(await E(()=>{const B=(g)=>{g.updateMatrixWorld(true);let a=1e9,b=-1e9,w=0,l=0;g.traverse(m=>{if(m.isSkinnedMesh||m.isMesh){const q=m.geometry.attributes.position;for(let i=0;i<q.count;i++){const y=q.getY(i);a=Math.min(a,y);b=Math.max(b,y);w=Math.max(w,Math.abs(q.getX(i)));l=Math.max(l,Math.abs(q.getZ(i)))}}});const s=g.scale.y;return [((b-Math.min(0,a))*s).toFixed(2),(w*2*s).toFixed(2),(l*2*s).toFixed(2)].join(' x ')};
+const o=['LUDZ '+LUDZ];for(const i in PEOPLE){o.push(PEOPLE[i].name+' '+B(human(PEOPLE[i],LUDZ)))}for(const n in {...BEASTS,...FOWL})o.push(n+' '+B(beast(n,1)));return o.join('\n')}));

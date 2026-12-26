@@ -1,0 +1,1 @@
+h.zap('auta4',await E(()=>{const L=[];[['sedan','#7a3b34',.6],['kombi','#8d8a72',.6],['miejski','#4f6a7a',.6],['taxi','#d9a520',.6],['sedan','#3d5a4a',2.6],['auto','#b9b4a4',2.6],['suv','#5b5f66',2.6],['policja','',2.6]].forEach(([k,c,r],i)=>L.push([car(k,c,''),(i%4-1.5)*5.2,-Math.floor(i/4)*6.5,r]));return ARK(L,{w:1800,h:900,kam:[0,4.2,15],na:[0,.7,-2.4],fov:36});}));

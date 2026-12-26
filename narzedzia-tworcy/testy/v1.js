@@ -1,0 +1,5 @@
+(async()=>{const [b,p]=await require('./lib2')({width:760,height:520},false);const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()==='error'&&er.push(m.text()));
+await p.click('#play');await p.waitForTimeout(1500);
+const st=await p.evaluate(()=>({own:gra.rides.filter(r=>r.own).length,sale:gra.rides.filter(r=>r.sale).length,doors:World.tile(90,60).doors.map(o=>o.kind).join(),plots:World.tile(0,0).plots.map(p=>p.id+':'+!!p.g).join(' ')}));console.log(st);
+for(const [n,x,z,yaw,pit,dist] of [['kom',78,-50,1.57,.3,22],['sal',74,62,1.57,.35,26],['odz',-78,-43,-1.57,.35,30],['dzi',-78,24,-1.57,.5,34]]){await p.evaluate(([x,z,yaw,pit,dist])=>{Object.assign(gra.you,{x,z,yaw,pitch:pit,dist,y:0,by:undefined,sy:undefined,cd:0,touch:performance.now()+1e6})},[x,z,yaw,pit,dist]);await p.waitForTimeout(900);await p.evaluate(()=>{gra.frame(30,.05);document.querySelector('#say').hidden=true});await p.waitForTimeout(500);await p.screenshot({path:'l_'+n+'.jpg',type:'jpeg'})}
+console.log('ERR',er.slice(0,6));await b.close()})()

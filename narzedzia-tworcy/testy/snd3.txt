@@ -1,0 +1,5 @@
+out(await E(()=>{const o=[],you=gra.you,g=gra.api;const L=g.npcs.filter(n=>n.u&&n.u.kind==='human'&&!n.cop);const n=L[0];const przy=()=>{n.x=you.x+2;n.z=you.z;n.g.visible=true;n.down=null;n.kuleje=0};przy();kr2(3);
+ let t0=g.T;for(let i=0;i<60;i++){przy();Dzwiek.uraz(n,{klasa:1,gdzie:'reka'});kr2(15)}o.push('1 NPC, 60 lekkich trafień w rękę przez 30 s: '+JSON.stringify(SPR(LP(t0).filter(q=>q.n===n))));
+ // miejsca trafień
+ for(const [gd,kl] of [['reka',3],['noga',3],['tulow',3],['glowa',3],[null,3],['reka',0],['cialo',4]]){let c={},ile=0;for(let i=0;i<60;i++){for(const m of L.slice(0,1)){m.bolE=null;m.mwN=m.mwP=-1;m.mwH=[];}Dzwiek.zeruj&&Dzwiek.zeruj();const t1=g.T;przy();n.bolE=null;n.mwN=n.mwP=-1;n.bolN=n.bolM=undefined;for(const k in n)if(/^bol/.test(k))n[k]=undefined;Dzwiek.uraz(n,{klasa:kl,gdzie:gd});kr2(18);const q=LP(t1).filter(q=>q.n===n&&/^ból/.test(q.kat)&&q.w==='gra')[0];if(q){ile++;c[q.kat+':'+q.x]=(c[q.kat+':'+q.x]||0)+1}}o.push('trafienie '+gd+' klasa '+kl+': głos '+ile+'/60 '+JSON.stringify(c)+' utyka '+!!n.kuleje+' trzyma '+n.trzyma)}
+ return o.join('\n')}));

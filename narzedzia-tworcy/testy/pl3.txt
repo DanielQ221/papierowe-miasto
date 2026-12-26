@@ -1,0 +1,4 @@
+await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:500});await cdp.send('Profiler.start');
+out(await E(()=>{const you=gra.you;let z=window.Zst=(window.Zst||130);const D=[];for(let i=0;i<2000;i++){z+=.8;you.x=3;you.z=z;const a=performance.now();World.update(1/30,you,gra.cam);D.push([performance.now()-a,Math.round(z)])}window.Zst=z;D.sort((x,y)=>y[0]-x[0]);return D.slice(0,10).map(d=>d[0].toFixed(0)+'@'+d[1]).join(' ')}));
+const {profile}=await cdp.send('Profiler.stop');const N=new Map(profile.nodes.map(n=>[n.id,n])),self={};const dt=profile.timeDeltas;profile.samples.forEach((s,i)=>{const n=N.get(s),k=n.callFrame.functionName+' '+n.callFrame.url.split('/').pop()+':'+n.callFrame.lineNumber+':'+n.callFrame.columnNumber;self[k]=(self[k]||0)+dt[i]/1000});
+out(Object.entries(self).sort((a,b)=>b[1]-a[1]).slice(0,28).map(([k,v])=>v.toFixed(0)+' '+k).join('\n'));

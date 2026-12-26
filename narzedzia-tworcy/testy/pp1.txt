@@ -1,0 +1,4 @@
+await E(()=>{const f=()=>Tex.gotowe;return 1});await p.waitForTimeout(2500);await ZD('pp1',()=>ST([...[0,1,2,3].map(i=>FOLK.M[i]),...[0,1,2,3].map(i=>FOLK.W[i]),FOLK.B[0],FOLK.G[0],FOLK.B[1],FOLK.G[1]].map((q,i)=>{const g=human(q,1);return{g,po:()=>{for(let j=0;j<40;j++)moveHuman(g.userData,1/30,i%3==2?1.4:0,'')},r:2.75,ty:1.32,h:i%4==3?2.6:.25,kam:[1,.08,.3]}}),{W:1800,H:1500,kol:6}));
+await ZD('pp2',()=>ST(['pies','kot','kon','lew','slon','jezyk','kura','kaczka','krolik','krowa','zyrafa','smok'].map(n=>{const g=beast(n,1),u=g.userData;for(let i=0;i<30;i++)moveBeast(u,1/30,0);const a=u.spec,H=Math.max((a.oko||1)*1.25,(a.kl||a.wys)*1.7)*u.skala;return{g,r:H*1.35,ty:H*.5,h:-.9,kam:[1,.1,0]}}),{W:1800,H:1100,kol:6}));
+await E(()=>Z(.6,4.2,2.0,.9));await S('pp3');
+await E(()=>Z(2.6,11,4.4,1.2));await S('pp4');

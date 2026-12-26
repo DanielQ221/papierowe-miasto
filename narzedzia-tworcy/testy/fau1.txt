@@ -1,0 +1,5 @@
+await p.reload();await graj0();
+out(await E(()=>{const o=[],L=World.beasts;o.push('zwierzat '+L.length);const st={};const you=gra.you;
+ // przy krowach
+ you.x=46;you.z=30;let bl=0;const c0=performance.now();const zm={};for(let i=0;i<600;i++){gra.tick(1/30);World.update(1/30,you,gra.cam);for(const b of L){if(b.g.visible&&Math.hypot(b.x-you.x,b.z-you.z)<60){(zm[b.gat]||=new Set()).add(b.st);if(!isFinite(b.x+b.z+b.h+b.g.position.y))bl++}}}o.push('20 s ms/kl '+((performance.now()-c0)/600).toFixed(2)+' NaN '+bl);for(const k in zm)o.push(k+': '+[...zm[k]].join(','));
+ for(const b of L.slice(0,14))o.push(b.gat+' s'+b.s.toFixed(2)+' cr'+b.cr.toFixed(2)+' ('+b.x.toFixed(1)+','+b.z.toFixed(1)+') '+b.st);return o.join('\n')}));

@@ -1,0 +1,6 @@
+// glos.js: czy głosy grają w grze: kto mówi, jakim głosem, czy jest dźwięk
+(async()=>{const [b,p]=await require('./lib2')({width:480,height:300},true);await p.tap('#play');await p.waitForTimeout(1200);
+const r=await p.evaluate(async()=>{const g=gra,O=[];g.frame(5);window.requestAnimationFrame=()=>0;const cz=t=>new Promise(r=>setTimeout(r,t));O.push('audio '+Snd.gotowy());const L=[...g.npcs].slice(0,12);for(const n of L){n.x=g.you.x+2;n.z=g.you.z+1;n.g.visible=true;const S=GLOSY.v[Glosy.kto(n)];O.push(n.name+' -> '+Glosy.kto(n)+' '+S.p+S.w+(S.r||''))}
+const n=L[0];const t=Glosy.mow(n,'czesc');await cz(900);O.push('mow '+t+' gra='+Glosy.gra.length);Glosy.cisza();const h=L.find(q=>q.name==='Hania')||n;const d=Glosy.tekst(h,'Rysuję mapę naszego miasta. Jak myślisz, co jest w nim najważniejsze?');await cz(900);O.push('tekst '+d+' gra='+Glosy.gra.length);Glosy.cisza();
+// ile kwestii z rozmów ma nagranie
+let ma=0,brak=[];const D=Rozm.DRZEWA||[];for(const q of D){for(const t of [q.t,...q.o.map(o=>o[1])]){const w=[q.kto,'k','m','d'].some(x=>{const z=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>x==='k'?b:a);return Glosy.ma(z,x)});w?ma++:brak.push(t)}}O.push('rozmowy '+ma+' bez '+brak.length+' '+brak.slice(0,3).join(' / '));g.set&&0;return O});console.log(r.join('\n'));await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,700));process.exit(1)})

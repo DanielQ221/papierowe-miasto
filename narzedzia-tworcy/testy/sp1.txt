@@ -1,0 +1,1 @@
+out(await E(()=>['auto','sport','suv','sedan'].map(k=>{const g=car(k),u=g.userData;return k+' wys '+u.spec.wys+' dane '+Auta.dane(k).wys+' '+JSON.stringify(siedzenie(u))+' by '+u.by+' seat '+u.spec.seat}).join('\n')));

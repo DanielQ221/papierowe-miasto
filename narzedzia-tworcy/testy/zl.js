@@ -1,0 +1,12 @@
+// zl.js id... : zlecenia od początku do końca
+const L=require('./lib2.js');(async()=>{const [b,p]=await L({width:900,height:620},false);const er=[];p.on('pageerror',e=>er.push(e.message+(e.stack||'').split('\n')[1]));await p.click('#play');await p.waitForTimeout(300);
+for(const id of process.argv.slice(2)){const o=await p.evaluate(id=>{if(!document.querySelector('#card').hidden)0;const y=gra.you;if(y.car)gra.leave();const n=gra.npcs.find(n=>n.name==='Zosia');y.x=n.x+2;y.z=n.z;gra.tick(.033);let m=null;for(let i=0;i<300&&!m;i++){n.ozl='';const q=Zlecenia.wymysl(n);if(q.id===id)m=q}if(!m)return 'nie wylosowano';const c0=Life.d.coin;Zlecenia.start(n,m);const LOG=[Zycie.plec(m.t,n)];let k=0;const t0=performance.now();
+for(;k<2600&&Story.on&&performance.now()-t0<14000;k++){const r=Story.run,s=r&&r.s;if(!s){gra.tick(.033);continue}const T=r.text;if(LOG[LOG.length-1]!==T)LOG.push(T);
+if(Rozm.on){const b=document.querySelector('#dialO button');if(b&&k%40===0){LOG.push('> '+b.textContent+' ['+document.querySelector('#dialT').textContent+']');b.click()}}
+else if(s.wiez){if(!y.car){const c=gra.ride(car('auto','#e5483a',''),n.x+4,n.z+2,0,'x');c.ok=1;gra.enter(c,1);window.AU=c}else if(n.jedzie){if(!window.zdj){window.zdj=1;return ['ZDJ',LOG]}const c=y.car;c.x=s.wiez[1];c.z=s.wiez[2];c.b=null;c.v=0}}
+else if(s.bieg){if(r.meta&&!(r.odl>0)){const dx=r.meta[0]-y.x,dz=r.meta[1]-y.z,d=Math.hypot(dx,dz);y.x+=dx/d*.26;y.z+=dz/d*.26}}
+else if(s.job){Story.stop(1);LOG.push('praca');break}
+else if(r.st){const dx=r.st.x-y.x,dz=r.st.z-y.z,d=Math.hypot(dx,dz);if(d>1.4){y.x+=dx/d*Math.min(d,.6);y.z+=dz/d*Math.min(d,.6)}}
+gra.tick(.033)}return [id,Story.on?'TRWA':'koniec',k,Life.d.coin-c0,Life.d.fr.Zosia,LOG,document.querySelector('#say').textContent.slice(0,90)]},id);console.log(JSON.stringify(o));if(o[0]==='ZDJ'){await p.evaluate(()=>{const y=gra.you;y.yaw=y.car.h+2.4;y.dist=7;y.pitch=.2;gra.frame(2,.016)});await p.screenshot({path:'zl_wiez.jpg',type:'jpeg',quality:85});console.log(await p.evaluate(()=>{const y=gra.you;for(let k=0;k<200&&Story.on;k++){const c=y.car,s=Story.run.s;if(s&&s.wiez){c.x=s.wiez[1];c.z=s.wiez[2];c.b=null;c.v=0}gra.tick(.033)}return [Story.on,Life.d.coin]}))}
+await p.waitForTimeout(1900);if(id===process.argv[2]){await p.evaluate(()=>gra.frame(1,.016));await p.screenshot({path:'zl_koniec.jpg',type:'jpeg',quality:80})}await p.evaluate(()=>{for(let i=0;i<5;i++){const b=[...document.querySelectorAll('#lifeB button')].pop();if(b)b.click()}document.querySelector('#card');})}
+console.log(er.slice(0,4));await b.close()})()

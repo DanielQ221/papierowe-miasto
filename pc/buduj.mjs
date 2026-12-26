@@ -27,7 +27,7 @@ const vi = R.Resource.VersionInfo.fromEntries(res.entries)[0], [a, b, c] = PK.ve
 vi.setStringValues({ lang: 1033, codepage: 1200 }, { ProductName: PK.productName, FileDescription: PK.productName, CompanyName: PK.productName, LegalCopyright: PK.productName, OriginalFilename: 'Wonderdoodle.exe', InternalName: PK.productName }); vi.outputToResourceEntries(res.entries); res.outputResource(exe);
 fs.writeFileSync(path.join(P, 'Wonderdoodle.exe'), Buffer.from(exe.generate())); fs.rmSync(path.join(P, 'electron.exe'));
 
-// 4. listy plików dla instalatora, sam instalator i wersja bez instalacji
+// 4. listy plików dla instalatora, i sam instalator
 const D = [''], F = []; (function idz(d) { for (const e of fs.readdirSync(path.join(P, d), { withFileTypes: true })) { const q = d ? d + '/' + e.name : e.name; if (e.isDirectory()) { D.push(q); idz(q); } else F.push(q); } })('');
 const w = s => s.replace(/\//g, '\\').replace(/\$/g, '$$$$'), dir = q => q.includes('/') ? q.slice(0, q.lastIndexOf('/')) : '';
 let I = '', ost = null; for (const q of [...F].sort((x, y) => dir(x) < dir(y) ? -1 : dir(x) > dir(y) ? 1 : 0)) { if (dir(q) !== ost) { ost = dir(q); I += `SetOutPath "$INSTDIR${ost ? '\\' + w(ost) : ''}"\n`; } I += `File "${path.join(P, q).replace(/\$/g, '$$$$')}"\n`; }

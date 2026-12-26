@@ -1,0 +1,1 @@
+out(await E(()=>{const c=[...document.querySelectorAll('canvas')].map(c=>c.id+' '+c.width+'x'+c.height+' '+c.offsetWidth);return c.join(' | ')}));

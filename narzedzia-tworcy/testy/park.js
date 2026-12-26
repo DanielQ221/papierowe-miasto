@@ -1,0 +1,9 @@
+// co z rzeczy stojących wchodzi na jezdnię: zaparkowane auta, znaki, przedmioty; w mieście i na sąsiednich kafelkach
+(async()=>{const [b,p]=await require('./lib2')({width:892,height:412},true);await p.click('#play');await p.waitForTimeout(1500);
+const r=await p.evaluate(()=>{window.requestAnimationFrame=()=>0;const o=[];const y=gra.you;gra.frame(5);
+const spr=(nm,q)=>{if(q.r)return;let m=9;const Br=Silnik.bryly;for(let i=-4;i<=4;i++)for(let j=-6;j<=6;j++){const A=q.a*i/4,B=q.b*j/6,x=q.x+A*q.c+B*q.s,z=q.z-A*q.s+B*q.c;m=Math.min(m,Road.at(x,z).d)}return m};
+for(const w of gra.rides){const q=Silnik.bryly.z(w);const m=spr(w.kind,q);if(m<4.9)o.push(`auto ${w.kind} ${w.x.toFixed(1)},${w.z.toFixed(1)} h${w.h.toFixed(2)} najbliżej osi ${m.toFixed(1)}`)}
+const zn={};for(const [k,t] of World.tiles){if(!t.siatka)continue;const s=new Set();for(const L of t.siatka.values())for(const q of L)s.add(q);for(const q of s){if(q.y1-q.y0<.4)continue;const d=Road.at(q.x,q.z).d,e=q.r?d-q.r:spr('',q);if(e<4.4)(zn[k]||=[]).push(`${q.o&&(q.o.nm||q.o.k||q.o.n)||'?'} ${q.x.toFixed(1)},${q.z.toFixed(1)} a${(q.a||q.r).toFixed(1)} b${(q.b||q.r).toFixed(1)} h${(q.y1-q.y0).toFixed(1)} d${e.toFixed(1)}`)}}
+return o.join('\n')+'\n'+Object.entries(zn).map(([k,l])=>k+': '+l.length+'\n   '+l.slice(0,14).join('\n   ')).join('\n')});console.log(r);
+// zdjęcia z góry
+const im=await p.evaluate(()=>{const f=[];const c=gra.cam;for(const [x,z] of [[34,42],[60,-44]]){gra.you.x=x+8;gra.you.z=z;gra.frame(4);c.position.set(x+.1,34,z+6);c.lookAt(x,0,z);c.updateMatrixWorld();gra.ren.render(gra.S,c);f.push(gra.ren.domElement.toDataURL('image/jpeg',.85))}return f});im.forEach((q,i)=>require('fs').writeFileSync(`park${i}.jpg`,Buffer.from(q.split(',')[1],'base64')));await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,600));process.exit(1)})

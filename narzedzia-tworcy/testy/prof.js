@@ -1,0 +1,4 @@
+(async()=>{const [b,p]=await require('./lib2')({width:300,height:260},false);await p.click('#play');await p.waitForTimeout(400);
+const c=await p.context().newCDPSession(p);await p.evaluate(()=>{window.requestAnimationFrame=()=>0;gra.set.crime=0;gra.you.x=8;gra.you.z=30;for(let i=0;i<200;i++)gra.tick(.033)});await c.send('Profiler.enable');await c.send('Profiler.setSamplingInterval',{interval:200});await c.send('Profiler.start');
+const ms=await p.evaluate(()=>{const t=performance.now();for(let i=0;i<1500;i++)gra.tick(.033);return (performance.now()-t)/1500});const {profile:q}=await c.send('Profiler.stop');const S={};const dt=q.timeDeltas,id={};q.nodes.forEach(n=>id[n.id]=n);q.samples.forEach((s,i)=>{const n=id[s].callFrame,k=n.functionName+' '+n.url.split('/').pop()+':'+n.lineNumber;S[k]=(S[k]||0)+dt[i]});
+console.log(ms.toFixed(2),Object.entries(S).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>k+' '+(v/1500).toFixed(0)+'us').join('\n'));await b.close()})()

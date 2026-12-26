@@ -1,0 +1,1 @@
+out(await E(()=>{const L=[];const K=(Fauna.GAT?Object.keys(Fauna.GAT):Object.keys(Fauna.WYM||{}));for(const k of K){try{const a=performance.now();beast(k);const b=performance.now();beast(k);L.push([k,(b-a).toFixed(0),(performance.now()-b).toFixed(0)].join(' '))}catch(e){L.push(k+' BŁĄD '+e.message.slice(0,40))}}return L.join(' | ')+' :: '+Object.keys(Fauna).join()}));

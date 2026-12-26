@@ -1,0 +1,4 @@
+await p.waitForTimeout(1500);
+out(await E(()=>{const y=gra.you;y.x=6.8;y.z=9;y.yaw=-2.4;y.pitch=.1;for(let i=0;i<40;i++)gra.tick(1/30);gra.draw();const c=gra.cam;const rc=new THREE.Raycaster();const R=[];const W=c.view?c.view.fullWidth:892;for(const [px,py] of [[718,95],[718,115],[588,108]]){const v=new THREE.Vector2(px/892*2-1,1-py/412*2);rc.setFromCamera(v,c);const L=[];World.scena.traverse(o=>{if((o.isMesh)&&o.visible&&!o.isSkinnedMesh)L.push(o)});for(const h of rc.intersectObjects(L,false).slice(0,3)){let o=h.object,n=[];while(o){n.push((o.name||'')+(o.userData.n||o.userData.klucz||'')+(o.visible?'':'!h'));o=o.parent}R.push(h.distance.toFixed(1)+' '+h.object.type+(h.object.isInstancedMesh?' inst':'')+' '+n.join('<')+' '+h.point.toArray().map(q=>q.toFixed(1)))}R.push('--')}return R.join('\n')}));
+await S('syg0');
+await E(()=>{const c=gra.cam;c.fov=9;c.updateProjectionMatrix();c.lookAt(c.position.x-10*0,0,0)});

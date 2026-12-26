@@ -1,0 +1,4 @@
+await E(()=>{Life.d.t=Math.floor(Life.d.t/1440)*1440+11*60;gra.you.x=-8;gra.you.z=-30;K(60);gra.ren.setPixelRatio(2);ZP={x:-20,z:-30};Z(1.9,14,4,2.5)});await D("h3");
+await E(()=>{ZP={x:0,z:0};Z(.8,26,5,3)});await D('h4');
+await E(()=>{const o=gra.cars&&0;ZP=null;gra.you.x=-8;gra.you.z=-22;K(5);Z(2.6,5,2.4,1.4)});await D('h5');
+await E(()=>{Life.d.t=Math.floor(Life.d.t/1440)*1440+22*60+30;K(40);gra.ren.setPixelRatio(2);Z(2.6,9,3,1.4)});await D('h6');

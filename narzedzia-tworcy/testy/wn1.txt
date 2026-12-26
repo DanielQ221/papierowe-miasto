@@ -1,0 +1,3 @@
+const wejdz=async(o)=>{await E(o=>{if(Life.inside)Life.exit(true);Life.enter(o)},o);for(let i=0;i<20;i++){await E(()=>{for(let k=0;k<4;k++)gra.tick(1/30)});await new Promise(r=>setTimeout(r,60))}};
+const KAM=async(x,y,z,tx,ty,tz)=>E(([x,y,z,tx,ty,tz])=>{hud.style.visibility='hidden';gra.cam.position.set(x,y,z);gra.cam.lookAt(tx,ty,tz);gra.cam.updateMatrixWorld();if(Mat.oko)Mat.oko.value.w=0;gra.ren.render(Inn.scene,gra.cam);window.PICT=gra.ren.domElement.toDataURL("image/jpeg",.85)},[x,y,z,tx,ty,tz]);
+const pic=async(nm)=>out('IMG '+nm+' '+(await E(()=>PICT)).split(',')[1]);

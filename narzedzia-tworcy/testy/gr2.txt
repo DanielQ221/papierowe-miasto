@@ -1,0 +1,4 @@
+await E(()=>{gra.ren.setPixelRatio(2.4);const A=Budowy.CZ[0];ZP={x:A.x+3,z:A.z+1};Z(.5,8,6.5,3);});
+out(await E(()=>{const c=gra.ren.domElement;gra.draw();const u=c.toDataURL('image/jpeg',.85);window.UU=u;return [c.width,c.height,u.length]}));
+const u=await E(()=>UU);process.mainModule.require('fs').writeFileSync('gr/h1.jpg',Buffer.from(u.split(',')[1],'base64'));
+await E(()=>{Z(1.2,8,5.5,4);gra.draw();window.UU=gra.ren.domElement.toDataURL('image/jpeg',.85)});process.mainModule.require('fs').writeFileSync('gr/h2.jpg',Buffer.from((await E(()=>UU)).split(',')[1],'base64'));

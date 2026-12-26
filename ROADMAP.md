@@ -10,7 +10,7 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 
 ## P1: najważniejsze poprawki
 1. Skrócić wczytywanie na słabym telefonie: przygotowywać mniej aut i kierowców w trybach `minimalny` i `slaby`.
-2. Pozy smoka, misia i lisa bez wchodzenia w ziemię.
+2. Chód dużych zwierząt bez wchodzenia stóp w ziemię.
 3. Szybsze uspokajanie się ciała po upadku.
 4. Siadanie na rzeczach z rysunków według `siadanie.js`.
 5. Sprawdzić grę razem między telefonem a komputerem.
@@ -34,9 +34,10 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 2. Podpis instalatora Windows.
 3. Wersja angielska.
 4. Edytor własnych ulic i skrzyżowań.
+5. Nowe zrzuty ekranu do Sklepu Play (te w `sklep/` pokazują wersję 2.x).
 
 ## Gdzie skończono pracę
-Ostatnie zadania to długie testy obu trybów, zwalnianie pamięci, ta sama osoba w aucie i po stłuczce, program dla Windows oraz to archiwum. Wszystko jest w gałęzi `main`.
+Ostatnie zadania to długie testy obu trybów, zwalnianie pamięci, szycie zwierząt i kierowców po kawałku, ta sama osoba w aucie i po stłuczce, program dla Windows oraz to archiwum. Wszystko jest w gałęzi `main`.
 
 ## Od czego zacząć następną sesję
 1. Przeczytać `CONTINUE_PROJECT.md`.

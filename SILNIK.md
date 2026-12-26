@@ -22,6 +22,7 @@ Silnik to folder `silnik/`. Liczy ruch, zderzenia, upadki i animacje. Obraz rysu
 | `droga.js` | szukanie drogi dla ludzi i pojazdów wokół przeszkód |
 | `rozpad.js` | rozpadanie się przedmiotów na kawałki, siano |
 | `tasma.js` | taśma ostrzegawcza i wiatr |
+| `skora.js` | gładka skóra ludzi i zwierząt z brył „mięśni” |
 
 `game.js` łączy silnik z grą w funkcji `Silnik.start({...})`: podaje wysokość terenu, przeszkody i scenę.
 
@@ -116,6 +117,16 @@ Dopisz obiekt do `LISTA` w `zdarzenia.js`. Do sprawdzenia uruchom je w konsoli: 
 ### Głosy
 
 `Glosy.mow(osoba, 'temat')` odtwarza zdanie z danego tematu i zwraca jego tekst, więc napis zawsze zgadza się z tym, co słychać. Spis nagrań jest w `glosy/spis.js`: `g/` to głosy ogólne, `b/` budowa, `c/` ulica i policja, `t/` całe kwestie z rozmów.
+
+Każdy głos przechodzi przez `dzwiek.js`. `Dzwiek.wolno` sprawdza przerwy, powtórki, ważność i odległość, a `Dzwiek.przy` ustawia dźwięk w przestrzeni. Nie odtwarzaj nagrań z pominięciem tego pliku, bo ludzie znowu zaczną mówić naraz. Uraz zgłasza się przez `Glosy.uraz`.
+
+### Zwierzę
+
+Gatunki są w `fauna.js`, w tabeli na początku pliku. Wymiary podaje się w metrach i ułamkach wzrostu w kłębie, a model, chód, bryła kolizji i pozy powstają z nich same. Zachowanie gatunku jest w `CH`, a rozmieszczenie w krainach w `KRAINY`. Uszycie nowego gatunku trwa kilkanaście milisekund, dlatego `Fauna.zapas` robi to po kawałku przed zbudowaniem krainy.
+
+### Tryb jakości
+
+Pola trybów są w `Jakosc.TRYBY`. Moduł czyta bieżące wartości z `Jakosc.q`, na przykład `Jakosc.q.zasieg`, i nie zapamiętuje ich na stałe, bo gra zmienia je w trakcie.
 
 ### Cios i osłona (tryb 18+)
 

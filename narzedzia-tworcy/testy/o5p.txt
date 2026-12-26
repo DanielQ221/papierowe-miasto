@@ -1,0 +1,2 @@
+await E(()=>{gra.set.crime=0;const you=gra.you;window.ff=n=>{for(let i=0;i<n;i++){gra.tick(1/30);World.update(1/30,you,gra.cam,60)}};you.x=6;you.z=33;ff(150);window.ZP=null;Z(.5,6,2.2,.9);gra.draw()});
+await S('sp');

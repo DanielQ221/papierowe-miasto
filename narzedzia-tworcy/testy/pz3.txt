@@ -1,0 +1,7 @@
+await p.reload();await graj0();
+await E(()=>{const y=gra.you;y.x=-30;y.z=70;gra.set.crime=2;window.kr=(f,mx=1500)=>{for(let i=0;i<mx;i++){gra.tick(1/30);World.update(1/30,y,gra.cam);if(!City.state.E)return 'koniec '+i;if(f(City.state.E))return i}return 'limit'}});
+// moje auto ukradzione, gracz łapie pieszo
+out(await E(()=>{const y=gra.you,c=City.card;c.coin=5000;c.cars.push({id:c.n++,k:'sedan',c:'#3f8fd2',al:0,pr:300,x:84,z:50,h:0});City.cars();const q=c.cars[c.cars.length-1],r=gra.rides.find(r=>r.own===q.id);gra.api.noRide(r);q.lost=1;City.thief(q);const e=City.state.E;const a=kr(e=>e.t>10);e.m=6;e.hp0=undefined;const b=kr(e=>e.f==='bieg'&&e.ft>.6);const m0=Life.d.coin;let L=[];const k=kr(e=>{if(e.n&&e.f==='bieg'){y.x+=(e.n.x-y.x)*.2;y.z+=(e.n.z-y.z)*.2;y.car=null}return e.f!=='bieg'});const w=[City.state.E.f,City.state.E.kto,City.state.E.over];const l=kr(e=>false,2600);return [a,b,k,w,l,q.lost,q.x|0,q.z|0,gra.rides.some(r=>r.own===q.id),Life.d.coin-m0]}));
+// taranowanie radiowozem
+out(await E(()=>{const y=gra.you;City.thief();const e=City.state.E;kr(e=>e.t>5);y.x=e.a.x;y.z=e.a.z;let m=[],mm=0;const k=kr(e=>{if(e.f!=='auto')return 1;y.x=e.a.x-8;y.z=e.a.z;mm=Math.max(mm,e.m)},900);return [k,City.state.E&&City.state.E.f,City.state.E&&City.state.E.jak,mm]}));
+out(await E(()=>{City.endE();return [City.state.E,Poscig.porzuconeAuta.length,gra.S.children.filter(c=>c.userData.car&&/policja/.test(c.userData.car)).length]}));

@@ -271,10 +271,10 @@ const Fauna = (() => {
   function doziemi(u, s, dt) {
     const q = s.siad + s.lez + s.zw, K = s.kor ||= { og: 0, gl: 0, tr: 0, n: [0, 0, 0, 0], spok: 0 }, B = u.bones; if (q < .02 && !K.jest || !Silnik.ragdoll.punkty(u)) return;
     if (q < .02) { const k = Math.exp(-dt * 6); for (const n of ['og', 'gl', 'tr']) K[n] *= k; if (Math.abs(K.og) + K.gl + K.tr < .01) { K.jest = K.og = K.gl = K.tr = 0; K.n.fill(0); } } else K.jest = 1;
-    B[6].rotation.x += K.og; B[1].rotation.x -= K.gl; if (B[11]) B[11].rotation.x -= K.tr;
+    B[6].rotation.x += K.og; B[1].rotation.x -= K.gl; if (K.oy) { u.ogY ??= B[6].position.y; if (!K.jest) K.oy = 0; B[6].position.y = u.ogY + K.oy * Math.min(1, q); } if (B[11]) B[11].rotation.x -= K.tr;
     if (q < .02 || K.spok > .6 && (K.licz = (K.licz || 0) + 1) % 20) return; const g = B[0].parent.parent; g.updateMatrixWorld(true); const e0 = g.matrixWorld.elements, y0 = e0[13], sk = Math.hypot(e0[4], e0[5], e0[6]) || 1, h = u.spec.kl || 1, k = Math.min(1, dt * 14); let zle = 0;
     const pop = (d, w, max) => { const e = .004 * h - d; if (e > .012 * h) zle = 1; return cl(w + (e > 0 ? e / h : w > 0 && e < -.04 * h ? e * .15 / h : 0) * k * 2, 0, max); };
-    { const d = dno(u, 6, y0, sk), os = dnoZ < .02 * h ? 1 : -1, e = .004 * h - d; if (e > .012 * h) { zle = 1; K.og = cl(K.og + Math.min(.6, e / h) * os * k * 3, -1.6, 2.2); } } K.gl = pop(dno(u, 1, y0, sk), K.gl, .9); if (B[11]) K.tr = pop(dno(u, 11, y0, sk), K.tr, 1.5);
+    { const d = dno(u, 6, y0, sk), os = dnoZ < .02 * h ? 1 : -1, e = .004 * h - d; if (e > .012 * h) { zle = 1; if (K.os && K.os !== os) K.oy = Math.min(.3 * h, (K.oy || 0) + e * .5); /* sztywny ogon opiera się w dwóch miejscach naraz: wtedy cały idzie wyżej */ K.os = os; K.og = cl(K.og + Math.min(.6, e / h) * os * k * 3, -1.6, 2.2); } } K.gl = pop(dno(u, 1, y0, sk), K.gl, .9); if (B[11]) K.tr = pop(dno(u, 11, y0, sk), K.tr, 1.5);
     // łapa, która weszłaby w ziemię, układa się odrobinę wyżej
     if (q > .9) for (let i = 0; i < 4; i++) { const e = -.004 * h - Math.min(dno(u, i + 2, y0, sk), dno(u, i + 7, y0, sk)); if (e > .008 * h || K.n[i] > 0 && e < -.02 * h) { zle = 1; K.n[i] = cl(K.n[i] + e * Math.min(1, dt * 8), 0, .16 * h); } }
     K.spok = zle ? 0 : K.spok + dt;

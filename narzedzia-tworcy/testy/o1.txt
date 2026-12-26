@@ -1,0 +1,6 @@
+await E(()=>{gra.set.crime=0;const you=gra.you;const f=n=>{for(let i=0;i<n;i++){gra.tick(1/30);World.update(1/30,you,gra.cam,60)}};window.ff=f;you.x=11;you.z=30;f(500);Kier.dorob();Kier.dorob();f(20);gra.draw()});
+await S('o1a');
+await E(()=>{const you=gra.you;you.x=224*2+10;you.z=30;ff(500);gra.draw()});
+await S('o1b');
+await E(()=>{const you=gra.you;you.x=-224+9;you.z=60;ff(400);gra.draw()});
+await S('o1c');

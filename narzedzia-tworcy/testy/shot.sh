@@ -1,0 +1,1 @@
+(timeout 55 node rooms2.js moj SKLEP dom & N=p W=400 H=800 timeout 55 node rooms2.js moj PIEKARNIA & timeout 50 node lands.js '[["c","wies",12,30,0.6,0.35,16],["d","las",12,30,0.6,0.35,16]]' & wait); python3 coll.py T1.jpg 3 r_moj.jpg r_SKLEP.jpg r_dom.jpg l_c.jpg l_d.jpg;python3 coll.py T2.jpg 2 r_pmoj.jpg r_pPIEKARNIA.jpg

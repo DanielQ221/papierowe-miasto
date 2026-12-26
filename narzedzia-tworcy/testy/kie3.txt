@@ -1,0 +1,3 @@
+out(await E(()=>{const r=[];for(const k of ['auto','sedan','policja','taxi']){const a=Auta.zrob?0:0;const g=car(k,'#884422','',1),u=g.userData,kto=u.kier,b=car(k,'#884422','',1);Kier.daj(b,k,kto);r.push(k+' '+(b.userData.kier===kto)+' ludzi '+b.userData.bones[0].children.filter(c=>c.geometry===b.userData.kierM.R[1]).length)}
+// stłuczka: ten sam człowiek
+const y=gra.you;const t=gra.api.traffic.find(t=>!t.rover&&Kier.ma(t.g.userData.car)&&t.g.userData.kier);if(!t)return r.join('|')+' brak auta';const kto=t.g.userData.kier,R=gra.api;y.x=t.x+6;y.z=t.z+2;y.car&&R.leave();let o='';Kraksy.stluczka?Kraksy.stluczka(t,8):0;return r.join(' | ')+' api '+Object.keys(Kraksy).join()}));

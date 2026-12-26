@@ -1,0 +1,9 @@
+await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:400});
+await E(()=>{Jakosc.ustaw('slaby');const you=gra.you;if(!you.car){const r=City.spawn('sedan','#7a3b34',0,130,0,'',{ok:1});you.x=0;you.z=130;gra.enter(r);for(let i=0;i<60;i++)gra.tick(1/30);window.RR=r}});
+await cdp.send('Profiler.start');
+out(await E(()=>{const you=gra.you,r=you.car;let z=window.Zz||130;window.W0=[];let mx=0;function klatkaTestowa(){gra.tick(1/30)}for(let i=0;i<1900;i++){z+=.8;r.x=3;r.z=z;r.h=0;r.v=24;you.x=3;you.z=z;const a=performance.now();klatkaTestowa();const b=performance.now()-a;if(b>9)W0.push([+b.toFixed(1),Math.round(z)]);World.update(1/30,you,gra.cam)}window.Zz=z;return W0.length+' '+JSON.stringify(W0.sort((x,y)=>y[0]-x[0]).slice(0,14))}));
+const {profile}=await cdp.send('Profiler.stop');const N=new Map(profile.nodes.map(n=>[n.id,n])),par={};for(const n of profile.nodes)for(const c of n.children||[])par[c]=n.id;
+const nm=n=>n.callFrame.functionName+' '+n.callFrame.url.split('/').pop()+':'+(n.callFrame.lineNumber+1);const path=id=>{const L=[];while(id){L.push(id);id=par[id]}return L.reverse()};
+// klatki: ciągi próbek pod klatkaTestowa
+let t=0,cur=null;const F=[];profile.samples.forEach((s,i)=>{const d=profile.timeDeltas[i]/1000;const P=path(s);const k=P.findIndex(q=>N.get(q).callFrame.functionName==='klatkaTestowa');if(k<0){cur=null;return}if(!cur){cur={d:0,m:{}};F.push(cur)}cur.d+=d;const se=new Set();for(const q of P.slice(k+1)){const n=nm(N.get(q));if(se.has(n))continue;se.add(n);cur.m[n]=(cur.m[n]||0)+d}});
+F.sort((a,b)=>b.d-a.d);for(const f of F.slice(0,9))out(f.d.toFixed(0)+'ms: '+Object.entries(f.m).filter(e=>e[1]>f.d*.28).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>v.toFixed(0)+' '+k).join(' | '));

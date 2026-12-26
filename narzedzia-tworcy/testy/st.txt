@@ -1,0 +1,1 @@
+out(await E(()=>JSON.stringify([gra.started,document.getElementById('hud').hidden,[...document.querySelectorAll('.full')].filter(q=>!q.hidden).map(q=>q.id)])));await p.screenshot({path:'gr/st.jpg',type:'jpeg'});

@@ -1,0 +1,11 @@
+await E(()=>{Ark.nowy(5,240,240,25);const y=gra.you,h=gra.hero,A=Walka.A;window.fo=(t,a=.5,d=4,hh=1.4)=>{ZZ(y,a,d,hh,.6);Ark.foto(t)};
+ Walka.przelacz('piesci');A.wst=0;KK(3);
+ // przewrót
+ gra.keys.add('KeyW');A.on=1;KK(4);const r=Styl.skok(0,1,1);for(const t of [3,3,4,4,3]){KK(t);fo('przewrot '+r,1.5,4.2)}A.on=0;gra.keys.clear();KK(20);
+ // reakcje
+ const n=Ludzie.nowy('czerwoni',y.x+.2,y.z+1.2,{bron:'piesci'});n.stoj=1;n.dom=[n.x,n.z];n.h=Math.PI;KK(2);
+ for(const [g,t] of [['glowa',3],['brzuch',3],['nogi',3]]){Styl.zachwiej(n,g,.6);KK(t);ZZ(n,2.2,3.4,1.2,.6);Ark.foto('reakcja '+g);KK(20)}Ludzie.zniknij(n);
+ // co jest dookoła do schowania
+ window.LI=[];for(let x=-100;x<100;x+=9)for(let z=-100;z<100;z+=9)for(const w of Styl.sciany(x,z,6)){if(w.auto)continue;const q=w.q,H=q.y1-World.y(q.x,q.z);LI.push([+H.toFixed(2),+(q.a||q.r).toFixed(2),+(q.b||0).toFixed(2),+q.x.toFixed(1),+q.z.toFixed(1),w.rz?w.rz.t||w.rz.k||1:0])}});
+await ark('os1');
+out(await E(()=>{const S=new Set(),L=LI.filter(q=>{const k=q.slice(0,5).join();if(S.has(k))return 0;S.add(k);return 1});const m={};for(const q of L){const k=q[0]<1.35?'niskie':q[0]<1.6?'srednie':'wysokie';(m[k]||=[]).push(q)}return Object.entries(m).map(([k,v])=>k+' '+v.length+' '+JSON.stringify(v.filter(q=>Math.max(q[1],q[2])>.5).slice(0,14))).join('\n')}));

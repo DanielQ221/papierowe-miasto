@@ -1,0 +1,3 @@
+const C9=[['pies',.9],['pies',3.4],['kon',1.4],['kon',6],['kot',.7],['lew',1.2],['krowa',.9],['slon',1]];
+await E(async L=>{hud.style.visibility='hidden';window.Z9=[];L.forEach(([nm,v],i)=>{for(let f=0;f<4;f++){const g=beast(nm,1);World.scena.add(g);const x=-29+f*3.4,z=20+i*4.2;g.position.set(x,0,z);g.rotation.y=PI/2;const u=g.userData;for(let j=0;j<70;j++)moveBeast(u,1/60,v);let n=0;while(Math.abs(((u.f.ph-f*.25)%1+1)%1)>.03&&n++<400)moveBeast(u,1/240,v);const q=u.lod;q.a.geometry=q.k.geo(true);Z9.push([g,x,z,u.spec])}})},C9);
+for(let i=0;i<8;i++){await E(i=>{const a=Z9[i*4][3];window.ZP={x:-23.9,z:Z9[i*4][2]};Z(0,3.2+a.kl*2.2,a.kl*.6+.1,a.H*.6)},i);await S('zc'+i)}

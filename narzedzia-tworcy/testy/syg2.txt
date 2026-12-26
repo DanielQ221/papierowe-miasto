@@ -1,0 +1,2 @@
+await p.waitForTimeout(1200);
+for(const [i,z] of [[0,-6],[1,20],[2,60],[3,100]]){out(await E(([i,z])=>{const y=gra.you;y.x=6.8;y.z=z;y.yaw=Math.PI;y.pitch=.12;for(let i=0;i<40;i++){gra.tick(1/30);World.update(1/30,y,gra.cam,60)}gra.draw();const c=gra.cam;c.clearViewOffset();c.fov=Math.min(55,2*Math.atan(5/Math.hypot(c.position.x-6.4,c.position.z+21))*57.3);c.updateProjectionMatrix();c.lookAt(6.4,3.6,-21);c.updateMatrixWorld();gra.ren.render(gra.S,c);return c.position.toArray().map(q=>q.toFixed(1)).join()+' '+c.fov.toFixed(1)},[i,z]));await S('syg'+i)}

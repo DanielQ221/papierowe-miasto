@@ -1,0 +1,15 @@
+out(await E(()=>{Ark.nowy(6,220,240,24);const y=gra.you,h=gra.hero,A=Walka.A,L=[];window.fo=(t,a=.5,d=4,hh=1.4)=>{ZZ(y,a,d,hh,.6);Ark.foto(t)};const J=Walka.J;J.bron.karabin={m:30,z:300};J.bron.pistolet={m:15,z:145};Walka.przelacz('karabin');J.porO=1;
+ const inf=()=>{const o=Styl.O;return o?`al ${o.al.toFixed(2)} len ${o.len.toFixed(2)} kk ${o.kk} wy ${o.wy.toFixed(2)} w ${Styl.wys(o).toFixed(2)} od ${((y.x-o.q.x)*o.n[0]+(y.z-o.q.z)*o.n[1]-o.dep).toFixed(2)}`:'brak'};
+ // wysoka ściana, blisko rogu
+ naPlac(-97+4.7,-56+5.2);y.yaw=-Math.PI/2;y.h=y.yaw;KK(6);L.push('schowaj '+Styl.schowaj(1.8)+' '+inf());KK(14);fo('sciana',1.2);fo('sciana gora',.2,4,3);
+ gra.keys.add('KeyD');KK(20);gra.keys.clear();KK(3);L.push('w prawo '+inf());fo('po przesunieciu',1.2);
+ A.klik=1;KK(4);fo('na slepo',.9);L.push('ammo '+J.bron.karabin.m+' say '+document.getElementById('sayT').textContent);KK(30);
+ A.on=1;KK(12);L.push('cel '+inf()+' poz '+y.x.toFixed(2)+','+y.z.toFixed(2)+' ram '+A.ram.toFixed(2));fo('wychylenie',1);gra.frame(1,.033);Ark.foto('kamera gracza');A.on=0;KK(15);L.push('powrot '+inf());fo('powrot',1.2);
+ gra.keys.add('KeyS');KK(14);gra.keys.clear();L.push('odejscie '+inf());KK(5);
+ // auto
+ const a=gra.api.nowyPojazd?null:null;const c=[...gra.api.rides].filter(r=>r.g.visible&&r.g.userData.bones&&!r.g.userData.spec.r&&!r.g.userData.spec.fly).sort((p,q)=>Math.hypot(p.x-y.x,p.z-y.z)-Math.hypot(q.x-y.x,q.z-y.z));window.AU=c[0];const r=AU;L.push('auto '+(r&&r.kind)+' '+(r&&[r.x,r.z,r.h].map(v=>v.toFixed(1))));
+ if(r){const s=Math.sin(r.h),k=Math.cos(r.h),b=1.6;let sd=1;if(!gra.api.free(r.x+k*b,r.z-s*b,.4))sd=-1;naPlac(r.x+k*b*sd+s*1,r.z-s*b*sd+k*1);y.yaw=Math.atan2(r.x-y.x+s,r.z-y.z+k);y.h=y.yaw;KK(6);L.push('schowaj '+Styl.schowaj(1.8)+' '+inf());KK(14);const w=y.yaw+Math.PI;fo('auto',w+.7);fo('auto',w-1.2);A.klik=1;KK(4);fo('auto slepo',w+.7);KK(30);A.on=1;KK(14);L.push('cel '+inf());fo('auto celuje',w+.8);gra.frame(1,.033);Ark.foto('kamera gracza');A.on=0;KK(14)}
+ // przeskok przez maskę albo donicę
+ Styl.wyjdz();naPlac(-88,7.8-1.35);y.yaw=0;y.h=0;KK(5);L.push('naj '+JSON.stringify(((o)=>o&&[o.dep,o.od,o.al,Styl.wys(o)])(Styl.naj(.95,[0,1]))));gra.keys.add('KeyW');KK(1);const pr=Styl.skok(0,1,1);gra.keys.clear();L.push('przeskok '+pr+' '+y.z.toFixed(2));for(const t of [4,5,5]){KK(t);fo('przeskok',1.5,4)}KK(8);L.push('po '+y.x.toFixed(2)+','+y.z.toFixed(2)+' y '+y.y);fo('po',1.5,4);
+ return L.join('\n')}));
+await ark('os2');

@@ -1,0 +1,8 @@
+out(await E(()=>{Ark.nowy(6,220,220,18);const y=gra.you,h=gra.hero,A=Walka.A,L=[],J=Walka.J;J.porB=1;J.styl='boks';Walka.przelacz('piesci');
+ const n=Ludzie.nowy('czerwoni',y.x+.5,y.z+5,{bron:'piesci',kasa:0});n.wrogG=1e9;n.styl='kopacz';J.zyc=100;let bl=0,ci=0,st={},ho=0,hc=null,nc=null,t=0,pad=0;const hp=[];
+ for(let i=0;i<900&&!n.trup;i++){KK(1);t+=1/30;const a=n.u.ak;if(a&&a.blok)bl++;if(a&&a.cios&&a.cios!==nc){nc=a.cios;st[a.cios.k]=(st[a.cios.k]||0)+1}if(y.tum)pad++;
+  // gracz: blokuje, gdy przeciwnik uderza, inaczej bije
+  const d=Math.hypot(n.x-y.x,n.z-y.z),ha=h.u.ak;if(ha&&ha.cios&&ha.cios!==hc){hc=ha.cios;ci++}const grozi=a&&a.cios&&!a.cios.bylo&&d<2;A.on=grozi&&i%3?1:0;if(!A.on&&d<1.7&&i%5===0)A.klik=1;if(d>2.2&&!n.down&&i%2){A.on=0}
+  if(i%50===20&&Ark.n<18){ZZ({x:(y.x+n.x)/2,z:(y.z+n.z)/2},1.57+(Math.atan2(n.x-y.x,n.z-y.z)),4,1.3,.6);Ark.foto(`t${t.toFixed(1)} ja${J.zyc|0} on${n.hp|0}`)}if(i%60===0)hp.push((J.zyc|0)+'/'+(n.hp|0)+(n.down?'L':''));if(J.zyc<=0)break}
+ L.push('czas '+t.toFixed(1),'hp '+hp.join(' '),'blok klatek '+bl,'ciosy przeciwnika '+JSON.stringify(st),'moje '+ci,'nokaut '+(n.nokaut|0)+' upadki gracza '+pad);return L.join('\n')}));
+await ark('boj1');

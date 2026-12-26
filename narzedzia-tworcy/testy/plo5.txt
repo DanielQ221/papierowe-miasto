@@ -1,0 +1,8 @@
+out(await E(()=>{const L=[];const g=gra.api,y=gra.you;L.push('dorosli '+g.npcs.filter(n=>n.u&&n.u.kind==='human'&&!Zycie.dziecko(n)).length+' dzieci '+g.npcs.filter(n=>n.u&&n.u.kind==='human'&&Zycie.dziecko(n)).length);
+ const M=Glosy.mow;Glosy.mow=(n,k,o)=>{const t=M(n,k,o);if(/ploty|zgoda|budowa2/.test(k))L.push((n&&n.name)+' '+k+': '+t+' odl '+Math.hypot(n.x-y.x,n.z-y.z).toFixed(1)+' glos '+Glosy.kto(n));return t};
+ const A=g.npcs.filter(n=>!n.cop&&!n.zb&&!n.buddy&&!n.down&&!n.trip&&!n.zl&&n.u&&n.u.kind==='human'&&!Zycie.dziecko(n));
+ const R=Math.random;for(const [proba,X,Z] of [['zwykle',-60,20],['budowa',0,0]]){let x=X,z=Z;if(proba==='budowa'){const m=Budowy.szukaj()[0];x=m.x+13;z=m.z+13;L.push('budowa '+m.x+','+m.z+' blisko '+Budowy.blisko(x,z,26))}
+  y.x=x+4;y.z=z+4;const a=A[proba==='budowa'?2:0],b=A[proba==='budowa'?3:1];for(const n of [a,b])n.zaj=null;for(let i=0;i<30;i++)gra.tick(1/30);a.x=x;a.z=z;b.x=x+3;b.z=z;for(const n of [a,b]){n.zaj=null;n.wait=9;n.byl=0;n.g.visible=true}
+  let k=0;for(;k<40&&!(a.zaj&&a.zaj.k==='gada'||b.zaj&&b.zaj.k==='gada');k++){for(const n of [a,b]){n.zaj=null;n.wait=9;n.byl=0}Math.random=()=>.25+R()*.02;gra.tick(1/30);Math.random=R}
+  const q=a.zaj&&a.zaj.k==='gada'?a:b;L.push(proba+' po '+k+' '+(q.zaj&&q.zaj.R?q.zaj.R.map(r=>r[1]).join(' | '):'brak')+' '+a.name+' + '+b.name);for(let i=0;i<500;i++)gra.tick(1/30)}
+ Glosy.mow=M;return L.join('\n')}));

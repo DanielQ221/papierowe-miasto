@@ -1,0 +1,7 @@
+// wsf.js auto kąt: dokładne klatki wsiadania i wysiadania z bliska
+const L=require('./lib2.js'),{execSync}=require('child_process');(async()=>{const kd=process.argv[2],K=+(process.argv[3]||1.2),D=+(process.argv[4]||4);const [b,p]=await L({width:300,height:260},false);await p.click('#play');await p.waitForTimeout(500);
+await p.evaluate(([kd,K,D])=>{window.requestAnimationFrame=()=>0;document.head.insertAdjacentHTML('beforeend','<style>body *{visibility:hidden!important}#view{visibility:visible!important}</style>');const y=gra.you;y.x=-60;y.z=2.5;gra.frame(2);const g=car(kd,'#3f7fb8','');window.Rr=gra.ride(g,-60,-2.4,Math.PI/2,kd);y.x=-61;y.z=-4.6;gra.frame(2);gra.wsiadz(Rr);y.yaw=Math.PI*K;y.touch=performance.now()+1e6;y.pitch=.35;window.S1=n=>{for(let i=0;i<n;i++)gra.tick(.03);y.cd=D;y.dist=D;gra.frame(1,.0005);const E=y.wsi;return E?[E.faza,E.t]:0}},[kd,K,D]);
+const F=[];let n=0;const snap=async()=>{const f='wf_'+kd+'_'+String(n++).padStart(2,'0')+'.jpg';await p.screenshot({path:f,type:'jpeg',quality:80});F.push(f)};
+for(let i=0;i<90;i++){const s=await p.evaluate(()=>S1(1));if(!s)break;if(s[0]===1&&s[1]>.2||s[0]===2){await snap();await p.evaluate(()=>S1(2))}}
+const k=n;await p.evaluate(()=>{for(let i=0;i<20;i++)gra.tick(.03);gra.you.touch=performance.now()+1e6;gra.leave(1)});for(let i=0;i<40;i++){const s=await p.evaluate(()=>S1(3));await snap();if(!s)break}
+console.log(k,n);execSync('montage '+F.join(' ')+' -tile 9x -geometry 220x190+2+2 wf_'+kd+'.jpg');await b.close()})()

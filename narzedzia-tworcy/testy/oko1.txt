@@ -1,0 +1,2 @@
+out(await E(()=>{const y=gra.you;y.x=30;y.z=-6;y.yaw=1.57;for(let i=0;i<30;i++)gra.tick(1/15);y.x=-6;y.z=8;y.yaw=.6;y.pitch=.15;for(let i=0;i<40;i++)gra.tick(1/30);return [y.x,y.z,gra.cam.position.toArray(),Mat.oko.value.toArray(),Jakosc.q.nazwa,Jakosc.q.efekty].join(' ')}));await E(()=>gra.draw());await S('oko1');
+out(await E(()=>{const y=gra.you;y.x=6.8;y.z=9;y.yaw=-2.4;y.pitch=.1;for(let i=0;i<40;i++)gra.tick(1/30);return [y.x,y.z].join()}));await E(()=>gra.draw());await S('oko2');

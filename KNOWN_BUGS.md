@@ -6,11 +6,11 @@ Stan na wersję 3.0. Błędów, które zatrzymują grę, nie znaleziono: 16 minu
 
 | Nr | Co | Ważność | Gdzie szukać |
 | --- | --- | --- | --- |
-| 1 | Smok przy siadaniu wchodzi w ziemię o 7–15 cm, a miś, lis i smok w niektórych pozach o 6–8 cm | mała | `fauna.js`, pozy siedzące |
+| 1 | Stopa dużego zwierzęcia (słoń, miś, smok) w kroku wchodzi w ziemię o 4–7 cm | mała | `fauna.js`, chód |
 | 2 | Część upadków (około 8 %) uspokaja się dłużej niż 6 sekund | mała | `silnik/ragdoll.js` |
 | 3 | Rzecz z rysunku, na której można usiąść, używa starych wysokości siedziska | mała | `usiadz` w `rysunki.js`; nowe zasady są w `siadanie.js` |
 | 4 | Kura i jeż widziane z daleka: uproszczona siatka po ostatniej zmianie skóry nie była oglądana | mała | `fauna.js`, `Kit.dal` |
-| 5 | Motyl przy domu gracza wygląda na zbyt duży | mała | `world.js`, dekoracje domu |
+| 5 | Przy pierwszym spotkaniu nowej osoby lub gatunku zdarza się pojedyncza klatka dłuższa o 20–40 ms | mała | `person`, `folk` w `world.js` |
 | 6 | Na bardzo słabym telefonie pierwsze wczytanie trwa długo, bo świat przygotowuje się z góry | średnia | `Jakosc`, `grzejAuta`, `Kier.grzej` |
 
 ## Ograniczenia, z którymi trzeba się liczyć

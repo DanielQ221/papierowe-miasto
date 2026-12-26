@@ -1,0 +1,8 @@
+(async()=>{const [b,p]=await require('./lib2')({width:760,height:520},false);await p.click('#play');await p.waitForTimeout(700);
+console.log(await p.evaluate(()=>{const o=['help='+gra.set.help],K=c=>dispatchEvent(new KeyboardEvent('keydown',{code:c,key:c})),U=c=>dispatchEvent(new KeyboardEvent('keyup',{code:c}));const clear=()=>{while(gra.traffic.length)gra.traffic.pop().g.visible=false};
+for(const kd of ['auto','sport','bus','motor','traktor']){const r=City.spawn(kd,'#e5483a',300,2.5,Math.PI/2,'',{ok:1});gra.enter(r);const put=()=>{clear();r.x=gra.you.x=TILE+20;r.z=gra.you.z=2.5;r.h=Math.PI/2;r.v=r.sl=r.w=0;r.hp=100};put();let l=[];
+K('ArrowUp');let t50=0,t100=0;for(let i=0;i<300;i++){clear();gra.tick(.033);r.z=2.5;r.h=Math.PI/2;if(r.x>TILE*2-30)r.x-=150;const k=r.v*3.6;if(!t50&&k>50)t50=i*.033;if(!t100&&k>100)t100=i*.033}l.push(`0-50 ${t50.toFixed(1)}s 0-100 ${t100.toFixed(1)}s max ${(r.v*3.6)|0}`);
+U('ArrowUp');const vv=r.v;K('ArrowDown');let br=0;const x0=r.x;while(r.v>.5&&br<200){gra.tick(.033);br++}U('ArrowDown');l.push(`hamowanie ${(vv*3.6)|0}: ${(br*.033).toFixed(1)}s`);
+// skręt i poślizg na szerokim polu: przesuwam auto tylko matematycznie
+for(const hb of [0,1]){put();r.x=300;r.v=14;K('ArrowLeft');K('ArrowUp');if(hb)K('Space');const h0=r.h;let ms=0,tot=0,lh=r.h;for(let i=0;i<36;i++){gra.tick(.033);ms=Math.max(ms,Math.abs(r.sl));}l.push(`${hb?'ręczny':'skręt'} 1.2s: kąt ${((r.h-h0)*57.3)|0}° slip ${ms.toFixed(1)} v ${r.v.toFixed(1)}`);U('ArrowLeft');U('ArrowUp');U('Space')}
+o.push(kd+': '+l.join(' | '));gra.leave();gra.rides.splice(gra.rides.indexOf(r),1)}return o.join('\n')}));await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1)})

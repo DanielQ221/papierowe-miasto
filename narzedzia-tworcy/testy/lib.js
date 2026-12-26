@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),fs=require('fs');
+module.exports=async(vp,touch,init)=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const x=await b.newContext({viewport:vp,hasTouch:touch,isMobile:touch});const p=await x.newPage();p.on('pageerror',e=>console.log('ERR',e.message,e.stack.split('\n')[1]));p.on('console',m=>m.type()==='error'&&!/ERR_/.test(m.text())&&console.log(m.text().slice(0,200)));if(init)await p.addInitScript(init);
+await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.host==='g.test'){const f=(process.env.GRA||require('path').resolve(__dirname,'../..'))+(u.pathname==='/'?'/index.html':u.pathname);return fs.existsSync(f)?r.fulfill({path:f}):r.fulfill({status:404})}if(/three/.test(u.pathname))return r.fulfill({path:__dirname+'/node_modules/three/build/three.min.js'});return r.abort()});
+await p.goto('http://g.test/');await p.waitForSelector('#play');return [b,p]};

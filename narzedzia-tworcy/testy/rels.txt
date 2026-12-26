@@ -1,0 +1,4 @@
+await E(()=>{const s=JSON.parse(localStorage.getItem('pm-set')||'{}');s.styl='sa';s.v30=1;localStorage.setItem('pm-set',JSON.stringify(s))});
+await p.reload();
+h.graj0=async()=>{await p.waitForFunction(()=>!document.getElementById('ready').hidden,{timeout:40000});await T('#play');await p.waitForTimeout(900);await step();await E(()=>{window.Z=(a,d,h,dy=1.1)=>{const y=window.ZP||gra.you,c=gra.cam;c.clearViewOffset();const x=y.x+Math.sin(a)*d,z=y.z+Math.cos(a)*d,g0=World.y(y.x,y.z);c.position.set(x,g0+h,z);c.lookAt(y.x,g0+dy,y.z);c.updateMatrixWorld();World.update(0,gra.you,c);World.update(0,gra.you,c);gra.ren.shadowMap.needsUpdate=true;gra.draw()}})};
+await graj0();

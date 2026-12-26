@@ -1,0 +1,10 @@
+await p.reload(); await graj(); await arkInit();
+await E(()=>{Pory&&0;pusto();Walka.J.styl='uliczny';Walka.przelacz('piesci');gra.set&&0;
+ // szuka pustego, płaskiego miejsca
+ let b=null;for(let x=-70;x<=70&&!b;x+=5)for(let z=-70;z<=70&&!b;z+=5){let ok=1;for(let i=-4;i<=4&&ok;i+=2)for(let j=-4;j<=4&&ok;j+=2)if(!gra.api.free(x+i,z+j,.6)||World.wet(x+i,z+j)||Road.at(x+i,z+j).d<8)ok=0;if(ok)b=[x,z]}window.PL=b||[0,0];naPlac(...PL);KK(20)});
+out(await E(()=>JSON.stringify(PL)+' '+gra.you.x.toFixed(1)+','+gra.you.z.toFixed(1)));
+await E(()=>{const L=['jab','prosty','lewy','sierp','podbrodkowy','lokiec','niski','kopniak','kolano','okrezny','bark','wyskok'];Ark.nowy(6,200,210,24);
+ const y=gra.you,h=gra.hero;Walka.A.wst=0;for(let i=0;i<20;i++){Walka.A.wst=0;KK(1)}
+ for(const k of L){Walka.A.wst=0;y.h=0;h.rh=0;KK(6);const C=Styl.zacznij(h,k,null);h.u.ak.cios.bylo=1;const T=C.traf;while(h.u.ak.cios&&h.u.ak.cios.t<T-.075)KK(1,1/60);ZZ(y,1.1,4.6,1.2,.62);Ark.foto(k);while(h.u.ak.cios&&h.u.ak.cios.t<T)KK(1,1/60);ZZ(y,1.1,4.6,1.2,.62);Ark.foto(k+' traf');KK(30,1/60)}});
+await ark('wal1');
+out(await stan());

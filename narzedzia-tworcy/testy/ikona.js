@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+const art=`<g stroke="#2f2a33" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="398" cy="112" r="46" fill="#ffc93c"/><path d="M398 40v-14M470 112h14M449 61l10-10M347 61l-10-10M326 112h-14" fill="none"/>
+<path d="M-400 400H912V900H-400Z" fill="#8fce5a"/><path d="M-400 420H912V500H-400Z" fill="#5a5562"/><path d="M-100 460h60M40 460h60M180 460h60M320 460h60M450 460h60M580 460h60" stroke="#fffaf0" fill="none"/>
+<path d="M84 372c-10-50 0-84 44-92l40-8c26-54 60-78 116-78 58 0 92 26 118 78 34 6 48 24 48 60v28c0 12-8 20-20 20H104c-12 0-18-4-20-8z" fill="#e5483a"/>
+<path d="M200 270c18-28 38-40 66-40v40zM294 230c30 2 48 14 64 40h-64z" fill="#bfe6f5"/><path d="M280 300v60M300 306h26" fill="none"/>
+<circle cx="168" cy="384" r="44" fill="#3b3640"/><circle cx="168" cy="384" r="17" fill="#fffaf0"/><circle cx="364" cy="384" r="44" fill="#3b3640"/><circle cx="364" cy="384" r="17" fill="#fffaf0"/>
+<circle cx="432" cy="318" r="13" fill="#ffc93c"/><path d="M26 258h50M10 300h48M30 342h34" fill="none"/>
+<g transform="rotate(38 150 110)"><path d="M70 90h130l46 24-46 24H70z" fill="#1f8a8c"/><path d="M200 90l46 24-46 24z" fill="#fffaf0"/><path d="M70 90h-26v48h26z" fill="#ff8fa3"/></g></g>`;
+for(const [f,n,m] of [['ikona-192',192,0],['ikona-512',512,0],['maska-512',512,1]]){const p=await b.newPage({viewport:{width:n,height:n}});await p.setContent(`<style>body{margin:0;background:none}</style><svg width="${n}" height="${n}" viewBox="0 0 512 512"><defs><clipPath id="c"><rect width="512" height="512" rx="${m?0:96}"/></clipPath></defs><g clip-path="url(#c)"><rect width="512" height="512" fill="#9fd6e8"/>${m?'<rect y="374" width="512" height="138" fill="#8fce5a"/><g transform="translate(66 66) scale(.742)">':'<g>'}${art}</g></g>${m?'':'<rect x="6" y="6" width="500" height="500" rx="92" fill="none" stroke="#2f2a33" stroke-width="12"/>'}</svg>`);await p.screenshot({path:`${(process.env.GRA||require('path').resolve(__dirname,'../..'))}/ikony/${f}.png`,omitBackground:!m});}await b.close()})()

@@ -1,0 +1,2 @@
+await p.reload();await graj0();
+out(await E(()=>{const L=[];const M=Glosy.mow;let c={};Glosy.mow=(n,k,o)=>{const t=M(n,k,o);if(/ploty|zgoda|budowa2|gonimy/.test(k)){c[k]=(c[k]||0)+1;if(L.length<14)L.push(k+': '+t)}return t};const y=gra.you;for(let i=0;i<2600;i++){gra.tick(1/30);World.update(1/30,y,gra.cam);const N=gra.api.npcs.filter(n=>n.zaj&&n.zaj.k==='gada');if(N.length&&i%200===0){y.x=N[0].x+3;y.z=N[0].z+3}}return JSON.stringify(c)+'\n'+L.join('\n')}));

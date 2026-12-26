@@ -1,0 +1,7 @@
+// pg.js pora : widoki pory roku
+const L=require('./lib2.js');(async()=>{const [,,k]=process.argv;const [b,p]=await L({width:900,height:560},false);const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(/error|ERROR|shader/i.test(m.text()))er.push(m.text().slice(0,900))});await p.click('#play');await p.waitForTimeout(500);
+await p.addStyleTag({content:'body.nohud *{visibility:hidden!important}body.nohud #view{visibility:visible!important}'});
+let i=0;for(const [x,z,yaw] of [[63,57,1.2],[-20,30,.6],[230,-20,2]]){const d=await p.evaluate(([k,x,z,yaw])=>{document.body.className='nohud';Pory.ustaw(k,1);const y=gra.you;y.x=x;y.z=z;y.yaw=yaw;y.pitch=.35;y.dist=13;for(let n=0;n<60;n++)World.update(.02,y,gra.cam||{},40);for(let n=0;n<240;n++){Pory.tick(.05)}gra.tick(.03);y.yaw=yaw;gra.frame(2,.03);return document.querySelector('canvas').toDataURL('image/jpeg',.85)},[k,x,z,yaw]);require('fs').writeFileSync(`pg_${k}_${i++}.jpg`,Buffer.from(d.split(',')[1],'base64'))}
+const r=await p.evaluate(k=>{const y=gra.you;const T=[];for(const [i,j] of [[1,0],[0,1],[-1,0],[2,1],[1,2]])T.push(World.at(i*World.TILE||i*220,j*(World.TILE||220)));return [T,World.surf(-20,30),Tex.pora.value.toArray(),Pory.pogoda]},k);console.log(JSON.stringify(r),er.slice(0,3));
+if(k==='zima'){await p.evaluate(()=>{document.body.className='';Pory.menu()});await p.waitForTimeout(300);await p.screenshot({path:'pg_menu.jpg',quality:80,type:'jpeg'})}
+await b.close()})()

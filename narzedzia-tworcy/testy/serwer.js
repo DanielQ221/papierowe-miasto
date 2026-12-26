@@ -1,0 +1,11 @@
+// przeglądarka otwarta cały czas: kolejne ruchy gracza przychodzą jako skrypty
+const http=require('http'),PORT=+process.argv[2]||7801,start=process.argv[3]||'';
+(async()=>{const G=process.env.GFX||'mocny';let init=null;if(start==='18')init=()=>{localStorage['pm-18-wejscie']=String(Date.now())};
+const i0=init,GS=process.env.GFX||'mocny';init=`(${(g,d)=>{for(const p of ['pm-','pm18-']){try{const s=JSON.parse(localStorage[p+'set']||'{}');if(!s.gfx||s.gfx==='auto'){s.gfx=g;s.v30=1;s.v12=1;s.v6=1;s.styl=s.styl||'sa';localStorage[p+'set']=JSON.stringify(s)}}catch{}}if(d)localStorage['pm-18-wejscie']=String(Date.now())}})(${JSON.stringify(GS)},${start==='18'})`;const [b,p]=await require('./lib3')({init,vp:process.argv[4]?{width:+process.argv[4].split('x')[0],height:+process.argv[4].split('x')[1]}:undefined});
+const cdp=await p.context().newCDPSession(p);let log=[];p.on('pageerror',e=>log.push('ERR '+e.message+' '+(e.stack||'').split('\n').slice(1,3).join(' ')));p.on('console',m=>['error','warning'].includes(m.type())&&!/GPU stall|GL Driver/.test(m.text())&&log.push(m.type()+' '+m.text().slice(0,240)));
+const h={b,p,cdp,log,E:(f,a)=>p.evaluate(f,a),S:async n=>{await p.screenshot({path:'gr/'+n+'.jpg',type:'jpeg',quality:82});},
+T:async s=>{const q=await p.locator(s).first().boundingBox();if(!q)throw Error('nie widać '+s);await p.touchscreen.tap(q.x+q.width/2,q.y+q.height/2)},
+step:async()=>p.evaluate(()=>{window.requestAnimationFrame=()=>0;window.K=(n=1,dt=1/30)=>{for(let i=0;i<n;i++){gra.tick(window.Akcja?dt*Akcja.czas:dt);Life.inside||World.update(dt,gra.you,gra.cam)}gra.ren.shadowMap.needsUpdate=true;gra.frame(1,dt)}}),
+K:(n)=>p.evaluate(n=>K(n),n)};
+http.createServer((q,r)=>{let s='';q.on('data',d=>s+=d).on('end',async()=>{let o=[];try{const f=new (Object.getPrototypeOf(async function(){}).constructor)('h','out','with(h){'+s+'}');await Promise.race([f(h,(...a)=>o.push(a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '))),new Promise((_,n)=>setTimeout(()=>n(Error('limit 55 s')),55000))])}catch(e){o.push('FAIL '+e.message.slice(0,500))}r.end(o.concat(log.splice(0)).join('\n')+'\n')})}).listen(PORT,'127.0.0.1',()=>console.log('gotowe '+PORT));
+})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

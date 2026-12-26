@@ -1,0 +1,6 @@
+await E(()=>{gra.set.crime=0;const you=gra.you;window.ff=n=>{for(let i=0;i<n;i++){gra.hour&&0;gra.tick(1/30);World.update(1/30,you,gra.cam,60)}};you.x=11;you.z=34;you.h=.6;ff(60);gra.draw()});
+await S('o1a');
+await E(()=>{const you=gra.you;you.x=224*2+10;you.z=30;ff(200);gra.draw()});
+await S('o1b');
+await E(()=>{const n=gra.api.traffic.filter(t=>!t.rover).sort((a,b)=>Math.hypot(a.x-gra.you.x,a.z-gra.you.z)-Math.hypot(b.x-gra.you.x,b.z-gra.you.z))[0];window.ZP=n;Z(n.h+.7,5,2.2,.8);gra.draw()});
+await S('o1c');

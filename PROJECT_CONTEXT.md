@@ -8,7 +8,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 - **Wersja:** 3.0, zapisana 26 grudnia 2026.
 - **Co to jest:** gra 3D z otwartym światem. Dzieci uczą się w niej polskich przepisów ruchu drogowego i wkładają do świata własne rysunki. Jest też osobny tryb 18+ zamknięty PIN-em.
 - **Gdzie działa:** przeglądarka, aplikacja na Androida, program na Windows.
-- **Kto gra i zleca:** jedna osoba, która pisze po polsku i gra głównie na telefonie Samsung w poziomie, w zainstalowanej aplikacji. Odpowiadać jej trzeba po polsku, krótko i prostym językiem.
+- **Kto gra i zleca:** właściciel projektu, który pisze po polsku i gra głównie na telefonie w poziomie, w zainstalowanej aplikacji. Odpowiadać jej trzeba po polsku, krótko i prostym językiem.
 
 ## Cele i wizja
 

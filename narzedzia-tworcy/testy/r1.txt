@@ -1,0 +1,2 @@
+await graj0();
+out(await E(()=>{const t=World.tile(0,0),L=[];for(const c of t.round)for(const [x,z] of [[-11,7],[72,73],[9,30],[-109,-6]])if(Math.hypot(c.x-x,c.z-z)<4)L.push([x,z,'|',c.x.toFixed(1),c.z.toFixed(1),c.r,c.tall||'',Object.keys(c).join()].join(' '));for(const o of t.kr)if(Math.hypot(o.x-9,o.z-30)<4)L.push('kr '+o.n+o.x+','+o.z);const q=World.tile(-109,-6);for(const c of q.round)if(Math.hypot(c.x+109,c.z+6)<5)L.push('t2 '+c.x.toFixed(1)+' '+c.z.toFixed(1)+' '+c.r);return L.join('\n')}));

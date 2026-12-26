@@ -1,0 +1,5 @@
+// ge.js : wszystkie gesty obok siebie
+const L=require('./lib2.js');(async()=>{const [b,p]=await L({width:1700,height:560},false);const er=[];p.on('pageerror',e=>er.push(e.message));await p.click('#play');await p.waitForTimeout(300);await p.addStyleTag({content:'body *{visibility:hidden!important}#view{visibility:visible!important}'});
+await p.evaluate(()=>{const y=gra.you,m=Prace.miejsce(8);y.x=m[0];y.z=m[1]-7;y.yaw=0;y.h=0;y.pitch=.12;y.dist=8;gra.frame(1,.03);gra.hero.g.visible=false;const N=Object.keys(Gest);window.H=N.map((k,i)=>{const h=human(PEOPLE[i%PEOPLE.length],.68);h.position.set(m[0]+3.6-(i%9)*.95,World.y(m[0],m[1]),m[1]-4.5+(i/9|0)*1.3);h.rotation.y=Math.PI;gra.S.add(h);return [h,k]});});
+for(const f of [0,1]){await p.evaluate(f=>{for(let i=0;i<50;i++)for(const [h,k] of H)h.visible=(H.findIndex(q=>q[0]===h)<9)===!f,moveHuman(h.userData,.033,0,k);gra.hero.g.visible=false;gra.frame(1,.001);},f);await p.screenshot({path:`ge_${f}.jpg`,type:'jpeg',quality:85})}
+console.log(await p.evaluate(()=>Object.keys(Gest).join(' ')),er.slice(0,3));await b.close()})()

@@ -1,0 +1,4 @@
+out(await E(()=>{const L=[];const g=gra.api,y=gra.you;L.push('Glosy '+typeof Glosy+' spis '+(typeof GLOSY!=='undefined')+' wsp '+Object.keys(Glosy).join());let st={};const M=Glosy.mow;const c={};let ile=0;Glosy.mow=(n,k,o)=>{const t=M(n,k,o);c[k+(t?'':'-null')]=(c[k+(t?'':'-null')]||0)+1;if(/ploty|zgoda|budowa2/.test(k)&&L.length<14)L.push((n&&n.name)+' '+k+': '+t);return t};
+ L.push('ja '+y.x.toFixed(0)+','+y.z.toFixed(0)+' inside '+Life.inside);
+ for(let i=0;i<1500;i++){gra.tick(1/30);const N=g.npcs.filter(n=>n.zaj);for(const n of N)if(!n._l){n._l=1;st[n.zaj.k]=(st[n.zaj.k]||0)+1}ile=Math.max(ile,N.length);const G=N.find(n=>n.zaj.k==='gada');if(G&&i%60===0){y.x=G.x+3;y.z=G.z+3}}
+ Glosy.mow=M;return JSON.stringify({st,ile,c,np:g.npcs.length,vis:g.npcs.filter(n=>n.g.visible).length})+'\n'+L.join('\n')}));

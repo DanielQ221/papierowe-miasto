@@ -1,0 +1,10 @@
+// po.js tryb ziarno: auto | pieszo | ucieka | kontrola ; statystyka pościgu bez rysowania
+const L=require('./lib2.js');(async()=>{const [,,tr,st='2']=process.argv;const [b,p]=await L({width:640,height:400},false);await p.click('#play');await p.waitForTimeout(500);
+await p.evaluate(()=>{gra.set.crime&&0;gra.set.wild=2;});
+const r=await p.evaluate(([tr,st])=>{const y=gra.you,out=[];const says=[];const o=document.querySelector('#say,#msg');const F=n=>{for(let i=0;i<n;i++){gra.tick(.04);if(i%3==0)World.update(.1,y,gra.cam,20)}};F(20);
+const lvl=gra.set.crimes??gra.set.lvl;y.x=0;y.z=-60;if(tr!=='pieszo'){const g=car('sedan','#8f1f24','');const q=gra.ride(g,2.5,-60,Math.PI,'x');q.own='t';gra.enter(q);}else{y.x=4;y.z=-62}
+City.crime(+st,'test',null,true);const t0=gra.T;let mx=0,log=[];for(let s=0;s<40;s++){const W=City.state.W;if(!W){log.push('koniec '+(gra.T-t0).toFixed(1)+' '+(document.querySelector('.win:not([hidden]) h2,#win h2')||{}).textContent);break}
+if(y.car){const r=y.car;for(let k=0;k<25;k++){if(tr==='ucieka'||tr==='auto'&&s<6){ // jedzie obwodnicą po torze
+ const P=[[0,-76],[76,-76],[76,76],[-76,76],[-76,-76]];window.pi=window.pi||0;const t=P[pi%5];if(Math.hypot(t[0]-r.x,t[1]-r.z)<12)pi++;const h=Math.atan2(t[0]-r.x,t[1]-r.z);r.h+=Math.atan2(Math.sin(h-r.h),Math.cos(h-r.h))*.12;r.v+=((tr==='ucieka'?24:15)-r.v)*.1;gra.keys.add('ArrowUp')}else{gra.keys.clear();gra.keys.add('Space');r.v*=.8}F(1)}}else{const a=s*.25;for(let k=0;k<25;k++){if(s<11){y.yaw=-1.57;gra.keys.add('ArrowUp')}else gra.keys.clear();F(1)}}
+const w=City.state.W;if(w)log.push([s,'*'+w.stars,'wozy '+w.cops.map(c=>(c.g.userData.rodzaj||'').replace('policja','p')+':'+(c.rola||'')+':'+Math.round(Math.hypot(c.x-y.x,c.z-y.z))+(c.no?'!'+c.no.st+Math.round(Math.hypot(c.no.x-y.x,c.no.z-y.z)):'')).join(' '),'blok '+w.blocks.length,w.widac?'widzą':'szukają '+(w.nie||0).toFixed(0),'hold '+w.hold.toFixed(1),y.car?'v'+y.car.v.toFixed(0):''].join(' '));}
+return log},[tr,st]);console.log(r.join('\n'));await b.close()})()

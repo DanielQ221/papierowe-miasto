@@ -1,0 +1,4 @@
+await p.reload();await graj0();
+out(await E(()=>{const y=gra.you;y.x=-30;y.z=70;window.BL=[];window.addEventListener('error',e=>BL.push(e.message));gra.set.crime=2;City.level&&0;City.thief();const e=City.state.E;window.krP=(n,f)=>{const L=[];let o='';for(let i=0;i<n;i++){f&&f(i);gra.tick(1/30);World.update(1/30,y,gra.cam);const e=City.state.E;const s=e?e.f:'-';if(s!==o){o=s;L.push([i,s,e&&[e.a.x|0,e.a.z|0,(e.a.v||0).toFixed(1),e.a.hp|0],e&&e.C.map(c=>[c.x|0,c.z|0,(c.v||0).toFixed(1),c.no?'pieszo':''].join()),e&&e.n&&[e.n.x|0,e.n.z|0]])}if(!e)break}return L};return [e&&e.f,e&&[e.a.x,e.a.z],e&&e.C.length]}));
+out(await E(()=>krP(2700)));
+out(await E(()=>[BL,City.state.E&&City.state.E.f,Poscig.porzuconeAuta.length,Policja.wracaja.length]));

@@ -1,0 +1,2 @@
+await p.reload();await graj0();
+out(await E(()=>'A '+!!Snd.A+' '+(Snd.A&&Snd.A.state)+' gotowy '+Snd.gotowy()));

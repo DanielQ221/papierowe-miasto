@@ -1,0 +1,46 @@
+# Narzędzia twórcy
+
+Nie są potrzebne do gry i nie trafiają do aplikacji. Przydają się przy dalszych zmianach, także Claude.
+
+## Testy (`testy/`)
+
+Potrzebne: Node.js i Playwright z przeglądarką Chromium. Testy same grają w grę z folderu dwa poziomy wyżej. Inny folder wskazuje zmienna `D` (na przykład pliki wyjęte z APK).
+
+### Gotowe sprawdziany
+Uruchamia się je w folderze `testy`, na przykład `node niezm.js`. Kilka naraz: `bash multi.sh "niezm.js" "zde.js 12 0"`. Kod wyjścia 0 znaczy, że test doszedł do końca, a wynik trzeba przeczytać.
+
+| Skrypt | Co robi |
+| --- | --- |
+| `trwa.js 0 16 slaby sa` | 16 minut gry bez przerwy; pierwsza liczba 18 włącza tryb 18+ |
+| `pam.js 0 220`, `pamg.js 0 130` | pamięć po odśmieceniu, druga wersja mówi też, co ją zajmuje |
+| `kroki.js` | najdłuższe kroki budowania świata podczas jazdy |
+| `wcz.js slaby 4` | czas wczytywania na zwolnionym procesorze |
+| `niezm.js` | czy nikt nie stoi w rzeczach |
+| `slup.js 0 1` | auta a latarnie, znaki, drzewa i ściany |
+| `zde.js 12 0` | zderzenia: prędkość w m/s i kąt |
+| `karetka3.js`, `interw.js`, `h8.js`, `post.js` | karetka, interwencje policji, pościg, patrole |
+| `ekran.js 740 360 1 nazwa`, `uk18.js 740 360 1 0 nazwa` | układ ekranu w obu trybach |
+| `stary.js`, `zapis.js`, `dzieci.js` | stare zapisy, osobne zapisy trybów, wydanie dla dzieci |
+| `a1`–`a5`, `c1`–`c5`, `m1`–`m3`, `s1`, `pin`, `skl2`, `roz1` | tryb 18+ |
+| `app1.js apk` | gra z plików wskazanych w `D`, z ograniczeniami aplikacji na Androida |
+| `pc/proba.js folder` | program na komputer w wersji dla Linuksa |
+
+### Stała przeglądarka
+`node serwer.js 7803 1280x640` uruchamia grę i czeka na polecenia (tryb 18+: `node serwer.js 7804 18 900x415`). Polecenia to pliki `.txt`:
+
+```
+bash g.sh 7803 < rels.txt     # styl realistyczny i start; relr bajkowy, relp pluszowy, relsl słaby telefon
+bash g.sh 7803 < pl1.txt      # płynność jazdy przez wiele krain
+```
+
+W poleceniach działają: `E(funkcja)` wykonuje kod w grze, `out(...)` pokazuje wynik, `S('nazwa')` robi zrzut do `gr/`.
+
+Pozostałe pliki to jednorazowe próby z poprzednich wersji. Część z nich może już nie pasować do gry.
+
+## Głosy (`glosy/`)
+Skrypty, które nagrały głosy programem Piper. Głosy gosia, darkman i mc_speech pobiera się osobno. `dialogi.json` zawiera wszystkie kwestie.
+
+## Tekstury (`tekstury/`)
+Skrypty, które przygotowały tekstury ze zdjęć Poly Haven (CC0) i narysowały futro oraz materiały pluszowe.
+
+Ścieżki w skryptach Pythona ustawia się zmiennymi `GRA` (folder gry) i `ROB` (folder roboczy).

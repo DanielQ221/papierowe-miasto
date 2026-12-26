@@ -1,0 +1,2 @@
+await ZD('st10',()=>ST(['pies','kon','lew','slon','jezyk','kura'].flatMap(n=>[0,1,2].map(d=>[n,d])).map(([n,d])=>{const g=beast(n,1),u=g.userData;for(let i=0;i<30;i++)moveBeast(u,1/30,0);const a=u.spec,k=u.lod.k,o={...{}},H=Math.max((a.oko||1)*1.18,(a.kl||a.wys)*1.6)*u.skala;return{g,r:H,ty:H*.48,kam:[1,.04,.5],po:()=>{const q=d?k.dal(d):k.geo(true);(window.LK||=[]).push(n+d+' '+q.index.count/3);u.lod.k={geo:()=>q}}}}),{W:1800,H:1000,kol:6}));
+out(await E(()=>LK.join(', ')));

@@ -1,0 +1,3 @@
+out(await E(()=>{const N=gra.api.npcs.filter(n=>n.u&&n.u.kind==='human').slice(0,12);return N.map(n=>[n.name,n.g.visible,!!n.stoiTu,!!n.zaj,n.spi]).join(' ; ')}));
+out(await E(()=>{ // zwierzęta potrącone autem przy trzech prędkościach
+ const W=[];const y=gra.you;const L=['pies','kot','krowa','kon','kura','jezyk','swinka','sarna'];const api=gra.api;const B0=World.beasts||null;return JSON.stringify({klucze:Object.keys(Potr).join(','),fauna:Object.keys(Fauna).join(','),api:Object.keys(api).join(',').slice(0,900)})}));

@@ -1,0 +1,43 @@
+# kategoria: (kto może, ile kwestii na głos, [teksty]); znaczniki: k: tylko kobieta, m: tylko mężczyzna, d: dziecko, s: starsi, bez znacznika każdy dorosły i dziecko
+# kto: 'w' wszyscy, 'o' dorośli i starsi, 'd' dzieci
+K = {
+ 'czesc': ('w', 2, ["Cześć!", "Hej, co słychać?", "Dzień dobry!", "Witaj!", "O, cześć! Miło cię widzieć.", "Siema!", "Dobrego dnia!", "Hej, hej!", "Dzień dobry, jaka ładna pogoda!", "s:Dzień dobry, kochanie.", "s:Witaj, witaj, dziecko.", "d:Cześć! Pobawisz się ze mną?", "d:Hejka!", "o:Dzień dobry, w czym mogę pomóc?"]),
+ 'gadka': ('w', 1, ["Słyszałaś, że budują nowy blok?", "Ale dziś korki w mieście.", "Idziesz dziś do sklepu?", "Podobno jutro ma padać.", "Byłem wczoraj nad jeziorem.|m", "Byłam wczoraj nad jeziorem.|k", "Muszę jeszcze kupić chleb.", "Mój pies znowu uciekł z ogródka.", "Ten autobus zawsze się spóźnia.", "Widziałeś ten nowy radiowóz?", "s:Za moich czasów tu były same pola.", "s:Kolano mnie boli, będzie zmiana pogody.", "d:A ja mam nowy rower!", "d:W szkole dziś było super!", "d:Chodźmy na plac zabaw!", "o:Od jutra zaczynam nową pracę."]),
+ 'odp': ('w', 2, ["Naprawdę? Nie wiedziałem.|m", "Naprawdę? Nie wiedziałam.|k", "No co ty!", "Masz rację.", "Oj tak, tak.", "Ha ha, dobre!", "Nie do wiary!", "Może innym razem.", "Jasne, czemu nie.", "To świetnie!", "d:Ale fajnie!", "d:Super!", "s:Ano właśnie, właśnie."]),
+ 'narazie': ('w', 1, ["Do zobaczenia!", "Na razie!", "Muszę lecieć, cześć!", "Trzymaj się!", "Miłego dnia!", "Pa, pa!", "s:Z Bogiem, trzymaj się ciepło."]),
+ 'dziekuje': ('w', 1, ["Dziękuję!", "Bardzo dziękuję!", "Dzięki, ratujesz mi życie!", "Serdecznie dziękuję za pomoc!", "Dzięki wielkie!", "o:Jestem bardzo wdzięczny.|m", "o:Jestem bardzo wdzięczna.|k"]),
+ 'przepraszam': ('w', 1, ["Przepraszam!", "Ojej, przepraszam!", "Najmocniej przepraszam.", "Oj, nie chciałem!|m", "Oj, nie chciałam!|k"]),
+ 'uwaga': ('w', 2, ["Uważaj!", "Hej, uważaj!", "Patrz, jak jedziesz!", "O mały włos!", "Zwolnij trochę!", "Aaa! Uwaga!", "Hej, tu są ludzie!", "Co ty wyprawiasz?", "d:O rety!", "s:Chuligan! Gdzie się tak spieszysz?"]),
+ 'ala': ('w', 2, ["Ała!", "Auć!", "Ojej, moja noga!", "Au! To bolało!", "Aaaa!", "Oj! Moje plecy!", "Uch!"]),
+ 'wstaje': ('w', 1, ["Uff, nic mi nie jest.", "Chyba jestem cały.|m", "Chyba jestem cała.|k", "Oj, kręci mi się w głowie.", "Ale mnie rzuciło!", "Już dobrze, już wstaję."]),
+ 'strach': ('w', 2, ["Uciekajmy!", "Ratunku!", "O nie! O nie!", "Pomocy!", "Szybko, w nogi!", "Co się dzieje?", "Boję się!", "o:Niech ktoś wezwie policję!"]),
+ 'swiadek': ('w', 1, ["Zadzwońcie po karetkę!", "Tam jest ranny człowiek!", "Czy ktoś umie udzielić pierwszej pomocy?", "Halo, sto dwanaście? Był wypadek!", "Wszystko widziałem!|m", "Wszystko widziałam!|k", "O rany, wypadek!", "Nic ci nie jest?"]),
+ 'zlosc': ('o', 2, ["No nie, moje auto!", "Kto mi za to zapłaci?", "Zobacz, co zrobiłeś!", "Dopiero co je umyłem!|m", "Dopiero co je umyłam!|k", "Gdzie masz oczy?", "Trzeba spisać oświadczenie.", "To się nie dzieje naprawdę.", "Masz ubezpieczenie?"]),
+ 'klakson': ('o', 1, ["No jedź, zielone!", "Rusz się wreszcie!", "Hej, blokujesz drogę!", "Ile można czekać?", "Zjedź na bok!", "Spieszę się do pracy!"]),
+ 'kradziez': ('o', 1, ["Hej! To moje auto!", "Stój! Złodziej!", "Łapać go!", "Zostaw mój samochód!", "Policja! Kradną mi auto!"]),
+ 'podziw': ('w', 1, ["Ale bryka!", "Wow, ale fajne auto!", "Świetna robota!", "Pięknie wyglądasz!", "Niesamowite!", "d:Też chcę takie!"]),
+ 'zwierz': ('w', 1, ["Jaki śliczny piesek!", "Dobry piesek, dobry!", "Kici, kici, chodź tu.", "Mogę go pogłaskać?", "d:Jaki puszysty!", "Biedne zwierzątko! Trzeba mu pomóc."]),
+ 'pogoda': ('w', 1, ["Ale leje!", "Brr, jak zimno.", "Ale dziś gorąco!", "Zapomniałem parasola.|m", "Zapomniałam parasola.|k", "Śnieg! Nareszcie śnieg!", "Ładny dziś dzień."]),
+ 'noc': ('o', 1, ["Późno już, wracam do domu.", "Ciemno tu dzisiaj.", "Dobranoc!", "Cicho, ludzie śpią."]),
+ 'ogien': ('w', 1, ["Pali się!", "Dzwońcie po straż pożarną!", "Odsuńcie się od ognia!", "Tam jest pożar!", "Czuję dym!"]),
+ 'policja': ('o', 3, ["Stój, policja!", "Proszę się zatrzymać!", "Zatrzymaj pojazd! Tu policja!", "Zjedź na pobocze i zgaś silnik!", "Kierowco, zatrzymaj się natychmiast!", "Ręce na kierownicę, proszę.", "Nie uciekaj, i tak cię złapiemy!", "Poddaj się, jesteś otoczony!", "Wysiądź z pojazdu!"]),
+ 'polradio': ('o', 1, ["Zero jeden do bazy, jadę za podejrzanym.", "Potrzebne wsparcie, podejrzany ucieka.", "Widzę go, skręca w stronę ronda.", "Zgubiłem go, sprawdzam okolicę.", "Baza, stawiamy blokadę na drodze.", "Przyjąłem, już jadę.", "Podejrzany zatrzymany, bez odbioru.", "Uwaga wszystkie jednostki, pościg w centrum."]),
+ 'mandat': ('o', 1, ["Dzień dobry, kontrola drogowa. Prawo jazdy proszę.", "Jechał pan za szybko.", "Tym razem kończy się mandatem.", "Proszę jechać ostrożniej. Szerokiej drogi!", "Dziś skończy się na pouczeniu.", "Proszę zostać w pojeździe."]),
+ 'medyk': ('o', 2, ["Spokojnie, jesteśmy przy tobie.", "Proszę się nie ruszać.", "Oddychaj głęboko, zaraz będzie lepiej.", "Podaj nosze!", "Mamy tętno, zabieramy do szpitala.", "Gdzie boli?", "Raz, dwa, trzy, podnosimy!"]),
+ 'lekarz': ('o', 2, ["Zaraz osłucham serce.", "Proszę wziąć głęboki oddech.", "Zakładam bandaż, chwila cierpliwości.", "Ciśnienie w normie.", "Mały zastrzyk i po wszystkim.", "Prześwietlenie wygląda dobrze.", "Trzeba trochę odpocząć.", "Siostro, proszę o opatrunek."]),
+ 'budowa': ('o', 2, ["Podaj cegłę!", "Zaprawa gotowa!", "Uwaga, jedzie koparka!", "Równo, równo trzymaj!", "Więcej cementu!", "Kask na głowę!", "Rozwijaj tę taśmę!", "Dawaj pustaka na górę!", "Przerwa na kanapkę!", "Uważaj na rusztowanie!", "Kto przejechał naszą taśmę?"]),
+ 'sklep': ('o', 1, ["Zapraszamy do sklepu!", "Świeże bułeczki, prosto z pieca!", "Czy coś jeszcze?", "Proszę, reszta dla pana.", "Dziękujemy i zapraszamy ponownie.", "Dziś wszystko w promocji."]),
+ 'dzieci': ('d', 3, ["Goń mnie!", "Berek, teraz ty!", "Mamo, patrz!", "Hi hi hi!", "Kto pierwszy na zjeżdżalni?", "Ja też chcę!", "Zobacz, co narysowałem!|m", "Zobacz, co narysowałam!|k", "Jeszcze raz, jeszcze raz!"]),
+ 'strazak': ('o', 1, ["Woda! Dawaj wodę!", "Rozwijać wąż!", "Odsunąć się, proszę!", "Ogień opanowany!", "Drabina w górę!", "Jeszcze trochę, gasimy!"]),
+ 'zart': ('w', 1, ["Dlaczego komputer poszedł do lekarza? Bo złapał wirusa!", "Co robi kura na rondzie? Jajecznicę kierowcom!", "Mój samochód je tyle paliwa, że powinien mieszkać na stacji.", "Pada, więc podlewać nie muszę. Same plusy!"]),
+}
+# tylko tryb dla dorosłych
+A = {
+ 'strzaly': ('o', 2, ["Strzelają! Kryć się!", "Na ziemię!", "Wszyscy na podłogę!", "O Boże, on ma broń!", "Uciekaj, uciekaj!", "Nie strzelaj! Proszę!", "Dzwońcie po policję, strzelają!"]),
+ 'gang': ('o', 3, ["To nasza dzielnica!", "Zdejmijcie go!", "Kryj mnie!", "Przeładowuję!", "Dostałem!|m", "Oberwałam!|k", "Za samochód, szybko!", "Dorwać go!", "Masz za swoje!", "Obchodźcie go z boku!"]),
+ 'napad': ('o', 2, ["Dawaj kasę! Szybko!", "To jest napad!", "Ręce do góry!", "Nikt się nie rusza!", "Pakuj wszystko do torby!", "Wiejemy, gliny!"]),
+ 'gliny': ('o', 3, ["Rzuć broń!", "Policja! Na ziemię!", "Podejrzany uzbrojony, otwieram ogień!", "Osłaniaj mnie!", "Jest za tym autem!", "Ranny funkcjonariusz, potrzebna karetka!", "Rzuć broń i podnieś ręce!"]),
+ 'zbrojownia': ('o', 1, ["Witam w zbrojowni. Czego szukasz?", "Dobry wybór. Pewna i celna.", "Tylko dla pełnoletnich.", "Amunicji nigdy za dużo.", "Kamizelka to najlepszy przyjaciel.", "Uważaj na siebie tam na mieście."]),
+ 'ranny': ('o', 1, ["Aaa! Dostałem!|m", "Aaa! Dostałam!|k", "Moja ręka!", "Potrzebuję lekarza!", "Nie chcę umierać!"]),
+ 'przekl': ('o', 1, ["Cholera jasna!", "Do diabła!", "Zjeżdżaj stąd!", "Masz jakiś problem?", "Chcesz oberwać?", "Spadaj, bo pożałujesz!"]),
+}

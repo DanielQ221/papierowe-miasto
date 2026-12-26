@@ -1,0 +1,3 @@
+await E(()=>{window.UP=()=>ZL.filter(b=>b.tum&&b.tum.T0).map(b=>b.n+' '+new THREE.Vector3(0,1,0).applyQuaternion(b.tum.T0.q).y.toFixed(2)+' '+b.tum.st).join(', ')});
+out(await E(()=>UP()));out(await E(()=>LOGZ.join(' | ')));
+await ZD('zw3',()=>{const L=ZL.map(b=>{const g=b.g.parent&&b.tum&&b.tum.T0?b.tum.T0.g:b.g;return {g,b}});const out=[];for(const {g,b} of L){const q=g.quaternion.clone(),p=g.position.clone();const y=p.y-World.y(b.x,b.z);out.push({g,r:1.9*Math.max(.25,b.u.spec.L*b.s),ty:.35*b.u.spec.L*b.s,kam:[1,.45,.35],po:()=>{g.position.set(0,y,0);g.quaternion.copy(q)}})}return ST(out,{W:1800,H:900,kol:4})});

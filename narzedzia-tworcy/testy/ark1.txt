@@ -1,0 +1,4 @@
+h.zap('auta1',await E(()=>{const N=Object.keys(CARS).slice(0,40);window.NZ=N;const L=[];N.forEach((k,i)=>{try{const g=car(k,['#b9b4a4','#7a3b34','#4f6a7a','#8a8f86','#c7b98f','#5b6b4a'][i%6],'');L.push([g,(i%8-3.5)*6.4,-Math.floor(i/8)*8.5,.7]);}catch(e){}});return ARK(L,{w:1800,h:1150,kam:[0,26,26],na:[0,0,-15],fov:46});}));
+out(await E(()=>NZ.join(' ')));
+h.zap('ludzie1',await E(()=>{const L=[];[...FOLK.M.slice(0,5),...FOLK.W.slice(0,5),...FOLK.B.slice(0,2),...FOLK.G.slice(0,2)].forEach((p,i)=>{const g=human(p,.6);L.push([g,(i-6.5)*1.25,0,i%3===2?.6:0]);});return ARK(L,{w:1800,h:620,kam:[0,1.5,13],na:[0,.85,0],fov:26});}));
+h.zap('domy1',await E(()=>{const L=[];for(let i=0;i<8;i++)L.push([still(homeKit(i)),(i%4-1.5)*15,-Math.floor(i/4)*18,.35]);return ARK(L,{w:1800,h:900,kam:[0,13,42],na:[0,2,-6],fov:46});}));

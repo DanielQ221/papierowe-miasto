@@ -1,0 +1,2 @@
+await E(()=>{hud.style.visibility='hidden';City.jumpTo(-20,40,0);window.Z9=[];['smok','mis','lis'].forEach((nm,i)=>{const g=beast(nm,1);World.scena.add(g);const x=-24+i*3.6,z=33;g.position.set(x,0,z);g.rotation.y=1.2;const u=g.userData;for(let j=0;j<160;j++)moveBeast(u,1/30,0,'siad');Z9.push([g,x,z])});for(let i=0;i<10;i++)World.update(1/30,gra.you,gra.cam,60);window.ZP={x:-20.5,z:33};Z(0,8,2.2,.7);gra.draw()});
+await S('smk');

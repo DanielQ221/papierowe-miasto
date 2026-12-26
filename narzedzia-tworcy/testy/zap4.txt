@@ -1,0 +1,2 @@
+out(await E(()=>LL.map(([l,n])=>[n.name,n.x.toFixed(1),n.z.toFixed(1),l.x.toFixed(1),l.z.toFixed(1),n.g.userData.lod.l,JSON.stringify(n.p||{}).slice(0,260)].join(' ')).join('\n')));
+for(let i=0;i<4;i++){await E(i=>{const [l,n]=LL[[6,7,0,3][i]];const q=n.g.userData.lod;q.a.geometry=q.k.geo(true);q.l=0;window.ZP={x:l.x,z:l.z};Z(.8+i,1.9,1.1,.15);},i);await S('zz'+i)}

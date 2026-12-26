@@ -1,0 +1,3 @@
+// gdzie mieszczą się skocznie
+(async()=>{const [b,p]=await require('./lib2')({width:400,height:300},false);await p.click('#play');await p.waitForTimeout(1500);
+console.log(await p.evaluate(()=>{const e=Silnik.env,out={};for(let i=0;i<30;i++)gra.tick(.03);for(const [n,need] of [['rampa4.6',4.6],['4',4],['3.6',3.6]])for(const run of [[-24,-16,-9,10,17,24,31],[-20,-13,-7,8,14,20,26],[-14,-8,8,14,20,24]]){let c=0,ex=[];for(let x=-100;x<=100;x+=4)for(let z=-100;z<=100;z+=4){if(!(e.wolne(x,z,need)&&e.odDrogi(x,z)>7.6+need))continue;for(let q=0;q<4;q++){const s=[0,1,0,-1][q],k=[1,0,-1,0][q];if(run.every(d=>e.wolne(x+s*d,z+k*d,2.2))){c++;if(ex.length<4)ex.push([x,z,q])}}}out[n+' '+run[0]]=c+' '+JSON.stringify(ex)}return JSON.stringify(out,null,1)}));await b.close()})()

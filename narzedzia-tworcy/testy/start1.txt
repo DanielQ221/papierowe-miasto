@@ -1,0 +1,2 @@
+await p.reload(); await graj(); await arkInit(); await kk();
+await E(()=>{pusto();Walka.J.styl='uliczny';window.PL=[-60,20];naPlac(...PL);KK(15)});

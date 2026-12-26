@@ -1,0 +1,11 @@
+await p.reload();await graj0();
+await E(()=>{const y=gra.you;y.x=-30;y.z=70;gra.set.crime=2;City.thief();const e=City.state.E;window.kr=(f,mx=1500)=>{for(let i=0;i<mx;i++){gra.tick(1/30);World.update(1/30,y,gra.cam);if(!City.state.E)return 'koniec '+i;if(f(City.state.E))return i}return 'limit'}});
+const zd=async(n,a,d,h,sel)=>{await E(([a,d,h,sel])=>{const e=City.state.E;if(!e)return;const o=sel==='a'?e.a:e.n||e.nn||e.a;window.ZP={x:o.x,z:o.z};Z(a+(o.h||0),d,h,.8)},[a,d,h,sel]);await S(n)};
+out(await E(()=>kr(e=>e.t>12)));await zd('pz1',2.6,14,6,'a');
+out(await E(()=>{const e=City.state.E;e.m=5;return kr(e=>e.f==='wysiada'&&e.ft>.7)}));await zd('pz2',1.2,6,2.4);
+out(await E(()=>kr(e=>e.f==='bieg'&&e.ft>2)));await zd('pz3',.7,8,3);
+out(await E(()=>kr(e=>e.f==='kleczy'&&e.ft>.8)));await zd('pz4',.6,4.5,1.8);
+out(await E(()=>kr(e=>e.f==='kuje'&&e.ft>1.6)));await zd('pz5',1.2,4,1.7);
+out(await E(()=>kr(e=>e.f==='prowadzi'&&e.ft>1.5)));await zd('pz6',.8,4.5,1.8);
+out(await E(()=>kr(e=>e.f==='wklada'&&e.ft>.9)));await zd('pz7',2.6,6,2.6);
+out(await E(()=>kr(e=>false)));out(await E(()=>[Poscig.porzuconeAuta.length,Policja.wracaja.length]));

@@ -1,0 +1,5 @@
+await p.reload();await graj0();
+out(await E(()=>{const o=[],you=gra.you,g=gra.api;const kr=n=>{for(let i=0;i<n;i++){gra.tick(1/30);World.update(1/30,you,gra.cam)}};o.push('A '+!!Snd.A+' '+(Snd.A&&Snd.A.state)+' gotowy '+Snd.gotowy());
+ // seria obrażeń: jeden człowiek, 60 lekkich trafień w 30 s
+ const L=g.npcs.filter(n=>n.u&&n.u.kind==='human');o.push('npc '+L.length);const n=L[0];you.x=n.x+2;you.z=n.z;kr(3);
+ const log0=Dzwiek.log.length;for(let i=0;i<60;i++){Dzwiek.uraz(n,{klasa:1,gdzie:'reka'});kr(15)}const nowe=Dzwiek.log.slice(log0);o.push('seria: '+JSON.stringify(nowe.reduce((a,q)=>{const k=(q.wynik||q.w||q.co||'?')+'';a[k]=(a[k]||0)+1;return a},{})));o.push(JSON.stringify(nowe.slice(0,3)));o.push(JSON.stringify(Dzwiek.stat||{}));return o.join('\n')}));

@@ -1,0 +1,5 @@
+out(await E(()=>{const L=[],y=gra.you,J=Walka.J;for(let k=0;k<3;k++){naPlac(-60,20);J.zyc=100;Walka.przelacz('piesci');J.styl=['uliczny','boks','kopacz'][k];KK(30);const N=[];for(let i=0;i<3;i++){const n=Ludzie.nowy('granatowi',y.x-2+i*2,y.z-5,{bron:i?'piesci':'kij'});n.wrogG=1e9;N[i]=n}let t=0;
+ for(let i=0;i<700&&!Walka.koniec&&N.some(n=>Ludzie.zyje(n));i++){const w=Walka.najblizszy(3,3,y.h,1);const g=N.some(n=>n.u.ak&&n.u.ak.cios&&!n.u.ak.cios.bylo&&Math.hypot(n.x-y.x,n.z-y.z)<1.9);Walka.A.on=g&&i%5?1:0;if(w&&!Walka.A.on&&i%5===0)Walka.A.klik=1;KK(1);t+=1/30}
+ L.push(J.styl+' czas '+t.toFixed(1)+' zycie '+J.zyc.toFixed(0)+' oni '+N.map(n=>(n.hp|0)+(n.nokaut?'KO':'')).join('/'));for(const n of N)Ludzie.zniknij(n);if(Walka.koniec){KK(160);L.push('szpital')}}
+ J.zyc=100;pusto();naPlac(-60,20);KK(20);return L.join('\n')}));
+await E(()=>{Walka.przelacz('piesci');K(3)});await S('ek18a');await E(()=>{Walka.J.bron.karabin={m:30,z:300};Hud.otworzKolo();K(2)});await S('ek18b');await E(()=>{Hud.zamknijKolo();Walka.przelacz('karabin');K(2)});await S('ek18c');

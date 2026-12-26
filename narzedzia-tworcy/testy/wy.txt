@@ -1,0 +1,1 @@
+out(await E(()=>{let n=0,b=[];for(let i=0;i<400000;i++){const x=(Math.random()-.5)*3000,z=(Math.random()-.5)*3000,y=World.y(x,z);if(!Number.isFinite(y)){n++;b.push([x,z,y])}}return n+' '+JSON.stringify(b.slice(0,3))+' dt0:'+[World.y(0,0),World.y(112,3),World.y(-112.0001,40)]}));

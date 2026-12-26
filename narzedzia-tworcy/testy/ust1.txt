@@ -1,0 +1,4 @@
+await p.reload();await graj0();
+out(await E(()=>{document.getElementById('bSet').click();const d=document.getElementById('dzw');d.open=true;d.scrollIntoView();const r={};for(const k of ['gDial','gBol','gNpc','gZw','gOto'])r[k]=document.getElementById(k).value;const s=document.getElementById('gZw');s.value=30;s.oninput();s.onchange();[...document.querySelectorAll('#o-czest button')][0].click();const z=JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>/set$/.test(k))));return JSON.stringify([r,z.gZw,z.czest,z.slych,z.emo,document.getElementById('o-emo').children.length])}));
+await S('ust1');
+out(await E(()=>{document.getElementById('bDzw').click();return JSON.stringify([gra.set&&gra.set.gZw,document.getElementById('gZw').value,[...document.querySelectorAll('#o-czest [aria-pressed=true]')].map(b=>b.textContent)])}));

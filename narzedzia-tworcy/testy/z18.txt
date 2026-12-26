@@ -1,0 +1,29 @@
+h.graj0=async()=>{await p.waitForFunction(()=>!document.getElementById('ready').hidden,{timeout:40000});await T('#play');await p.waitForTimeout(900);await step();await E(()=>{window.Z=(a,d,h,dy=1.1)=>{const y=window.ZP||gra.you,c=gra.cam;c.clearViewOffset();const x=y.x+Math.sin(a)*d,z=y.z+Math.cos(a)*d,g0=World.y(y.x,y.z);c.position.set(x,g0+h,z);c.lookAt(y.x,g0+dy,y.z);c.updateMatrixWorld();World.update(0,gra.you,c);World.update(0,gra.you,c);gra.ren.shadowMap.needsUpdate=true;gra.draw()}})};
+h.pt=async s=>{const q=await p.locator(s).first().boundingBox();return {x:q.x+q.width/2,y:q.y+q.height/2}};
+h.dot=async(P,n)=>{await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:P});await K(n);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
+h.idz=async(x,y,n)=>{const c=await h.pt('#stick');await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...c,id:1}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:c.x+x*45,y:c.y+y*45,id:1}]});await K(n);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
+h.strzel=async n=>h.dot([{...(await h.pt('#b18s1')),id:3}],n);
+h.gaz=async(n,sk=0,f=0,ham=0)=>{const P=[{...(await h.pt(ham?'#padR [data-p=d]':'#padR [data-p=u]')),id:5}];if(sk)P.push({...(await h.pt(sk<0?'#padL [data-p=l]':'#padL [data-p=r]')),id:6});if(f)P.push({...(await h.pt('#b18s1')),id:7});await h.dot(P,n)};
+h.stan=()=>E(()=>{const y=gra.you,W=City.state.W;return [y.x.toFixed(0),y.z.toFixed(0),'yaw',y.yaw.toFixed(1),'zyc',Walka.J.zyc.toFixed(0),'kam',Walka.J.kam.toFixed(0),Walka.J.wyb,JSON.stringify(Walka.J.bron[Walka.J.wyb]),'gw',W?W.stars:0,'zad',(document.getElementById('zad18')||{}).textContent,'say',document.getElementById('sayT').textContent.slice(0,80)].join(' ')});
+h.graj=async()=>{await p.waitForFunction(()=>!document.getElementById('ready').hidden,{timeout:40000});await T('#play');await p.waitForTimeout(900);await step();await E(()=>{
+ // bot gra jak człowiek: idzie do celu, celuje i strzela, chowa się do przeładowania
+ window.Z=(a,d,h)=>{const y=gra.you,c=gra.cam;c.clearViewOffset();const x=y.x+Math.sin(a)*d,z=y.z+Math.cos(a)*d,g0=World.y(y.x,y.z);c.position.set(x,g0+h,z);c.lookAt(y.x,g0+1.1,y.z);c.updateMatrixWorld();gra.ren.shadowMap.needsUpdate=true;gra.draw()};
+ window.BOT={cel:null,ile:0,t:0,bez:0};
+ window.krokB=(dt=1/30)=>{const y=gra.you,A=Walka.A,W=Walka;const w=Ludzie.L.filter(n=>Ludzie.zyje(n)&&(n.cel===W.HERO||BOT.atak&&Ludzie.wrogi(n))).map(n=>[n,Math.hypot(n.x-y.x,n.z-y.z)]).filter(q=>q[1]<38&&W.linia(new THREE.Vector3(y.x,gra.hero.g.position.y+1.45,y.z),new THREE.Vector3(q[0].x,q[0].g.position.y+1.2,q[0].z))).sort((a,b)=>a[1]-b[1])[0];gra.keys.clear();A.spust=0;
+  if(w&&!W.koniec){const b=W.J.bron[W.J.wyb];if(!A.on&&BOT.t++>8){Hud.celuj(true);BOT.t=0}if(A.on){const a=Math.atan2(w[0].x-y.x,w[0].z-y.z),d=Math.atan2(Math.sin(a-y.yaw),Math.cos(a-y.yaw));if(Math.abs(d)>.6)y.yaw+=d*.15;else if(A.c>.8){BOT.r=(BOT.r||0)+1;if(Bron.T[W.J.wyb].auto)A.spust=BOT.r%20<11;else if(BOT.r%8===0)A.klik=1}}}
+  else{if(A.on)Hud.celuj(false);if(BOT.cel&&!W.koniec){const dx=BOT.cel[0]-y.x,dz=BOT.cel[1]-y.z;if(Math.hypot(dx,dz)>1.2){const a=Math.atan2(dx,dz)+(BOT.om||0),d=Math.atan2(Math.sin(a-y.yaw),Math.cos(a-y.yaw));y.yaw+=d*.2;gra.keys.add('KeyW');BOT.px=BOT.px??y.x;if(++BOT.bez>25){if(Math.hypot(y.x-BOT.px,y.z-BOT.pz)<1.2)BOT.om=(BOT.om?0:1.2*(Math.random()<.5?1:-1));else if(Math.random()<.3)BOT.om=0;BOT.bez=0;BOT.px=y.x;BOT.pz=y.z}}else{BOT.cel=null;}}}
+  gra.tick(dt*Akcja.czas);Life.inside||World.update(dt,gra.you,gra.cam)};
+ window.B=(n)=>{for(let i=0;i<n;i++)krokB();gra.ren.shadowMap.needsUpdate=true;gra.frame(1,1/30)};
+})};
+const fs=process.mainModule.require('fs');
+// arkusz małych zdjęć: Ark.nowy(kolumny, w, h), Ark.foto(podpis), zapis przez h.ark(nazwa)
+h.arkInit=()=>E(()=>{window.Ark={n:0,nowy(k,w,h,ile){const c=this.c=document.createElement('canvas');this.k=k;this.w=w;this.h=h;this.n=0;c.width=k*w;c.height=Math.ceil(ile/k)*h;this.x=c.getContext('2d')},foto(t){const q=gra.ren.domElement,s=Math.min(q.width/this.w,q.height/this.h),i=this.n++,x=i%this.k*this.w,y=(i/this.k|0)*this.h;this.x.drawImage(q,(q.width-this.w*s)/2,(q.height-this.h*s)/2,this.w*s,this.h*s,x,y,this.w,this.h);this.x.fillStyle='#fff';this.x.strokeStyle='#000';this.x.lineWidth=3;this.x.font='bold 14px sans-serif';this.x.strokeText(t,x+4,y+15);this.x.fillText(t,x+4,y+15)}};
+// kamera: kąt względem postaci, odległość, wysokość, wysokość celu
+window.ZZ=(o,a,d,h,dy=.7)=>{const c=gra.cam;c.clearViewOffset();const X=o.x+Math.sin(a)*d,z=o.z+Math.cos(a)*d,g0=World.y(o.x,o.z);c.position.set(X,g0+h,z);c.lookAt(o.x,g0+dy,o.z);c.fov=38;c.updateProjectionMatrix();c.updateMatrixWorld();World.update(.001,gra.you,c);gra.ren.shadowMap.needsUpdate=true;gra.draw()};
+window.pusto=()=>{for(const n of [...Ludzie.L])Ludzie.zniknij(n);Chaos.stop&&Chaos.stop();City.state.W&&City.clear()};
+window.naPlac=(x,z)=>{City.jumpTo(x,z,0);gra.you.yaw=0;gra.you.h=0;};
+});
+h.ark=async(n,q=.88)=>{const u=await E(q=>Ark.c.toDataURL('image/jpeg',q),q);fs.writeFileSync('gr/'+n+'.jpg',Buffer.from(u.split(',')[1],'base64'))};
+h.kk=()=>E(()=>{window.KK=(n=1,dt=1/30)=>{for(let i=0;i<n;i++){gra.tick(window.Akcja?dt*Akcja.czas:dt);Life.inside||World.update(dt,gra.you,gra.cam)}};});
+await p.reload(); await graj(); await arkInit(); await kk();
+await E(()=>{pusto();Walka.J.styl='uliczny';window.PL=[-60,20];naPlac(...PL);KK(15)});

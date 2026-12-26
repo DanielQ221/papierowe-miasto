@@ -1,0 +1,1 @@
+out(await E(()=>{gra.set.crime=0;const y=gra.you;return gra.traffic.map(t=>(t.kind||'?')+' '+t.x.toFixed(0)+','+t.z.toFixed(0)).slice(0,5).join(' | ')}))

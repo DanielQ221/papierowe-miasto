@@ -1,0 +1,6 @@
+out(await E(()=>{const r=gra.ren,l=()=>r.info.programs.length;const w=()=>r.info.programs.map(p=>p.name);const R=['po starcie '+l()];const t=performance.now();const V=[];gra.api.S;const S=World.scena;r.compile(S,gra.cam);R.push('po compile '+l()+' '+(performance.now()-t|0)+'ms');window.P0=new Set(r.info.programs.map(p=>p.cacheKey));gra.frame&&0;return R.join(' | ')}));
+await p.waitForTimeout(1500);
+out(await E(()=>{const r=gra.ren;const n=r.info.programs.filter(p=>!P0.has(p.cacheKey));return 'po ramkach '+r.info.programs.length+' nowe: '+n.map(p=>p.name+' u'+p.usedTimes).join(',')}));
+await E(()=>{const g=gra.you;window.P1=new Set(gra.ren.info.programs.map(p=>p.cacheKey));const r=City.spawn('sedan','#7a3b34',3,130,0,'',{ok:1});g.x=0;g.z=130;gra.enter(r);r.v=24});
+for(let i=0;i<8;i++){await E(i=>{const c=gra.you.car;if(c){c.x=3;c.z=130+i*150;c.h=0;c.v=20}},i);await p.waitForTimeout(1500)}
+out(await E(()=>{const r=gra.ren;const n=r.info.programs.filter(p=>!P1.has(p.cacheKey));return 'po jeździe '+r.info.programs.length+' nowe: '+n.map(p=>p.name+' u'+p.usedTimes+' '+p.cacheKey.slice(-160)).join('\n')}));

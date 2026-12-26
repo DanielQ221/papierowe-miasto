@@ -1,0 +1,11 @@
+await E(()=>{Ark.nowy(6,200,210,30);const y=gra.you,h=gra.hero,A=Walka.A;const fo=(t,a=.5,d=4.6,hh=1.2)=>{ZZ(y,a,d,hh,.62);Ark.foto(t)};const st=(n=14)=>{for(let i=0;i<n;i++){A.wst=0;y.h=0;KK(1)}};
+ Walka.przelacz('piesci');for(const s of ['uliczny','boks','kopacz']){Walka.J.styl=s;st();fo('garda '+s,.6);fo('garda '+s,1.5)}
+ A.on=1;st();fo('blok',.5);fo('blok',1.4);A.on=0;A.wst=9;
+ A.kuca=1;A.wst=9;KK(25);fo('kuca piesci',.8);gra.keys.add('KeyW');KK(12);fo('kuca idzie',1.4);gra.keys.clear();A.kuca=0;KK(20);
+ Walka.J.bron.karabin={m:30,z:90};Walka.J.bron.strzelba={m:7,z:20};Walka.J.bron.pistolet={m:15,z:45};Walka.J.bron.kij={m:0,z:0};
+ Walka.przelacz('kij');KK(5);fo('kij luzem',.6);fo('plecy',3.4);st();fo('kij garda',.7);A.on=1;st();fo('kij blok',.6);fo('kij blok',1.4);A.on=0;
+ for(const k of ['zamach','powrot','zgory','pchniecie']){st(6);const C=Styl.zacznij(h,k,null);h.u.ak.cios.bylo=1;while(h.u.ak.cios&&h.u.ak.cios.t<C.traf-.12)KK(1,1/60);fo(k,1);while(h.u.ak.cios&&h.u.ak.cios.t<C.traf)KK(1,1/60);fo(k+' traf',1);KK(30,1/60)}
+ for(const [b,k] of [['karabin','kolba'],['pistolet','zbroni']]){Walka.przelacz(b);A.wst=9;KK(20);const C=Styl.zacznij(h,k,null);h.u.ak.cios.bylo=1;KK(5,1/60);fo(k,1);while(h.u.ak.cios&&h.u.ak.cios.t<C.traf)KK(1,1/60);fo(k+' traf',1);KK(30,1/60)}
+ A.kuca=1;KK(20);fo('kuca pistolet',.8);Walka.przelacz('karabin');KK(20);fo('kuca karabin',.8);A.kuca=0;KK(10);
+});
+await ark('wal2');

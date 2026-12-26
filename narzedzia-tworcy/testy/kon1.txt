@@ -1,0 +1,2 @@
+out(await E(()=>{const y=gra.you;y.x=-10;y.z=-30;return chodW(5400,[[30,-30],[-30,-60],[-60,20],[0,60],[50,10],[0,-20]])}));
+out(await E(()=>({zn:WY.zn,poj:WY.poj,sk:WY.sk,n:WY.n})));

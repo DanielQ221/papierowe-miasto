@@ -1,0 +1,9 @@
+const NAZ="c3_";
+(async()=>{const [b,p]=await require("./lib2")({width:760,height:430},true,()=>{localStorage["pm-18-wejscie"]=String(Date.now())});const er=[];p.on("pageerror",e=>er.push(e.message+(e.stack||"").split("\n")[1]));
+const S=async(n)=>{await p.screenshot({path:NAZ+n+".png"})};await p.tap("#play");await p.waitForTimeout(700);
+await p.evaluate(()=>{window.requestAnimationFrame=()=>0;gra.set.hand="lewa";gra.set.crime=0;Walka.J.niesm=1;gra.layout();document.getElementById("hud").style.display="none";window.K=(n,dt=1/30)=>{for(let i=0;i<n;i++){gra.tick(dt*Akcja.czas);Life.inside||World.update(dt,gra.you,gra.cam,60)}};window.Z=(x,y,z,tx,ty,tz)=>{const c=gra.cam;c.position.set(x,World.y(x,z)+y,z);c.lookAt(tx,World.y(tx,tz)+ty,tz);c.updateMatrixWorld();gra.ren.shadowMap.needsUpdate=true;gra.draw()}});
+await p.evaluate(()=>{document.getElementById('hud').style.display='';City.jumpTo(84,-34,Math.PI/2);K(20);gra.context();gra.draw()});await S(1);
+console.log(await p.evaluate(()=>{const t=World.tile(gra.you.x,gra.you.z);const o=t.doors.filter(o=>/ZBR|APT/.test(o.kind)).map(o=>[o.kind,o.x,o.z]);return o}));
+for(const [k,i] of [['ZBROJOWNIA',2],['APTEKA',3]]){await p.evaluate(k=>{const t=World.tile(gra.you.x,gra.you.z);const o=t.doors.find(o=>o.kind===k);Life.d&&(Life.d.coin=2400);gra.you.x=o.x;gra.you.z=o.z;Life.enter(o)},k);await p.waitForTimeout(900);console.log(await p.evaluate(()=>{K(20);gra.context();gra.draw();return [!!Life.inside,Life.near().map(q=>q[1]).join('|')]}));await S(i);await p.evaluate(()=>{Life.exit(1);K(5)});await p.waitForTimeout(700)}
+for(const [t,i] of [['bron',4],['amunicja',5],['ochrona',6],['sprzedaj',7]]){await p.evaluate(t=>Sklepy.okno(t,{rabat:1}),t);await p.waitForTimeout(250);await S(i)}await p.evaluate(()=>Sklepy.apteka());await p.waitForTimeout(200);await S(8);
+console.log(er.slice(0,6));await b.close()})().catch(e=>{console.log("FAIL",e.message.slice(0,600));process.exit(1)})

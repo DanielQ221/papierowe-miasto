@@ -1,0 +1,7 @@
+await p.reload();await graj0();
+out(await E(()=>{const o=[],you=gra.you,g=gra.api;let X0=0,Z0=0;for(let i=0;i<6000;i++){const x=Math.random()*180-90,z=Math.random()*180-90;let ok=1;for(let a=0;a<8&&ok;a++)for(const r of [0,5,10])if(Road.at(x+Math.cos(a*.785)*r,z+Math.sin(a*.785)*r).d<9||!g.free(x+Math.cos(a*.785)*r,z+Math.sin(a*.785)*r,.5)||World.wet(x,z)){ok=0;break}if(ok){X0=x;Z0=z;break}}
+ for(const b of [...World.beasts])if(Math.hypot(b.x-X0,b.z-Z0)<40)World.release(b);you.x=X0+3;you.z=Z0;you.car=null;const kr=n=>{for(let i=0;i<n;i++){gra.tick(1/30);World.update(1/30,you,gra.cam)}};
+ // głaskanie każdego gatunku
+ for(const n in Fauna.GAT){if(n==='smok')continue;const b=World.adopt(n,X0,Z0,1);b.R=1;you.x=X0+1.6;you.z=Z0;Reakcje.glaszcz(b);let e='',ymin=9,odl=[];try{for(let i=0;i<210;i++){gra.tick(1/30);World.update(1/30,you,gra.cam);if(you.gl&&you.gl.t>2&&you.gl.t<4){gra.hero.g.updateMatrixWorld(true);b.g.updateMatrixWorld(true);const h1=new THREE.Vector3(),h2=new THREE.Vector3(),c=new THREE.Vector3();gra.hero.u.bones[4].localToWorld(h1.set(0,-.4,0));gra.hero.u.bones[6].localToWorld(h2.set(0,-.4,0));b.u.bones[0].localToWorld(c.set(0,b.u.spec.R*.9,0));odl.push(Math.min(h1.distanceTo(c),h2.distanceTo(c)));ymin=Math.min(ymin,b.g.position.y-World.y(b.x,b.z))}}}catch(er){e=er.message}
+  o.push(n+': dłoń od grzbietu '+(odl.length?(Math.min(...odl)).toFixed(2)+'..'+(Math.max(...odl)).toFixed(2):'brak')+' koniec '+!you.gl+' '+e);if(you.gl)Reakcje.koniec();World.release(b)}
+ return o.join('\n')}));

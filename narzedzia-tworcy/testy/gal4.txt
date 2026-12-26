@@ -1,0 +1,5 @@
+out(await E(()=>{Life.d.t=Math.floor(Life.d.t/1440)*1440+13*60;gra.G.world.weather=null;gra.you.x=-8;gra.you.z=-22;K(90);gra.ren.setPixelRatio(2);Z(2.6,5,2.4,1.4);return World.mode}));await D('i1');
+out(await E(()=>{const t=[...World.tiles.values()].find(t=>t.core)||[...World.tiles.values()][0];const y=gra.you;let b=null,bd=1e9;for(const [x,z] of t.round.map(o=>[o.x,o.z])){const d=Math.hypot(x+t.x-20,z+t.z+60);if(d<bd){bd=d;b=[x+t.x,z+t.z]}}return [t.x,t.z,t.round.length,b]}));
+await E(()=>{const c=gra.you;c.x=-38;c.z=18;K(40);gra.ren.setPixelRatio(2);Z(.4,9,3,2.4)});await D('i2');
+await E(()=>{const m=gra.rides.find(r=>r.kind==='kombi')||gra.rides[0];ZP={x:m.x,z:m.z};gra.you.x=m.x+6;gra.you.z=m.z+4;K(10);gra.ren.setPixelRatio(2);Z(.9,6.5,2.2,.8)});await D('i3');
+await E(()=>{Z(2.4,14,5,1.2)});await D('i4');

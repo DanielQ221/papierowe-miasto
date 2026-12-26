@@ -1,0 +1,1 @@
+const fs=process.mainModule.require('fs'); h.D=async(n,q=.85)=>{const u=await E(q=>{gra.ren.shadowMap.needsUpdate=true;gra.draw();return gra.ren.domElement.toDataURL('image/jpeg',q)},q);fs.writeFileSync('gr/'+n+'.jpg',Buffer.from(u.split(',')[1],'base64'))};

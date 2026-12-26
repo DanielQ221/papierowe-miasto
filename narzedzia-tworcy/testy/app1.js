@@ -1,0 +1,1 @@
+(async()=>{const [b,p]=await require('./lib3')();await p.waitForTimeout(500);await p.screenshot({path:'ap_'+process.argv[2]+'_0.png'});await p.tap('#play');await p.waitForTimeout(4000);await p.screenshot({path:'ap_'+process.argv[2]+'_1.png'});await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,400));process.exit(1)})

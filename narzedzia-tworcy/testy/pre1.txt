@@ -1,0 +1,10 @@
+const fs=process.mainModule.require('fs');
+// arkusz małych zdjęć: Ark.nowy(kolumny, w, h), Ark.foto(podpis), zapis przez h.ark(nazwa)
+h.arkInit=()=>E(()=>{window.Ark={n:0,nowy(k,w,h,ile){const c=this.c=document.createElement('canvas');this.k=k;this.w=w;this.h=h;this.n=0;c.width=k*w;c.height=Math.ceil(ile/k)*h;this.x=c.getContext('2d')},foto(t){const q=gra.ren.domElement,s=Math.min(q.width/this.w,q.height/this.h),i=this.n++,x=i%this.k*this.w,y=(i/this.k|0)*this.h;this.x.drawImage(q,(q.width-this.w*s)/2,(q.height-this.h*s)/2,this.w*s,this.h*s,x,y,this.w,this.h);this.x.fillStyle='#fff';this.x.strokeStyle='#000';this.x.lineWidth=3;this.x.font='bold 14px sans-serif';this.x.strokeText(t,x+4,y+15);this.x.fillText(t,x+4,y+15)}};
+// kamera: kąt względem postaci, odległość, wysokość, wysokość celu
+window.ZZ=(o,a,d,h,dy=.7)=>{const c=gra.cam;c.clearViewOffset();const X=o.x+Math.sin(a)*d,z=o.z+Math.cos(a)*d,g0=World.y(o.x,o.z);c.position.set(X,g0+h,z);c.lookAt(o.x,g0+dy,o.z);c.fov=38;c.updateProjectionMatrix();c.updateMatrixWorld();World.update(.001,gra.you,c);gra.ren.shadowMap.needsUpdate=true;gra.draw()};
+window.pusto=()=>{for(const n of [...Ludzie.L])Ludzie.zniknij(n);Chaos.stop&&Chaos.stop();City.state.W&&City.clear()};
+window.naPlac=(x,z)=>{City.jumpTo(x,z,0);gra.you.yaw=0;gra.you.h=0;};
+});
+h.ark=async(n,q=.88)=>{const u=await E(q=>Ark.c.toDataURL('image/jpeg',q),q);fs.writeFileSync('gr/'+n+'.jpg',Buffer.from(u.split(',')[1],'base64'))};
+h.kk=()=>E(()=>{window.KK=(n=1,dt=1/30)=>{for(let i=0;i<n;i++){gra.tick(window.Akcja?dt*Akcja.czas:dt);Life.inside||World.update(dt,gra.you,gra.cam)}};});

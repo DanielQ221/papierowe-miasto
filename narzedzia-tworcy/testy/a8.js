@@ -1,0 +1,8 @@
+const NAZ="a8_";
+(async()=>{const [b,p]=await require("./lib2")({width:760,height:430},true,()=>{localStorage["pm-18-wejscie"]=String(Date.now())});const er=[];p.on("pageerror",e=>er.push(e.message+(e.stack||"").split("\n")[1]));
+const S=async(n)=>{await p.screenshot({path:NAZ+n+".png"})};await p.tap("#play");await p.waitForTimeout(700);
+await p.evaluate(()=>{window.requestAnimationFrame=()=>0;gra.set.hand="lewa";gra.set.crime=0;Walka.J.niesm=1;gra.layout();document.getElementById("hud").style.display="none";window.K=(n,dt=1/30)=>{for(let i=0;i<n;i++){gra.tick(dt*Akcja.czas);Life.inside||World.update(dt,gra.you,gra.cam,60)}};window.Z=(x,y,z,tx,ty,tz)=>{const c=gra.cam;c.position.set(x,World.y(x,z)+y,z);c.lookAt(tx,World.y(tx,tz)+ty,tz);c.updateMatrixWorld();gra.ren.shadowMap.needsUpdate=true;gra.draw()}});
+console.log(await p.evaluate(()=>{City.jumpTo(-20,-88,Math.PI/2);K(10);const e=Chaos.zacznij('pozar');window.E=e;return e?Object.keys(e).join()+' '+[e.x,e.z,e.typ||e.k]:'brak'}));
+console.log(await p.evaluate(()=>{const y=gra.you;const s=[];for(let i=0;i<5;i++){K(60);s.push([E.t&&Math.round(E.t),E.etap||E.st,(E.woz||E.wozy||[]).length].join(':'))}const a=Math.atan2(y.x-E.x,y.z-E.z);Z(E.x+Math.sin(a)*26,9,E.z+Math.cos(a)*26,E.x,3,E.z);return s}));await S(1);
+for(let i=2;i<6;i++){console.log(await p.evaluate(()=>{K(150);const y=gra.you;const w=Interwencje.auta&&Interwencje.auta[0];const o=(E.woz||{});const a=Math.atan2(y.x-E.x,y.z-E.z);Z(E.x+Math.sin(a)*24,7,E.z+Math.cos(a)*24,E.x,3,E.z);return [E.t,Object.keys(o).join().slice(0,150),o.x,o.z,(o.lud||o.zal||[]).length]}));await S(i)}
+console.log(er.slice(0,6));await b.close()})().catch(e=>{console.log("FAIL",e.message.slice(0,600));process.exit(1)})

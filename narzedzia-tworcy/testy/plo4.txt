@@ -1,0 +1,5 @@
+out(await E(()=>{const L=[];const g=gra.api,y=gra.you;let st={};const M=Glosy.mow;const c={};Glosy.mow=(n,k,o)=>{const t=M(n,k,o);c[k+(t?'':'-null')]=(c[k+(t?'':'-null')]||0)+1;if(/ploty|zgoda|budowa2/.test(k)&&L.length<16)L.push((n&&n.name)+' '+k+': '+t);return t};
+ const wol=n=>!n.cop&&!n.zb&&!n.buddy&&!n.down&&!n.trip&&!n.zaj&&!n.zl&&n.u&&n.u.kind==='human'&&n.g.visible;let roz=0,ruchy=[];
+ for(let k=0;k<4;k++){let b=null,bq=0;for(const n of g.npcs){const q=g.npcs.filter(o=>Math.hypot(o.x-n.x,o.z-n.z)<17&&o.u&&o.u.kind==='human'&&!o.cop&&!o.zb).length;if(q>bq&&!ruchy.some(r=>Math.hypot(r[0]-n.x,r[1]-n.z)<20)){bq=q;b=n}}if(!b)break;ruchy.push([b.x|0,b.z|0,bq]);y.x=b.x+4;y.z=b.z+4;
+  for(let i=0;i<900;i++){gra.tick(1/30);for(const n of g.npcs)if(n.zaj&&n.zaj.k==='gada'&&!n.zaj._l){n.zaj._l=1;roz++;const q=Math.hypot(n.x-y.x,n.z-y.z);L.push('rozmowa '+n.zaj.R[0][1]+' odl '+q.toFixed(0))}}}
+ Glosy.mow=M;return JSON.stringify({roz,ruchy,c})+'\n'+L.join('\n')}));

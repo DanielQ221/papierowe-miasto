@@ -1,0 +1,5 @@
+h.graj0=async()=>{await p.waitForFunction(()=>!document.getElementById('ready').hidden,{timeout:40000});await T('#play');await p.waitForTimeout(900);await step();await E(()=>{window.Z=(a,d,h,dy=1.1)=>{const y=window.ZP||gra.you,c=gra.cam;c.clearViewOffset();const x=y.x+Math.sin(a)*d,z=y.z+Math.cos(a)*d,g0=World.y(y.x,y.z);c.position.set(x,g0+h,z);c.lookAt(y.x,g0+dy,y.z);c.updateMatrixWorld();gra.ren.shadowMap.needsUpdate=true;gra.draw()}})};
+await p.reload();await graj0();
+out(await E(()=>{Life.d.t=Math.floor(Life.d.t/1440)*1440+13*60;const L=Budowy.szukaj().map(m=>[m.i,Math.round(m.x),Math.round(m.z)]).slice(0,6);const m=Budowy.szukaj()[0];gra.you.x=m.x+4;gra.you.z=m.z+14;for(let k=0;k<20&&!(Budowy.CZ[0]&&!Budowy.CZ[0].kol.length);k++)K(20);const A=Budowy.CZ[0];return [L,A&&[A.x,A.z,A.P&&A.P.n],gra.perfLv,devicePixelRatio,gra.ren.getPixelRatio(),gra.ren.getContext().getParameter(gra.ren.getContext().VERSION)]}));
+await E(()=>{const A=Budowy.CZ[0];ZP={x:A.x,z:A.z};Z(.7,17,9,2)});await S('g1');
+await E(()=>{Z(.35,13,7,3)});await S('g2');

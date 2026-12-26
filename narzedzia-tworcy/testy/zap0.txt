@@ -1,0 +1,6 @@
+await E(()=>{const TH=THREE,v=new TH.Vector3(),rc=new TH.Raycaster();
+// widoczna powierzchnia pod punktem: promień z góry na wszystko, co leży płasko (bez ludzi, zwierząt, aut, trawy)
+window.POW=(x,z,y0=1.2)=>{rc.set(new TH.Vector3(x,World.y(x,z)+y0,z),new TH.Vector3(0,-1,0));rc.far=y0+1;let best=null;const L=[];World.scena.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&!o.isInstancedMesh&&o.visible&&!o.material.transparent)L.push(o)});for(const h of rc.intersectObjects(window.POWL||(window.POWL=L),false)){if(!h.face)continue;const n=h.face.normal;if(!best||h.point.y>best.y)best={y:h.point.y,o:h.object}}return best};
+// najniższe punkty siatki człowieka: [głębokość pod powierzchnią, kość]
+window.SIATKA=(g,u,krok=3)=>{g.updateMatrixWorld(true);const m=u.lod.a,q=u.lod.k,geo=q.geo(true),n=geo.attributes.position.count,si=geo.attributes.skinIndex;const old=m.geometry;m.geometry=geo;m.skeleton.update();const O=[];for(let i=0;i<n;i+=krok){m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);O.push([v.x,v.y,v.z,si.getX(i)])}m.geometry=old;return O};
+window.GLEB=(g,u,pow)=>{const O=SIATKA(g,u);const K={};let mi=9;for(const [x,y,z,b] of O){const h=y-pow(x,z);if(h<(K[b]??9))K[b]=h;mi=Math.min(mi,h)}return {mi,K}}});

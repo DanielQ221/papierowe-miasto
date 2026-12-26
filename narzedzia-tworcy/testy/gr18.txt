@@ -1,0 +1,12 @@
+out(await E(()=>{Ark.nowy(4,330,260,12);const L=[],y=gra.you;const J=Walka.J;J.porO=1;J.zyc=100;J.niesm=1;J.bron.karabin={m:30,z:300};
+ naPlac(-90,52+13);y.yaw=Math.PI;y.h=Math.PI;KK(40);pusto();Walka.przelacz('karabin');const N=[];for(let i=0;i<4;i++){const n=Ludzie.nowy('czerwoni',-92+i*2.4,46,{bron:['pistolet','karabin','strzelba','pm'][i]});n.wrogG=1e9;N.push(n)}
+ const s={};for(let i=0;i<240;i++){KK(1);for(const n of N){const k=n.b.st+(n.u.ak&&n.u.ak.osl?n.u.ak.osl.nis?'/niska':'/sciana':'');s[k]=(s[k]||0)+1}
+  if(i>60&&i%30===0&&Ark.n<8){const n=N.find(n=>n.u.ak&&n.u.ak.osl&&!n._f)||N.find(n=>n.b.st==='wychyla'&&!n._g);if(n){if(n.u.ak.osl)n._f=1;else n._g=1;const a=Math.atan2(y.x-n.x,y.z-n.z);ZZ(n,a+2,4.4,1.6,.6);Ark.foto(n.b0+' '+n.b.st+(n.u.ak.osl?' oslona':''))}}}
+ L.push(JSON.stringify(s));const M=Zapory.Q.find(q=>q.x===-90);L.push('przy zaporach '+N.filter(n=>n.b.os&&M.L.some(e=>Math.hypot(e.q.x-n.b.os.x,e.q.z-n.b.os.z)<2)).length);
+ for(const n of N)Ludzie.zniknij(n);
+ // trzech na pięści naraz
+ J.niesm=0;Walka.przelacz('piesci');for(let i=0;i<3;i++){const n=Ludzie.nowy('granatowi',y.x-2+i*2,y.z-5,{bron:i?'piesci':'kij'});n.wrogG=1e9;N[i]=n}
+ for(let i=0;i<260;i++){const w=Walka.najblizszy(3,3,y.h,1);Walka.A.on=i%60<20?1:0;if(w&&i%60>22&&i%4===0)Walka.A.klik=1;KK(1);if(i>70&&i%60===10&&Ark.n<12){ZZ(y,1.2,5.5,2,.6);Ark.foto('3 na 1, zycie '+(J.zyc|0))}}
+ L.push('zycie '+J.zyc.toFixed(0)+' oni '+N.slice(0,3).map(n=>(n.hp|0)+(n.down?'L':'')).join('/'));for(const n of [...Ludzie.L])Ludzie.zniknij(n);J.zyc=100;KK(5);return L.join('\n')}));
+await ark('gr18');
+await E(()=>{Walka.przelacz('piesci');K(3)});await S('ek18a');await E(()=>{Hud.otworzKolo();K(2)});await S('ek18b');await E(()=>{Hud.zamknijKolo();Walka.przelacz('karabin');K(2)});await S('ek18c');

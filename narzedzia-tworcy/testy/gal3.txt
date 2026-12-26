@@ -1,0 +1,2 @@
+out(await E(()=>{Life.d.t=Math.floor(Life.d.t/1440)*1440+13*60;gra.you.x=-8;gra.you.z=-22;K(5);const o=Pory.pogoda;let ok=0;try{gra.G.world.weather='rain';for(let i=0;i<330;i++)gra.tick(1/30);ok=Tex.mokro.value}catch(e){ok=String(e)}gra.ren.setPixelRatio(2);Z(2.6,6,2.4,1.4);return [ok,o]}));await D('h7');
+await E(()=>{ZP={x:0,z:0};Z(.8,26,3,3)});await D('h8');await E(()=>{gra.G.world.weather=null});

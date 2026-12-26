@@ -1,0 +1,4 @@
+await wejdz({x:0,z:0,h:0,kind:'SZPITAL',seed:3});out(await E(()=>JSON.stringify([!!Life.inside,Inn.room&&Inn.room.kind,Inn.folk.map(n=>[n.name,n.sat,n.bed,n.miejsce&&[n.miejsce.o.k,n.miejsce.y.toFixed(2)],n.x.toFixed(1),n.z.toFixed(1)])])));
+await KAM(-3,3.2,2,-3,1,-3);await pic('wn1');
+await wejdz({x:0,z:0,h:0,kind:'SZKOLA',seed:3});out(await E(()=>JSON.stringify([Inn.room&&Inn.room.kind,Inn.its.map(o=>o.k+' '+o.x+' '+o.z+' '+o.r).join('|'),Inn.folk.map(n=>[n.name,n.sat,n.miejsce&&[n.miejsce.o.k,n.miejsce.y.toFixed(2)],n.x.toFixed(1),n.z.toFixed(1)])])));
+await KAM(4,3.6,5,0,1,-1);await pic('wn2');
