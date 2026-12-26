@@ -129,5 +129,5 @@ const Policja = (() => {
       if (w.c) jedz(p, w.c[0], w.c[1], 9.5, dt, null, false); }
   }
   function koniec(w) { for (const p of w.cops) { zdejmij(p.no); p.no = null; } for (const b of w.blocks) if (b.stoi) zdejmij(b.stoi); }
-  return { odjazd, wracajcie, wracaja, kurs, naGracza, init(G) { g = G; you = G.you; S = G.S; }, goni, koniec, wysadz, wsadz, zdejmij, zamien, nowy, linia, radio };
+  return { odjazd, wracajcie, wracaja, jedz, stoj, kurs, naGracza, init(G) { g = G; you = G.you; S = G.S; }, goni, koniec, wysadz, wsadz, zdejmij, zamien, nowy, linia, radio };
 })();

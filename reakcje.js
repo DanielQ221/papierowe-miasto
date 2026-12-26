@@ -16,7 +16,7 @@ const Reakcje = (() => {
 
   // ---------- co się dzieje w okolicy ----------
   const SC = []; // { x, z, k: 'ofiara' | 'wypadek' | 'ogien' | 'strzaly', t, r }
-  function scena(k, x, z, sek = 14, r = 20) { const s = SC.find(q => q.k === k && Math.hypot(q.x - x, q.z - z) < 7); if (s) { s.t = Math.max(s.t, T + sek); s.x = x; s.z = z; return s; } const q = { k, x, z, t: T + sek, r, L: [] }; SC.push(q); if (SC.length > 6) SC.shift(); return q; }
+  function scena(k, x, z, sek = 14, r = 20) { const s = SC.find(q => q.k === k && Math.hypot(q.x - x, q.z - z) < 7); if (s) { s.t = Math.max(s.t, T + sek); s.x = x; s.z = z; return s; } const q = { k, x, z, t: T + sek, r, L: [] }; SC.push(q); if (SC.length > 6) SC.shift(); if (k === 'ofiara' || k === 'ogien') Interwencje.wezwij(k, x, z); return q; }
   // miejsce w kręgu gapiów: nie na jezdni i nie w ścianie
   function krag(s, n) { const i = s.L.indexOf(n) >= 0 ? s.L.indexOf(n) : s.L.push(n) - 1, a0 = Math.atan2(n.x - s.x, n.z - s.z); for (const d of [0, .5, -.5, 1, -1, 1.6, -1.6]) for (const R of [2.7 + i % 3 * .6, 4.6, 6.4]) { const x = s.x + Math.sin(a0 + d) * R, z = s.z + Math.cos(a0 + d) * R; if (Road.at(x, z).d > 5.3 && g.free(x, z, .45) && !s.L.some(o => o !== n && o.rea && o.rea.c && Math.hypot(o.rea.c[0] - x, o.rea.c[1] - z) < 1)) return [x, z]; } return null; }
   const LIMIT = 6;
