@@ -87,7 +87,7 @@ const Auta = (() => {
       const okno = (a, b, c, d) => m > 0 ? plat(pt(1, a, .03, .004), pt(1, b, .03, .004), pt(1, c, .94, .004), pt(1, d, .94, .004), .02, [1, 0, 0]) : plat(pt(-1, b, .03, .004), pt(-1, a, .03, .004), pt(-1, d, .94, .004), pt(-1, c, .94, .004), .02, [-1, 0, 0]); k.glass.push({ g: 'ok1' + t + m, f: () => okno(za, B + .03, B + .03, ta), b: db }); if (tw) { const c1 = mix(C, rt, .45); k.glass.push({ g: 'ok2' + t + m, f: () => okno(B - .08, C + .02, c1 + .02, B - .08), b: 0 }); if (s.tyl !== 'hatch') { rodAt(k, CZ, pt(m, C + .06, .02, .008), pt(m, c1 + .04, .96, .008), .025, .03, { f: 1 }); } }
     }
     k.glass.push({ g: 'przod' + t, b: 0, f: () => plat([wb - .03, Y0 - .02, A[0] - .02], [-wb + .03, Y0 - .02, A[0] - .02], [-wt + .02, yr + .02, A[1]], [wt - .02, yr + .02, A[1]], .13, [0, .12, .8], 10, 6) }); k.glass.push({ g: 'tyl' + t, b: 0, f: () => plat([-wb + .1, Y0, rb2 + .02], [wb - .1, Y0, rb2 + .02], [wt - .05, yr + .01, rt], [-wt + .05, yr + .01, rt], .07, [0, .1, -.8], 8, 5) });
-    rodAt(k, col, [wt, yr + .02, A[1]], [-wt, yr + .02, A[1]], .05, .06); rodAt(k, col, [wt - .02, yr + .02, rt], [-wt + .02, yr + .02, rt], .05, .06); rodAt(k, CZ, [wb - .06, Y0 + .015, A[0] + .02], [-wb + .06, Y0 + .015, A[0] + .02], .05, .16, { f: 1 }); for (const e of [.36, -.3]) k.box(CZ, .02, .018, .62, e, Y0 + .1, A[0] - .02, { r: [.72, 1.25, 0], f: 1 });
+    rodAt(k, col, [wt, yr + .02, A[1]], [-wt, yr + .02, A[1]], .05, .06); rodAt(k, col, [wt - .02, yr + .02, rt], [-wt + .02, yr + .02, rt], .05, .06); rodAt(k, CZ, [wb - .06, Y0 + .015, A[0] + .02], [-wb + .06, Y0 + .015, A[0] + .02], .05, .16, { f: 1 }); k.wyc = [wb - .03, wt - .02, Y0 - .02, yr + .02, A[0] - .02, A[1]];
 
     // ---------- blacha: szpary, listwy, klamki ----------
     const listwa = (key, c, z0, z1, y0, y1, off, o = {}, n) => { for (const m of [1, -1]) k.add(geo('pas' + t + key + m, () => pas(t, z0, z1, y0, y1, off, n, m)), c, 0, 0, 0, { f: 1, ...o, b: o.d ? (m > 0 ? 6 : 7) : o.b }); }, szp = (key, z, a, b, o) => listwa(key, CZ, z - .008, z + .008, a, b, .002, o, 1);
@@ -144,6 +144,21 @@ const Auta = (() => {
   }
   // wymiary do fizyki i menu
   const dane = kind => { const t = TYP[kind]; if (!t) return null; const s = N[t], q = krzywe(t); return { L: Math.max(q.z1, -q.z0), wys: s.dach, szer: 2 * q.half(0), seat: [.44, s.st[4][3] + .52, -.16] }; };
+  // ---------- wycieraczki: dwa ramiona leżą na szybie, a w deszczu zataczają łuk; w mżawce co kilka sekund, w ulewie bez przerwy ----------
+  const wcMat = new TH.MeshBasicMaterial({ color: 0x17181b, side: TH.DoubleSide }), wcI = []; for (let b = 0; b < 4; b++) for (const [p, q, r, s] of [[0, 1, 2, 3], [4, 6, 5, 7], [0, 4, 1, 5], [2, 3, 6, 7], [0, 2, 4, 6], [1, 5, 3, 7]]) wcI.push(b * 8 + p, b * 8 + q, b * 8 + r, b * 8 + r, b * 8 + q, b * 8 + s);
+  const wd = new TH.Vector3(), wn = new TH.Vector3(), wb0 = new TH.Vector3(), wp = [new TH.Vector3(), new TH.Vector3(), new TH.Vector3()], oko = new TH.Vector3(0, 1e5, 0);
+  function wycGeo(w, f, P) {
+    const [b, t, y0, y1, z0, z1] = w, H = Math.hypot(y1 - y0, z1 - z0), L = Math.min(.6, H * .9, b * .86), a = .09 + f * 1.62; wn.set(0, z0 - z1, y1 - y0).normalize();
+    const S = (x, v, o) => { const h = mix(b, t, v), X = clamp(x, .05 - h, h - .05), u = (h - X) / (2 * h), k = .13 * (1 - (2 * u - 1) ** 2) * (1 - .3 * (2 * v - 1) ** 2); return o.set(X, mix(y0, y1, v) + .12 * k, mix(z0, z1, v) + .8 * k); };
+    [b * .62, -b * .08].forEach((x0, i) => { S(x0, .015, wp[0]); S(x0 - Math.cos(a) * L, .015 + Math.sin(a) * L / H, wp[1]); wd.subVectors(wp[1], wp[0]); wb0.crossVectors(wd, wn).normalize();
+      [[0, .66, .008, .05, .062], [.2, 1, .011, .026, .046]].forEach(([s, e, h, n0, n1], j) => { let o = (i * 2 + j) * 24; for (let q = 0; q < 8; q++) { const l = q & 1 ? e : s, r = q & 2 ? h : -h, n = q & 4 ? n1 : n0; wp[2].copy(wp[0]).addScaledVector(wd, l).addScaledVector(wb0, r).addScaledVector(wn, n); P[o++] = wp[2].x; P[o++] = wp[2].y; P[o++] = wp[2].z; } }); }); return P;
+  }
+  const wycNowa = (w, f) => { const g = new TH.BufferGeometry(); g.setAttribute('position', new TH.BufferAttribute(wycGeo(w, f, new Float32Array(96)), 3)); g.setIndex(wcI); return g; };
+  function wycDaj(g, u, k) { const m = new TH.Mesh(memo('wyc' + k.wyc.join(), () => wycNowa(k.wyc, 0)), wcMat), q = k.bones[0]; m.position.set(-q[1], -q[2], -q[3]); u.bones[0].add(m); u.wyc = { w: k.wyc, m, spok: m.geometry, f: 0, p: Math.random() * 3 }; }
+  function wycRuch(u, dt) {
+    const e = u.wyc, m = u.bones[0].matrixWorld.elements, d = Math.hypot(m[12] - oko.x, m[14] - oko.z); e.m.visible = d < 55; const op = u.zgas || !u.rider ? 0 : Pogoda.s.opad; if (op < .06 && !e.f) return; if (d > 45) { e.f = 0; e.m.geometry = e.spok; return; }
+    if (!e.f && (e.p -= dt) > 0) return; if (!e.wl) e.wl = wycNowa(e.w, 0); e.m.geometry = e.wl; e.f += dt / (op > .55 ? 1 : 1.3); if (e.f >= 1) { e.f = 0; e.p = op > .55 ? 0 : op > .3 ? .5 : 3; } const P = e.wl.attributes.position; wycGeo(e.w, .5 - .5 * Math.cos(e.f * 6.2832), P.array); P.needsUpdate = true;
+  }
   // zwykłe auta na ulicach: prawdziwe kolory lakieru, każdy rodzaj nadwozia
   const LAK = ['#b9bec6', '#e9ebee', '#2b2f36', '#1f3f6e', '#8f1f24', '#5b6672', '#c9ccd2', '#2f5a44', '#3f8fd2', '#c8452e', '#6d5a44', '#d9a13a'], ULICA = ['auto', 'auto', 'miejski', 'miejski', 'sedan', 'sedan', 'kombi', 'kombi', 'suv', 'suv', 'jeep', 'pickup'], los = l => l[Math.random() * l.length | 0];
   const losowe = () => [los(ULICA), los(LAK)];
@@ -151,5 +166,5 @@ const Auta = (() => {
   const COP = { skin: '#eebb95', hair: '#5a3b28', top: '#1e3566', leg: '#1d2c4d', shoe: '#26242b', style: 'czapka', cap: '#1e3566', badge: 1, vest: 1 };
   function jezdziec(g, p) { const m = human({ ...COP, skin: los(['#eebb95', '#f6cfb0', '#c98d5b', '#8f5f42']), ...p }, .68); g.userData.auto = 1; mount(g, m); return g; }
   function radiowoz(kto, rodzaj) { const k = rodzaj || los(['policja', 'policja', 'policja', 'policjasuv', 'policjasuv', 'policjamoto']), g = car(k, '#dde2e7', '', kto); if (kto && k === 'policjamoto') jezdziec(g); g.userData.rodzaj = k; return g; }
-  return { N, TYP, LAK, losowe, radiowoz, jezdziec, ma: k => k in TYP, zbuduj, moto, kolo, napis, dane, plat, pas };
+  return { N, TYP, LAK, losowe, radiowoz, jezdziec, ma: k => k in TYP, zbuduj, moto, kolo, napis, dane, plat, pas, oko, wycDaj, wycRuch };
 })();

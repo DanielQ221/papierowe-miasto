@@ -44,7 +44,7 @@ const Poz = (() => {
   N('polakt', 'sluzby', 'Aktywność policji', NSW, [.6, 1, 1.5], 'Jak dokładnie patrole się rozglądają i ile sił wysyłają. Policja wie tylko to, co ktoś zobaczył.');
   N('patrole', 'sluzby', 'Liczba patroli', MSD, [.5, 1, 1.5], 'Ile radiowozów stoi i jeździ po okolicy.', { wyl: 1, moc: 1 });
   N('reakcja', 'sluzby', 'Czas reakcji służb', KSD, [.6, 1, 1.6], 'Ile trwa przyjęcie zgłoszenia i wyjazd. Dojazd zależy od drogi i ruchu.');
-  N('kontrole', 'sluzby', 'Kontrole drogowe', RUC, [.5, 1, 1.8], 'Jak często patrol zatrzymuje za prędkość.', { wyl: 1 });
+  N('kontrole', 'sluzby', 'Kontrole drogowe', RUC, [.5, 1, 1.8], 'Jak często patrol zatrzymuje za prędkość i brak pasów albo prosi o dokumenty.', { wyl: 1 });
   N('szukaj', 'sluzby', 'Długość poszukiwań', ['Krótka', 'Średnia', 'Długa'], [.6, 1, 1.8], 'Jak długo policja szuka, gdy straci kogoś z oczu.');
   N('mandaty', 'sluzby', 'Wysokość mandatów', ['Niska', 'Średnia', 'Wysoka'], [.6, 1, 1.5], 'Ile płacisz za wykroczenia. Wyłączone: tylko pouczenia.', { wyl: 1 });
   B('pogot', 'sluzby', 'Pogotowie', true, 'Karetka przyjeżdża do rannych. Bez niej ludzie po chwili wstają sami.');

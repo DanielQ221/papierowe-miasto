@@ -70,5 +70,5 @@ const Klucze = (() => {
   }
   // wyróżnienie auta, do którego się wsiada, gdy obok stoi kilka
   let zn = null; function wskaz(r, kilka) { if (!zn) { zn = new THREE.Mesh(new THREE.ConeGeometry(.16, .34, 4).rotateX(PI), new THREE.MeshBasicMaterial({ color: 0xffd23f, fog: false })); S.add(zn); } zn.visible = !!(r && kilka && Poz.w.podpow); if (zn.visible) { const u = r.g.userData, st = u.drz ? Poz.w.fotel === 'drzwi' ? strona(r) : 1 : 0, w = u.drz ? 1.05 : 0; zn.position.set(r.x + Math.cos(r.h) * st * w, (r.gy ?? World.y(r.x, r.z)) + (u.two ? 1.7 : 1.95) + Math.sin(g.T * 4) * .06, r.z - Math.sin(r.h) * st * w); zn.rotation.y = g.T * 2; } }
-  return { init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, bieg, tempomat, numer, stan, obce, wolno, strona, zajety, przyDrzwiach, wsiadz, idz, zasiada, odpal, przesiadka, obok, wAucie, zajete, podwoz, jazdaNpc, wyjscie, wskaz, szyba, tick, get szuk() { return szuk; } };
+  return { pasow, init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, bieg, tempomat, numer, stan, obce, wolno, strona, zajety, przyDrzwiach, wsiadz, idz, zasiada, odpal, przesiadka, obok, wAucie, zajete, podwoz, jazdaNpc, wyjscie, wskaz, szyba, tick, get szuk() { return szuk; } };
 })();
