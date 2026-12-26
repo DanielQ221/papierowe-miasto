@@ -39,7 +39,7 @@ const Kraksy = (() => {
     if (ruch && v > 4.6 && !kol && !City1 && !Story.on && !g.set.help && you.car && !you.car.siren && !/bus|traktor/.test(t.kind)) { kol = { t, st: 'staje', t0: 0, v }; t.mad = g.T + 60; g.say('Stłuczka! Zatrzymaj się, włącz światła awaryjne i porozmawiaj z drugim kierowcą.', 6500); return; }
     if (!t.own) po(1.2, () => Street.told('hit'));
   }
-  function swiadkowie(e, v) { if (v < 5) return; let n = 0; for (const o of g.npcs) { if (o.down || o.cop || n > 5 || Math.hypot(o.x - e.x, o.z - e.z) > 20 || !o.g.visible) continue; n++; o.gawk = 5; if (o.u && !o.u.wow) { o.u.wow = 1; setTimeout(() => { o.u.wow = 0; }, 1800); } } Reakcje.scena('wypadek', e.x, e.z, v > 9 ? 16 : 7, v > 9 ? 20 : 11); if (n && D(e) < 30) Glosy.mow(n, 'swiadek'); }
+  function swiadkowie(e, v) { if (v < 5) return; let n = 0, kto = null; for (const o of g.npcs) { if (o.down || o.cop || n > 5 || Math.hypot(o.x - e.x, o.z - e.z) > 20 || !o.g.visible) continue; n++; if (!kto || D(o) < D(kto)) kto = o; o.gawk = 5; if (o.u && !o.u.wow) { o.u.wow = 1; setTimeout(() => { o.u.wow = 0; }, 1800); } } Reakcje.scena('wypadek', e.x, e.z, v > 9 ? 16 : 7, v > 9 ? 20 : 11); if (kto && D(e) < 30) Glosy.mow(kto, 'swiadek'); }
 
   // ---------- kto spadł z siodła ----------
   function zrzuc(t, vx, vz, v) {

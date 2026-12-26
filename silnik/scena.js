@@ -5,15 +5,18 @@ Silnik.scena = (() => {
 
   // ---------- sektory: jedna wielka siatka podzielona na kwadraty ----------
   // Punkty są wspólne, każdy sektor ma tylko własną listę trójkątów i kulę do sprawdzania, czy go widać.
-  function podzial(geo, bok) {
-    const P = geo.attributes.position.array, I = geo.index.array, K = new Map(); for (let i = 0; i < I.length; i += 3) { const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3, k = Math.floor((P[a] + P[b] + P[c]) / 3 / bok) + ',' + Math.floor((P[a + 2] + P[b + 2] + P[c + 2]) / 3 / bok); let l = K.get(k); if (!l) K.set(k, l = []); l.push(I[i], I[i + 1], I[i + 2]); }
-    const W = new Map(); for (const [k, l] of K) { const g = new T3.BufferGeometry(); for (const n in geo.attributes) g.setAttribute(n, geo.attributes[n]); g.setIndex(P.length / 3 > 65535 ? new T3.Uint32BufferAttribute(l, 1) : new T3.Uint16BufferAttribute(l, 1)); let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9; for (const q of l) { const x = P[q * 3], y = P[q * 3 + 1], z = P[q * 3 + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; } g.boundingSphere = new T3.Sphere(new T3.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 + .4); W.set(k, g); }
-    return W;
+  function* podzial(geo, bok) {
+    const P = geo.attributes.position.array, I = geo.index.array, K = new Map(), W = [], big = P.length / 3 > 65535, m3 = 1 / 3 / bok;
+    for (let i = 0; i < I.length; i += 3) { const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3, k = Math.floor((P[a] + P[b] + P[c]) * m3) * 1024 + Math.floor((P[a + 2] + P[b + 2] + P[c + 2]) * m3); let l = K.get(k); if (!l) K.set(k, l = []); l.push(I[i], I[i + 1], I[i + 2]); if (i % 60000 === 59997) yield; }
+    for (const [k, l] of K) { yield; const g = new T3.BufferGeometry(); for (const n in geo.attributes) g.setAttribute(n, geo.attributes[n]); g.setIndex(new T3.BufferAttribute(big ? Uint32Array.from(l) : Uint16Array.from(l), 1)); let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9; for (const q of l) { const x = P[q * 3], y = P[q * 3 + 1], z = P[q * 3 + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z; } g.boundingSphere = new T3.Sphere(new T3.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 + .4); W.push([k, g]); }
+    return new Map(W);
   }
-  function sektory(kit, mat, ink, bok = 56) {
-    const G = podzial(kit.geo(), bok), L = ink ? podzial(kit.line(), bok) : new Map(), W = [];
-    for (const [k, geo] of G) { const g = new T3.Group(), a = new T3.Mesh(geo, mat), l = L.get(k); a.castShadow = a.receiveShadow = true; g.add(a); const u = g.userData; u.sphere = geo.boundingSphere; u.sh = a; if (l) { const b = new T3.Mesh(l, ink); g.add(b); u.ink = b; u.szkic = [geo, l]; } W.push(g); } return W;
+  // krokami, żeby dokładanie świata nie zatrzymywało gry; gotowy sektor od razu trafia na scenę
+  function* sektoryKrok(kit, mat, ink, daj, bok = 56) {
+    const G = yield* podzial(kit.geo(), bok); yield; const L = ink ? yield* podzial(kit.line(), bok) : new Map();
+    for (const [k, geo] of G) { const g = new T3.Group(), a = new T3.Mesh(geo, mat), l = L.get(k); a.castShadow = a.receiveShadow = true; g.add(a); const u = g.userData; u.sphere = geo.boundingSphere; u.sh = a; if (l) { const b = new T3.Mesh(l, ink); g.add(b); u.ink = b; u.szkic = [geo, l]; } daj(g); }
   }
+  function sektory(...a) { const W = []; for (const q of sektoryKrok(a[0], a[1], a[2], g => W.push(g), a[3])); return W; }
 
   // ---------- stopnie szczegółów ----------
   // blisko: wszystko; dalej: bez drobiazgów; daleko: bez obrysu
@@ -41,5 +44,5 @@ Silnik.scena = (() => {
 
   Silnik.system('scena', { order: 90, start(e) { env = e; },
     klatka(dt) { const S = env.scena.children, [x, z] = env.kamera ? env.kamera() : env.gracz(), n = Math.ceil(S.length / 6), swoj = env.swoj && env.swoj(); for (let i = 0; i < n; i++) { const o = S[nast = (nast + 1) % S.length]; if (o && o.userData.lod) szczegol(o, o === swoj ? 0 : Math.hypot(o.position.x - x, o.position.z - z)); } if ((duz -= dt) < 0) { duz = .4; duze(x, z); } if ((zegar += dt) > 24) { zegar = 0; slownik.przeglad(); } } });
-  return { sektory, podzial, szczegol, punkt, PKT, slownik };
+  return { sektory, sektoryKrok, szczegol, punkt, PKT, slownik };
 })();

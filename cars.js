@@ -83,11 +83,22 @@ function carKit(kind, col, driver, tu) {
   }
   return k;
 }
+// Jedno nadwozie dla wszystkich lakierów. Z dwóch gotowych aut w różnych kolorach widać, które punkty zależą od lakieru
+// (barwa = a · lakier + b), więc trzecie i każde następne auto dostaje tylko nową listę barw, a siatkę ma wspólną.
+const LAKIERY = new Map();
+function malowany(kind, col, driver) {
+  const kl = kind + (driver ? 1 : 0), M = LAKIERY.get(kl) || LAKIERY.set(kl, { p: [], w: null }).get(kl), c = rgb(col);
+  if (M.w) { const { k, a, b } = M.w, A0 = k.geo(true).attributes, F = new Float32Array(a.length); for (let i = 0; i < F.length; i++) F[i] = Math.min(1, Math.max(0, a[i] * c[i % 3] + b[i])); const bar = new TH.BufferAttribute(F, 3), G = new Map(); if (A0.position.count * 3 === F.length) return Object.assign(new Kit(), k, { g: null, l: null, fa: null, dl: null, ci: null, thin: 1, wzor: k, ubierz(g) { let x = G.get(g); if (!x) { x = new TH.BufferGeometry(); for (const n in g.attributes) x.setAttribute(n, n === 'color' ? bar : g.attributes[n]); x.setIndex(g.index); x.boundingSphere = g.boundingSphere; G.set(g, x); } return x; } }); }
+  const k = carKit(kind, col, driver); if (M.p.length < 5) { k.geo(true); for (const q of M.p) { const Q = q.k.geo(true).attributes, K = k.g.attributes; if (Q.position.count !== K.position.count || [0, 1, 2].some(i => Math.abs(q.c[i] - c[i]) < .07)) continue; const X = Q.color.array, Y = K.color.array, a = new Float32Array(X.length), b = new Float32Array(X.length); for (let i = 0; i < a.length; i++) { const e = i % 3; a[i] = Math.abs(X[i] - Y[i]) < .004 ? 0 : (X[i] - Y[i]) / (q.c[e] - c[e]); b[i] = X[i] - a[i] * q.c[e]; } M.w = { k, a, b }; M.p.length = 0; return k; } M.p.push({ k, c }); } return k;
+}
+// nadwozia, które jeżdżą po ulicach, powstają jeszcze przy wczytywaniu, żeby potem nic nie szarpało
+const GRZANE = ['auto', 'miejski', 'sedan', 'kombi', 'suv', 'jeep', 'pickup'].flatMap(k => ['#8f1f24', '#b9bec6'].map(c => [k, c])).concat([['taxi', '#f2b632'], ['van', '#e9ebee'], ['bus', '#3f7fb8'], ['sport', '#c8452e'], ['sport', '#2b2f36'], ['motocykl', '#c8452e'], ['motocykl', '#3f6fb5'], ['traktor', '#5aa04a'], ['policja', '#dde2e7'], ['policjasuv', '#dde2e7'], ['karetka', '#fffaf2']]);
+function grzejAuta() { const q = GRZANE.shift(); if (!q) return false; const k = memo(`c${q[0]}${q[1]}1`, () => malowany(q[0], q[1], 1)); k.slim(); if (Graf.real) { k.cie(); k.dal(1); k.dal(2); } return true; }
 function car(kind, col, label, driver, tun) {
   const tu = tun && Tun.wyglad(tun, kind);
   if (/^policja/.test(kind)) col = '#dde2e7';
   if (!CARS[kind].L) { const d = Auta.dane(kind); CARS[kind].L = d.L; CARS[kind].seat = d.seat; CARS[kind].hip = 1; }
-  const k = memo(`c${kind}${col}${driver ? 1 : 0}${tu ? JSON.stringify(tu) : ''}`, () => carKit(kind, col, driver, tu)), g = rigged(k, k.bones, Mat.inkCar), u = g.userData, b = u.bones[0]; Object.assign(u, { kind: 'car', car: kind, len: CARS[kind].L, at: k.at, wr: k.at.map(a => a[3]), spec: CARS[kind], spin: 0, ro: k.at.map(() => Math.random() * 6) }); for (let i = 1; i < 5; i++) u.bones[i].rotation.order = 'YXZ';
+  const k = memo(`c${kind}${col}${driver ? 1 : 0}${tu ? JSON.stringify(tu) : ''}`, () => tu ? carKit(kind, col, driver, tu) : malowany(kind, col, driver)), g = rigged(k, k.bones, Mat.inkCar), u = g.userData, b = u.bones[0]; Object.assign(u, { kind: 'car', car: kind, len: CARS[kind].L, at: k.at, wr: k.at.map(a => a[3]), spec: CARS[kind], spin: 0, ro: k.at.map(() => Math.random() * 6) }); for (let i = 1; i < 5; i++) u.bones[i].rotation.order = 'YXZ';
   if (k.drz) { u.drz = [u.bones[6], u.bones[7]]; u.sam = k.sam; for (const e of u.drz) e.rotation.order = 'YXZ'; }
   u.by = k.bones[0][2]; Tun.zaloz(g, u, tun); for (const e of k.glass) if (e.g) { const m = new TH.Mesh(memo('szyba' + e.g, () => { const q = e.f(); return q; }), tu && tu.sz ? Mat.glassC : Mat.glass), q = k.bones[e.b]; m.position.set(-q[1], -q[2], -q[3]); m.renderOrder = 2; u.bones[e.b].add(m); }
   for (const e of k.nak || []) for (const s of e.c ? [1] : [1, -1]) { const M = Auta.napis(...e.m), i = e.d ? s > 0 ? 6 : 7 : 0, m = new TH.Mesh(memo('nak' + e.g + s, () => e.f(s)), M), q = k.bones[i]; m.position.set(-q[1], -q[2], -q[3]); u.bones[i].add(m); }
