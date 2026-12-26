@@ -1,6 +1,6 @@
 # Wonderdoodle
 
-Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 3.1.
+Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 4.0.
 
 | Dokument | Co w nim jest |
 | --- | --- |
@@ -9,6 +9,8 @@ Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodaj�
 | [GAME_DESIGN.md](GAME_DESIGN.md) | zasady i mechaniki gry |
 | [ARCHITECTURE.md](ARCHITECTURE.md), [SILNIK.md](SILNIK.md) | budowa kodu i silnik |
 | [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md) | uruchomienie, Android, Windows, testy |
+| [USTAWIENIA.md](USTAWIENIA.md) | wszystkie ustawienia rozgrywki i wartości domyślne |
+| [RAPORT-4.0.md](RAPORT-4.0.md) | trzydzieści testów odbiorowych wersji 4.0 |
 | [CHANGELOG.md](CHANGELOG.md), [KNOWN_BUGS.md](KNOWN_BUGS.md), [ROADMAP.md](ROADMAP.md) | historia, znane błędy, plan |
 | [PROJECT_MANIFEST.json](PROJECT_MANIFEST.json) | wersje, zależności i sumy najważniejszych plików |
 
@@ -17,7 +19,12 @@ Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodaj�
 - Do prawie każdego budynku można wejść: sklep, szkoła, szpital, poczta, straż, biblioteka, zamek i domki w muchomorach.
 - Życie postaci: potrzeby (można je wyłączyć), pora dnia, przyjaciele, prośby, gotowanie, wędkowanie, skarby, zwierzak i praca w krótkich grach za monety.
 - Misje: 13 zadań o zaginionych kolorach i Szarym Baronie, a potem rajdy na trzech trasach.
-- Praca: kurier, taksówkarz, operator dźwigu, sprzątanie, strażak i policjant. Każdy zawód ma poziomy.
+- Praca: kurier, taksówkarz, kierowca autobusu, pomoc drogowa, transport, targ, mechanik, zarządca domów, operator dźwigu, strażak i policjant. Do tego kurs jazdy, próby na czas, wycieczki, zdjęcia, pływanie i ryby. Zajęcie można przerwać i dokończyć później.
+- Ustawienia rozgrywki: siedem trybów gry, trzy trudności i 123 opcje na trzech poziomach albo z dokładną liczbą. Lista: [USTAWIENIA.md](USTAWIENIA.md).
+- Świadkowie i zgłoszenia: policja wie tylko to, co ktoś zobaczył i jej przekazał.
+- Mieszkańcy z charakterem, pamięcią, planem dnia i własnymi potrzebami.
+- Zapis w sześciu miejscach, szybki zapis i kopie zapasowe.
+- Widok zza pleców, z kabiny auta albo z oczu postaci.
 - Działki i budowa: kupujesz działkę, projektujesz dom, willę, blok albo wieżę i stawiasz piętra dźwigiem.
 - Kupno i sprzedaż: domy, wynajem, firmy, auta, ubrania i meble.
 - Policja: gwiazdki, pościgi, blokady, śmigłowiec i mandaty. Poziom przestępczości (od wyłączonej do dużej) ustawia się w ustawieniach. W zwykłej grze nie ma broni ani walki.
@@ -115,6 +122,14 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `real.js`, `silnik/skora.js`, `siadanie.js` | sylwetki ludzi, gładka skóra, siadanie i leżenie |
 | `fauna.js` | zwierzęta: rozmiary, chód, zachowanie |
 | `jakosc.js` | tryby grafiki i ustawienia zaawansowane |
+| `poziomy.js`, `ustawienia.js` | wszystkie poziomy rozgrywki i ekran ustawień |
+| `zapisy.js` | miejsca zapisu, kopie, odzyskiwanie |
+| `grunt.js` | warstwy ziemi i materiały, zasady dla narzędzi |
+| `ogrod.js` | gleba, chwasty, choroby, plony |
+| `podzespoly.js`, `klucze.js`, `serwis.js` | części aut, zamki, kosztorys i naprawa |
+| `wiedza.js`, `swiat.js`, `mieszkancy.js` | świadkowie i zgłoszenia, kalendarz i pogoda, mieszkańcy |
+| `zdrowie.js`, `ekonomia.js` | urazy i potrzeby, ceny i rachunki |
+| `zajecia.js`, `regiony.js` | zajęcia bez fabuły, port i dzielnica przemysłowa |
 | `dzwiek.js` | kto i kiedy może się odezwać, dźwięk przestrzenny |
 | `otoczenie.js` | budynki, drzewa i rzeczy przy ulicach w stylu realistycznym |
 | `kierowcy.js` | kierowcy w autach |

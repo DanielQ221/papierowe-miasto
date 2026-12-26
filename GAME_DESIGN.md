@@ -1,6 +1,6 @@
 # Projekt gry
 
-Opis zasad i mechanik wersji 3.1. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
+Opis zasad i mechanik wersji 4.0. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
 
 ## Rozgrywka w kilku zdaniach
 
@@ -22,12 +22,14 @@ Gracz ma dom, rower, auto i kieszonkowe. Może chodzić, jeździć i zwiedzać �
 | H | klakson albo sygnał |
 | Q | tempo jazdy (w łatwym prowadzeniu) |
 | N, R | nitro, radio |
-| C | odległość kamery |
+| C, K | odległość kamery, widok (zza pleców, z kabiny, z oczu) |
+| F6, F9 | szybki zapis i jego wczytanie |
+| J, przecinek, kropka | tempomat, bieg niżej i wyżej |
 | M, T, G | mapa, telefon, gra razem |
 | P, F11 (program) | pełny ekran |
 | Esc | menu lub zamknięcie okna |
 
-Pad: lewa gałka to ruch, prawa kamera, spusty to gaz i hamulec.
+Pad: lewa gałka to ruch, prawa kamera (wciśnięcie zmienia widok), spusty to gaz i hamulec.
 
 Tryb 18+ dodaje: lewy przycisk myszy lub X strzał, prawy przycisk celowanie, Q następna broń, Tab koło broni, cyfry wybór broni, R przeładowanie, Z lub lewy Ctrl kucnięcie, V osłona, B apteczka. W aucie strzela X albo lewy Ctrl.
 
@@ -61,12 +63,14 @@ Ponad trzydzieści gatunków i odmian w prawdziwych rozmiarach. Mają własny ch
 - Masa, moc, napęd, sprężyny, przyczepność i skrzynia biegów osobno dla każdego rodzaju.
 - Nawierzchnia pod każdym kołem osobno: asfalt, polna droga, trawa, piasek, śnieg, błoto, lód.
 - Zderzenia liczą masę i miejsce uderzenia. Blacha się gnie, części odpadają, opony pękają, silnik słabnie, a w końcu się pali.
+- Każda część ma stan od 0 do 100 procent. Warsztat robi diagnozę, kosztorys i naprawia w czasie gry.
 - Paliwo, warsztat, pomoc drogowa, ubezpieczenie, oświadczenie po stłuczce.
 - Tuning: felgi, spojlery, naklejki, neony, silnik, hamulce, nitro, klakson, kolor.
 - Rodzaje: rower, motocykl, małe auto, sedan, kombi, SUV, jeep, pick-up, sportowe, van, taksówka, autobus, traktor, koparka, wywrotka, betoniarka, radiowozy, karetka, straż, śmigłowiec.
 
 ## Policja i prawo
-- Przestępczość ustawia się od wyłączonej do dużej.
+- Przestępczość ustawia się od wyłączonej do wysokiej. Zależy też od dzielnicy, pory i liczby patroli.
+- Zabranie auta nie daje od razu gwiazdek. Ktoś musi to zobaczyć i zgłosić albo właściciel musi zauważyć brak. Policja szuka według opisu, a nie wie wszystkiego.
 - Gwiazdki od 1 do 5: radiowozy, blokady, kolczatka, pościg pieszy, śmigłowiec.
 - Przekroczenie prędkości daje kontrolę: radiowóz na sygnale, zjazd na pobocze, mandat i punkty. 24 punkty zabierają prawo jazdy do zdanego egzaminu.
 - Zamiast płacić, można odpracować: kopanie, sadzenie, murowanie, malowanie, sprzątanie.
@@ -74,6 +78,7 @@ Ponad trzydzieści gatunków i odmian w prawdziwych rozmiarach. Mają własny ch
 
 ## Praca i budowa
 - Kurier, taksówkarz, dźwigowy, strażak, policjant, sprzątanie, drogowiec, ogrodnik, murarz i krótkie prace w budynkach.
+- Ziemia ma warstwy, a każde narzędzie działa tylko na to, na co powinno. Szpadel nie ruszy betonu, asfaltu ani kostki.
 - Kopanie zmienia prawdziwą siatkę ziemi. Kopiec rośnie z wybranej ziemi i nią się zasypuje.
 - Hałda piasku ma objętość: ubywa z niej garść po garści, robotnicy wołają, gdy brakuje.
 - Dom buduje się z fundamentu, pustaków, cegieł, okien, stropu i dachu, samemu albo z ekipą.

@@ -1,0 +1,3 @@
+// test 21: każdy parametr nisko / średnio / wysoko; wartość, którą czyta gra, musi się zmienić, a po resecie wrócić
+const o=[],zle=[];let n=0;for(const id of Poz.KOL){const p=Poz.P[id],w=[],d=JSON.stringify(Poz.w[id]);const V=p.rodz==='tak'?[false,true]:p.rodz==='wybor'?p.opcje.map(q=>q[0]):[0,1,2];for(const v of V){Poz.ustaw(id,v);w.push(Poz.w[id])}if(p.wyl){Poz.ustaw(id,{wyl:1,l:1});w.push(Poz.w[id])}Poz.ustaw(id,Poz.dom(id));const wr=JSON.stringify(Poz.w[id]);n++;const r=new Set(w.map(q=>JSON.stringify(q))).size;if(r!==w.length||wr!==d)zle.push(id+' '+JSON.stringify(w)+' '+d+'→'+wr);o.push(p.n+': '+w.map(q=>typeof q==='number'?+q.toFixed(2):q).join(' / '))}
+return 'parametrów '+n+', bez różnicy lub bez powrotu: '+(zle.join(' ; ')||'0')+'\n'+(ARG?o.join('\n'):'')

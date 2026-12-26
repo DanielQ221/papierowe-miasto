@@ -4,9 +4,9 @@
 
 Otwórz https://claude.ai/code, wybierz repozytorium `papierowe-miasto` i wklej:
 
-> Wracamy do gry Wonderdoodle. Kod jest w tym repozytorium, gałąź `main`, wersja 3.1.
+> Wracamy do gry Wonderdoodle. Kod jest w tym repozytorium, gałąź `main`, wersja 4.0.
 >
-> Zanim cokolwiek zmienisz, przeczytaj w tej kolejności: `PROJECT_CONTEXT.md` (wymagania i decyzje), `ARCHITECTURE.md`, `GAME_DESIGN.md`, `KNOWN_BUGS.md`, `ROADMAP.md`, `SILNIK.md` i `BUILD_INSTRUCTIONS.md`. Nie buduj gry od nowa i nie usuwaj działających funkcji.
+> Zanim cokolwiek zmienisz, przeczytaj w tej kolejności: `PROJECT_CONTEXT.md` (wymagania i decyzje), `ARCHITECTURE.md`, `GAME_DESIGN.md`, `USTAWIENIA.md`, `RAPORT-4.0.md`, `KNOWN_BUGS.md`, `ROADMAP.md`, `SILNIK.md` i `BUILD_INSTRUCTIONS.md`. Nie buduj gry od nowa i nie usuwaj działających funkcji.
 >
 > Zasady: odpowiadaj po polsku, krótko i prostym językiem. Zwykła gra jest dla dzieci, a wszystko dla dorosłych zostaje w folderze `akcja/`. Nie dodawaj plików z innych gier. Zapisy graczy muszą się wczytać po aktualizacji. Klucza podpisu i hasła nigdy nie wysyłaj do repozytorium. Na `main` trafia tylko sprawdzona wersja, bo to od razu strona gry.
 >
@@ -18,25 +18,26 @@ Do zbudowania aplikacji na telefon dołącz w rozmowie plik `wonderdoodle-klucz-
 
 ## Gdy nie ma repozytorium
 
-Rozpakuj `Wonderdoodle-3.1-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. Cała historia zmian, razem z wersjami 2.2 i 3.0, jest w pliku `Wonderdoodle-historia.bundle` (`git clone Wonderdoodle-historia.bundle wonderdoodle`).
+Rozpakuj `Wonderdoodle-4.0-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. Cała historia zmian, razem z wersjami 2.2, 3.0 i 3.1, jest w pliku `Wonderdoodle-historia.bundle` (`git clone Wonderdoodle-historia.bundle wonderdoodle`).
 
 ## Zabezpieczone wersje
 
 | Wersja | Gdzie |
 | --- | --- |
-| 3.1, bieżąca | gałąź `main` na GitHubie, `Wonderdoodle-3.1-caly-projekt.zip`, znacznik `v3.1` w pliku z historią |
-| 3.0, poprzednia stabilna | commit `139f5ff` na GitHubie, `Wonderdoodle-3.0-caly-projekt.zip`, znacznik `v3.0` w pliku z historią |
+| 4.0, bieżąca | gałąź `main` na GitHubie, `Wonderdoodle-4.0-caly-projekt.zip`, znacznik `v4.0` w pliku z historią |
+| 3.1, poprzednia stabilna | commit `4e48390` na GitHubie, `Wonderdoodle-3.1-caly-projekt.zip`, znacznik `v3.1` w pliku z historią |
+| 3.0, starsza | commit `139f5ff` na GitHubie, `Wonderdoodle-3.0-caly-projekt.zip`, znacznik `v3.0` w pliku z historią |
 | 2.2, starsza | commit `e866e0b` na GitHubie, `Wonderdoodle-2.2-caly-projekt.zip`, znacznik `v2.2` w pliku z historią |
 
-Powrót do wersji 3.0 na próbę: `git switch --detach 139f5ff`, a potem `git switch main`. Znaczników nie ma na GitHubie: sesja Claude nie miała prawa ich tam dodać.
+Powrót do wersji 3.1 na próbę: `git switch --detach 4e48390`, a potem `git switch main`. Znaczników nie ma na GitHubie: sesja Claude nie miała prawa ich tam dodać.
 
 ## Co jest gotowe
 
-Wszystkie prośby do 26 grudnia 2026. Nic nie zostało przerwane w połowie. Wersję 3.1 sprawdziły testy automatyczne i granie w przeglądarce, ale nie prawdziwy telefon ani prawdziwy Windows.
+Wszystkie prośby do 26 grudnia 2026. Dokładny stan każdego punktu wersji 4.0 (ukończone, częściowe, niesprawdzone) jest w `RAPORT-4.0.md`. Wersję 4.0 sprawdziły testy automatyczne i granie w przeglądarce, ale nie prawdziwy telefon ani prawdziwy Windows.
 
 ## Od czego zacząć
 
-1. Zapytaj o wrażenia z wersji 3.1 na telefonie i komputerze.
+1. Zapytaj o wrażenia z wersji 4.0 na telefonie i komputerze.
 2. Napraw zgłoszone błędy, a potem weź punkty P1 z `ROADMAP.md`.
 
 ## Czego nie wolno zmieniać bez zgody właściciela

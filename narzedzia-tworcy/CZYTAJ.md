@@ -28,6 +28,22 @@ Uruchamia się je w folderze `testy`, na przykład `node niezm.js`. Kilka naraz:
 | `sc.js … pomiarw.js+wne.js` ze zmienną `ARG=dom:1,SZPITAL` | to samo we wnętrzach; `meb.js` sprawdza dojście do mebli |
 | `rece.js`, `z3.js`, `desz.js` | czy rzeczy leżą w dłoniach, patrol z radarem, służby bez parasoli |
 | `hud4.js`, `wsp.js` | przyciski w aucie 18+, wspólne ustawienia i wygląd w obu trybach |
+
+### Testy odbiorowe wersji 4.0 (`testy/odbior/`)
+Uruchamia się je z folderu `testy`: `node sc.js 0 sa odbior/t16.js nazwa`. Pierwsza liczba 18 włącza tryb 18+. Samodzielne są `sym23`, `t20`, `t30` i `brak`: `node odbior/t20.js`.
+
+| Skrypt | Numer testu |
+| --- | --- |
+| `g1`, `g2` | 1–5: szpadel, nawierzchnie, rozbiórka z zapisem, skrzynia, deszcz |
+| `t06` | 6: wykop na trasie mieszkańca |
+| `w1`, `w2`, `w3`, `w5`, `roz` | 7–14: wsiadanie, świadkowie, zgłoszenia, pościg |
+| `j3`, `sw1` | 15: usterki, laweta, kosztorys |
+| `t16`–`t18`, `t20`, `t21`, `t25`, `t27`, `t28`, `t30` | te same numery, `t20` obejmuje też 19 i 22 |
+| `sym23.js 200 15` | 23: liczba mieszkańców i minuty |
+| `j1` | 26: jazda różnymi autami |
+| `z2`–`z14` | 29: zajęcia. Rodzaj podaje zmienna `ARG` |
+| `oczy`, `nap`, `gl`, `tmp1`, `pia`, `pia3` | widok z oczu, napisy, głośności, temperatura, narzędzia Piaskownicy |
+| `brak` | czy każda użyta nazwa istnieje w module |
 | `app1.js apk` | gra z plików wskazanych w `D`, z ograniczeniami aplikacji na Androida |
 | `pc/proba.js folder` | program na komputer w wersji dla Linuksa |
 

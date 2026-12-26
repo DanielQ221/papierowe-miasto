@@ -1,0 +1,11 @@
+const out=[],Y=gra.you,g=gra;K(30);const kaf=()=>[...document.querySelectorAll('#lifeB .tiles button')].map(b=>b.textContent);const tel=()=>{document.getElementById('bPhone').click();return kaf()};
+out.push('zwykły tryb ma narzędzia: '+tel().includes('Narzędzia świata'));g.api.hide&&g.api.hide();
+{const s=Poz.kopia();s.baza='piask';Poz.przyjmij(s)}K(5);out.push('piaskownica ma narzędzia: '+tel().includes('Narzędzia świata'));
+const kl=t=>{const b=[...document.querySelectorAll('#lifeB button')].find(b=>b.textContent===t);if(!b)return out.push('BRAK '+t);b.click();return b};const wej=()=>{if(!document.querySelector('#lifeB .pole')){document.getElementById('bPhone').click();kl('Narzędzia świata')}};
+kl('Narzędzia świata');const zz=()=>`dzień ${Life.d.day} ${Math.round(Life.d.t)} ${World.mode} ${Pogoda.opis()} opad ${Pogoda.s.opad.toFixed(2)} mgła ${Pogoda.s.mgla.toFixed(2)} monety ${Life.d.coin}`;out.push('start '+zz());
+for(const t of ['Noc','Południe','+1 godzina','+1 dzień','+7 dni','Zegar stoi','Burza','Mgła','Deszcz','Mróz, −8°C','Upał, 33°C','Słońce','Zima','Śnieg','Lato','Zmienia się sama']){wej();kl(t);out.push(t+': '+zz()+(t==='Zegar stoi'?' stoi '+Poz.w.stopczas:''))}
+kl('Zegar stoi');kl('Bez ograniczeń');out.push('ograniczone: '+Life.d.coin);kl('+1000');out.push('+1000: '+Life.d.coin);kl('Wyzeruj');out.push('zero: '+Life.d.coin);kl('Bez ograniczeń');
+const n0=g.rides.length;for(const n of Object.keys(CARS)){wej();const t=CARS[n].bn||CARS[n].n;kl(t[0].toUpperCase()+t.slice(1));K(10)}out.push(`pojazdów przed ${n0}, po ${g.rides.length} (postawiono ${Object.keys(CARS).length}, zostaje 6)`);
+const r=g.rides[g.rides.length-1];const NN=g.rides.slice(-6).map((a,i,L)=>L.some((b,j)=>j>i&&Math.hypot(a.x-b.x,a.z-b.z)<3)).filter(Boolean).length;out.push('nakładających się '+NN);
+Y.x=r.x+3;Y.z=r.z;K(5);g.enter(r);K(60);out.push('w pojeździe '+(Y.car&&Y.car.kind)+' gwiazdki '+City.level);if(Y.car){Y.car.pal=3;Podz.uderz&&0;Y.car.hp=30}wej();kl('Napraw i zatankuj');out.push(`po naprawie hp ${Y.car&&Y.car.hp} pal ${Y.car&&Y.car.pal}`);Life.d.need.e=5;wej();kl('Wylecz i nakarm mnie');out.push('energia '+Life.d.need.e);wej();kl('Usuń postawione pojazdy');out.push(`po usunięciu ${g.rides.length}, siedzę ${!!Y.car}`);
+return out.join('\n')

@@ -2,6 +2,55 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 4.0 (26 grudnia 2026)
+
+**Ustawienia rozgrywki**
+- Nowy ekran: siedem trybów gry, trzy trudności i 123 opcje w działach. Każda opcja ma niski, średni i wysoki poziom, a „Dokładnie” pokazuje liczby. Pełna lista jest w `USTAWIENIA.md`.
+- Wyszukiwarka, podgląd zmian przed zastosowaniem, cofanie jednej opcji, działu albo całości, własne profile z nazwą, kopią, eksportem i importem.
+- W trybie Piaskownica telefon ma „Narzędzia świata”: data i godzina, pogoda, temperatura, pora roku, pieniądze, pojazdy, zdarzenia i naprawa.
+- Nowa gra startuje ze średnimi poziomami. Dotychczasowe ustawienia graczy zostają.
+
+**Podłoże, narzędzia, ogród**
+- Ziemia ma warstwy: beton, asfalt, kostka, podbudowa, glina, piasek, korzenie, skała. Szpadel nie przebija nawierzchni. Najpierw trzeba ją rozkuć albo rozebrać, a pod spodem jest to, co naprawdę tam leży.
+- Narzędzia się tępią, młot ma baterię, gruz zostaje i trzeba go wywieźć. Dziury w jezdni naprawiają drogowcy.
+- Ogród: wilgotność, nawóz, chwasty, choroby, pora roku i skrzynie z ziemią, które można postawić na betonie.
+
+**Auta**
+- Wsiadanie jednym przyciskiem, bez pytań. Postać idzie do drzwi, sprawdza zamek i zajęty fotel. Wysiada tylko tam, gdzie jest miejsce.
+- Każdy podzespół ma stan od 0 do 100 procent i psuje się od używania. Warsztat robi diagnozę, kosztorys i naprawia w czasie gry.
+- ABS, kontrola trakcji, stabilizacja, pasy, ręczna skrzynia, tempomat, różna przyczepność na mokrym i na szutrze.
+
+**Świadkowie i policja**
+- Samo zabranie auta nie zaczyna pościgu. Ktoś musi to zobaczyć albo właściciel musi zauważyć brak, a potem zadzwonić. Policja wie tyle, ile jej powiedziano: kolor, model, numer, kierunek.
+- Służby jadą po ulicach, pracują na miejscu i wracają. Rodzaj reakcji zależy od zdarzenia.
+
+**Mieszkańcy**
+- Cechy, pamięć, reputacja, plan dnia, praca, pieniądze i potrzeby. Omijają zamknięte drogi, wykopy i kałuże. Reagują każdy po swojemu.
+
+**Zdrowie, pogoda, pieniądze**
+- Urazy części ciała, zmęczenie, głód, pragnienie, temperatura. Uraz nogi spowalnia bieg, a ręki kopanie.
+- Pogoda z temperaturą, chmurami, wiatrem, mgłą, burzą, lodem i kałużami. Mgła i noc ograniczają widzenie wszystkim.
+- Ceny, wynagrodzenia, rachunki, ubezpieczenie i historia wydatków.
+
+**Mapa i zajęcia**
+- Nowe rejony: port i dzielnica przemysłowa. Własny znacznik na mapie, trasa po ulicach, która omija zamknięte drogi.
+- Dwanaście rodzajów zajęć bez fabuły, każde w kilku odmianach. Można je przerwać, zapisać w trakcie i dokończyć później.
+
+**Kamera, dźwięk, napisy**
+- Widok z kabiny auta i z oczu postaci (Ustawienia → Sterowanie i kamera, klawisz K, wciśnięcie prawej gałki pada).
+- Wysokość i szybkość kamery. Osobne głośności silników, syren, narzędzi, pogody i kroków.
+- Kolor, kontrast, czas i miejsce napisów, opisy odgłosów, chowanie wybranych wskaźników.
+
+**Zapis**
+- Sześć miejsc, szybki zapis (F6, F9), kopie zapasowe i odzyskiwanie uszkodzonego zapisu. Stare zapisy się wczytują.
+
+**Bez zmian**
+- Bajkowe postacie z poprzedniej wersji zostały jako domyślne w obu trybach. Wygląd realistyczny można wybrać w ustawieniach. Fabuła i bohaterowie są ci sami.
+
+**Naprawione**
+- Napisy opisujące odgłosy kończyły się błędem, stojący patrol nie ruszał w pościg za rozpoznanym autem, a część odgłosów była niema.
+- Piesi nie wchodzą do wykopów. W pionie przycisk „Uruchom silnik” nie zasłania już gazu.
+
 ## 3.1 (26 grudnia 2026)
 
 **Kolizje, w obu trybach**

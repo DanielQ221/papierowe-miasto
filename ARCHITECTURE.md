@@ -19,7 +19,7 @@ Jak zbudowana jest gra i gdzie czego szukać. Opis silnika z przykładami dodawa
 3. moduły dostają `tick(dt)`: ulica, policja, zdarzenia, życie, zwierzęta, tryb 18+,
 4. `World.update` dobudowuje i zwalnia kwadraty świata po 224 m,
 5. `silnik/scena.js` wybiera stopnie szczegółów i sprząta pamięć,
-6. kamera, a potem rysowanie z ustawieniami z `Jakosc`.
+6. kamera (zza pleców albo `oczy()` z głowy postaci), a potem rysowanie z ustawieniami z `Jakosc`.
 
 Moduły dostają wspólny obiekt `api` z `game.js` (w testach `window.gra.api`): gracza `you`, scenę `S`, listy `npcs`, `traffic`, `rides`, funkcje `push`, `pose`, `person`, `say`.
 
@@ -82,6 +82,16 @@ Moduły dostają wspólny obiekt `api` z `game.js` (w testach `window.gra.api`):
 ### Dwa tryby, jeden wygląd (od 3.1)
 `dorosli.js` trzyma wspólne ustawienia i wygląd bohatera. Osobne dla trybu 18+ są tylko klucze `przepisy`, `needs`, `crime`, `zd`, `help`, `day` oraz zapis gry. Nowe ustawienie jest wspólne samo z siebie.
 
+### Poziomy rozgrywki (od 4.0)
+- Każda liczba, którą może zmienić gracz, jest opisana raz w `poziomy.js`. Kod gry czyta `Poz.w.nazwa` (0 znaczy: wyłączone), a trudność `Poz.t`. Nie trzymaj własnej kopii.
+- Nowa opcja: jeden wiersz `N` (trzy poziomy), `B` (tak lub nie) albo `W` (wybór). Ekran, wyszukiwarka, profile i eksport pokażą ją same. `sprzet: 1` chroni opcję przed zmianą zbiorczą.
+- Reakcja na zmianę: `Poz.na('nazwa', f)` albo `Poz.na('*', f)`.
+- Po dodaniu opcji uruchom `node narzedzia-tworcy/ustawienia.js`, żeby odświeżyć `USTAWIENIA.md`.
+
+### Kto co wie (od 4.0)
+- `Percepcja` liczy, co osoba widzi i słyszy (ściany, noc, mgła, odległość). `Wiedza` trzyma świadków, zgłoszenia i sprawy. Policja działa na podstawie sprawy, a nie prawdziwego położenia gracza.
+- `Podz` to stan części aut, `Klucze` zamki i silnik, `Grunt` warstwy ziemi, `Mieszk` cechy i plan dnia, `Kasa` ceny i rachunki, `Zapisy` miejsca zapisu.
+
 ### Rzeczy w dłoniach
 `dlon`, `doReki` i `wDloni` w `models.js` liczą prawdziwe miejsce dłoni z kości. Nowy przedmiot przypinaj nimi, a nie stałą odległością od tułowia.
 
@@ -123,7 +133,9 @@ Zasady, które trzymają płynność:
 | localStorage, przedrostek `pm-` | ustawienia (`set`), wygląd (`hero`), kartka z zasadami, życie i majątek (`life`), postępy, statystyki |
 | localStorage, przedrostek `pm18-` | to samo dla trybu 18+ |
 | localStorage `pm-18` | skrót PIN-u z solą i blokady |
+| localStorage `pm-swiat`, `pm18-swiat`, `pm-profile` | poziomy rozgrywki i własne profile |
 | IndexedDB | rysunki i zdjęcia; tryb 18+ ma osobną bazę |
+| IndexedDB `wonderdoodle-zapisy` | miejsca zapisu i kopie (18+ osobno) |
 
 Nowe pole w zapisie musi mieć wartość domyślną, bo stare zapisy go nie znają.
 

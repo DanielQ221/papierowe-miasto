@@ -188,7 +188,7 @@ const Zdarzenia = (() => {
     if (g.set.zd === false) return; if ((next -= dt * Poz.w.zdarz) > 0) return; next = 12; const L = Object.keys(LISTA).filter(k => WAGA[k] && !last.includes(k)); let s = 0; for (const k of L) s += WAGA[k]; let r = Math.random() * s; for (const k of L) if ((r -= WAGA[k]) < 0) { cicho = 1; if (!zacznij(k)) next = 4; cicho = 0; break; }
   }
   return {
-    init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, tick, koniec, zacznij, LISTA, grozba, get stan() { return E; }, get text() { return E ? E.text : ''; }, get tgt() { return E ? [E.x, E.z] : null; }, pins: () => E ? [[E.x, E.z, E.kolor || '#ffd23f', '!']] : [],
+    init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, tick, koniec, zacznij, LISTA, WAGA, grozba, get stan() { return E; }, get text() { return E ? E.text : ''; }, get tgt() { return E ? [E.x, E.z] : null; }, pins: () => E ? [[E.x, E.z, E.kolor || '#ffd23f', '!']] : [],
     nearby() { if (!E || you.car) return []; return E.near().map(([o, t, f]) => [D(o.x, o.z) - (o.r || 0), t, f]).filter(q => q[0] < 4).map(q => [-1.6 - 1 / (2 + Math.max(0, q[0])), q[1], q[2]]); },
     get solids() { const L = []; if (E) L.push(...E.C, ...(E.stale || [])); for (const w of resztki) L.push(...w.C); return L.filter(Boolean); },
   };

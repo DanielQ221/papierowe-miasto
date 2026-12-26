@@ -58,7 +58,9 @@ const Pogoda = (() => {
   function init(G) { g = G; wczytaj(); }
   function wczytaj() { let q = null; try { q = JSON.parse(g.ls.get('pogoda', 'null')); } catch {} if (q && TYPY[q.typ]) { for (const k of ['chm', 'opad', 'mgla', 'mokro', 'lod', 'gleba', 'mroz']) if (isFinite(q[k])) s[k] = cl(+q[k], 0, 1); for (const k of ['wiatr', 'kier', 'temp']) if (isFinite(q[k])) s[k] = +q[k]; s.typ = q.typ; cel = TYPY[q.typ]; T = q.T > 0 ? q.T : 40; } else s.temp = tempC(); }
   const opis = () => `${Math.round(s.temp)}°, ${(TYPY[s.typ] || TYPY.slonce).n.toLowerCase()}`;
-  return { TYPY, s, init, wczytaj, tick, ustaw, losuj, widok, lampa, chwyt, opis, zapisz, piorun, tempC, get rodzaj() { return bylo; }, get typ() { return s.typ; }, get burza() { return !!cel.burza && s.opad > .5; }, get T() { return T; }, set T(v) { T = v; },
+  // pogoda zmieniona ręcznie nie każe na siebie czekać
+  function odRazu(k) { ustaw(k, 1e9); const w = Poz.w; s.chm = Math.min(1, cel.chm * w.chm); s.opad = cel.opad * w.opady; s.mgla = Math.min(.95, cel.mgla * w.mgla); s.wiatr = cel.wiatr * w.wiatr; s.temp = tempC(); }
+  return { TYPY, s, init, wczytaj, tick, ustaw, odRazu, losuj, widok, lampa, chwyt, opis, zapisz, piorun, tempC, get rodzaj() { return bylo; }, get typ() { return s.typ; }, get burza() { return !!cel.burza && s.opad > .5; }, get T() { return T; }, set T(v) { T = v; },
     // przeskok czasu o tyle minut gry: pogoda dogania, zamiast stać w miejscu
     przeskocz(min) { const n = Math.min(60, Math.ceil(min / 12)); for (let i = 0; i < n; i++) { if (Poz.w.pogtr === 'dyn' && Math.random() < .12 * Poz.w.zmien) ustaw(losuj()); const r = s.opad > .1; s.mokro = cl(s.mokro + (r && s.temp > 0 ? .3 : -.12), 0, 1); s.chm += (cel.chm - s.chm) * .5; s.opad += (cel.opad * Poz.w.opady - s.opad) * .5; s.mgla += (cel.mgla * Poz.w.mgla - s.mgla) * .5; s.temp += (tempC() - s.temp) * .5; s.gleba = cl(s.gleba + (r && s.temp > 0 ? .05 : -.006), .05, 1); s.mroz = cl(s.mroz + (s.temp < -1 ? .012 : -.03), 0, .45); } if (s.temp > 1) s.lod = 0; bylo = rodzaj(); g && g.skyNow(); } };
 })();
