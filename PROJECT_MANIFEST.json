@@ -56,7 +56,7 @@
   "foldery": {
     "(główny)": {
       "pliki": 91,
-      "bajty": 2450426
+      "bajty": 2450500
     },
     "akcja": {
       "pliki": 47,
@@ -101,7 +101,7 @@
   },
   "razem": {
     "pliki": 1026,
-    "bajty": 65692843
+    "bajty": 65692917
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",

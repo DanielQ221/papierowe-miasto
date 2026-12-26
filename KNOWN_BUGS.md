@@ -1,6 +1,6 @@
 # Znane błędy i ograniczenia
 
-Stan na wersję 4.0. Błędów, które zatrzymują grę, nie znaleziono: 70 minut symulacji z różną liczbą mieszkańców i po 12 minut ciągłej gry w każdym trybie na gotowym kodzie. Szczegóły są w `RAPORT-4.0.md`.
+Stan na wersję 4.0. Błędów, które zatrzymują grę, nie znaleziono: 70 minut symulacji z różną liczbą mieszkańców i po 12 minut ciągłej gry w każdym trybie. Szczegóły są w `RAPORT-4.0.md`.
 
 ## Do sprawdzenia lub poprawy
 
