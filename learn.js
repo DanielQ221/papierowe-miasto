@@ -32,6 +32,7 @@ const SIGNS = {
   'D-41': ['Koniec strefy zamieszkania', 'Kończy się strefa. Wyjeżdżając z niej, trzeba przepuścić wszystkich innych.', g => { SIGNS['D-40'][2](g); line(g, '#d8232a', 10, 'M8 116 L132 24'); }],
   'D-42': ['Obszar zabudowany', 'Wjeżdżasz do miejscowości. Wolno jechać najwyżej 50 km/h.', g => { box(g, 4, 26, 132, 88, '#fff'); path(g, 'M16 100 V74 H34 V60 L46 48 L58 60 V74 H66 V40 L74 26 L82 40 V68 H92 V58 H122 V100Z', INK); }],
   'D-43': ['Koniec obszaru zabudowanego', 'Wyjeżdżasz z miejscowości. Na zwykłej drodze poza nią auto może jechać najwyżej 90 km/h.', g => { SIGNS['D-42'][2](g); line(g, '#d8232a', 10, 'M10 110 L130 30'); }],
+  'D-46': ['Droga wewnętrzna', 'Zaczyna się droga wewnętrzna, na przykład polna lub leśna. Wyjeżdżając z niej, przepuść wszystkich.', g => { box(g, 4, 34, 132, 70, '#1c63b7'); word(g, 'DROGA', 64, 26, '#fff'); word(g, 'WEWNĘTRZNA', 90, 18, '#fff'); }],
   'A-18b': ['Zwierzęta dzikie', 'Uwaga, na drogę może wybiec sarna, jeleń albo dzik. Zwolnij i obserwuj pobocze.', g => tri(g, g => line(g, INK, 7, 'M46 102 L56 84 L52 74 L84 70 L96 54 L90 44 M96 54 L104 50 M84 70 L92 88 L88 102 M56 84 L64 102 M80 74 L76 100'))],
   'A-18a': ['Zwierzęta gospodarskie', 'Uwaga, przez drogę mogą przechodzić krowy, owce lub konie.', g => tri(g, g => { path(g, 'M46 72 H86 L98 64 L104 74 L92 82 V88 H46Z', INK); line(g, INK, 6, 'M50 86 V104 M60 86 V104 M80 86 V104 M89 86 V104'); })],
 };
@@ -112,7 +113,7 @@ const Players = (() => {
 })();
 
 // ---------- statystyki ----------
-const FAULT = { redP: ['Wejście na czerwonym', ['p1', 'p2']], jay: ['Przechodzenie poza pasami', ['p7', 'p9']], redC: ['Jazda na czerwonym', ['a5', 'a6']], speed: ['Za szybka jazda', ['a3', 'a4']], ped: ['Nieustąpienie pieszemu', ['p11', 'a10']], side: ['Jazda lewą stroną', ['a9']], round: ['Rondo w złą stronę', ['zC-12']], stop: ['Brak zatrzymania na STOP', ['zB-20']], walk: ['Jazda po chodniku', ['zC-16']] };
+const FAULT = { redP: ['Wejście na czerwonym', ['p1', 'p2']], jay: ['Przechodzenie poza pasami', ['p7', 'p9']], redC: ['Jazda na czerwonym', ['a5', 'a6']], speed: ['Za szybka jazda', ['a3', 'a4']], ped: ['Nieustąpienie pieszemu', ['p11', 'a10']], side: ['Jazda lewą stroną', ['a9']], round: ['Rondo w złą stronę', ['zC-12']], stop: ['Brak zatrzymania na STOP', ['zB-20']], walk: ['Jazda po chodniku', ['zC-16']], wlacz: ['Wyjazd z drogi wewnętrznej', ['zD-46', 'zA-7']] };
 const Stats = (() => {
   const blank = e => ({ v: 1, epoch: e || 0, time: 0, dist: 0, pts: 0, cross: 0, look: 0, yield: 0, lands: {}, bad: {}, signs: {}, q: {}, days: {}, exams: [] });
   const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

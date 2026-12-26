@@ -19,6 +19,8 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Prowadzenie jak w prawdziwym aucie: każdy pojazd inaczej przyspiesza i skręca, są poślizgi, hamulec ręczny, ślady opon i uszkodzenia. W ustawieniach jest też łatwe prowadzenie z pomocą gry.
 - Wypadki bez krwi: potrącona osoba leży i widzi gwiazdki, można zadzwonić pod 112 i pomóc. Karetka zabiera ją do szpitala. Gdy trafi tam gracz, zostaje na leczeniu i ogląda pracę lekarzy albo wypisuje się na własne życzenie.
 - Zniszczenia i naprawy: blacha się gnie, szyby pękają, odpadają zderzaki i lusterka, łapie się gumę. Latarnie, znaki, płoty, ławki i hydranty można przewrócić, a za szkody przychodzi rachunek. Po pewnym czasie służby stawiają je z powrotem.
+- Prawdziwe zderzenia: każdy pojazd ma swoją masę. Trafiony radiowóz, autobus albo zaparkowane auto odjeżdża, obraca się i gnie, a motocykl się przewraca i trzeba go podnieść. Drugi kierowca wysiada i spisuje się z nim oświadczenie. Po mocnym uderzeniu koło jest krzywe, drzwi się nie domykają, silnik słabnie, a kierowcę chroni poduszka powietrzna.
+- Różne nawierzchnie: asfalt, droga polna, trawa, piasek, śnieg, błoto po deszczu i lód. Każda inaczej trzyma, hamuje i brzmi, a koła zostawiają koleiny. Najlepiej w terenie jeżdżą jeepy, pick-upy i traktory.
 - Auto na co dzień: warsztat, stacje paliw, ubezpieczenie, pomoc drogowa, zmiana koła i gaszenie silnika gaśnicą. Paliwo można wyłączyć w ustawieniach.
 - Tuning z podglądem na żywo: felgi, spojlery, naklejki, neon, zawieszenie, silnik, hamulce, opony, nitro i klaksony. Auta kupuje się w salonie i maluje na dowolny kolor.
 - Różne pojazdy: małe auta, sedany, kombi, SUV-y, jeepy, pick-upy i motocykle. Policja ma osobówki, jeepy i motocykle. Drzwi się otwierają, a postać naprawdę wsiada i wysiada.
@@ -63,7 +65,7 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | --- | --- |
 | `index.html` | strona, okna i wygląd |
 | `game.js` | ruch, sterowanie, kamera i zadania |
-| `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty, zniszczenia, scena (opis w `SILNIK.md`) |
+| `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty, zniszczenia, zderzenia, nawierzchnie, scena (opis w `SILNIK.md`) |
 | `world.js` | krainy, teren, niebo i zwierzęta |
 | `models.js` | postacie, zwierzęta, rośliny i animacje |
 | `cars.js` | pojazdy, koła i kierowanie |
@@ -77,6 +79,7 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `street.js` | wypadki, karetka, szpital, mandaty, patrole i przechodnie |
 | `warsztat.js` | paliwo, naprawy, ubezpieczenie, pomoc drogowa |
 | `zdarzenia.js` | losowe zdarzenia |
+| `kraksy.js` | skutki stłuczek: kierowca, świadkowie, przewrócone motocykle |
 | `sound.js` | dźwięki i muzyka |
 | `learn.js` | znaki, pytania, profile i statystyki |
 | `auta.js`, `wsiadanie.js`, `tuning.js` | wygląd aut, wsiadanie i wysiadanie, tuning |

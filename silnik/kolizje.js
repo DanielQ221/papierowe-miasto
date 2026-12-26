@@ -11,6 +11,6 @@ Silnik.kolizje = (() => {
   function normalna(x, z, y, out = N) { const e = .5, a = ziemia(x + e, z, y) - ziemia(x - e, z, y), b = ziemia(x, z + e, y) - ziemia(x, z - e, y), l = Math.hypot(a, 1, b); out[0] = -a / l; out[1] = 1 / l; out[2] = -b / l; return out; }
   // ściany ramp: z boku i od wysokiego końca rampa jest twarda
   function wall(x, z, r, y) { for (const q of ramps) { if (Math.abs(x - q.x) > q.l + r || Math.abs(z - q.z) > q.l + r) continue; let [a, b] = local(q, x, z); const pa = q.w / 2 + r - Math.abs(a), pb = q.l / 2 + r - Math.abs(b); if (pa <= 0 || pb <= 0) continue; const t = q.y + q.up * luk(b / q.l + .5); if (t - y < .75) continue; if (pa < pb) a += Math.sign(a || 1) * pa; else b += Math.sign(b || 1) * pb; x = q.x + a * q.c + b * q.s; z = q.z - a * q.s + b * q.c; } return [x, z]; }
-  function push(x, z, r, skip, y) { const p = Silnik.env.push(x, z, r, skip, y); return ramps.size ? wall(p[0], p[1], r, y ?? Silnik.env.teren(p[0], p[1])) : p; }
+  function push(x, z, r, skip, y, mur) { const p = Silnik.env.push(x, z, r, skip, y, mur); return ramps.size ? wall(p[0], p[1], r, y ?? Silnik.env.teren(p[0], p[1])) : p; }
   return { ramp, luk, usun: r => ramps.delete(r), ziemia, normalna, push, get rampy() { return ramps; } };
 })();

@@ -19,7 +19,8 @@ Wonderdoodle to bajkowy, rysunkowy świat, w którym twoje rysunki ożywają!
 • Narysuj zwierzaka, auto albo potwora na ekranie lub na kartce, a stanie w świecie jako model 3D.
 • Zwiedzaj miasto i kolejne krainy bez końca: Krainę Czarów, Cukierkowo, zamek, dżunglę, śnieg i pustynię.
 • Jeździj autem, jeepem, autobusem, motocyklem i rowerem. Lataj śmigłowcem i skacz ze spadochronem.
-• Uważaj na drodze! Blacha się gnie, latarnie się przewracają, a w warsztacie naprawisz i zatankujesz auto.
+• Uważaj na drodze! Auta mają prawdziwą fizykę: blacha się gnie, motocykl się przewraca, a w warsztacie wszystko naprawisz.
+• Zjedź z asfaltu: drogi polne, piasek, śnieg i błoto prowadzą się inaczej, a koła zostawiają ślady.
 • Kup auto i zmień je po swojemu: lakier, felgi, spojler, neon i nitro.
 • Zbuduj dom z pustaków i cegieł, od fundamentu po dach.
 • Weź łopatę i kop, gdzie chcesz. Beton rozkujesz młotem udarowym!

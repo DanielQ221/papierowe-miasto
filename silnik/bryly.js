@@ -5,7 +5,7 @@ Silnik.bryly = (() => {
   // pojazd, postać albo inna ruchoma rzecz: { x, z, h, g } na prostokąt { x, z, a, b, s, c, y0, y1 } lub koło { x, z, r }
   function z(o) {
     const g = o.g || o.m, u = g && g.userData, q = o.bryla || (o.bryla = {}); q.o = o; q.x = o.x; q.z = o.z; q.y0 = o.gy ?? (g ? g.position.y : 0);
-    if (u && u.len && (u.bones || u.kind === 'draw' || u.spec) && u.kind !== 'human' && u.kind !== 'beast') { const d = Silnik.pojazdy.DANE[u.car], h = o.h ?? g.rotation.y; q.a = (d ? d.szer : 2 * (u.wd || .95)) / 2 + .03; q.b = u.len; q.s = Math.sin(h); q.c = Math.cos(h); q.y1 = q.y0 + (d ? d.wys + (d.dwa ? .2 : .45) : 1.6); q.r = 0; q.R = Math.hypot(q.a, q.b); q.dwa = d && d.dwa ? 1 : 0; }
+    if (u && u.len && (u.bones || u.kind === 'draw' || u.spec) && u.kind !== 'human' && u.kind !== 'beast') { const d = Silnik.pojazdy.DANE[u.car], h = o.h ?? g.rotation.y; q.a = (d ? d.szer : 2 * (u.wd || .95)) / 2 + .03; q.b = u.len; q.s = Math.sin(h); q.c = Math.cos(h); q.y1 = q.y0 + (d ? d.wys + (d.dwa ? .2 : .45) : 1.6); q.r = 0; q.R = Math.hypot(q.a, q.b); q.dwa = d && d.dwa ? 1 : 0; if (o.lezy) { q.a = .5; q.y0 -= .45; q.y1 = q.y0 + .8; } }
     else { q.r = q.R = o.car || u && u.len ? 1.9 : o.br || .42; q.y1 = q.y0 + 2; } return q;
   }
   // wypycha koło o promieniu r z jednej bryły; zwraca null, gdy się nie dotykają

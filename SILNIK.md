@@ -13,6 +13,8 @@ Silnik to folder `silnik/`. Liczy ruch, zderzenia, upadki i animacje. Obraz rysu
 | `animacje.js` | klipy z klatek kluczowych i płynne przejścia |
 | `rzeczy.js` | kartony, pachołki, beczki, opony, piłki |
 | `zniszczenia.js` | wgniecenia, odpadające części, opony i przewracanie latarni, znaków, płotów |
+| `zderzenia.js` | auto uderza w auto: masa, odepchnięcie, obrót, przewracanie motocykli i rowerów |
+| `nawierzchnie.js` | po czym toczy się każde koło: asfalt, ziemia, trawa, piasek, śnieg, błoto, lód |
 | `bryly.js` | auta i przedmioty jako obrócone prostokąty, budynki i schody z bloków |
 | `scena.js` | sektory świata, stopnie szczegółów, punkty modeli, słownik grafiki |
 | `place.js` | rozstawianie skoczni i przedmiotów w świecie |
@@ -79,6 +81,22 @@ Dopisz ją do tabeli `KRUCHE` w `zniszczenia.js`: nazwa, prędkość potrzebna d
 ### Uszkodzenie auta
 
 `Silnik.zniszczenia.uderz(r, punkt, kierunek, sila)` wgniata blachę, `napraw(r.g)` cofa wszystko, a `stan` i `odtworz` służą do zapisu. Części, które mają odpadać, oznacza się w `cars.js` w `k.cz`.
+
+`skrzyw(r.g, w)` krzywi koło, a gra sama ściąga wtedy auto na bok.
+
+### Zderzenie dwóch pojazdów
+
+`Silnik.zderzenia.para(a, b)` liczy uderzenie. Lżejszy pojazd leci dalej, trafiony w róg się obraca, a stojący przestaje być przeszkodą i dostaje własne ciało z fizyką. Gdy się zatrzyma, wraca do gry przez `koniec(t)`. Silnik ogłasza `'zderzenie'` (`a`, `b`, `sila`, miejsce), `'otarcie'` i `'przewrocony'`. Skutki, czyli wgniecenia, iskry, reakcję kierowcy i motocyklistę lecącego z siodła, opisuje `kraksy.js`. Nowy rodzaj ruchomego pojazdu wystarczy dodać do listy `pojazdy.lista` w `Silnik.start`.
+
+### Nawierzchnia
+
+Dopisz wiersz do `T` w `silnik/nawierzchnie.js`:
+
+```js
+zwir: { n: 'żwir', chwyt: .72, opor: .08, wyb: .02, cap: 60, slad: [.3, .27, .24, .2], kurz: '#cfc8bd', ile: 1, dz: [1.8, 2], twarda: 1 },
+```
+
+`chwyt` to trzymanie opon, `opor` hamuje toczenie, `wyb` to wysokość nierówności w metrach, `slad` kolor i moc kolein, `kurz` to, co leci spod kół. Nazwę nawierzchni w danym miejscu zwraca `World.surf(x, z)`. Tabela `TEREN` mówi, jak dany pojazd radzi sobie poza asfaltem. Drogi polne układa `B.polna()` w `world.js`.
 
 ### Losowe zdarzenie
 

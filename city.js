@@ -170,7 +170,7 @@ const City = (() => {
     if (w.widac && w.near < 45 && (w.up += dt) > 45) crime(1, 'Uciekasz coraz dłużej, więc dołączają kolejne radiowozy.');
     if (q === 'mam') return caught(); if (q === 'zgubiony') { w.stars--; Snd.pop(); if (w.stars <= 0) return escaped(); ui(); }
   }
-  function back(w) { for (const { r, home } of w.took) { if (you.car === r) g.leave(); if (!g.rides.includes(r)) continue; if (r.from) { returnCar(r); continue; } [r.x, r.z, r.h] = home; r.v = 0; r.gy = undefined; r.g.position.set(r.x, World.y(r.x, r.z), r.z); r.g.rotation.set(0, r.h, 0); } }
+  function back(w) { for (const { r, home } of w.took) { if (you.car === r) g.leave(); if (!g.rides.includes(r)) continue; if (r.from) { returnCar(r); continue; } [r.x, r.z, r.h] = home; Kraksy.stawia(r); r.v = 0; r.gy = undefined; r.g.position.set(r.x, World.y(r.x, r.z), r.z); r.g.rotation.set(0, r.h, 0); } }
   function clearCops() { const w = W; W = null; if (w) { Policja.koniec(w); const l = [...w.cops, ...w.blocks, ...(w.air ? [w.air] : [])]; if (w.air) S.remove(w.air.spot); setTimeout(() => l.forEach(p => S.remove(p.g)), 3000); for (const p of w.cops) moveCar(p.g.userData, .01, 0, 0, 0, false, 0); } ui(); }
   // przeniesienie w inne miejsce świata
   function jumpTo(x, z, h) { if (you.car) g.leave(); Object.assign(you, { x, z, y: 0, vy: 0, by: undefined, sy: undefined, yaw: h, h, cd: 0, touch: 0 }); for (let n = 0; n < 30; n++) World.update(.02, you, g.cam, 40); const p = g.push(you.x, you.z, .6); you.x = p[0]; you.z = p[1]; }
