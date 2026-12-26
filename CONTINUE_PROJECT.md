@@ -18,7 +18,16 @@ Do zbudowania aplikacji na telefon dołącz w rozmowie plik `wonderdoodle-klucz-
 
 ## Gdy nie ma repozytorium
 
-Rozpakuj `Wonderdoodle-3.0-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. W archiwum jest też folder `stabilna-2.2` z poprzednią wersją i `historia.bundle` z całą historią zmian (`git clone historia.bundle`).
+Rozpakuj `Wonderdoodle-3.0-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. Cała historia zmian, razem z wersją 2.2, jest w pliku `Wonderdoodle-historia.bundle` (`git clone Wonderdoodle-historia.bundle wonderdoodle`).
+
+## Zabezpieczone wersje
+
+| Wersja | Gdzie |
+| --- | --- |
+| 3.0, bieżąca | gałąź `main`, znacznik `v3.0`, `Wonderdoodle-3.0-caly-projekt.zip` |
+| 2.2, poprzednia stabilna | znacznik `v2.2` (commit `e866e0b`), `Wonderdoodle-2.2-caly-projekt.zip` |
+
+Powrót do wersji 2.2 na próbę: `git switch --detach v2.2`.
 
 ## Co jest gotowe
 

@@ -1,6 +1,6 @@
 # Znane błędy i ograniczenia
 
-Stan na wersję 3.0. Błędów, które zatrzymują grę, nie znaleziono: 16 minut ciągłej gry w każdym trybie zakończyło się bez błędów.
+Stan na wersję 3.0. Błędów, które zatrzymują grę, nie znaleziono: 16 minut ciągłej gry w każdym trybie, już po ostatnich zmianach w kodzie ruchu i pamięci, zakończyło się bez błędów. Później zmieniono tylko siłę słońca i program na komputer.
 
 ## Do sprawdzenia lub poprawy
 

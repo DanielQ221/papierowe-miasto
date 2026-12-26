@@ -52,13 +52,9 @@
     "SILNIK.md"
   ],
   "foldery": {
-    "narzedzia-tworcy": {
-      "pliki": 501,
-      "bajty": 875612
-    },
     "(główny)": {
       "pliki": 74,
-      "bajty": 2008980
+      "bajty": 2009419
     },
     "akcja": {
       "pliki": 47,
@@ -80,6 +76,10 @@
       "pliki": 9,
       "bajty": 815112
     },
+    "narzedzia-tworcy": {
+      "pliki": 501,
+      "bajty": 875612
+    },
     "pc": {
       "pliki": 6,
       "bajty": 14794
@@ -99,7 +99,7 @@
   },
   "razem": {
     "pliki": 934,
-    "bajty": 65102858
+    "bajty": 65103297
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
