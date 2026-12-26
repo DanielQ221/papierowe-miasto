@@ -20,15 +20,23 @@ const Mapa = (() => {
     if (inCore(x, z)) { let b = null; for (const r of ROADS) { const v = r[0] === r[2], lo = v ? Math.min(r[1], r[3]) : Math.min(r[0], r[2]), hi = v ? Math.max(r[1], r[3]) : Math.max(r[0], r[2]), t = clamp(v ? z : x, lo, hi), q = v ? [r[0], t] : [t, r[1]], d = Math.hypot(q[0] - x, q[1] - z); if (!b || d < b.d) b = { d, q, v }; } const n = wezly.filter(p => b.v ? p[0] === b.q[0] : p[1] === b.q[1]), s = b.v ? 1 : 0, A = n.filter(p => p[s] <= b.q[s]).sort((p, q) => q[s] - p[s])[0], B = n.filter(p => p[s] >= b.q[s]).sort((p, q) => p[s] - q[s])[0], L = []; if (A) L.push(A); if (B && B !== A) L.push(B); if (!A || !B) { const o = !B ? 1 : -1; L.push(b.v ? [0, o * TILE] : [o * TILE, 0]); } return { q: b.q, L }; }
     const a = loc(x), b = loc(z), v = Math.abs(a) < Math.abs(b), q = v ? [x - a, z] : [x, z - b], X = Math.round(x / TILE) * TILE, Z = Math.round(z / TILE) * TILE, wez = (X2, Z2) => X2 || Z2 ? [X2, Z2] : v ? [0, Math.sign(q[1]) * 76] : [Math.sign(q[0]) * 76, 0], o = Math.sign(v ? b : a) || 1; return { q, L: [wez(X, Z), v ? wez(X, Z + o * TILE) : wez(X + o * TILE, Z)] };
   }
+  // co teraz zamyka albo zwęża drogę: [x, z, ile metrów objazdu warto nadłożyć, opis]
+  let zamL = [], zamT = -9; function zamkniete() {
+    if (g.T - zamT < .5 && g.T >= zamT) return zamL; zamT = g.T; zamL = []; const e = Zdarzenia.stan; if (e && e.zam && e.stale && e.stale.length) zamL.push([e.x, e.z, e.zam[1], e.zam[0]]); for (const d of Lopata.dziury) zamL.push([d.x, d.z, 90, 'Dziura w jezdni']); const W = City.state.W; if (W && W.blocks) for (const b of W.blocks) if (!b.kolce) zamL.push([b.x, b.z, 260, 'Blokada policji']); return zamL;
+  }
+  const kara = (a, b) => { let s = 0; const dx = b[0] - a[0], dz = b[1] - a[1], q = dx * dx + dz * dz || 1; for (const o of zamkniete()) { const t = clamp(((o[0] - a[0]) * dx + (o[1] - a[1]) * dz) / q, 0, 1); if (Math.hypot(a[0] + dx * t - o[0], a[1] + dz * t - o[1]) < 6) s = Math.max(s, o[2]); } return s; };
   function droga(x0, z0, x1, z1) {
-    const A = zaczep(x0, z0), B = zaczep(x1, z1), k = p => p[0] + ',' + p[1], D2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-    const ten = A.L.map(k).sort().join() === B.L.map(k).sort().join(); if (ten) return [[x0, z0], A.q, B.q, [x1, z1]];
+    const A = zaczep(x0, z0), B = zaczep(x1, z1), k = p => p[0] + ',' + p[1], D2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) + (zamL.length ? kara(a, b) : 0); zamkniete();
+    const ten = A.L.map(k).sort().join() === B.L.map(k).sort().join(); const wprost = [[x0, z0], A.q, B.q, [x1, z1]]; if (ten && !kara(A.q, B.q)) return wprost;
     const odl = new Map(), od = new Map(), Q = []; for (const p of A.L) { odl.set(k(p), D2(A.q, p)); Q.push(p); } const gotowe = new Set(), kon = new Map(B.L.map(p => [k(p), D2(p, B.q)])); let best = null, bd = 1e9;
     for (let n = 0; n < 900 && Q.length; n++) { let m = 0; const f = p => odl.get(k(p)) + D2(p, B.q); for (let i = 1; i < Q.length; i++) if (f(Q[i]) < f(Q[m])) m = i; const p = Q.splice(m, 1)[0], K = k(p); if (gotowe.has(K)) continue; gotowe.add(K); const d = odl.get(K); if (d + D2(p, B.q) > bd) break; if (kon.has(K) && d + kon.get(K) < bd) { bd = d + kon.get(K); best = p; } for (const q of obok(p)) { const e = d + D2(p, q); if (e < (odl.get(k(q)) ?? 1e9)) { odl.set(k(q), e); od.set(k(q), p); Q.push(q); } } }
-    if (!best) return [[x0, z0], [x1, z1]]; const P = [best]; while (od.has(k(P[0]))) P.unshift(od.get(k(P[0]))); return [[x0, z0], A.q, ...P, B.q, [x1, z1]];
+    if (ten && D2(A.q, B.q) <= bd) return wprost; if (!best) return [[x0, z0], [x1, z1]]; const P = [best]; while (od.has(k(P[0]))) P.unshift(od.get(k(P[0]))); return [[x0, z0], A.q, ...P, B.q, [x1, z1]];
   }
   const dlugosc = P => P.reduce((s, p, i) => i ? s + Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0, 0);
-  function licz() { const q = cel || null; trasa = q ? droga(g.you.x, g.you.z, q[0], q[1]) : []; }
+  let objT = -99; function licz() {
+    const q = cel || null, L = zamkniete(); trasa = q ? droga(g.you.x, g.you.z, q[0], q[1]) : []; if (!q || !L.length || !Poz.w.trasa || !Poz.w.podpow || !g.you.car || g.T - objT < 90) return; const z0 = zamL; zamL = []; const T0 = zamT; zamT = g.T; const P = droga(g.you.x, g.you.z, q[0], q[1]); zamL = z0; zamT = T0;
+    for (let i = 1; i < P.length; i++) if (kara(P[i - 1], P[i]) && !trasa.some((p, j) => j && kara(trasa[j - 1], p))) { const o = L.find(o => o[2] === kara(P[i - 1], P[i])); objT = g.T; g.say(`${o ? o[3] : 'Droga zamknięta'} na twojej trasie. Prowadzę objazdem.`, 4500); return; }
+  }
   function tick(dt) { if ((trT -= dt) > 0) return; trT = .8; const t = g.city().tgt(); cel = t && Math.hypot(t[0] - g.you.x, t[1] - g.you.z) > 28 && !Life.inside ? t : null; licz(); }
 
   // ---------- rysowanie ----------
@@ -46,6 +54,7 @@ const Mapa = (() => {
     const podpisz = () => { const px = Math.round(clamp(8 + Math.min(W, H) / 60, 15, 24)); c.font = `700 ${px}px Grandstander,sans-serif`; for (const [t, X, Y, r] of podpisy) { const w = c.measureText(t).width / 2 + 3, h = px / 2 + 1; for (const [a, b] of [[0, r + h + 2], [0, -r - h - 2], [r + w + 3, 0], [-r - w - 3, 0]]) { const q = [X + a - w, Y + b - h, X + a + w, Y + b + h]; if (zaj.some(o => o[0] < q[2] && o[2] > q[0] && o[1] < q[3] && o[3] > q[1])) continue; zaj.push(q); napis(t, X + a, Y + b, px); break; } } };
     if (zoom < .95) for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const [X, Y] = naEkran(i * TILE, j * TILE); if (seen(i, j)) napis(LANDS[World.kind(i, j)][0], X, Y - 14 * zoom - 8, 20); else napis('?', X + 40 * zoom, Y - 40 * zoom, 34, '#a8976f'); }
     if (jest('u')) for (const [x, z, t, k] of uslugi()) kropka(x, z, k, 8, t); if (jest('m')) for (const [x, z, k] of g.city().pins()) kropka(x, z, k, 6); if (jest('a')) for (const [x, z] of auta()) znak(x, z, '#3f6fd2', 'Moje auto', 1); if (jest('z')) for (const [x, z, t, k] of tablice()) znak(x, z, k, zoom > .7 ? t : '');
+    for (const o of zamkniete()) { const [X, Y] = naEkran(o[0], o[1]); if (X < 0 || Y < 0 || X > W || Y > H) continue; c.fillStyle = '#fff'; c.strokeStyle = '#d8412f'; c.lineWidth = 5; c.beginPath(); c.arc(X, Y, 8, 0, 7); c.fill(); c.stroke(); zaj.push([X - 11, Y - 11, X + 11, Y + 11]); if (zoom > .7 && o[2] > 100) podpisy.push([o[3], X, Y, 11]); }
     podpisz();
     if (t) { const [X, Y] = naEkran(t[0], t[1]); c.fillStyle = '#d08bff'; c.strokeStyle = '#2f2a33'; c.lineWidth = 3; c.beginPath(); c.moveTo(X, Y); c.lineTo(X - 13, Y - 20); c.arc(X, Y - 25, 14, 2.5, 7.05); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(X, Y - 25, 5, 0, 7); c.fill(); }
     { const [X, Y] = naEkran(g.you.x, g.you.z), h = g.you.car ? g.you.car.h : g.you.h; c.save(); c.translate(X, Y); c.rotate(Math.PI - h); c.fillStyle = '#fff'; c.strokeStyle = '#2f2a33'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -17); c.lineTo(12, 13); c.lineTo(0, 6); c.lineTo(-12, 13); c.closePath(); c.fill(); c.stroke(); c.restore(); }
@@ -62,5 +71,5 @@ const Mapa = (() => {
     q.addEventListener('wheel', e => { e.preventDefault(); const [X, Y] = at(e), a = zEkranu(X, Y); zoom = clamp(zoom * (e.deltaY < 0 ? 1.18 : 1 / 1.18), .35, 9); const d = zEkranu(X, Y); ox += a[0] - d[0]; oz += a[1] - d[1]; rysuj(); }, { passive: false });
     chipy(); b.append(fi, q, op, rz); zoom = 1; opis(); wys(); zoom = Math.max(.8, Math.min(W, H) / 210); rysuj(); if (box) box.scrollTop = 0; if (document.fonts) document.fonts.ready.then(rysuj);
   }
-  return { init(G) { g = G; const o = () => { if (g.placing) g.drop(); okno(); }; g.$('map').onclick = o; g.$('bMapa').onclick = () => { g.$('bMapa').blur(); o(); }; g.$('bMapa2').onclick = o; }, okno, tick, droga, dlugosc, EXTRA, get trasa() { return trasa; } };
+  return { init(G) { g = G; const o = () => { if (g.placing) g.drop(); okno(); }; g.$('map').onclick = o; g.$('bMapa').onclick = () => { g.$('bMapa').blur(); o(); }; g.$('bMapa2').onclick = o; }, okno, tick, zamkniete, droga, dlugosc, EXTRA, get trasa() { return trasa; } };
 })();

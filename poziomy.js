@@ -108,6 +108,11 @@ const Poz = (() => {
   N('rach', 'praca', 'Rachunki', NSWe, [.5, 1, 1.6], 'Czynsz, prąd i podatki od domów i aut, raz dziennie.', { wyl: 1 });
   B('bezkon', 'praca', 'Nieograniczone środki', false, 'Pieniędzy nigdy nie brakuje. Przydatne w piaskownicy.');
 
+  N('glosn', 'dzwiek', 'Głośność', NSW, [.5, 1, 1.5], 'Wszystkie dźwięki naraz. Osobne grupy ustawisz niżej.', { sprzet: 1, zak: [0, 2, .05] });
+  N('mowa', 'dzwiek', 'Wypowiedzi w tle', RUC, [70, 35, 21], 'Jak długo przechodzień milczy, zanim znowu coś powie. Zawsze musi mieć powód. Ważne ostrzeżenia nie czekają.', { sprzet: 1, zak: [10, 120, 1], jed: ' s', odwr: 1 });
+  N('grafj', 'graf', 'Jakość grafiki', NSW, [-1, 0, 1], 'Średnia dobiera wygląd do twojego urządzenia. Niska jest o stopień lżejsza, a wysoka o stopień ładniejsza.', { sprzet: 1, moc: 2, zak: [-2, 2, 1], jed: ' st.' });
+  N('szczeg', 'graf', 'Widoczność szczegółów otoczenia', MSD, [.7, 1, 1.35], 'Z jak daleka widać trawę, ludzi, auta i drobne rzeczy.', { sprzet: 1, moc: 2, zak: [.5, 1.6, .05] });
+
   N('napr', 'napisy', 'Wielkość napisów', ['Małe', 'Średnie', 'Duże'], [.85, 1, 1.3], 'Napisy w grze i na przyciskach akcji.', { sprzet: 1, zak: [.7, 1.8, .05] });
   B('napimie', 'napisy', 'Imię mówiącego', true, 'Przed kwestią widać, kto mówi.', { sprzet: 1 });
   B('naptlo', 'napisy', 'Ciemne tło napisów', true, 'Napisy łatwiej przeczytać na jasnym niebie.', { sprzet: 1 });
@@ -160,7 +165,7 @@ const Poz = (() => {
   function licz() { const st0 = W_; W_ = {}; for (const id of KOL) W_[id] = liczba(id, wart(id)); api.w = W_; const T = TRUD[stan.trud] || TRUD[1]; api.t = T; for (const id in slu) if (st0[id] !== W_[id]) for (const f of slu[id]) try { f(W_[id], st0[id]); } catch (e) { console.warn(e); } }
   function zapisz() { if (!w18) return pisz(GLOWNY, stan); const g = czyt(GLOWNY) ? sprawdz(czyt(GLOWNY)) : nowy(), s = { v: 1, p: {} }; g.baza = stan.baza; g.trud = stan.trud; for (const id of KOL) if (wlasne18(id)) { if (stan.p[id] !== undefined) s.p[id] = stan.p[id]; } else if (stan.p[id] !== undefined) g.p[id] = stan.p[id]; else delete g.p[id]; pisz(GLOWNY, g); return pisz(SWOJ, s); }
   // pierwsze uruchomienie po aktualizacji: dotychczasowe wybory zostają, a brakujące poziomy są średnie
-  function przenies(o, istnieje) { const s = nowy(); if (!istnieje) return s; if (o.help) s.p.jazda = 0; if (o.pal === false) s.p.paliwo = { wyl: 1, l: 1 }; if (o.zd === false) s.p.zdarz = { wyl: 1, l: 1 }; if (o.needs === false) s.p.potrz = false; if (o.crime !== undefined) s.p.crime = o.crime === 0 ? { wyl: 1, l: 1 } : Math.max(0, Math.min(2, o.crime - 1)); if (s.p.crime === 1) delete s.p.crime; return s; }
+  function przenies(o, istnieje) { const s = nowy(); if (!istnieje) return s; if (o.help) s.p.jazda = 0; if (o.czest === 'min') s.p.mowa = 0; if (o.czest === 'rozb') s.p.mowa = 2; if (o.pal === false) s.p.paliwo = { wyl: 1, l: 1 }; if (o.zd === false) s.p.zdarz = { wyl: 1, l: 1 }; if (o.needs === false) s.p.potrz = false; if (o.crime !== undefined) s.p.crime = o.crime === 0 ? { wyl: 1, l: 1 } : Math.max(0, Math.min(2, o.crime - 1)); if (s.p.crime === 1) delete s.p.crime; return s; }
   function wczytaj() {
     const q = czyt(GLOWNY); let nowyGracz = false; if (q) stan = sprawdz(q); else { const o = czyt('pm-set'); nowyGracz = !o; stan = przenies(o || {}, !!o && Object.keys(o).length > 0); if (!w18) zapisz(); }
     if (w18) { const s = czyt(SWOJ), o = czyt('pm18-set'); for (const id of KOL) if (wlasne18(id)) delete stan.p[id]; if (s && s.p) for (const id in s.p) { const v = czysc(id, s.p[id]); if (wlasne18(id) && v !== undefined) stan.p[id] = v; } else { stan.p.crime = o && o.crime !== undefined ? (o.crime === 0 ? { wyl: 1, l: 1 } : Math.min(2, o.crime - 1)) : 1; stan.p.potrz = !!(o && o.needs); } }
@@ -169,7 +174,7 @@ const Poz = (() => {
   const kopia = () => JSON.parse(JSON.stringify(stan));
   // przyjmuje cały nowy stan naraz: zapis, przeliczenie i powiadomienia tylko o tym, co się zmieniło
   function przyjmij(s) { stan = sprawdz(s); zapisz(); licz(); for (const f of slu['*'] || []) f(); }
-  const ustaw = (id, v) => { const q = czysc(id, v); if (q === undefined) return false; const s = kopia(); s.p[id] = q; przyjmij(s); return true; };
+  const ustaw = (id, v) => { const q = czysc(id, v); if (q === undefined) return false; const s = kopia(); if (rowne(q, dom(id, { ...s, p: {} }))) delete s.p[id]; else s.p[id] = q; przyjmij(s); return true; };
   const rowne = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const wlasna = (kat, s = stan) => KOL.some(id => P[id].kat === kat && s.p[id] !== undefined && !rowne(s.p[id], dom(id, { ...s, p: {} })));
   // poziomy zmieniane zbiorczo: bez języka, napisów, sterowania, grafiki i wsiadania

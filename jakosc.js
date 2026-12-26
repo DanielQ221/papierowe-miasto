@@ -44,8 +44,8 @@ const Jakosc = (() => {
 
   // ---------- co jest teraz włączone ----------
   const zap = Dorosli.ustaw(); let tryb = zap.gfx || 'auto', wl = zap.gz || null, st = 2, skala = 1, licz = !!zap.fpsl; if (tryb === 'ladna') tryb = 'mocny'; if (tryb === 'szybka') tryb = 'slaby'; if (!NAZWY.some(q => q[0] === tryb)) tryb = 'auto';
-  const q = { nazwa: '' }; let sprzet = 2, sufit = 9;
-  function wez() { let n = tryb; if (tryb === 'auto') n = zp(st); const T = tryb === 'wlasne' ? { ...TRYBY.telefon, ...wl } : TRYBY[n]; Object.assign(q, T); q.nazwa = n; if (tryb === 'wlasne') q.pkt = q.ostrosc >= 1.8 ? 8.4 : q.ostrosc >= 1.35 ? 2.6 : q.ostrosc >= 1 ? 1.5 : q.ostrosc >= .8 ? .72 : .42; q.licznik = licz; return q; }
+  const q = { nazwa: '' }; let surowe = {}, sprzet = 2, sufit = 9;
+  function wez() { let n = tryb; if (tryb === 'auto') n = zp(st); if (tryb !== 'wlasne' && Poz.w.grafj) { const i = n === 'pc' ? 3 : DRABINA.indexOf(n), k = Math.max(0, Math.min(4, i + Math.round(Poz.w.grafj))); if (k !== i) n = DRABINA[k]; } const T = surowe = tryb === 'wlasne' ? { ...TRYBY.telefon, ...wl } : TRYBY[n]; Object.assign(q, T); q.zasieg = Math.max(.4, Math.min(1.7, T.zasieg * Poz.w.szczeg)); q.rosliny = Math.min(1.6, T.rosliny * Poz.w.szczeg); q.nazwa = n; if (tryb === 'wlasne') q.pkt = q.ostrosc >= 1.8 ? 8.4 : q.ostrosc >= 1.35 ? 2.6 : q.ostrosc >= 1 ? 1.5 : q.ostrosc >= .8 ? .72 : .42; q.licznik = licz; return q; }
   sprzet = rozpoznaj(); { const u = JSON.parse(L.get('gfxauto', 'null') || 'null'); st = u && u.s === sprzet ? u.p : sprzet; } wez(); const start = { ...q };
 
   // ---------- samoczynne dopasowanie ----------
@@ -58,7 +58,9 @@ const Jakosc = (() => {
     else if (luz) { if (++M.dobrze < 5) return; M.dobrze = 0; if (skala < 1) { skala = Math.min(1, skala + .1); M.spokoj = 1; zmiana('ostrosc'); } else if (tryb === 'auto' && st < Math.min(sprzet, sufit) && M.cz > 40) { st = st === 2 && sprzet === 2.5 ? 2.5 : Math.min(sprzet, Math.floor(st) + 1); M.gora = M.cz; pamietaj(); wez(); M.spokoj = 3; zmiana('tryb'); } } else M.dobrze = Math.max(0, M.dobrze - 1);
   }
   const pamietaj = () => L.set('gfxauto', JSON.stringify({ s: sprzet, p: st }));
-  function ustaw(n, w) { if (n === 'wlasne' && tryb !== 'wlasne' && !w) w = Object.fromEntries(Object.keys(TRYBY.telefon).filter(k => k !== 'pkt').map(k => [k, q[k]])); tryb = n; if (w) wl = w; skala = 1; if (n === 'auto') { st = sprzet; sufit = 9; pamietaj(); } wez(); M.spokoj = 3; M.dobrze = 0; zmiana('tryb'); }
+  function ustaw(n, w) { if (n === 'wlasne' && tryb !== 'wlasne' && !w) w = Object.fromEntries(Object.keys(TRYBY.telefon).filter(k => k !== 'pkt').map(k => [k, surowe[k]])); tryb = n; if (w) wl = w; skala = 1; if (n === 'auto') { st = sprzet; sufit = 9; pamietaj(); } wez(); M.spokoj = 3; M.dobrze = 0; zmiana('tryb'); }
+  // po zmianie poziomu „Jakość grafiki” albo „Widoczność szczegółów”
+  function przelicz() { skala = 1; wez(); M.spokoj = 3; M.dobrze = 0; zmiana('tryb'); }
   // ile punktów obrazu na punkt ekranu, dla okna w × h
   const gestosc = (w, h) => Math.max(.4, Math.min(window.devicePixelRatio || 1, q.ostrosc, Math.sqrt(q.pkt * 1e6 / Math.max(1, w * h))) * skala);
   // ile zmian czeka na ponowne uruchomienie
@@ -75,5 +77,5 @@ const Jakosc = (() => {
   // plamy pod drzewami, robione razem z terenem
   function podDrzewa(L, r) { const m = plamaMat(), im = new TH.InstancedMesh(plG, m, L.length); L.forEach(([x, z, s = 1, y = 0], i) => { mx.compose(po.set(x + .8 * s, y + .05, z - .5 * s), qt.set(0, 0, 0, 1), sk.set(r * s, 1, r * s)); im.setMatrixAt(i, mx); }); im.frustumCulled = false; im.renderOrder = 1; return im; }
 
-  return { TRYBY, NAZWY, POLA, DRABINA, q, start, rozpoznaj, karta, klatka, ustaw, gestosc, licznik, czeka, plamy, podDrzewa, get tryb() { return tryb; }, get wl() { return wl; }, get skala() { return skala; }, get stopien() { return st; }, get sprzet() { return sprzet; }, set licz(v) { licz = v; q.licznik = v; }, get licz() { return licz; }, set zmiana(f) { zmiana = f; }, get SZ() { return SZ; }, M };
+  return { TRYBY, NAZWY, POLA, DRABINA, q, start, rozpoznaj, karta, get surowe() { return surowe; }, klatka, ustaw, przelicz, gestosc, licznik, czeka, plamy, podDrzewa, get tryb() { return tryb; }, get wl() { return wl; }, get skala() { return skala; }, get stopien() { return st; }, get sprzet() { return sprzet; }, set licz(v) { licz = v; q.licznik = v; }, get licz() { return licz; }, set zmiana(f) { zmiana = f; }, get SZ() { return SZ; }, M };
 })();

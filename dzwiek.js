@@ -4,9 +4,10 @@
 const Dzwiek = (() => {
   const cl = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.random() * l.length | 0]; let g = null, you = null, T = 0, A = null;
   // ---------- ustawienia ----------
-  const DOM = { gDial: 1, gBol: .8, gNpc: .8, gZw: .8, gOto: .8, czest: 'real', slych: 1, emo: 1 }, ust = k => { const v = g && g.set[k]; return v === undefined ? DOM[k] : v; };
+  const DOM = { gDial: 1, gBol: .8, gNpc: .8, gZw: .8, gOto: .8, slych: 1, emo: 1 }, ust = k => { const v = g && g.set[k]; return v === undefined ? DOM[k] : v; };
   // profil: jak często ludzie mówią bez rozmowy z graczem, ile razy częściej słychać ból i ile trwają przerwy
-  const PROFILE = { min: { tlo: .3, bol: .5, przerwa: 1.6, zw: .5 }, real: { tlo: 1, bol: 1, przerwa: 1, zw: 1 }, rozb: { tlo: 1.7, bol: 1.4, przerwa: 1, zw: 1.6 } }, prof = () => PROFILE[ust('czest')] || PROFILE.real;
+  // środek suwaka „Wypowiedzi w tle” to 35 sekund ciszy jednej osoby (losowo 25-45), rzadkie to 50-90, a częste 15-30
+  let profX = 0, profW = null; const prof = () => { const x = Poz.w.mowa; if (x !== profX) { profX = x; const f = 35 / x; profW = { przerwa: x / 35, tlo: cl(f, .3, 1.8), bol: cl(Math.sqrt(f), .5, 1.4), zw: cl(f, .5, 1.6) }; } return profW; };
   // priorytety: 1 fabuła, 2 zagrożenie gracza, 3 ważna reakcja gracza, 4 rozmowa z graczem, 5 ludzie w pobliżu, 6 zwierzęta, 7 tło
   // R: zasięg w metrach; tlo: mówi tylko czasem; gr: grupa głośności
   const KAT = {
@@ -42,7 +43,7 @@ const Dzwiek = (() => {
     return W;
   }
   // po decyzji: zapamiętuje, kto, co i kiedy powiedział
-  function powiedzial(n, kat, t, ile, W, o = {}) { for (const e of W.precz || []) e.stop && e.stop(); zapis(n, kat, t, odl(n), 'gra'); if (t) { TEKST.set(t, T); if (TEKST.size > 400) TEKST.delete(TEKST.keys().next().value); } const P = prof().przerwa; if (n) { n.mwN = T + ile + 25 * P * rnd(1, 1.35); n.mwP = T + ile + 7 * rnd(1, 1.4); (n.mwH ||= []).push([T, t]); if (n.mwH.length > 12) n.mwH.shift(); } if (W.p >= 5) { ostNpc = T + ile; ostPrz = 5 * rnd(1, 1.35); ostNpcN = o.para ? null : n; ostKto = n; } const e = { n, p: W.p, kat, t, od: T, do_: T + ile, W }; GRA.push(e); return e; }
+  function powiedzial(n, kat, t, ile, W, o = {}) { for (const e of W.precz || []) e.stop && e.stop(); zapis(n, kat, t, odl(n), 'gra'); if (t) { TEKST.set(t, T); if (TEKST.size > 400) TEKST.delete(TEKST.keys().next().value); } const P = prof().przerwa; if (n) { n.mwN = T + ile + 25 * P * rnd(1, 1.75); n.mwP = T + ile + 7 * rnd(1, 1.4); (n.mwH ||= []).push([T, t]); if (n.mwH.length > 12) n.mwH.shift(); } if (W.p >= 5) { ostNpc = T + ile; ostPrz = 5 * rnd(1, 1.35); ostNpcN = o.para ? null : n; ostKto = n; } const e = { n, p: W.p, kat, t, od: T, do_: T + ile, W }; GRA.push(e); return e; }
   // zdanie, którego nikt w okolicy nie mówił od dwóch minut
   const swieze = t => dawno(t) >= 120;
 
@@ -129,5 +130,5 @@ const Dzwiek = (() => {
   // próbka po przesunięciu suwaka, żeby od razu słychać różnicę
   function probka(k) { if (!Snd.gotowy()) return; for (const e of [...GRA]) e.stop && e.stop(); GRA.length = 0; if (k === 'gZw') przy(you, { gr: k, vol: 1, bezMiejsca: 1 }, () => Snd.voice('dog', 1, 0), 2); else if (k === 'gBol') Glosy.uraz(you, 'jek', { p: 3, R: 10, gr: k }); else if (k !== 'gOto') Glosy.mow(you, 'czesc', { dialog: 1, gr: k }); }
   function cisza() { for (const e of [...GRA]) e.stop && e.stop(); GRA.length = 0; EV.clear(); for (const e of [...AKT]) koniec(e); }
-  return { init(G) { g = G; you = G.you; T = g.T || 0; }, tick, wolno, powiedzial, swieze, uraz, zPredkosci, zObrazen, zwierz, halas, mur, przy, nagranie, zanik, zaslona, polozenie, ucho, cisza, probka, PROFILE, KAT, SZANSA, DOM, ust, odswiez() { napT = 0; for (const q in KAN) kanal(q); }, get log() { return LOG; }, get gra() { return GRA; }, get tory() { return AKT; }, get bol() { return BOL; }, get zdarzenia() { return EV; }, stat, niemy, zeruj() { TEKST.clear(); BOL.length = 0; ostNpc = -99; ostNpcN = ostKto = null; zwT = -9; LOG.length = 0; } };
+  return { init(G) { g = G; you = G.you; T = g.T || 0; }, tick, wolno, powiedzial, swieze, uraz, zPredkosci, zObrazen, zwierz, halas, mur, przy, nagranie, zanik, zaslona, polozenie, ucho, cisza, probka, prof, KAT, SZANSA, DOM, ust, odswiez() { napT = 0; for (const q in KAN) kanal(q); }, get log() { return LOG; }, get gra() { return GRA; }, get tory() { return AKT; }, get bol() { return BOL; }, get zdarzenia() { return EV; }, stat, niemy, zeruj() { TEKST.clear(); BOL.length = 0; ostNpc = -99; ostNpcN = ostKto = null; zwT = -9; LOG.length = 0; } };
 })();
