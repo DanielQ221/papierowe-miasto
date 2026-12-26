@@ -1,0 +1,7 @@
+// okno stanu auta, kontrolki, zapis i wczytanie części, garaż, części z półki, 18+
+const out=[],y=gra.you;gra.set.help=false;Life.d.need.e=100;Pogoda.ustaw('slonce',1);Life.d.t=11*60;Life.d.coin=900;Street.state.posts.length=0;const q=City.card.cars[0],r=gra.rides.find(r=>r.own===q.id),c=Podz.stan(r);const cz=ms=>new Promise(f=>setTimeout(f,ms));
+r.x=2.5;r.z=-30;r.h=0;r.v=0;r.b=null;y.x=5;y.z=-30;gra.enter(r);r.siln=1;c.alt=12;c.lad=20;c.hal=22;c.loz=18;c.ole=20;c.chl=30;c.op2=9;K(30);out.push('kontrolki: '+Podz.kontrolki(r));Z(r.x-6,2.6,r.z-6,r.x,1,r.z);await S('kontrolki');
+Podz.okno(r,1);await cz(300);await S('okno');document.querySelector("#life [data-x]").click();let p=0;for(let i=0;i<90;i++){r.v=14;K(2);p=Math.max(p,Podz.sluch.hucz||0)}out.push('huczenie łożysk '+p.toFixed(2));
+const A=Podz.zapisz(r);Warsztat.zapisz(r);const Q=JSON.parse(JSON.stringify(q));const c2={hist:[]};Podz.odczyt(c2,Q.cze);out.push('zapis części zgodny: '+['alt','hal','loz','ole','chl','op2'].map(k=>k+' '+Math.round(c[k])+'='+Math.round(c2[k])).join(' '));
+gra.leave();r.v=0;K(5);r.x=57;r.z=66;y.x=60;y.z=66;K(5);gra.context();out.push('garaż przy domu: '+Podz.wGarazu(r)+', w mieście '+City.przyDomu(0,-30)+'; obok: '+Podz.obok(r).map(n=>n[1]));const M=Podz.mozna(r,true),M0=Podz.mozna(r,false);out.push('w garażu można: '+M.map(m=>m[0]||m.n).join(', ')+' | na poboczu: '+M0.map(m=>m[0]||m.n).join(', '));
+City.garage?City.garage('moje'):0;await cz(300);await S('garaz');document.querySelector("#life [data-x]").click();return out.join('\n');

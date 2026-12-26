@@ -3,7 +3,7 @@
 const Tex = (() => {
   // nazwa: ile metrów ma jeden obrazek
   const K = { tynk: 5, stiuk: 3, cegla: 2.2, luska: 2.5, dachowka: 2.2, jade: 3, deski: 1.8, boazeria: 1.3, kamien: 2.8, bruk: 1.9, kora: 1.7, skala: 6, liscie: 3.2, siatka: 3, blacha: 2, gont: 2.4, plotno: 1.1, dzins: 1, wlosy: .5, futro: .42, dzianina: .34, paski: .46, kropki: .5, kratka: .5, gwiazdki: .66, serduszka: .6, kwiatki: .62, galaz: 1, iglak: 1, pioro: 1, lakier: 1 };
-  if (REAL) Object.assign(K, { paski: .17, kropki: .16, kratka: .2, gwiazdki: .24, serduszka: .22, kwiatki: .24, dzianina: .2 });
+  if (LU) Object.assign(K, { paski: .17, kropki: .16, kratka: .2, gwiazdki: .24, serduszka: .22, kwiatki: .24, dzianina: .2 });
   const Z = { laka: 5, kwiaty: 6, jesien: 4, mech: 5, lawenda: 5, ziemia: 5, piasek: 5, wisnia: 5, plac: 3.2, skala: 9, asfalt: 9 }, KN = Object.keys(K), ZN = Object.keys(Z), OK = window.THREE;
   const blankA = () => { const t = new TH.DataTexture2DArray(new Uint8Array([127, 127, 127, 255]), 1, 1, 1); t.format = TH.RGBAFormat; t.type = TH.UnsignedByteType; return t; };
   const uK = { value: null }, uZ = { value: null }, uOn = { value: 0 }, imgs = {}, wait = []; let done = false;
