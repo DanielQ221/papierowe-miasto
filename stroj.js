@@ -54,9 +54,9 @@ const Stroj = (() => {
   const zajety = () => City.praca || Plac.czy(you.x, you.z, 7) || Prace.robi || Lopata.on || g.open || Bud.B.some(b => !b.npc && Math.hypot(b.x - you.x, b.z - you.z) < 14) || you.car && /koparka|wywrotka/.test(you.car.kind);
   return {
     STROJE, na, zapytaj, menu, zmien, trzyma, init(G) { g = G; you = G.you; K = Life.kit; }, get t() { return st ? st.t : 0; }, get on() { return !!st; },
-    praca(k) { if (STROJE[k]) prosba = { k, t: .5 }; }, wPokoju(k, f) { zapytaj(Life.inside && Inn.room && POKOJ[Inn.room.kind] || GRY[k], f); },
+    praca() { /* bez okienka: strój czeka pod przyciskiem „Przebierz się” */ }, wPokoju(k, f) { zapytaj(Life.inside && Inn.room && POKOJ[Inn.room.kind] || GRY[k], f); },
     // przycisk w pracy i po pracy, gdy w pobliżu nie ma nic ważniejszego
-    blisko() { if (st || !wolny() || Life.inside) return null; const k = City.praca; if (k && STROJE[k] && !ma(k)) return { t: 'Przebierz się', f: () => zmien(k) }; if (City.suit && !zostaje && !zajety()) return { t: 'Przebierz się', f: () => zmien(null) }; return null; },
+    blisko() { if (st || !wolny() || Life.inside) return null; const k = City.praca; if (k && STROJE[k] && !ma(k)) return { t: 'Przebierz się', f: () => zmien(k) }; if (Lopata.on) return null; if (City.suit && !zostaje && !zajety()) return { t: 'Przebierz się', f: () => zmien(null) }; return null; },
     tick(dt) {
       if (prosba && (prosba.t -= dt) < 0) { if (prosba.po ? !City.suit : ma(prosba.k) || City.praca !== prosba.k && !(prosba.k === 'kopanie' && Lopata.on)) prosba = null; else if (wolny()) { const p = prosba; prosba = null; if (p.po) K.pie('Koniec pracy! Wracasz do codziennego ubrania?', [['Przebierz się', () => zmien(null), 'go'], ['Zostaję w stroju', () => { zostaje = true; }]]); else { if (City.praca) nie.delete(p.k); zapytaj(p.k); } } }
       if (!City.suit || zajety()) { spokoj = 3; if (zajety()) zostaje = false; } else if (spokoj > 0 && (spokoj -= dt) <= 0 && !zostaje) prosba = { po: 1, t: .1 };

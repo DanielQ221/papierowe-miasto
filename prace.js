@@ -2,7 +2,7 @@
 // Każda praca to etapy, a etap to stanowiska: gdzie stanąć, jaki ruch wykonać i co się wtedy zmienia w świecie.
 // Te same prace służą jako praca społeczna zamiast mandatu. Do tego własny ogródek i kopanie dołów gdzie chcesz.
 const Prace = (() => {
-  const PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.random() * l.length | 0], obr = (x, y, k) => x + Math.atan2(Math.sin(y - x), Math.cos(y - x)) * k, KIJE = /szpadel|lopata|grabie|miotla|kilof|mlot|stopa/;
+  const PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.random() * l.length | 0], obr = (x, y, k) => x + Math.atan2(Math.sin(y - x), Math.cos(y - x)) * k, KIJE = /szpadel|lopata|grabie|miotla|kilof|mlot|stopa|lom|motyka/;
   let g = null, you = null, S = null, K = null, P = null, robi = null, OGR = [], saveT = 0; const D = (x, z) => Math.hypot(x - you.x, z - you.z), Y = (x, z) => World.y(x, z), c = () => Life.d && Life.d.city, SK = LUDZ;
   const RODZ = {
     kopanie: ['Kopacz', 'Wykop rów, połóż rurę z wodą i zasyp ją ziemią.', 30, { top: '#f08a24', cap: '#ffc93c', style: 'kask', vest: 1 }],
@@ -13,7 +13,7 @@ const Prace = (() => {
     zywoplot: ['Pielęgnacja zieleni', 'Przytnij żywopłot w parku.', 22, { top: '#5e9a52', leg: '#4a5a3c', vest: 1 }],
     zamiatanie: ['Zamiatanie', 'Zamieć liście i śmieci z alejki.', 20, { top: '#f08a24', vest: 1 }]
   };
-  const DZW = { wbij: () => { Snd.dig && Snd.dig(); }, szur: () => Snd.sypie(), stuk: () => Snd.hammer(), farba: () => Snd.brush(), ciach: () => Snd.click(), lej: () => { }, plask: () => Snd.put && Snd.put(), rozetrzyj: () => Snd.sypie(), chwyt: () => Snd.tap(), poloz: () => Snd.crash(2) };
+  const DZW = { wbij: () => { Snd.dig && Snd.dig(); }, motyk: () => Snd.szpadel(.6), szur: () => Snd.sypie(), stuk: () => Snd.hammer(), farba: () => Snd.brush(), ciach: () => Snd.click(), lej: () => { }, plask: () => Snd.put && Snd.put(), rozetrzyj: () => Snd.sypie(), chwyt: () => Snd.tap(), poloz: () => Snd.crash(2) };
 
   // ---------- jeden ruch bohatera ----------
   // o: { n klip, x, z, h gdzie stanąć, ile razy, w ustawienia, zd(nazwa, który raz), po() }
