@@ -50,12 +50,13 @@ const Zas = (() => {
   const kol = i => Object.fromEntries(Object.keys(NOWE).filter(ma).map(k => [k, Array.isArray(i) ? i.map(q => NOWE[k][q]) : NOWE[k][i]]));
 
   // ---------- rzeczy przy ulicach ----------
-  if (jest && REAL) {
-    const P = (n, f) => { PROPS[n] = f; }, m = (n, o = {}) => k => k.mod(n, 0, 0, 0, o);
+  if (jest) {
+    const P = (n, f) => { if (REAL || !PROPS[n]) PROPS[n] = f; }, // w stylach rysunkowych dawne rzeczy zostają, dochodzą tylko nowe
+      m = (n, o = {}) => k => k.mod(n, 0, 0, 0, o);
     P('hydrant', m('hydrant', { s: 1.12 })); P('kosz', k => k.mod('smietnik', .06, 0, 0, { s: .98 })); P('skrzynka', k => { k.mod('skrzynia2', -.29, 0, 0, { r: [0, .03, 0] }); k.mod('skrzynia2', .3, 0, .02, { r: [0, -.02, 0] }); k.mod('skrzynia1', .02, .47, -.04, { s: 1.2, r: [0, .16, 0] }); });
     const donica0 = PROPS.donica, kwDon = memo0(donica0);
     P('donica', k => { for (const z of [-.24, .24]) k.mod('skrzOgr1', 0, 0, z, { s: [1.16, 1.2, 1.05] }); kwDon(k); });
-    PLANTS.glaz = k => { k.mod('glaz1', 0, -.12, 0, { s: .92, ton: [.92, 1.02, 1.12] }); k.mod('glaz4', 1.15, -.1, .5, { s: .55, ton: [1, 1.02, 1.05] }); k.mod('glaz1', -.95, -.1, .7, { s: .3, r: [0, 2, 0], ton: [.95, 1.02, 1.1] }); };
+    if (REAL) PLANTS.glaz = k => { k.mod('glaz1', 0, -.12, 0, { s: .92, ton: [.92, 1.02, 1.12] }); k.mod('glaz4', 1.15, -.1, .5, { s: .55, ton: [1, 1.02, 1.05] }); k.mod('glaz1', -.95, -.1, .7, { s: .3, r: [0, 2, 0], ton: [.95, 1.02, 1.1] }); };
     for (const [n, q, o] of [['beczka', 'beczka'], ['beczkaC', 'beczkaC'], ['beczkaN', 'beczkaN'], ['karton', 'karton', { s: 1.2 }], ['skrzPlast', 'skrzPlast', { s: 1.2 }], ['worek', 'worek', { ton: [1.7, 1.7, 1.8] }], ['szafaE1', 'szafaE1', { s: 1.15 }], ['szafaE2', 'szafaE2', { s: 1.15 }], ['mokro', 'mokro'], ['tablicaM', 'tablicaM'], ['krzOgr', 'krzOgr'], ['stolOgr', 'stolOgr'], ['piknik', 'piknik', { s: .92 }], ['skrzOgr3', 'skrzOgr3'], ['krasnal', 'krasnal'], ['ognisko', 'ognisko'], ['butla', 'butla'], ['agregat', 'agregat'], ['kolo', 'kolo'], ['boja', 'boja'], ['staw', 'staw'], ['autoPlachta', 'autoPlachta', { ton: [2.4, 2.5, 2.7] }], ['wozekInw', 'wozekInw'], ['latRetro', 'latRetro'], ['wozekTow', 'wozekTow'], ['drabina', 'drabina', { s: 1.25 }], ['opona', 'opona', { r: [PI / 2, 0, 0] }], ['skrzNarz', 'skrzNarz'], ['wozekNarz', 'wozekNarz'], ['zraszacz', 'zraszacz'], ['wiadro', 'wiadro'], ['latarenka', 'latarenka'], ['armata', 'armata'], ['wozekKawa', 'wozekKawa'], ['cement', 'cement'], ['kontener', 'k_dumpster', { s: 3.4 }], ['krzeslo2', 'krzeslo2'], ['skrzNarz2', 'skrzNarz2']]) PROPS[n] = m(q, o || {});
     for (const [n, h, r] of [['pien', .52, .4], ['pien2', .44, .46]]) P(n, k => { k.cyl('#7a5a40', r, h, 0, h / 2, 0, { t: .9, n: 14, mt: 'kora' }); k.cyl('#d2a670', r * .88, .03, 0, h + .005, 0, { n: 14, f: 1, mt: 'drewno' }); k.cyl('#b98a55', r * .5, .034, 0, h + .006, 0, { n: 12, f: 1 }); k.cyl('#d2a670', r * .42, .038, 0, h + .007, 0, { n: 12, f: 1 }); for (let i = 0; i < 4; i++) k.ball('#6b4e36', [.2, .12, .13], Math.cos(i * 1.6) * r, .06, Math.sin(i * 1.6) * r, { r: [0, -i * 1.6, 0], n: 7, m: 5, mt: 'kora' }); });
     P('opony', k => { for (let i = 0; i < 4; i++) k.mod('opona', Math.sin(i * 2.4) * .05, i * .17 + (i ? 0 : 0), Math.cos(i * 2.4) * .05, { r: [PI / 2, 0, i] }); });

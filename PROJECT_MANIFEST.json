@@ -1,23 +1,23 @@
 {
   "nazwa": "Wonderdoodle",
-  "wersja": "4.0",
+  "wersja": "4.1",
   "data": "2026-12-26",
   "repozytorium": "https://github.com/DanielQ221/papierowe-miasto",
   "galaz": "main",
   "poprzednia_stabilna": {
-    "wersja": "3.1",
-    "commit": "4e48390"
+    "wersja": "4.0",
+    "commit": "8d73a4e"
   },
   "platformy": {
     "przegladarka": "WebGL 2, Chrome, Edge, Firefox, Safari",
     "android": {
       "id": "app.wonderdoodle.game",
-      "versionCode": 13,
+      "versionCode": 14,
       "minSdk": 26,
       "targetSdk": 36
     },
     "windows": {
-      "wersja": "4.0.0",
+      "wersja": "4.1.0",
       "electron": "45.8.2",
       "instalator": "NSIS",
       "system": "Windows 10 lub nowszy, 64 bity"
@@ -39,6 +39,7 @@
     "gotowe pliki APK, AAB i instalator"
   ],
   "dokumenty": [
+    "ZASOBY.md",
     "ARCHITECTURE.md",
     "BUILD_INSTRUCTIONS.md",
     "CHANGELOG.md",
@@ -55,8 +56,8 @@
   ],
   "foldery": {
     "(główny)": {
-      "pliki": 91,
-      "bajty": 2450500
+      "pliki": 98,
+      "bajty": 6075638
     },
     "akcja": {
       "pliki": 47,
@@ -100,8 +101,8 @@
     }
   },
   "razem": {
-    "pliki": 1026,
-    "bajty": 65692917
+    "pliki": 1033,
+    "bajty": 69318055
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -114,12 +115,16 @@
     "scan.js",
     "rules.js",
     "grafika.js",
+    "swiatlo.js",
     "tex.js",
     "silnik/skora.js",
     "real.js",
     "models.js",
     "siadanie.js",
     "otoczenie.js",
+    "zasoby-dane.js",
+    "zasoby-ludzie.js",
+    "zasoby.js",
     "fauna.js",
     "silnik/rdzen.js",
     "silnik/kolizje.js",
@@ -175,11 +180,13 @@
     "dzwiek.js",
     "glosy.js",
     "regiony.js",
+    "kolorowe.js",
     "world.js",
     "inside.js",
     "leczenie.js",
     "life.js",
     "meble.js",
+    "zasoby-dom.js",
     "city.js",
     "zajecia.js",
     "mapa.js",
@@ -201,14 +208,14 @@
     {
       "plik": "index.html",
       "opis": "",
-      "bajty": 51522,
-      "sha256": "b2b5ad2ab0d9ee03231a1e7aee6e6f7282523eb4795e6767f44995dc64188a05"
+      "bajty": 51847,
+      "sha256": "80366a238841d1a014a1acb3ade5539744334b3f03366ba3e85bc79b2042cb25"
     },
     {
       "plik": "ekran.css",
       "opis": "",
-      "bajty": 16921,
-      "sha256": "6fe5d3ec9d26a09dafb2bea8a07b966d2ef75622e71f3239721afe2273264ae8"
+      "bajty": 17070,
+      "sha256": "857fcf8e049264494d5139d2b022dfbddbca98fdd1f9f24634252ca384e429d0"
     },
     {
       "plik": "lib/three.min.js",
@@ -231,8 +238,8 @@
     {
       "plik": "jakosc.js",
       "opis": "Jakość obrazu i płynność: tryby dla słabych i mocnych telefonów oraz komputerów,",
-      "bajty": 12031,
-      "sha256": "243a68d19595e187b51c643a385591b8a5e0ed49c6b1d17f8453586e5901396e"
+      "bajty": 12007,
+      "sha256": "c59dfb16fff614cfff2c7c81f900bce72fe8956ba9c920cf239041f0191fc9ba"
     },
     {
       "plik": "view.js",
@@ -267,14 +274,20 @@
     {
       "plik": "grafika.js",
       "opis": "Grafika: światło liczone tak jak w prawdziwym świecie, filmowe odwzorowanie barw, niebo z chmurami,",
-      "bajty": 12181,
-      "sha256": "ef892a3f6e11fa1305921d9571afc6f3e4d16eb17ff281b93dd192192ddb633e"
+      "bajty": 13775,
+      "sha256": "fe84b735eb409fbea73bca3a699e61cc9f3c4509e6d0b5910ffc8f6374fe1148"
+    },
+    {
+      "plik": "swiatlo.js",
+      "opis": "Światło świata: wędrówka słońca i księżyca, płynne barwy doby (noc, świt, dzień, zachód) oraz prawdziwe lampy:",
+      "bajty": 17541,
+      "sha256": "56519ecb0900f647b0455367d97c72ffa6e4aea88fedeb6e3eb7709065e5c753"
     },
     {
       "plik": "tex.js",
       "opis": "Tekstury HD (folder tex, zdjęcia Poly Haven na licencji CC0) i szkła, które nakładają je na modele i ziemię.",
-      "bajty": 25958,
-      "sha256": "476a536623afb70041060162be9f4c6be09e89626db9b8a62c5c993eecc2fb03"
+      "bajty": 26185,
+      "sha256": "92011275b2ae59316c7c4162ca3f7a86ea1247402005d35a8e7f972d703bb8d3"
     },
     {
       "plik": "silnik/skora.js",
@@ -291,8 +304,8 @@
     {
       "plik": "models.js",
       "opis": "Modele 3D budowane w kodzie: postacie ze szkieletem, zwierzęta, auta, drzewa i budynki.",
-      "bajty": 115247,
-      "sha256": "845e8642f8025ec33584e51b3e25288e938144a78a9ee23fa8d60150a9bdf723"
+      "bajty": 115896,
+      "sha256": "545eae74328c38a4fc1720c1d3ba1ebe477ec06baea086bbae09efe3f12c8bb3"
     },
     {
       "plik": "siadanie.js",
@@ -303,14 +316,32 @@
     {
       "plik": "otoczenie.js",
       "opis": "Otoczenie w stylu realistycznym: drzewa z kart z liśćmi, domy, sklepy, bloki, latarnie i płoty.",
-      "bajty": 22439,
-      "sha256": "18e8b3c75ac1a864ed610e70148bdb370e30f37913c6c683362a451e66fdbaff"
+      "bajty": 23401,
+      "sha256": "c1016a8c14064ec55c6a4b694046a4291efb68af4733f57900db260d2cc956db"
+    },
+    {
+      "plik": "zasoby-dane.js",
+      "opis": "Siatki darmowych modeli (CC0): Poly Haven, KayKit, Kenney. Plik powstał automatycznie, spis w ZASOBY.md. [punkty, trójkąty, początek xyz, rozmiar xyz, dane base",
+      "bajty": 2921141,
+      "sha256": "8b1dc1c7a222a45ac8abad032b6f6f5ba908f9ed83106da02144b209cf3e1f52"
+    },
+    {
+      "plik": "zasoby-ludzie.js",
+      "opis": "Postacie i animacje KayKit Adventurers (Kay Lousberg, CC0). Plik powstał automatycznie, spis w ZASOBY.md.",
+      "bajty": 604664,
+      "sha256": "66f0dd875239a1255bb7798426f84b927ad2ae67ce76c74e14fc5dfcb32106da"
+    },
+    {
+      "plik": "zasoby.js",
+      "opis": "Darmowe modele z internetu (CC0): Poly Haven, KayKit (Kay Lousberg) i Kenney. Spis i licencje: ZASOBY.md.",
+      "bajty": 11824,
+      "sha256": "f6b3b774216b584aaefd17aaaebe5f64c550c585220c71dc7c7a43b2c9ba3200"
     },
     {
       "plik": "fauna.js",
       "opis": "Zwierzęta: modele w prawdziwych rozmiarach (metry), chód dopasowany do długości nóg, bryły kolizji i zachowanie gatunków.",
-      "bajty": 81231,
-      "sha256": "6c21e52075612390f2146345f28d78509b98a16224b4edac57b905ab716e6635"
+      "bajty": 81257,
+      "sha256": "b9e4958a3fdc0329a67bc42fedc6130f93fbd4188668841d613154945e5d2ee8"
     },
     {
       "plik": "silnik/rdzen.js",
@@ -369,8 +400,8 @@
     {
       "plik": "ogien.js",
       "opis": "Ogień, dym i woda. Wszystkie drobiny (płomienie, kłęby dymu, krople, iskry, błyski) rysują się jednym",
-      "bajty": 19006,
-      "sha256": "37f3ec17e4b9f8b3890fe89278c486799427052145ad9bd5798082267f464108"
+      "bajty": 19258,
+      "sha256": "c7a7690377e0a38e8bac5bad531981318a682e5dc55a91d0a36e50f638294c08"
     },
     {
       "plik": "silnik/zderzenia.js",
@@ -417,26 +448,26 @@
     {
       "plik": "cars.js",
       "opis": "Pojazdy: przód w stronę +z. Kości: 0 nadwozie, 1-4 koła, 5 kierownica (rower: widelec, 6 korba, 7-8 pedały).",
-      "bajty": 48132,
-      "sha256": "7514a9ce72ce61d29548e282baeefdc15fee57f08f9d2ba8058a532d02b47d0a"
+      "bajty": 48193,
+      "sha256": "8d7f48ff827cda5200acc8a3bdff1b18cceedf7164ed218404983706bb77fb76"
     },
     {
       "plik": "kierowcy.js",
       "opis": "Kierowcy aut na ulicach. Zamiast żywego szkieletu w każdym aucie jest zwykła postać usadzona raz za kierownicą",
-      "bajty": 6208,
-      "sha256": "c7d6d2f936b0079022212eefa051039138c35fc9bfd31ea610912e8ede4b10a4"
+      "bajty": 6225,
+      "sha256": "5d43f22e752dff7d5e1d925ec43e160a14a3e807dde250e1341fa5d0d58647d3"
     },
     {
       "plik": "auta.js",
       "opis": "Auta osobowe: jedna funkcja buduje każde nadwozie z tabeli wymiarów. Przednie drzwi to osobne części na zawiasach.",
-      "bajty": 51680,
-      "sha256": "7f2988c656009cf0c042a31205d8386447e45adf17de3059955cf561d746a7ed"
+      "bajty": 51826,
+      "sha256": "2e720a3b558c4e055392b15f2e1477a77b5f8691b01988c5d972ac7cd4de8861"
     },
     {
       "plik": "maszyny.js",
       "opis": "Maszyny budowlane, które naprawdę pracują: koparka z obracaną kabiną i ramieniem na siłownikach,",
-      "bajty": 29096,
-      "sha256": "a0637a76069219135f41321e6d8675d7b4cbf8ebcead2c222113793c098a5612"
+      "bajty": 29158,
+      "sha256": "404799f01c465a0764b9c0f2c4aea09dd0b9e6649af99ad033ee621a87720d35"
     },
     {
       "plik": "wsiadanie.js",
@@ -483,8 +514,8 @@
     {
       "plik": "wiedza.js",
       "opis": "Kto co widział i komu powiedział. Policja działa tylko na podstawie tego, co ktoś zauważył i zgłosił.",
-      "bajty": 26404,
-      "sha256": "454647c5b344c8fb7d66fb74d2179a795fb073895f129489c7aba257682c88f6"
+      "bajty": 26493,
+      "sha256": "784c920c8c4921769d3e7d10a8b35360d9e4bee94e67f1ccfcbb24435bdb8262"
     },
     {
       "plik": "swiat.js",
@@ -513,8 +544,8 @@
     {
       "plik": "narzedzia.js",
       "opis": "Praca rękami: narzędzia i ruchy. Ruch opisują same dane: tory dłoni, narzędzia, bioder i stóp w czasie,",
-      "bajty": 23582,
-      "sha256": "1c60d4897c155f04bab5bfcbcdbbb174e21770ff976af32dfe0e26a67b32c140"
+      "bajty": 31951,
+      "sha256": "71515fb4ba06f6aa53f51ab4308a826163050eddf9c23c96c7dbb157395d18a4"
     },
     {
       "plik": "lopata.js",
@@ -609,8 +640,8 @@
     {
       "plik": "sound.js",
       "opis": "Wszystkie dźwięki gry powstają w kodzie (WebAudio), bez plików.",
-      "bajty": 44007,
-      "sha256": "051166f3ff1d7db386f0097164cabc1b12cc081070f95a3c1e96281d1814e517"
+      "bajty": 44291,
+      "sha256": "272bf8f89a62e97d6fb10dbd1451157be6aa6a374248df952f9f3774c9fe101d"
     },
     {
       "plik": "glosy/spis.js",
@@ -633,14 +664,20 @@
     {
       "plik": "regiony.js",
       "opis": "Nowe rejony: port z promenadą i przystanią, dzielnica przemysłowa z placem manewrowym oraz tunel w górach.",
-      "bajty": 21295,
-      "sha256": "9f367550c74d5faacd04c493fcc853d9ecfe83dd7e5e867d4298a09e666a8fa3"
+      "bajty": 34859,
+      "sha256": "343b7f8be531e44ee685c31a487b9ff2b50bc46ca8127c0d6b9f131ea36deb15"
+    },
+    {
+      "plik": "kolorowe.js",
+      "opis": "Kolorowe Osiedle, scena z przebranymi aktorami i nowe rzeczy w innych krainach. Modele i animacje: CC0, spis w ZASOBY.md.",
+      "bajty": 23860,
+      "sha256": "3c231c86ffc7cc7e727e9386a150abcae27a72ce54944d7648ac2330847b3b9c"
     },
     {
       "plik": "world.js",
       "opis": "Świat bez granic: środek miasta i dookoła kwadraty 224 m, budowane z ziarna, gdy gracz się zbliża.",
-      "bajty": 91735,
-      "sha256": "b4454a8d82f661e48e2ce68b6518c451c6188bf170566c81a7e22dc35c5d76c0"
+      "bajty": 95500,
+      "sha256": "d90afa45b61ac9c5b1409eec555130b27525890d97ac756933744701fdc54b64"
     },
     {
       "plik": "inside.js",
@@ -657,8 +694,8 @@
     {
       "plik": "life.js",
       "opis": "Życie w bajce: potrzeby, plecak, monety, przyjaźnie, ogródek, gotowanie, praca, dom i skarby.",
-      "bajty": 88126,
-      "sha256": "b76fbb0aced45f81b8c0313f6004bc3fe1ea251d59f0e8571375d733f766cfde"
+      "bajty": 88133,
+      "sha256": "877c2b671e8c4a5de408774e2d03a2646ad86c88814b9e19a27d42fafe8f99e0"
     },
     {
       "plik": "meble.js",
@@ -667,10 +704,16 @@
       "sha256": "4b08a76998083fc56c051cf9777b6db67d93db9882ad2fd5b283bc35532908ac"
     },
     {
+      "plik": "zasoby-dom.js",
+      "opis": "Nowe meble do katalogu i pokoi z darmowych modeli CC0 (spis w ZASOBY.md). Dawne meble zostają, a zapisane domy się nie zmieniają.",
+      "bajty": 9651,
+      "sha256": "f80e3c9f3960745820a09265c4e21be165fb44b75f4a4e554e491d6fc221fc18"
+    },
+    {
       "plik": "city.js",
       "opis": "Dorosłe życie miasta: telefon, praca w terenie, budowa, domy, auta, ubrania i policja.",
-      "bajty": 78498,
-      "sha256": "cc5709d4f389a736dffd259aefccf56d7117392c407260362f568fe173e8766c"
+      "bajty": 78533,
+      "sha256": "f721188b99f79b4cac511ec538658010b1803ec848b3dee6ec07aca7ec701e82"
     },
     {
       "plik": "zajecia.js",
@@ -705,8 +748,8 @@
     {
       "plik": "serwis.js",
       "opis": "Serwis: hale z podnośnikami, diagnoza i kosztorys, zostawianie auta, auto zastępcze, laweta, części na półce.",
-      "bajty": 26420,
-      "sha256": "c8671565c55f5fd1eb943fc22a63dab9ed40fddb8f1e4b8f6227117b3ffae740"
+      "bajty": 26498,
+      "sha256": "56650a92e11b95327dcce72fb551d974c139a588462aaaa35e9c3924e2efe3fc"
     },
     {
       "plik": "zdarzenia.js",
@@ -759,8 +802,8 @@
     {
       "plik": "game.js",
       "opis": "---------- zapis w przeglądarce ----------",
-      "bajty": 197566,
-      "sha256": "93bb1df75606df8f3aa65bec6bbc081bfa0774c8dae082aecfa4c214a815ec70"
+      "bajty": 199734,
+      "sha256": "505f0d0a4ce838e4792e176e12ddf95d1a88de52a2ac82b74385593321bf1a95"
     },
     {
       "plik": "akcja/akcja.js",
@@ -832,7 +875,7 @@
       "plik": "android/app/build.gradle",
       "opis": "klucz do podpisu trzymaj poza repozytorium: android/klucz.properties (plik, haslo, alias)",
       "bajty": 2106,
-      "sha256": "c7396f39bbc8501cc2fc5a426d1b3e6e25556b09b5de9c06fc5c11c05a335fb3"
+      "sha256": "4fb3ddc677a6be8dc4279ca0dd20e83d88b3d7870fb607bee210eb2738f19d90"
     },
     {
       "plik": "pc/main.js",

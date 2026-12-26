@@ -2,6 +2,28 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 4.1 (26 grudnia 2026)
+
+**Światło, dzień i noc**
+- Słońce i księżyc wędrują po niebie, a barwy świtu, dnia, zachodu i nocy przechodzą płynnie.
+- Latarnie, reflektory aut, lampy na budowie i ogień naprawdę oświetlają ziemię, ściany i ludzi. Najważniejsze lampy rzucają cienie. Wieczorem zapalają się okna.
+- Poprawione zieleń, klony i lustra wody.
+
+**Nowe miejsca** (żadne stare nie zniknęło z listy krain)
+- Stare Miasto z ratuszem, rynkiem i targiem, Park miejski z alejkami oraz Kolorowe Osiedle z kamienicami, sklepami, kawiarnią na placu, garażami, ogródkami i ogniskiem.
+- Na rynku Starego Miasta stoi scena z czwórką przebranych aktorów. Można ich poprosić o sztuczkę.
+
+**Nowe rzeczy z darmowych zasobów** (źródła i licencje: `ZASOBY.md`)
+- Dziewięć pojazdów: łazik, auto wyprawowe, busik, pikap farmera, cztery auta retro i chopper. Można je kupić, prowadzić, naprawiać i rozbić. Jeżdżą też w ruchu ulicznym.
+- 33 nowe meble i sprzęty, między innymi kanapy, fotel bujany, zegar stojący, magnetofon i kuchnia elektryczna.
+- Ponad 40 nowych rzeczy przy ulicach i w krainach: beczki, wózki, stoły piknikowe, krasnale, skrzynki, kontenery. Większość da się przewrócić autem.
+- Szpadel, miotła, kilof, łom, młotek i konewka mają realistyczny wygląd i pasują do dłoni.
+
+**Reszta**
+- Przycisk „Kucnij” także w zwykłej grze.
+- Tryby jakości nazywają się teraz: Bardzo niska, Niska, Średnia, Wysoka, Wysoka na komputer, Realistyczna.
+- Dotychczasowe postacie są takie same jak w 4.0: ten sam kształt, twarze i proporcje.
+
 ## 4.0 (26 grudnia 2026)
 
 **Ustawienia rozgrywki**

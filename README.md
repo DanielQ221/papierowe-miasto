@@ -1,6 +1,6 @@
 # Wonderdoodle
 
-Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 4.0.
+Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 4.1.
 
 | Dokument | Co w nim jest |
 | --- | --- |
@@ -11,11 +11,12 @@ Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodaj�
 | [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md) | uruchomienie, Android, Windows, testy |
 | [USTAWIENIA.md](USTAWIENIA.md) | wszystkie ustawienia rozgrywki i wartości domyślne |
 | [RAPORT-4.0.md](RAPORT-4.0.md) | trzydzieści testów odbiorowych wersji 4.0 |
+| [ZASOBY.md](ZASOBY.md) | darmowe modele i animacje: autorzy i licencje |
 | [CHANGELOG.md](CHANGELOG.md), [KNOWN_BUGS.md](KNOWN_BUGS.md), [ROADMAP.md](ROADMAP.md) | historia, znane błędy, plan |
 | [PROJECT_MANIFEST.json](PROJECT_MANIFEST.json) | wersje, zależności i sumy najważniejszych plików |
 
-- Świat bez granic: miasto i kolejne krainy bez końca, między innymi Kraina Czarów, Cukierkowo, dżungla, jesienny las, kwitnące wiśnie, plaża, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko. W świecie czekają niespodzianki, na przykład wrak statku i latający spodek.
-- Własny dom: 80 mebli do kupienia, przestawiania i malowania, tapety, powiększanie i ogródek. Lampy naprawdę świecą, każdą można włączyć i wyłączyć osobno. W szafie wiszą kupione ubrania, a lodówka się otwiera i ma w środku jedzenie. Postać je kanapkę, płatki łyżką i pije z butelki albo kubka.
+- Świat bez granic: miasto i kolejne krainy bez końca, między innymi Stare Miasto, Park miejski, Kolorowe Osiedle, Kraina Czarów, Cukierkowo, dżungla, jesienny las, kwitnące wiśnie, plaża, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko. W świecie czekają niespodzianki, na przykład wrak statku i latający spodek.
+- Własny dom: ponad 100 mebli do kupienia, przestawiania i malowania, tapety, powiększanie i ogródek. Lampy naprawdę świecą, każdą można włączyć i wyłączyć osobno. W szafie wiszą kupione ubrania, a lodówka się otwiera i ma w środku jedzenie. Postać je kanapkę, płatki łyżką i pije z butelki albo kubka.
 - Do prawie każdego budynku można wejść: sklep, szkoła, szpital, poczta, straż, biblioteka, zamek i domki w muchomorach.
 - Życie postaci: potrzeby (można je wyłączyć), pora dnia, przyjaciele, prośby, gotowanie, wędkowanie, skarby, zwierzak i praca w krótkich grach za monety.
 - Misje: 13 zadań o zaginionych kolorach i Szarym Baronie, a potem rajdy na trzech trasach.
