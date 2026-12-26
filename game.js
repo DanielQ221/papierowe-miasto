@@ -567,7 +567,7 @@ let last = 0, frame = 0;
 function loop(t) {
   requestAnimationFrame(loop); { const f = Jakosc.q.fps; if (f && t - last < 1000 / f - 2.5) return; } const pr0 = performance.now(), raw = (t - last) / 1000 || 0, dt = Math.min(.05, raw); last = t; const w = View.w, h = View.h; if (loop.w !== w || loop.h !== h) { loop.w = w; loop.h = h; applyQ(1); ren.setSize(w, h, false); cam.aspect = w / h; cam.fov = View.kat(w / h); w < h || h < 520 ? cam.setViewOffset(w, h, 0, h * (w < h ? .07 : .09), w, h) : cam.clearViewOffset(); cam.updateProjectionMatrix(); puff.m.uniforms.px.value = glows.m.uniforms.px.value = h * perf.dpr / 2 / Math.tan(cam.fov * Math.PI / 360); }
   if (started) { gamepad(); Net.tick(dt); } if (!open || !started) { tick(window.Akcja ? dt * Akcja.czas : dt); if (!Life.inside) World.update(dt, you, cam); } if (frame++ % 6 === 0 && started) { context(); if (!Life.inside) { minimap(); } } if (!(open && started && frame % 8)) { ren.shadowMap.needsUpdate = Jakosc.q.cienie > 2 || frame % 2 === 0; if (!Life.inside) plamy(); ren.render(Life.scene(), cam); }
-  if (started && !open) { Jakosc.klatka(raw, (performance.now() - pr0) / 1000); Jakosc.licznik(ren.info.render.calls + ' części · ' + Math.round(ren.info.render.triangles / 1000) + ' tys. trójkątów'); } if (frame % 40 === 0 && raw < .06) (window.requestIdleCallback || (f => setTimeout(f, 5)))(() => warm());
+  if (started && !open) { Jakosc.klatka(raw, (performance.now() - pr0) / 1000); Jakosc.licznik(ren.info.render.calls + ' części · ' + Math.round(ren.info.render.triangles / 1000) + ' tys. trójkątów'); } if (frame % 40 === 0 && raw < .06) (window.requestIdleCallback || (f => setTimeout(f, 5)))(() => { if (frame % 80 || !Kier.dorob()) warm(); });
 }
 
 // ---------- sterowanie ----------
@@ -707,6 +707,8 @@ async function boot() {
   for (let i = 0; i < 16; i++) warm(); { let t0 = performance.now(); while (grzejAuta() || Snd.grzej() || Life.grzej()) if (performance.now() - t0 > 30) { await new Promise(r => setTimeout(r)); t0 = performance.now(); }
     // karta graficzna przygotowuje wszystkie materiały teraz, a nie w trakcie jazdy
     try { ren.compile(S, cam); for (const p of ren.info.programs) { p.getUniforms(); p.getAttributes(); if (performance.now() - t0 > 30) { await new Promise(r => setTimeout(r)); t0 = performance.now(); } } } catch (e) { console.warn(e); } }
+  // tekstury zwykle są już gotowe; przy wolnym łączu gra rusza bez nich najpóźniej po czterech sekundach
+  if (Tex.gl2 && !Tex.done) await Promise.race([new Promise(r => Tex.ready(r)), new Promise(r => setTimeout(r, 4000))]);
   $('load').hidden = true; $('ready').hidden = false; requestAnimationFrame(loop);
   $('play').onclick = () => { try { Snd.init(); } catch {} started = true; you.cd = 0; $('start').hidden = true; $('hud').hidden = false; $('play').blur(); View.graj(); drawCard(); layout(); Stats.land('centrum'); say(View.touch ? 'To twój dom! Chodź gałką i wejdź do środka. Palcem po ekranie rozglądasz się dookoła.' : 'To twój dom! Chodź strzałkami lub WASD, skacz spacją, działaj klawiszem E. Wejdź do środka.', 7500); if (Net.invited()) setTimeout(() => { if (Net.state.state === 'off' && !open) Net.panel(); }, 900); };
 }
