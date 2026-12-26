@@ -64,7 +64,8 @@ const Poz = (() => {
   N('stab', 'auta', 'Stabilizacja (ESP)', ['Słaba', 'Średnia', 'Silna'], [.5, 1, 1.8], 'Przyhamowuje pojedyncze koła, gdy auto zaczyna się obracać.', { wyl: 1 });
   B('abs', 'auta', 'ABS', true, 'Koła nie blokują się przy mocnym hamowaniu, więc da się wtedy skręcać.');
   B('tcs', 'auta', 'Kontrola trakcji', true, 'Koła nie kręcą się w miejscu przy ruszaniu.');
-  W('skrzyn', 'auta', 'Skrzynia biegów', [['auto', 'Automatyczna'], ['recz', 'Ręczna']], 'auto', 'W ręcznej zmieniasz biegi przyciskami + i − albo klawiszami Z i X.');
+  W('skrzyn', 'auta', 'Skrzynia biegów', [['auto', 'Automatyczna'], ['recz', 'Ręczna']], 'auto', 'W ręcznej zmieniasz biegi przyciskami + i − albo klawiszami , i . (przecinek i kropka).');
+  B('tempo', 'auta', 'Tempomat', true, 'Przycisk w aucie utrzymuje wybraną prędkość. Hamulec go wyłącza.');
   N('uszk', 'auta', 'Uszkodzenia pojazdów', ['Lekkie', 'Średnie', 'Poważne'], [.5, 1, 1.7], 'Jak mocno zderzenie niszczy blachę i części.', { wyl: 1 });
   N('awar', 'auta', 'Awaryjność', NSW, [.4, 1, 2.2], 'Jak szybko zużywają się części i jak często coś się psuje.', { wyl: 1 });
   N('opony', 'auta', 'Zużycie opon', ['Powolne', 'Umiarkowane', 'Szybkie'], [.5, 1, 2], 'Poślizgi i zła nawierzchnia ścierają bieżnik.', { wyl: 1 });

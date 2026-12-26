@@ -7,7 +7,7 @@ const Kraksy = (() => {
 
   // ---------- skutki dla auta, którym nie kieruje gracz ----------
   // stan 100 to auto nowe; poniżej 45 dymi, przy 0 silnik nie odpala
-  function rani(t, v) { if (t === you.car || g.rides.includes(t)) return g.hurt(t, v); if (v < 4.5) return; t.hp = Math.max(0, (t.hp ?? 100) - (v - 3.5) * (policyjne(t) ? 1.7 : 2.3)); if (t.hp <= 0 && !t.wrak) { t.wrak = 1; t.g.userData.warn = 1; if (D(t) < 60) { Snd.hiss && Snd.hiss(); para(t, 10); } } }
+  function rani(t, v, x, z) { if (t === you.car || g.rides.includes(t)) return g.hurt(t, v, x, z); if (v < 4.5) return; t.hp = Math.max(0, (t.hp ?? 100) - (v - 3.5) * (policyjne(t) ? 1.7 : 2.3)); if (t.hp <= 0 && !t.wrak) { t.wrak = 1; t.g.userData.warn = 1; if (D(t) < 60) { Snd.hiss && Snd.hiss(); para(t, 10); } } }
   function para(t, n) { const u = t.g.userData, s = Math.sin(t.h), c = Math.cos(t.h), y = (t.gy ?? t.g.position.y) + 1; for (let i = 0; i < n; i++) g.puff2(t.x + s * u.len * .75 + rnd(-.5, .5), y, t.z + c * u.len * .75 + rnd(-.5, .5), { vy: rnd(1.2, 2.6), vx: rnd(-.5, .5), vz: rnd(-.5, .5), s: rnd(.45, .8), grow: 1.4, life: rnd(.8, 1.7), k: -1, c: pick(['#ffffff', '#eef2f5', '#d9dde2']), a: .85 }); }
   // odłamki: szkło, lakier i plastik
   function odlamki(x, y, z, v, kol2) { const n = Math.min(26, 4 + v * 1.1 | 0); for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), q = rnd(1, 3 + v * .28); g.puff2(x, y + rnd(-.2, .4), z, { vx: Math.sin(a) * q, vz: Math.cos(a) * q, vy: rnd(1.4, 3.4 + v * .12), g: 11, s: rnd(.05, .13), grow: 0, life: rnd(.7, 1.6), c: pick(['#dff3fb', '#bfe6f2', '#ffd9a0', ...kol2]), a: 1 }); } }
@@ -16,7 +16,7 @@ const Kraksy = (() => {
     const { a, b, sila: v } = e, ja = a === you.car || b === you.car, d = D(e); if (d > 75 || Life.inside) return; const T = g.T; if (T - (b.hitT || -9) < .6 && v < (b.hitV || 0) * 1.5) return; if (v < 1.2) return; b.hitT = T; b.hitV = v; const gl2 = ja ? 1 : g.volOf(e.x, e.z, 70);
     Snd.crash(v * gl2); if (ja) g.trzes(Math.min(.55, v * .036)); else if (d < 18) g.trzes(Math.min(.12, v * .01)); if (v < 2.4) return; g.spark(e.x, e.y, e.z, Math.min(16, 3 + v * .8 | 0)); g.dust(e.x, e.y - .8, e.z, '#fffaf0', Math.min(9, 2 + v * .5 | 0), .9);
     const ma = a.b ? a.b.m : 1.4, mb = b.b ? b.b.m : 1.4, fa = cl(2 * mb / (ma + mb), .45, 1.4), fb = cl(2 * ma / (ma + mb), .45, 1.4), [nx, nz] = e.n, C = [a, b].map(o => o.g.userData.col || '#cfd4da'); if (v > 4) odlamki(e.x, e.y, e.z, v, C);
-    ZN().uderz(a, zp.set(e.x, e.y, e.z), zd.set(-nx, 0, -nz), v * fa * .95); ZN().uderz(b, zp.set(e.x, e.y, e.z), zd.set(nx, 0, nz), v * fb * 1.05); rani(a, v * fa * .9); if (!Net.solids.includes(b)) rani(b, v * fb * .95); if (v > 6) for (const o of [a, b]) o.ogl = Math.max(o.ogl || 0, T + Math.min(2.8, .35 + v * .11));
+    ZN().uderz(a, zp.set(e.x, e.y, e.z), zd.set(-nx, 0, -nz), v * fa * .95); ZN().uderz(b, zp.set(e.x, e.y, e.z), zd.set(nx, 0, nz), v * fb * 1.05); rani(a, v * fa * .9, e.x, e.z); if (!Net.solids.includes(b)) rani(b, v * fb * .95, e.x, e.z); if (v > 6) for (const o of [a, b]) o.ogl = Math.max(o.ogl || 0, T + Math.min(2.8, .35 + v * .11));
     os(a, e, v * fa); os(b, e, v * fb); if (ja && v * (a === you.car ? fa : fb) > 10) poduszka();
     // gracz na dwóch kołach spada, inni kierowcy jednośladów też
     for (const [o, s, x, z] of [[a, -1, nx, nz], [b, 1, nx, nz]]) if (o.g.userData.two) { if (o === you.car) { if (v > (g.set.help ? 9 : 6)) g.zrzuc(o, v); } else if (o.g.userData.rider && v > 3) zrzuc(o, x * s * v, z * s * v, v); }

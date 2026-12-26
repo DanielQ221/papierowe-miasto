@@ -1,0 +1,17 @@
+// test 15 (część pierwsza): usterki i ich skutki, asystenci, skrzynia ręczna, tempomat
+const out=[],y=gra.you;gra.set.help=false;Life.d.need.e=100;Pogoda.ustaw('slonce',1);Silnik.kolizje.ziemia=()=>0;Silnik.kolizje.normalna=(x,z,y,o)=>{o[0]=o[2]=0;o[1]=1;return o};World.y=()=>0;let C=1;Silnik.env.nawierzchnia=()=>'road';Silnik.env.chwytAsfaltu=()=>C;
+const R=gra.ride(car('sedan','#8f1f24',''),3000,3000,0,'sedan');Object.assign(Klucze.stan(R),{wl:'moj',zam:0,klucz:1});const c=Podz.stan(R),nowe=()=>{for(const q of Podz.KL)c[q]=100;c.lad=100;c.tem=88;c.th=0;c.ts=0;R.hp=100;R.dead=0;Silnik.zniszczenia.napraw(R.g)};nowe();R.pal=100;
+const st=()=>{gra.keys.clear();R.x=y.x=3000;R.z=y.z=3000;R.h=0;R.v=R.sl=0;R.st=0;R.b=null;if(y.car!==R)gra.enter(R);for(let i=0;i<15;i++)gra.tick(1/30);R.siln=1;R.tmp=0};
+const gaz=(v,max=25)=>{gra.keys.add('KeyW');let t=0;while(R.v<v/3.6&&t<max){gra.tick(1/30);t+=1/30;R.pal=100}gra.keys.delete('KeyW');return t};
+const ham=(skr)=>{const x0=R.x,z0=R.z,h0=R.h;gra.keys.add('KeyS');if(skr)gra.keys.add('KeyA');let s=0;while(R.v>1&&s<10){gra.tick(1/30);s+=1/30}gra.keys.clear();return [Math.hypot(R.x-x0,R.z-z0).toFixed(0)+' m','obrót '+((R.h-h0)*57.3).toFixed(0)+'°']};
+const P={};const pr=(n,f)=>{nowe();st();f&&f();const t=gaz(80);const b=ham();out.push(`${n}: 0-80 ${t.toFixed(1)} s, hamowanie ${b[0]}`)};
+pr('sprawne');pr('sprzęgło 10%',()=>{c.spr=10});pr('silnik 30%',()=>{R.hp=30});pr('klocki 5%',()=>{c.hal=5});pr('płyn ham. 10%',()=>{c.plh=10});pr('łyse opony',()=>{for(let i=0;i<4;i++)c['op'+i]=5});C=.73;pr('mokro',()=>{});Pogoda.s.mokro=1;pr('mokro, łyse opony',()=>{for(let i=0;i<4;i++)c['op'+i]=5});C=1;Pogoda.s.mokro=0;
+const ust=(k,v)=>{const s=Poz.kopia();s.p[k]=v;Poz.przyjmij(s)};C=.6;for(const a of [true,false]){ust('abs',a);nowe();st();gaz(80);out.push('ślisko, hamowanie ze skrętem, ABS '+a+': '+ham(1))}ust('abs',true);C=.35;for(const a of [true,false]){ust('tcs',a);nowe();st();let k=0;gra.keys.add('KeyW');for(let i=0;i<60;i++){gra.tick(1/30);k+=R.b.kola.filter(q=>q.kreci).length?1:0}out.push('lód, ruszanie, TCS '+a+': po 2 s '+(R.v*3.6).toFixed(0)+' km/h, koła buksują '+k+'/60 klatek')}ust('tcs',true);C=.8;
+for(const a of [0,1,2,{wyl:1,l:1}]){ust('stab',a);nowe();st();gaz(75);gra.keys.add('KeyA');gra.keys.add('KeyW');for(let i=0;i<25;i++)gra.tick(1/30);gra.keys.delete('KeyA');gra.keys.add('KeyD');let m=0;for(let i=0;i<40;i++){gra.tick(1/30);m=Math.max(m,Math.abs(Math.atan2(R.sl,Math.abs(R.v))))}out.push('ESP '+JSON.stringify(a)+' (×'+Poz.w.stab+'): największy znos '+(m*57.3).toFixed(1)+'°')}ust('stab',1);C=1;
+// ściąganie
+nowe();st();c.geo=20;c.zn=1;gaz(70);out.push('geometria 20%: po rozpędzeniu skręciło o '+((R.h)*57.3).toFixed(0)+'°');nowe();st();gaz(70);out.push('geometria 100%: '+((R.h)*57.3).toFixed(1)+'°');
+// ręczna skrzynia
+ust('skrzyn','recz');nowe();st();gra.keys.add('KeyW');for(let i=0;i<150;i++)gra.tick(1/30);const v1=R.v*3.6;Klucze.bieg(1);for(let i=0;i<60;i++)gra.tick(1/30);out.push('ręczna: na 1 biegu do '+v1.toFixed(0)+' km/h, po wrzuceniu 2 '+(R.v*3.6).toFixed(0)+' km/h, bieg '+(R.b.bieg+1));ust('skrzyn','auto');
+// tempomat
+nowe();st();gaz(60);Klucze.tempomat();for(let i=0;i<150;i++)gra.tick(1/30);out.push('tempomat: ustawione '+(R.tmp*3.6).toFixed(0)+', po 5 s '+(R.v*3.6).toFixed(0));gra.keys.add('KeyS');gra.tick(1/30);out.push('   po hamulcu '+(R.tmp?'działa':'wyłączony'));gra.keys.clear();
+return out.join('\n');

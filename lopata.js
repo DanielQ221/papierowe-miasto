@@ -4,7 +4,7 @@ const Lopata = (() => {
   const PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.random() * l.length | 0], TH = window.THREE;
   let g = null, you = null, S = null, K = null, tr = null, kolo = null, saveT = 0, uiT = 0, seria = 0; const leje = [], NA = { szpadel: 'Szpadel', lopata: 'Łopata', kilof: 'Kilof', lom: 'Łom', mlot: 'Młot wyburzeniowy' }, c = () => Life.d && Life.d.city, Y = (x, z) => World.y(x, z);
   // 0 miękko, 1 beton, 2 asfalt, 4 płyty chodnikowe
-  const twardo = (x, z) => { const d = Road.at(x, z).d, m = World.surf(x, z); return d < 7.2 && /dirt|sand|snow|ice/.test(m) ? 0 : d < 5.1 ? 2 : d < 7.2 ? 4 : g.miekko && !g.miekko(x, z) ? 1 : 0; };
+  const twardo = (x, z) => { const d = Road.at(x, z).d, m = World.surf(x, z); return d < 7.2 && /dirt|sand|snow|ice/.test(m) ? 0 : d < 5.1 ? 2 : d < 7.2 ? 4 : World.plyta(x, z) ? 1 : g.miekko && !g.miekko(x, z) ? 1 : 0; };
   const typ = (x, z) => { const s = World.surf(x, z); return s === 'sand' ? 'piasek' : s === 'snow' || s === 'ice' ? 'snieg' : s === 'dirt' ? 'szutr' : 'trawa'; };
   const pole = (x, z) => Ziemia.wolne(x, z, { typ: typ(x, z), twardo: [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]].some(([a, b]) => twardo(x + a, z + b)) || Road.at(x, z).d < 16 || g.wCentrum(x, z) ? twardo : null });
   const jest = (x, z) => Ziemia.POLA.find(p => p.wol && Math.abs(p.x - x) < p.sz / 2 - .3 && Math.abs(p.z - z) < p.dl / 2 - .3);

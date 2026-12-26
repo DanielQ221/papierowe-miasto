@@ -24,7 +24,9 @@ const World = (() => {
   function y(x, z) { if (Math.abs(x) <= HALF && Math.abs(z) <= HALF) return 0; if (Math.min(Math.abs(loc(x)), Math.abs(loc(z))) < 16) return 0; const i = Math.floor(x / 7), j = Math.floor(z / 7), u = x / 7 - i, v = z / 7 - j, b = hG(i + 1, j), c = hG(i, j + 1); if (u + v < 1) { const a = hG(i, j); return a + (b - a) * u + (c - a) * v; } const d = hG(i + 1, j + 1); return d + (c - d) * (1 - u) + (b - d) * (1 - v); }
   const lakeAt = (x, z, pad = 0) => { if (inCore(x, z)) return Math.hypot(x + 42, z - 48) < 11 + pad; const lx = loc(x), lz = loc(z); return (LAKE[at(x, z)] || []).some(([a, b, r]) => Math.hypot(lx - a, lz - b) < r + pad); };
   const wet = (x, z, pad = 0) => (Math.abs(z - river(x)) < 4.4 + pad && Math.abs(loc(x)) > 7.3) || (lakeAt(x, z, pad) && at(x, z) !== 'zima');
-  const surf = (x, z) => { if (wet(x, z)) return 'water'; if (Road.at(x, z).d < 7.2) return 'road'; const k = at(x, z); if (k === 'zima') return lakeAt(x, z) ? 'ice' : 'snow'; if (Pory.snieg > .5 && k !== 'pustynia' && k !== 'plaza') return 'snow'; return polna(x, z) ? 'dirt' : k === 'pustynia' || k === 'plaza' || !inCore(x, z) && lakeAt(x, z, 5) ? 'sand' : 'grass'; };
+  // betonowe place: nie rośnie na nich trawa, auto trzyma się jak na jezdni, a szpadel ich nie przebije
+  const plyta = (x, z) => { const t = tiles.get(tix(x) + ',' + tix(z)); if (!t || !t.plyty.length) return false; for (const q of t.plyty) if (Math.abs(x - q[0]) < q[2] && Math.abs(z - q[1]) < q[3]) return true; return false; };
+  const surf = (x, z) => { if (wet(x, z)) return 'water'; if (Road.at(x, z).d < 7.2 || plyta(x, z)) return 'road'; const k = at(x, z); if (k === 'zima') return lakeAt(x, z) ? 'ice' : 'snow'; if (Pory.snieg > .5 && k !== 'pustynia' && k !== 'plaza') return 'snow'; return polna(x, z) ? 'dirt' : k === 'pustynia' || k === 'plaza' || !inCore(x, z) && lakeAt(x, z, 5) ? 'sand' : 'grass'; };
   // drogi polne i leśne: kratki metr na metr zapamiętane przy budowaniu kwadratu
   const kratka = (a, b) => (Math.floor(a) + 128) * 256 + Math.floor(b) + 128, polna = (x, z) => { const t = tiles.get(tix(x) + ',' + tix(z)); return !!(t && t.dk && t.dk.has(kratka(loc(x), loc(z)))); };
   const tiles = new Map(), jobs = [], beasts = [], anims = [], rc = {}; let wt, S, hook, sky, clouds, hills, flock = [], flies = [], water, T = 0, mats, frus, pm, sun3, moon, stars;
@@ -45,7 +47,7 @@ const World = (() => {
 
   // ---------- pomocnik do budowania kwadratu ----------
   function maker(t) {
-    const { x: X, z: Z, r } = t, k = new Kit(), veg = {}, homes = new Map(), signs = []; Object.assign(t, { solid: [], round: [], group: new TH.Group(), beasts: [], people: [], rides: [], anims: [], lights: [], smoke: [], signs: [], loose: [], doors: [], plots: [], kr: [], stacje: [], krzaki: [] }); t.group.position.set(X, 0, Z);
+    const { x: X, z: Z, r } = t, k = new Kit(), veg = {}, homes = new Map(), signs = []; Object.assign(t, { solid: [], round: [], group: new TH.Group(), beasts: [], people: [], rides: [], anims: [], lights: [], smoke: [], signs: [], loose: [], doors: [], plots: [], kr: [], stacje: [], plyty: [], krzaki: [] }); t.group.position.set(X, 0, Z);
     const h = (x, z) => t.core ? 0 : y(X + x, Z + z), big = { drzewo: 1, sosna: 1, brzoza: 1, wisnia: 1, jablon: 1, palma: 1, zimowa: 1, kaktus: 1, akacja: 1 };
     const puste = []; // miejsca bez drzew: podjazd i szyld stacji muszą być widoczne
     const B = {
@@ -57,6 +59,8 @@ const World = (() => {
       meadow(...a) { for (const q of B.laka(...a)); },
       *laka(n = 1, cols = ['#ff8fa3', '#ffffff', '#ffc93c', '#c58af0']) { yield* B.siej(['trawa'], 260 * n, { pad: 0, s: [.8, 1.7] }); yield* B.siej(cols.map(c => 'kwiatek|' + c), 60 * n, { pad: 0, s: [.7, 1.2] }); },
       home(i, x, z, ry, kit = homeKit(i), o = HOUSES[i % 8]) { if (!homes.has(kit)) homes.set(kit, []); homes.get(kit).push([x, z, 1, h(x, z), ry]); { const C = Math.cos(ry), D = Math.sin(ry), y0 = h(x, z); for (const q of kit.br) { const c = Math.abs(Math.cos(q[4])), s = Math.abs(Math.sin(q[4])), a = q[2] * c + q[3] * s, b = q[2] * s + q[3] * c; if (q[6] > .2 && q[5] < 1.4 && (Math.abs(q[0]) + a > o.w / 2 + .06 || Math.abs(q[1]) + b > o.d / 2 + .06) && (Math.abs(q[0]) > o.w / 2 - .1 || Math.abs(q[1]) > o.d / 2 - .1)) k.br.push([q[0] * C + q[1] * D + x, -q[0] * D + q[1] * C + z, q[2], q[3], q[4] + ry, q[5] + y0, q[6] + y0]); } } B.solid(x, z, o.w, o.d, ry, o.h + (o.flat ? 1 : o.rh || 3.6)); if (!o.flat) { const q = t.solid[t.solid.length - 1]; q.rh = o.rh || 3.6; q.bok = Math.abs(Math.sin(ry)) > .7 ? 1 : 0; } if (!o.flat) { const c = Math.cos(ry), s = Math.sin(ry), a = o.w * .28, b = -o.d * .18; t.smoke.push([X + x + a * c + b * s, h(x, z) + o.h + (o.rh || 3.6) + 1.6, Z + z - a * s + b * c]); } if (o.d) { const q = o.d / 2 + 1.5; B.door(o.kind || o.label || 'dom', x + Math.sin(ry) * q, z + Math.cos(ry) * q, ry, o.nm, o.door); } },
+      plyta(x, z, w, d, ry = 0) { const s = Math.abs(Math.sin(ry)) > .7; t.plyty.push([X + x, Z + z, (s ? d : w) / 2, (s ? w : d) / 2]); lawnAt = [1e9, 0]; },
+      pusto(x, z, r) { puste.push([x, z, r]); },
       door(kind, x, z, ry, nm, kol) { t.doors.push({ kind, x: X + x, z: Z + z, h: ry, nm, kol, seed: hash(Math.round(X + x), Math.round(Z + z), 77) }); },
       solid(x, z, w, d, ry, hh) { const sw = Math.abs(Math.sin(ry || 0)) > .7; t.solid.push({ x: X + x, z: Z + z, a: (sw ? d : w) / 2, b: (sw ? w : d) / 2, h: hh }); }, round(x, z, rr, o) { t.round.push({ x: X + x, z: Z + z, r: rr, ...o }); },
       put(n, x, z, ry = 0, s = 1, rr) { const o = B.kruchy(n, x, z, ry, () => k.put(typeof n === 'string' ? prop(n) : n, x, z, ry, s, h(x, z))); if (rr) { B.round(x, z, rr); if (o) o.c = t.round[t.round.length - 1]; } if (n === 'latarnia') { const l = [X + x, 5.2, Z + z]; t.lights.push(l); if (o) o.lampa = l; } },
@@ -241,7 +245,7 @@ const World = (() => {
     przebierz, mode: '', fog: new (TH ? TH.Color : Object)(), rainbow: true, WONDER, where(k) { for (const n in near) if (near[n] === k) return n.split(',').map(Number); return [0, 0]; }, kind, at, y, wet, surf, polna, river, tiles, beasts, LAKE, get jobs() { return jobs.length; }, dress, disc: (...a) => disc(...a), get mats() { return mats; },
     urban: (x, z) => !!LANDS[at(x, z)][3], tile: (x, z) => tiles.get(tix(x) + ',' + tix(z)),
     waterNear(x, z) { let d = Math.abs(z - river(x)) - 4; if (inCore(x, z)) d = Math.min(d, Math.hypot(x + 42, z - 48) - 11); else for (const [a, b, r] of LAKE[at(x, z)] || []) d = Math.min(d, Math.hypot(loc(x) - a, loc(z) - b) - r); return clamp(1 - d / 24, 0, 1); },
-    trawa() { lawnAt = [1e9, 0]; if (cur) paintSky(); }, set lawn(n) { lawnN = n; lawnAt = [1e9, 0]; },
+    plyta, trawa() { lawnAt = [1e9, 0]; if (cur) paintSky(); }, set lawn(n) { lawnN = n; lawnAt = [1e9, 0]; },
     init(scene, h) { S = scene; hook = h; Fauna.swiat(h); setup(); sow(); heaven(); frus = new TH.Frustum(); pm = new TH.Matrix4(); build(0, 0); robota(1e9); },
     // dokłada i usuwa kwadraty wokół gracza, po kawałku w każdej klatce
     update(dt, you, cam, ms) {

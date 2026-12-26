@@ -46,8 +46,11 @@ const Klucze = (() => {
   function pros(r, n) { n.talk = g.T + 3; n.h = Math.atan2(you.x - n.x, you.z - n.z); const o = Mieszk.opinia(n), c = Mieszk.wzor(n), ok = o * .012 + c.emp * .6 * Poz.w.npcemp + (K.lvl ? K.lvl('charyzma') || 0 : 0) * .03 > .3 + Math.random() * .25; Snd.babble(1, 5, ok ? 1 : -1); if (ok) { const s = stan(r); s.wl = 'poz'; s.zam = 0; s.klucz = 1; r.ok = 1; r.pozycz = n.name; g.say(`${n.name}: Dobrze, bierz. Kluczyki są w środku, tylko oddaj całe.`, 4000); Wiedza.uprawniony(r); } else g.say(`${n.name}: Przepraszam, ale auta nie pożyczam.`, 3500); }
   function wAucie() {
     const r = you.car, L = []; if (!r) return L; if (r.npc) { L.push([1, r.npc.stan ? 'Jedźmy dalej' : 'Proszę stanąć', () => { r.npc.stan = r.npc.stan ? 0 : 1; }, 1]); return L; } if (r.pasaz) { if (!zajety(r, 1)) L.push([.5, 'Za kierownicę', () => przesiadka(r), 1]); return L; } const k = stan(r);
-    if (!r.siln && Math.abs(r.v) < 1 && r.kind !== 'rower') { if (k.klucz) L.push([.5, 'Uruchom silnik', () => odpal(r), 1]); else if (!szuk) { if (!k.szukane) L.push([.5, 'Poszukaj kluczyków', () => szukaj(r), 1]); else if (kryt()) L.push([.6, 'Odpal bez kluczyka', () => naKrotko(r), 1]); } } return L;
+    if (!r.siln && Math.abs(r.v) < 1 && r.kind !== 'rower') { if (k.klucz) L.push([.5, 'Uruchom silnik', () => odpal(r), 1]); else if (!szuk) { if (!k.szukane) L.push([.5, 'Poszukaj kluczyków', () => szukaj(r), 1]); else if (kryt()) L.push([.6, 'Odpal bez kluczyka', () => naKrotko(r), 1]); } }
+    if (r.siln && Podz.ma(r) && !g.set.help) { if (Poz.w.skrzyn === 'recz' && r.b && !r.g.userData.two) { L.push([.7, 'Bieg +', () => bieg(1), 1], [.8, 'Bieg −', () => bieg(-1), 1]); } else if (Poz.w.tempo && Math.abs(r.v) > 8 && Silnik.nawierzchnie.pod(r.x, r.z) === 'road' || r.tmp) L.push([.9, r.tmp ? 'Wyłącz tempomat' : 'Tempomat', tempomat, 1]); } return L;
   }
+  function bieg(d) { const r = you.car; if (!r || !r.b || Poz.w.skrzyn !== 'recz') return; if (r.b.zmien(d)) { Snd.click(); K.toast('Bieg ' + (r.b.bieg + 1)); } }
+  function tempomat() { const r = you.car; if (!r || g.set.help || !Poz.w.tempo) return; if (r.tmp) { r.tmp = 0; K.toast('Tempomat wyłączony'); } else if (r.v > 8) { r.tmp = r.v; Snd.beep(); K.toast('Tempomat ' + Math.round(r.v * 3.6) + ' km/h'); } }
   // ---------- auto z kierowcą w środku ----------
   function zajete(t) {
     const L = [[1, 'Wsiądź', () => { if (/policja|straz|karetka/.test(t.kind)) return g.say('To wóz służbowy na służbie.', 2500); if (!t.g.userData.drz) return g.say('Tu nie ma wolnego miejsca.', 2200); if (przyDrzwiach({ ...t, r: 2 }, -1)) return lekko('Drzwi są zastawione.'); podwoz(t); }]];
@@ -65,5 +68,5 @@ const Klucze = (() => {
   }
   // wyróżnienie auta, do którego się wsiada, gdy obok stoi kilka
   let zn = null; function wskaz(r, kilka) { if (!zn) { zn = new THREE.Mesh(new THREE.ConeGeometry(.16, .34, 4).rotateX(PI), new THREE.MeshBasicMaterial({ color: 0xffd23f, fog: false })); S.add(zn); } zn.visible = !!(r && kilka && Poz.w.podpow); if (zn.visible) { const u = r.g.userData, st = u.drz ? Poz.w.fotel === 'drzwi' ? strona(r) : 1 : 0, w = u.drz ? 1.05 : 0; zn.position.set(r.x + Math.cos(r.h) * st * w, (r.gy ?? World.y(r.x, r.z)) + (u.two ? 1.7 : 1.95) + Math.sin(g.T * 4) * .06, r.z - Math.sin(r.h) * st * w); zn.rotation.y = g.T * 2; } }
-  return { init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, numer, stan, obce, wolno, strona, zajety, przyDrzwiach, wsiadz, idz, zasiada, odpal, przesiadka, obok, wAucie, zajete, podwoz, jazdaNpc, wyjscie, wskaz, szyba, tick, get szuk() { return szuk; } };
+  return { init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, bieg, tempomat, numer, stan, obce, wolno, strona, zajety, przyDrzwiach, wsiadz, idz, zasiada, odpal, przesiadka, obok, wAucie, zajete, podwoz, jazdaNpc, wyjscie, wskaz, szyba, tick, get szuk() { return szuk; } };
 })();

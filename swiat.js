@@ -12,7 +12,9 @@ const Swiat = (() => {
   const zegar = () => Poz.w.stopczas ? 0 : 12 / Math.max(3, Poz.w.doba);
   // przeskok czasu (sen, czekanie w warsztacie): wszystkie systemy przeżywają te same minuty
   const skokL = []; function skok(min) { if (!(min > 0)) return; Pogoda.przeskocz(min); if (typeof Ogrod !== 'undefined') Ogrod.minuty(min); for (const f of skokL) f(min); }
-  return { skok, poSkoku: f => skokL.push(f), DNI, SKR, tyg, godz, dzien, weekend, szczyt, ruch, piesi, zegar, nazwa: () => DNI[tyg()], skrot: () => SKR[tyg()] };
+  // czas mija naraz: zegar, a potem wszystko, co od niego zależy
+  function uplynie(min) { if (!(min > 0)) return; const d = Life.d; d.t += min; while (d.t >= 1440) { d.t -= 1440; d.day++; } skok(min); }
+  return { uplynie, skok, poSkoku: f => skokL.push(f), DNI, SKR, tyg, godz, dzien, weekend, szczyt, ruch, piesi, zegar, nazwa: () => DNI[tyg()], skrot: () => SKR[tyg()] };
 })();
 
 const Pogoda = (() => {
