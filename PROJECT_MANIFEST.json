@@ -39,8 +39,6 @@
     "gotowe pliki APK, AAB i instalator"
   ],
   "dokumenty": [
-    "RAPORT-4.0.md",
-    "USTAWIENIA.md",
     "ARCHITECTURE.md",
     "BUILD_INSTRUCTIONS.md",
     "CHANGELOG.md",
@@ -49,18 +47,16 @@
     "JAK-WROCIC.md",
     "KNOWN_BUGS.md",
     "PROJECT_CONTEXT.md",
+    "RAPORT-4.0.md",
     "README.md",
     "ROADMAP.md",
-    "SILNIK.md"
+    "SILNIK.md",
+    "USTAWIENIA.md"
   ],
   "foldery": {
     "(główny)": {
       "pliki": 91,
-      "bajty": 2449723
-    },
-    "narzedzia-tworcy": {
-      "pliki": 576,
-      "bajty": 1019659
+      "bajty": 2449922
     },
     "akcja": {
       "pliki": 47,
@@ -82,6 +78,10 @@
       "pliki": 9,
       "bajty": 815112
     },
+    "narzedzia-tworcy": {
+      "pliki": 576,
+      "bajty": 1019659
+    },
     "pc": {
       "pliki": 6,
       "bajty": 14794
@@ -101,7 +101,7 @@
   },
   "razem": {
     "pliki": 1026,
-    "bajty": 65692015
+    "bajty": 65692214
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",

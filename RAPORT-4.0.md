@@ -44,7 +44,7 @@ Data: 26 grudnia 2026. Dotyczy dokumentu „Modernizacja istniejącej gry” (33
 | 29 | Dwanaście rodzajów zajęć | dobrze | Zapis, rezygnacja i jedna nagroda |
 | 30 | Tuning, parkowanie, wyjazd, wczytanie | dobrze | Części, kolor, uszkodzenia, paliwo i numer zostają |
 
-Do tego osobno długie granie bez przerw: 25 minut w zwykłym trybie i 25 minut w trybie 18+.
+Do tego osobno długie granie bez przerw: 25 minut w zwykłym trybie i 25 minut w trybie 18+. W zwykłym trybie wyszedł jeden powtarzający się błąd w napisach dźwięków. Po poprawce na gotowym kodzie zagrano jeszcze po 12 minut w każdym trybie: zero błędów.
 
 ## Wydajność
 
