@@ -33,11 +33,19 @@ Silnik.scena = (() => {
   // ---------- słownik grafiki ----------
   // Co jakiś czas sprawdza, z czego scena korzysta. Czego nie widać od dwóch przeglądów, znika z pamięci karty.
   // Wspólne modele wczytają się same, gdy znów będą potrzebne; jednorazowe odmiany (auto w innym kolorze) powstają od nowa.
+  // auto w innym lakierze ma własną listę barw, a punkty wspólne z innymi: zwalnia się tylko to, co własne
+  function zwolnijLakier(g) { const A = {}, I = g.index; for (const n in g.attributes) if (n !== 'color') { A[n] = g.attributes[n]; g.deleteAttribute(n); } g.setIndex(null); g.dispose(); for (const n in A) g.setAttribute(n, A[n]); g.setIndex(I); }
   const obce = new Map(), slownik = { zwolnione: 0, uzyte: 0, wpisz(q) { obce.set(q, 0); },
     przeglad(raz) {
-      if (!env || typeof kitOf === 'undefined') return; const A = new Set(), R = new Set(); env.scena.traverse(o => { if (o.geometry) for (const n in o.geometry.attributes) A.add(o.geometry.attributes[n]); if (o.skeleton) R.add(o.skeleton); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m.map) R.add(m.map); });
+      if (!env || typeof kitOf === 'undefined') return; const A = new Set(), R = new Set(); env.scena.traverse(o => { if (o.geometry) { A.add(o.geometry); for (const n in o.geometry.attributes) A.add(o.geometry.attributes[n]); } if (o.skeleton) R.add(o.skeleton); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m.map) R.add(m.map); });
       const stare = (q, uzyty) => { if (uzyty) { obce.set(q, 0); return false; } if (!obce.has(q)) { obce.set(q, 0); return false; } const n = obce.get(q) + 1; obce.set(q, n); return raz || n > 1; }; let ile = 0;
-      for (const [k, q] of kitOf) { if (!q || !q.g || !q.g.attributes) continue; let u = false; for (const g of [q.g, q.l, q.fa]) if (g) for (const n in g.attributes) if (A.has(g.attributes[n])) { u = true; break; } if (!stare(q, u)) continue; for (const g of new Set([q.g, q.l, q.fa])) if (g) g.dispose(); obce.delete(q); ile++; if (/^c[a-z].*#/.test(k)) kitOf.delete(k); }
+      const ludzie = []; for (const [k, q] of kitOf) {
+        if (!q || !q.g || !q.g.attributes) continue; const W = new Set([q.g, q.l, q.fa, q.ci, q.dk, ...(Array.isArray(q.dl) ? q.dl : [])].filter(Boolean)), u = [...W].some(g => A.has(g) || (q.wzor ? A.has(g.attributes.color) : Object.values(g.attributes).some(a => A.has(a))));
+        if (q.dla) { q.nw = u ? 0 : (q.nw || 0) + 1; ludzie.push([q.nw, k, q]); } if (!stare(q, u)) continue; for (const g of W) q.wzor ? zwolnijLakier(g) : g.dispose(); obce.delete(q); ile++; if (/^c[a-z].*#/.test(k)) kitOf.delete(k);
+      }
+      // jedna postać to prawie megabajt: dawno niewidziani mieszkańcy znikają z pamięci, a warm() uszyje ich znowu zawczasu
+      const T = typeof Jakosc === 'undefined' ? 1024 : Jakosc.q.tekstury, max = T <= 256 ? 45 : T <= 512 ? 75 : 130; ludzie.sort((a, b) => b[0] - a[0]);
+      for (let i = 0, n = ludzie.length; n > max && i < ludzie.length && ludzie[i][0] > 1; i++, n--) { const [, k, q] = ludzie[i]; for (const g of new Set([q.g, q.l, q.fa, q.ci, ...(Array.isArray(q.dl) ? q.dl : [])])) if (g) g.dispose(); kitOf.delete(k); obce.delete(q); q.dla.ok = 0; ile++; }
       for (const q of R) obce.set(q, 0); for (const [q, n] of obce) { if (q.g || R.has(q)) continue; if (raz || n > 0) { q.dispose && q.dispose(); obce.delete(q); ile++; } else obce.set(q, n + 1); }
       this.zwolnione += ile; this.uzyte = A.size; return ile;
     } };

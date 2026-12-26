@@ -1,0 +1,35 @@
+# Znane błędy i ograniczenia
+
+Stan na wersję 3.0. Błędów, które zatrzymują grę, nie znaleziono: 16 minut ciągłej gry w każdym trybie zakończyło się bez błędów.
+
+## Do sprawdzenia lub poprawy
+
+| Nr | Co | Ważność | Gdzie szukać |
+| --- | --- | --- | --- |
+| 1 | Smok przy siadaniu wchodzi w ziemię o 7–15 cm, a miś, lis i smok w niektórych pozach o 6–8 cm | mała | `fauna.js`, pozy siedzące |
+| 2 | Część upadków (około 8 %) uspokaja się dłużej niż 6 sekund | mała | `silnik/ragdoll.js` |
+| 3 | Rzecz z rysunku, na której można usiąść, używa starych wysokości siedziska | mała | `usiadz` w `rysunki.js`; nowe zasady są w `siadanie.js` |
+| 4 | Kura i jeż widziane z daleka: uproszczona siatka po ostatniej zmianie skóry nie była oglądana | mała | `fauna.js`, `Kit.dal` |
+| 5 | Motyl przy domu gracza wygląda na zbyt duży | mała | `world.js`, dekoracje domu |
+| 6 | Na bardzo słabym telefonie pierwsze wczytanie trwa długo, bo świat przygotowuje się z góry | średnia | `Jakosc`, `grzejAuta`, `Kier.grzej` |
+
+## Ograniczenia, z którymi trzeba się liczyć
+
+- **Nie sprawdzono na prawdziwym telefonie.** Płynność oceniano na symulowanym, ośmiokrotnie zwolnionym procesorze i w przeglądarce bez karty graficznej.
+- **Programu dla Windows nie uruchomiono na prawdziwym Windows.** Instalator i odinstalowanie działają w wine. Sama gra działa w tej samej powłoce Electron na Linuksie. W wine Electron zatrzymuje się na utworzeniu nawet pustego okna, więc tam nie dało się jej obejrzeć.
+- **Instalator nie ma płatnego podpisu**, więc Windows może pokazać ostrzeżenie SmartScreen. Trzeba wybrać „Więcej informacji”, a potem „Uruchom mimo to”.
+- **Gra razem poza artefaktem** potrzebuje publicznego serwera PeerJS. W sieciach z mocną zaporą połączenie może się nie udać.
+- **Gra razem między dwoma prawdziwymi urządzeniami** nie była sprawdzana w wersji 3.0.
+- **Sklep Play** wymaga konta dewelopera i ręcznego wysłania pliku AAB.
+- **GitHub nie przyjmie plików powyżej 100 MB**, dlatego instalatora nie ma w repozytorium.
+- Pamięć w trybie 18+ waha się między 150 a 200 MB.
+
+## Komunikaty w testach, które nie są błędami
+
+- „osoba w ścianie” w `niezm.js`: dwie osoby stoją przy drzwiach, w obrysie wnęki.
+- Nakładanie się na `pelny18` w `uk18.js`: to przezroczysta warstwa celownika na cały ekran. Tak samo `lewo` to przezroczysty pojemnik.
+- „nalot brak” w `c2.js` oraz odrzucone połączenia do `appassets.androidplatform.net` w dzienniku sieci.
+- Brak budynków na zrzucie, gdy test nie wywołał `World.update`.
+
+## Błędy naprawione w 3.0
+Lista jest w `CHANGELOG.md`.

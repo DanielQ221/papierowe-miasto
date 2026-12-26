@@ -1,0 +1,116 @@
+# Projekt gry
+
+Opis zasad i mechanik wersji 3.0. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
+
+## Rozgrywka w kilku zdaniach
+
+Gracz ma dom, rower, auto i kieszonkowe. Może chodzić, jeździć i zwiedzać świat bez granic, pracować, urządzać dom, kupować działki i auta, pomagać ludziom, wykonywać misje albo zasady spisane z kartki. Gra na bieżąco tłumaczy przepisy. Można nic nie robić „na punkty”: świat i tak żyje.
+
+## Sterowanie
+
+### Telefon
+- **Pieszo:** gałka z prawej, obok „Skok” i przycisk działania („Wejdź”, „Jedź”, „Porozmawiaj”). Przesunięcie palca po ekranie obraca kamerę, dwa palce ją przybliżają.
+- **W aucie:** skręt z lewej, gaz i hamulec z prawej, ręczny osobno. Zamiast strzałek można wybrać joystick, a stronę gałki zmienić.
+- **Góra ekranu:** Menu, Telefon (praca, domy, auta, pory roku), Mapa, Dodaj rysunek. Napisy w lewym górnym rogu, mapa i pieniądze w prawym.
+
+### Komputer i pad
+| Klawisz | Działanie |
+| --- | --- |
+| WSAD lub strzałki | ruch i jazda |
+| Spacja | skok, w aucie hamulec ręczny |
+| E lub F | działanie obok postaci |
+| H | klakson albo sygnał |
+| Q | tempo jazdy (w łatwym prowadzeniu) |
+| N, R | nitro, radio |
+| C | odległość kamery |
+| M, T, G | mapa, telefon, gra razem |
+| P, F11 (program) | pełny ekran |
+| Esc | menu lub zamknięcie okna |
+
+Pad: lewa gałka to ruch, prawa kamera, spusty to gaz i hamulec.
+
+Tryb 18+ dodaje: lewy przycisk myszy lub X strzał, prawy przycisk celowanie, Q następna broń, Tab koło broni, cyfry wybór broni, R przeładowanie, Z lub lewy Ctrl kucnięcie, V osłona, B apteczka. W aucie strzela X albo lewy Ctrl.
+
+## Postać gracza
+- Potrzeby jak w The Sims (jedzenie, sen, higiena, zabawa, towarzystwo). Można je wyłączyć.
+- Kreator wyglądu, ubrania do kupienia, strój do pracy zakładany za parawanem.
+- Monety z pracy, zleceń, wynajmu i firm. Wydatki: jedzenie, paliwo, naprawy, mandaty, meble, auta, działki.
+- Upadek i uderzenie to ragdoll: ciało leci bezwładnie, stawy mają naturalne granice, a po chwili postać sama wstaje.
+
+## Ludzie w mieście
+- Ponad sto stałych postaci, każda z własnym głosem dobranym do wieku i płci.
+- Chodzą chodnikami do swoich celów, czekają na zielone, siadają, rozmawiają, noszą parasole, wchodzą do domów przez drzwi.
+- Słyszą i widzą: odwracają głowę do dźwięku po 0,4–0,7 s, uciekają od zagrożenia, pomagają, nagrywają telefonem, wracają do zajęć.
+- Uraz nogi daje utykanie, uraz ręki jej trzymanie.
+- Można z nimi rozmawiać, wybierać odpowiedzi i brać zlecenia.
+
+### Wypowiedzi i ból
+- Klasy urazu od 0 (muśnięcie) do 4 (nieprzytomność) według obrażeń 3, 10, 25, 55 i 80 procent.
+- Lekki uraz zwykle bez głosu, mocny prawie zawsze. Słowa pasują do miejsca trafienia. Nieprzytomni nie mówią.
+- Przerwy: 25 s na postać, 120 s na tę samą kwestię, 90 s na tę samą kończynę, 5 s między głosami w okolicy, najwyżej dwie pełne reakcje bólowe na 30 s.
+- Profile częstotliwości: minimalny, realistyczny, rozbudowany.
+
+### Dźwięk przestrzenny
+Pełna głośność do 2 m, potem 75 % na 3 m, 45 % na 5 m, 20 % na 7 m, 5 % na 9 m, a od 10 m cisza. Krzyk słychać do 22 m. Ściana ścisza i tłumi wysokie tony. Działa kierunek i pogłos wnętrz.
+
+## Zwierzęta
+Ponad trzydzieści gatunków i odmian w prawdziwych rozmiarach. Mają własny chód dopasowany do nóg, bryłę kolizji i zachowanie: pasą się, siadają, kładą się, śpią, uciekają, dają się głaskać. Potrącone kładą się na boku, a po kilku sekundach wstają.
+
+## Pojazdy
+- Prowadzenie „jak w prawdziwym aucie” albo „łatwe: gra pomaga”.
+- Masa, moc, napęd, sprężyny, przyczepność i skrzynia biegów osobno dla każdego rodzaju.
+- Nawierzchnia pod każdym kołem osobno: asfalt, polna droga, trawa, piasek, śnieg, błoto, lód.
+- Zderzenia liczą masę i miejsce uderzenia. Blacha się gnie, części odpadają, opony pękają, silnik słabnie, a w końcu się pali.
+- Paliwo, warsztat, pomoc drogowa, ubezpieczenie, oświadczenie po stłuczce.
+- Tuning: felgi, spojlery, naklejki, neony, silnik, hamulce, nitro, klakson, kolor.
+- Rodzaje: rower, motocykl, małe auto, sedan, kombi, SUV, jeep, pick-up, sportowe, van, taksówka, autobus, traktor, koparka, wywrotka, betoniarka, radiowozy, karetka, straż, śmigłowiec.
+
+## Policja i prawo
+- Przestępczość ustawia się od wyłączonej do dużej.
+- Gwiazdki od 1 do 5: radiowozy, blokady, kolczatka, pościg pieszy, śmigłowiec.
+- Przekroczenie prędkości daje kontrolę: radiowóz na sygnale, zjazd na pobocze, mandat i punkty. 24 punkty zabierają prawo jazdy do zdanego egzaminu.
+- Zamiast płacić, można odpracować: kopanie, sadzenie, murowanie, malowanie, sprzątanie.
+- Policja zabezpiecza też wypadki, kieruje ruchem i goni złodziei aut.
+
+## Praca i budowa
+- Kurier, taksówkarz, dźwigowy, strażak, policjant, sprzątanie, drogowiec, ogrodnik, murarz i krótkie prace w budynkach.
+- Kopanie zmienia prawdziwą siatkę ziemi. Kopiec rośnie z wybranej ziemi i nią się zasypuje.
+- Hałda piasku ma objętość: ubywa z niej garść po garści, robotnicy wołają, gdy brakuje.
+- Dom buduje się z fundamentu, pustaków, cegieł, okien, stropu i dachu, samemu albo z ekipą.
+
+## Dom
+Ponad osiemdziesiąt mebli, tapety, powiększanie, ogródek. Każda lampa świeci osobno, lodówka i szafa się otwierają. Postać siada i kładzie się dokładnie na meblu, bo wysokość siedziska jest odczytywana z jego modelu.
+
+## Misje i zdarzenia
+- 13 misji o zaginionych kolorach i Szarym Baronie, rajdy na trzech trasach, pierścienie w powietrzu.
+- Kilkanaście losowych sytuacji: stłuczka, drzewo na drodze, zgubiony pies, portfel, pożar, pęknięta rura.
+- Zasady z kartki: zdania typu „Przejdź 3 razy przez pasy” zamieniają się w zadania.
+
+## Rysunki
+Zdjęcie kartki albo rysunek na ekranie staje się rzeczą: auto jeździ, rower ma pedały, dom ma drzwi, zwierzę chodzi. Rodzaj wybiera się przy dodawaniu, a wielkość jest rozsądna.
+
+## Gra razem
+Pokój z kodem do dwunastu osób. Widać postacie, pojazdy i zniszczenia. Są gotowe zdania i wyścig do gwiazdy. Ruch, monety i zadania każdy ma własne.
+
+## Tryb 18+
+- Ta sama mapa, osobny zapis, sami dorośli, inne zdarzenia.
+- Broń biała, pistolety, strzelby, karabiny, snajperka, granaty, butelki zapalające, wyrzutnia, strzelanie z auta.
+- Osłony, wychylanie, strzał na ślepo, przeskok, przewrót. Trzy style walki wręcz i kij, blok i kontra.
+- Życie 100 i kamizelka 100. Trafienie liczy się osobno dla głowy, tułowia i kończyn.
+- Gangi, złodzieje, najemnicy i policja z bronią od trzech gwiazdek. Sześć zleceń, tereny gangów, strzelnica.
+- Krew można wyłączyć, pomoc w celowaniu ustawić.
+
+## Style grafiki
+| Styl | Wygląd |
+| --- | --- |
+| Realistyczny | domyślny, klimat San Andreas, światło liczone fizycznie, fotograficzne tekstury |
+| Bajkowy | te same światła, żywsze kolory i miękkie kształty |
+| Rysunkowy | kontury jak pisakiem, płaskie kolory |
+| Pluszowy | dla dzieci: filc, futerko, szwy i guziki. Nie ma go w trybie 18+ |
+
+## Zasady projektowe
+1. Rzecz wygląda i działa jak w życiu albo nie ma jej wcale.
+2. Nikt nie pojawia się ani nie znika na oczach gracza.
+3. Nic nie przenika przez nic: ludzie, auta, meble, ziemia.
+4. Każda kara ma wyjście, a gra uczy, zamiast straszyć.
+5. Napis jest krótki i nie zasłania środka ekranu.

@@ -22,22 +22,21 @@ const Kier = (() => {
     }
     const G = new T.BufferGeometry(), I = geo.index.array, O = [], nr2 = new Int32Array(n).fill(-1), L = []; for (let i = 0; i < I.length; i += 3) { if (!nogi && [0, 1, 2].every(q => gl[I[i + q]] === 8 || gl[I[i + q]] === 10)) continue; for (let q = 0; q < 3; q++) { const j = I[i + q]; if (nr2[j] < 0) { nr2[j] = L.length; L.push(j); } O.push(nr2[j]); } }
     const wez = (Z, s, Typ, norm) => { const R = new Typ(L.length * s); L.forEach((j, i) => { for (let q = 0; q < s; q++) R[i * s + q] = Z[j * s + q]; }); return new T.BufferAttribute(R, s, norm); };
-    G.setAttribute('position', wez(P, 3, Float32Array)); G.setAttribute('normal', wez(N, 3, Float32Array)); G.setAttribute('sn', wez(N, 3, Float32Array)); for (const k of ['color', 'tp', 'tn']) if (A[k]) G.setAttribute(k, wez(A[k].array, A[k].itemSize, A[k].array.constructor, A[k].normalized)); G.setIndex(O); G.computeBoundingSphere(); return G;
+    G.setAttribute('position', wez(P, 3, Float32Array)); G.setAttribute('normal', wez(N, 3, Float32Array)); G.setAttribute('sn', G.attributes.normal); for (const k of ['color', 'tp', 'tn']) if (A[k]) G.setAttribute(k, wez(A[k].array, A[k].itemSize, A[k].array.constructor, A[k].normalized)); G.setIndex(O); G.computeBoundingSphere(); return G;
   }
   function model(g, kind, i, p) {
     const kl = kind + i; if (gotowe.has(kl)) return gotowe.get(kl); const u = g.userData, m = human(p), au = u.auto; let R = null;
     if (mount(g, m)) { u.auto = 1; for (let q = 0; q < 24; q++) moveCar(u, 1 / 30, 0, 0, 0, 0, 0); const r = m.parent; g.updateMatrixWorld(true); const k = m.userData.lod.k, nogi = kind === 'traktor'; R = [wypiecz(m, k.dal(1), r, nogi), wypiecz(m, k.dal(2), r, nogi)]; dismount(g); r.remove(m); u.auto = au; }
     gotowe.set(kl, R); return R;
   }
-  function daj(g, kind) {
-    const u = g.userData, L = osoby(kind), i = nr[kind] = ((nr[kind] ?? -1) + 1) % L.length, R = model(g, kind, i, L[i]); if (!R) return; const m = new T.Mesh(R[1], Mat.toon); m.castShadow = false; m.receiveShadow = true; m.frustumCulled = false; u.bones[0].add(m); u.kier = L[i]; u.kierM = { m, R, l: 1 };
+  // kto: konkretna osoba (kierowca wraca do swojego auta), bez niej kolejna z listy
+  function daj(g, kind, kto) {
+    const u = g.userData, L = osoby(kind), i = kto ? Math.max(0, L.findIndex(p => p.top === kto.top && p.hair === kto.hair && p.style === kto.style)) : nr[kind] = ((nr[kind] ?? -1) + 1) % L.length, R = model(g, kind, i, L[i]); if (!R) return; if (u.kierM) u.bones[0].remove(u.kierM.m); const m = new T.Mesh(R[1], Mat.toon); m.castShadow = false; m.receiveShadow = true; m.frustumCulled = false; u.bones[0].add(m); u.kier = L[i]; u.kierM = { m, R, l: 1 };
   }
   // z bliska dokładniejszy, daleko niewidoczny
-  function odleglosc(u, d) { const q = u.kierM, l = d < 11 && Jakosc.q.zasieg > .6 ? 0 : d < 75 ? 1 : 2; if (l === q.l) return; q.l = l; q.m.visible = l < 2 && !q.wysiadl; if (l < 2) q.m.geometry = q.R[l]; }
-  // kierowca wysiadł: miejsce w aucie jest puste
-  function wysiadl(g) { const q = g && g.userData.kierM; if (q) { q.wysiadl = 1; q.m.visible = false; } }
+  function odleglosc(u, d) { const q = u.kierM, l = d < 11 && Jakosc.q.zasieg > .6 ? 0 : d < 75 ? 1 : 2; if (l === q.l) return; q.l = l; q.m.visible = l < 2; if (l < 2) q.m.geometry = q.R[l]; }
   // pierwsza postać dla każdego rodzaju auta powstaje jeszcze przy wczytywaniu
   const DO_GRZANIA = ['auto', 'miejski', 'sedan', 'kombi', 'suv', 'jeep', 'pickup', 'taxi', 'van', 'sport', 'policja', 'policjasuv', 'karetka'];
   function grzej() { const k = REAL && DO_GRZANIA.shift(); if (!k) return false; car(k, k === 'taxi' ? '#f2b632' : '#b9bec6', '', 1); return true; }
-  return { grzej, ma, daj, odleglosc, wysiadl , osoby, model };
+  return { grzej, ma, daj, odleglosc, osoby, model };
 })();

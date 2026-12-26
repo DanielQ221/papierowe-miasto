@@ -235,7 +235,7 @@ function robocze(k, p, R, light) {
 }
 const bareKit = k => { k.mt = {}; return k; };
 const kitOf = new Map(); const memo = (k, f) => { if (!kitOf.has(k)) kitOf.set(k, f()); return kitOf.get(k); };
-const bodyOf = p => memo('h' + JSON.stringify([p.skin, p.hair, p.top, p.leg, p.style, p.cap, p.vest, p.bag, p.skirt, p.short, p.badge, p.wings, p.cape, p.crown, p.bow, p.glasses, p.eye, p.pat, p.lpat, p.shoe, p.hat, p.fat, p.beard, p.tie, p.dress, p.purse, p.pearl, p.frec, p.coat, p.scarf, p.chusta, p.sun, p.cane, p.old, p.rob, p.apr, REAL ? [p.kind, (p.size || 1) < .9] : 0]), () => { const k = humanKit(p); k.slim(); return k; });
+const bodyOf = p => memo('h' + JSON.stringify([p.skin, p.hair, p.top, p.leg, p.style, p.cap, p.vest, p.bag, p.skirt, p.short, p.badge, p.wings, p.cape, p.crown, p.bow, p.glasses, p.eye, p.pat, p.lpat, p.shoe, p.hat, p.fat, p.beard, p.tie, p.dress, p.purse, p.pearl, p.frec, p.coat, p.scarf, p.chusta, p.sun, p.cane, p.old, p.rob, p.apr, REAL ? [p.kind, (p.size || 1) < .9] : 0]), () => { const k = humanKit(p); k.slim(); k.dla = p; return k; });
 // w wolnej chwili szyje następnych mieszkańców, żeby gra nie szarpała, gdy ktoś się pojawi
 const warm = () => { for (const t in FOLK) { const L = FOLK[t]; for (const n of [1, 2]) { const p = L[(L.at + n) % L.length]; if (!p.ok) { p.ok = 1; bodyOf(p); return true; } } } return false; };
 // GLOWA: głowa jest mniejsza niż w lalce, dzięki temu człowiek ma naturalne proporcje; dzieci mają ją trochę większą

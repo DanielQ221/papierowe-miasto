@@ -1,0 +1,84 @@
+# Kontekst projektu Wonderdoodle
+
+Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie wolno zmieniać bez pytania. Czyta się go jako pierwszy przed dalszą pracą.
+
+## W skrócie
+
+- **Nazwa:** Wonderdoodle. Wcześniejsze nazwy: „Papierowe miasto”, potem „Doodle Zoom”. Repozytorium i zapisy gry nadal używają starej nazwy, bo jej zmiana skasowałaby postępy graczy.
+- **Wersja:** 3.0, zapisana 26 grudnia 2026.
+- **Co to jest:** gra 3D z otwartym światem. Dzieci uczą się w niej polskich przepisów ruchu drogowego i wkładają do świata własne rysunki. Jest też osobny tryb 18+ zamknięty PIN-em.
+- **Gdzie działa:** przeglądarka, aplikacja na Androida, program na Windows.
+- **Kto gra i zleca:** jedna osoba, która pisze po polsku i gra głównie na telefonie Samsung w poziomie, w zainstalowanej aplikacji. Odpowiadać jej trzeba po polsku, krótko i prostym językiem.
+
+## Cele i wizja
+
+1. Świat, który żyje jak prawdziwy: ludzie, zwierzęta, pojazdy, służby i pogoda zachowują się naturalnie i reagują na gracza.
+2. Swoboda jak w GTA San Andreas: jazda, praca, dom, pieniądze, pościgi, misje. Logika i klimat podobne, ale **wszystkie modele, tekstury, dźwięki i kod są własne albo na wolnych licencjach**.
+3. Nauka przepisów przy okazji zabawy: znaki, mandaty, egzamin, podpowiedzi.
+4. Rysunki dzieci stają się częścią gry i działają zgodnie z tym, co przedstawiają.
+5. Płynność także na słabszym telefonie.
+
+## Wymagania właściciela
+
+Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 3.0. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
+
+| Obszar | Wymaganie | Stan |
+| --- | --- | --- |
+| Pomysł | Świat tworzony z rysunków na kartkach, zasady gry pisane zwykłymi zdaniami | jest |
+| Nauka | Prawdziwe polskie przepisy, stały link, statystyki, osobne profile dzieci | jest |
+| Świat | Duży, otwarty, bez granic, dużo dźwięków, zwierząt i efektów, cztery pory roku z wyborem | jest |
+| Świat | Miasto tętni życiem: rozmowy, zajęcia, zdarzenia, budowy, pożary, stłuczki | jest |
+| Postacie | Różnorodne, bez powtórek, z dłońmi, nogami, mimiką i animacjami | jest |
+| Postacie | Naturalne sylwetki i ułożenie ciała, także na leżąco. „Nic nie może być nienaturalne” | jest, do dalszego szlifu |
+| Postacie | Ludzie wielkości jak dotąd, niżsi od aut i budynków | jest |
+| Zwierzęta | Mniejsze, w prawdziwych rozmiarach, naturalny chód, siadanie i leżenie | jest |
+| Głosy | Mądre wypowiedzi, ból zgodny z miejscem i siłą trafienia, bez powtarzania się, dźwięk 3D z odległością i ścianami | jest |
+| Auta | Wygląd i prowadzenie jak prawdziwe, obracające się i skręcające koła, drzwi, wsiadanie i wysiadanie | jest |
+| Auta | Wgniecenia, odpadające części, wpływ uszkodzeń na jazdę, naprawy, paliwo, tuning, kupno i sprzedaż | jest |
+| Fizyka | Własny silnik w stylu RenderWare: zawieszenie, ragdoll, zderzenia z masą, nic nie przenika i nic nie stoi „jak kamień” | jest |
+| Policja | Mądra, pościgi, blokady, mandaty, praca społeczna zamiast mandatu, różne radiowozy i motocykle | jest |
+| Służby | Karetka, szpital z pracą lekarzy, straż, pomoc drogowa | jest |
+| Praca | Zawody, stroje do pracy, prawdziwe kopanie łopatą i budowanie z cegieł, piachu ubywa z hałdy | jest |
+| Dom | Jak w The Sims: meble, światło lamp, lodówka, szafa, jedzenie i picie | jest |
+| Misje | Fabuła, zlecenia mieszkańców, losowe sytuacje | jest |
+| Razem | Gra wieloosobowa z kodem pokoju | jest |
+| Ekran | Cały ekran w pionie i poziomie, nic nie zasłania środka, napisy w lewym górnym rogu, przyciski z boku | jest |
+| Sterowanie | Chodzenie gałką z prawej, w aucie skręt z lewej i gaz z prawej, do wyboru w ustawieniach | jest |
+| Grafika | Styl realistyczny w klimacie San Andreas, bajkowy, rysunkowy oraz pluszowy dla dzieci | jest |
+| Grafika | Osobne tryby dla słabych i mocnych telefonów oraz komputerów, ustawienia zaawansowane | jest |
+| Wydania | Android do Sklepu Play, przeglądarka, instalator dla Windows | jest |
+| Tryb 18+ | Osobny: broń, walka wręcz, osłony, gangi, sklepy z bronią, życie i kamizelka, zlecenia, chaos | jest |
+
+## Decyzje, których nie zmienia się bez zgody właściciela
+
+1. **Zwykła gra jest dla dzieci.** Nie ma w niej broni, krwi ani walki. Wszystko dla dorosłych siedzi w `akcja/` i jest niewidoczne poza ustawieniami.
+2. **Tryb 18+ jest domyślnie wyłączony**, pyta o rok urodzenia, wymaga czterocyfrowego PIN-u, ma osobny zapis i osobne pokoje, a w jego mieście są sami dorośli. Gracze nie walczą ze sobą.
+3. **Do sklepu trafia wydanie bez trybu 18+** (`-Pdzieci`).
+4. **Żadnych plików z GTA ani innych gier.** Wzorem jest zachowanie i klimat, nie zawartość.
+5. **Zapis musi się wczytać po aktualizacji.** Nie zmieniać przedrostków `pm-` i `pm18-`, nazw baz ani adresów, pod którymi działa gra (`appassets.androidplatform.net/gra/`, `wonderdoodle://gra/`).
+6. **Klucz podpisu aplikacji jest jeden.** Bez niego telefon nie przyjmie aktualizacji. Klucz i hasło nigdy nie trafiają do repozytorium, bo jest publiczne.
+7. **Wielkość ludzi zostaje.** Zmniejszone miały być tylko zwierzęta.
+8. **Kod zostaje zwykłymi plikami**, bez pakowania i zaciemniania, żeby dało się go rozwijać.
+9. **Dane graczy zostają u nich.** Wyniki, rysunki i zdjęcia zapisują się tylko na urządzeniu. Dowolnych wiadomości między graczami nie ma.
+10. **Gałąź `main` jest od razu stroną gry**, więc trafia na nią tylko sprawdzona wersja.
+
+## Rozwiązania odrzucone i dlaczego
+
+| Pomysł | Dlaczego nie |
+| --- | --- |
+| Wgranie plików z GTA San Andreas | Prawa autorskie. Zamiast tego zbudowano własny silnik i dane prowadzenia |
+| Gotowy silnik (Unity, Unreal) | Gra ma działać z linku w przeglądarce i w całości powstawać w rozmowie |
+| Modele z plików | Modele powstają w kodzie: mniejsza gra, łatwe odmiany, brak problemów z licencjami |
+| Żywy szkielet kierowcy w każdym aucie | Za drogie dla telefonu. Kierowca to postać usadzona raz i zapisana jako nieruchoma siatka |
+| Wczytywanie wszystkich modeli naraz | Telefon przycinał. Świat powstaje krok po kroku i przygotowuje się przy wczytywaniu |
+| Walka między graczami w trybie 18+ | Bezpieczeństwo |
+| Dowolny czat | Bezpieczeństwo dzieci. Są gotowe zdania |
+| electron-builder | Zbyt dużo zależności. Wystarczy Electron, własny skrypt i NSIS |
+
+## Jak pracować z właścicielem
+
+- Pisze krótko, często z telefonu i ze zrzutami ekranu. Zrzut pokazuje błąd dokładniej niż słowa, więc trzeba go obejrzeć w całości.
+- Oczekuje zrobionych i sprawdzonych zmian, nie planów. Prosi, żeby samemu zagrać i poszukać podobnych błędów.
+- „Dokończ grę” znaczy: zrobić wszystko, co otwarte, wydać wersję na wszystkie platformy i wysłać pliki.
+- W raporcie zawsze napisać, czego nie dało się sprawdzić, na przykład prawdziwego telefonu.
+- Na dole każdej dużej zmiany: nowy numer wersji, APK, AAB, instalator i ZIP całego projektu.

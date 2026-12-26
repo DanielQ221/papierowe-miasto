@@ -20,7 +20,7 @@ function otworz() {
     width: Math.max(800, o.w), height: Math.max(450, o.h), minWidth: 640, minHeight: 360, fullscreen: !!o.pelny, title: 'Wonderdoodle', backgroundColor: '#fffaf0', autoHideMenuBar: true, show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, backgroundThrottling: true }
   });
-  okno.once('ready-to-show', () => okno.show());
+  const pokaz = () => { if (okno && !okno.isVisible()) okno.show(); }; okno.once('ready-to-show', pokaz); setTimeout(pokaz, 5000); // okno pojawia się także wtedy, gdy karta graficzna długo się budzi
   okno.webContents.on('before-input-event', (e, k) => { if (k.type === 'keyDown' && (k.key === 'F11' || k.key === 'Enter' && k.alt)) { e.preventDefault(); okno.setFullScreen(!okno.isFullScreen()); } });
   // gra niczego nie otwiera na zewnątrz
   okno.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -44,8 +44,10 @@ else {
       if (u.host !== 'gra' || p !== GRA && !p.startsWith(GRA + path.sep) || !fs.existsSync(p)) return new Response('', { status: 404 });
       return net.fetch(pathToFileURL(p).toString());
     });
-    // bez połączeń z siecią i tylko te zgody, z których gra korzysta
-    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (q, dalej) => dalej({ cancel: true }));
+    session.defaultSession.setSpellCheckerEnabled(false);
+    // z internetu korzysta tylko „Gra razem”: łączy graczy przez publiczny serwer PeerJS; wszystko inne jest zablokowane
+    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (q, dalej) => { let ok = false; try { const u = new URL(q.url); ok = u.host === '0.peerjs.com' && /^(https|wss):$/.test(u.protocol); } catch {} dalej({ cancel: !ok }); });
+    // i tylko te zgody, których gra potrzebuje
     const ZGODY = new Set(['media', 'fullscreen', 'pointerLock', 'screen-wake-lock']); session.defaultSession.setPermissionRequestHandler((w, co, dalej) => dalej(ZGODY.has(co))); session.defaultSession.setPermissionCheckHandler((w, co) => ZGODY.has(co));
     otworz();
   });
