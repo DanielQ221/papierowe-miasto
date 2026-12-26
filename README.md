@@ -16,6 +16,13 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Pojazdy: auta, rower, skuter i śmigłowiec. W autach gra radio z kilkoma stacjami.
 - Kreator postaci: fryzury, kolory, korona, peleryna i skrzydła.
 - Postacie, auta i zwierzęta w pełnym 3D. Zwierzęta można głaskać, a do aut wsiadać.
+- Realistyczna grafika: światło słońca i nieba, chmury, góry we mgle, fotograficzne tekstury, woda z odbiciami. W ustawieniach można wrócić do stylu rysunkowego.
+- Sto różnych polskich głosów, mimika twarzy i reakcje ludzi na to, co się dzieje: uskakują, wołają, nagrywają telefonem, pomagają.
+- Prawdziwy ogień i dym, które można ugasić gaśnicą albo wodą z węża.
+- Taśma ostrzegawcza, która faluje na wietrze, pęka i ciągnie się za autem, a robotnicy potem zakładają ją od nowa.
+- Policja zależnie od sytuacji zabezpiecza miejsce stłuczki, kieruje ruchem, pomaga przy pożarze albo rusza w pościg.
+- Duże budowy przy mieście: rusztowania, winda, betoniarki, murarze i tablice informacyjne.
+- Mapa całego świata z wyborem celu i trasą. Napisy oraz przepisy można wyłączyć w ustawieniach.
 - Prowadzenie jak w prawdziwym aucie: każdy pojazd inaczej przyspiesza i skręca, są poślizgi, hamulec ręczny, ślady opon i uszkodzenia. W ustawieniach jest też łatwe prowadzenie z pomocą gry.
 - Wypadki bez krwi: potrącona osoba leży i widzi gwiazdki, można zadzwonić pod 112 i pomóc. Karetka zabiera ją do szpitala. Gdy trafi tam gracz, zostaje na leczeniu i ogląda pracę lekarzy albo wypisuje się na własne życzenie.
 - Zniszczenia i naprawy: blacha się gnie, szyby pękają, odpadają zderzaki i lusterka, łapie się gumę. Latarnie, znaki, płoty, ławki i hydranty można przewrócić, a za szkody przychodzi rachunek. Po pewnym czasie służby stawiają je z powrotem.
@@ -81,6 +88,13 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `zdarzenia.js` | losowe zdarzenia |
 | `kraksy.js` | skutki stłuczek: kierowca, świadkowie, przewrócone motocykle |
 | `sound.js` | dźwięki i muzyka |
+| `glosy.js`, `glosy/` | nagrane głosy postaci |
+| `grafika.js` | światło, niebo, góry i styl grafiki |
+| `ogien.js` | ogień, dym, woda, wybuchy i plamy na ziemi |
+| `reakcje.js`, `potracenia.js` | reakcje ludzi, potrącenia ludzi i zwierząt |
+| `interwencje.js` | policja przy stłuczce, pożarze i poszkodowanym |
+| `budowy.js` | duże budowy przy mieście |
+| `mapa.js`, `leczenie.js` | mapa z celem, praca lekarzy |
 | `learn.js` | znaki, pytania, profile i statystyki |
 | `auta.js`, `wsiadanie.js`, `tuning.js` | wygląd aut, wsiadanie i wysiadanie, tuning |
 | `policja.js` | zachowanie policji |
@@ -101,4 +115,8 @@ Przepisy i taryfikator za prędkość sprawdzano w grudniu 2026. Pozostałe mand
 
 ## Tekstury
 
-Tekstury w folderze `tex/` pochodzą z zestawu [aiboom-anime-cel-textures-2k-cc0](https://github.com/tenlyra-ai/aiboom-anime-cel-textures-2k-cc0) (licencja CC0). Zostały zmniejszone do formatu WebP. Tekstura asfaltu (`z-asfalt`) powstała na potrzeby tej gry.
+Tekstury ścian, dachów, ziemi i dróg (`tex/k-*`, `tex/z-*`) powstały ze zdjęć z [Poly Haven](https://polyhaven.com) (licencja CC0), a trawa i liście zostały narysowane na potrzeby gry. Pozostałe (`tex/o-*`) pochodzą z zestawu [aiboom-anime-cel-textures-2k-cc0](https://github.com/tenlyra-ai/aiboom-anime-cel-textures-2k-cc0) (licencja CC0). Wszystkie zostały zmniejszone do formatu WebP.
+
+## Głosy
+
+Nagrania w folderze `glosy/` wygenerował program [Piper](https://github.com/rhasspy/piper) z polskich głosów gosia, darkman i mc_speech (licencja CC0). Sto postaci powstało z nich przez zmianę wysokości, tempa i barwy.

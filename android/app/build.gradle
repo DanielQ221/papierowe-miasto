@@ -12,8 +12,8 @@ android {
         applicationId 'app.wonderdoodle.game'   // po wydaniu w Sklepie Play nie wolno tego zmieniać
         minSdk 26
         targetSdk 36
-        versionCode 5                            // przy każdej nowej wersji o 1 więcej
-        versionName '1.4'
+        versionCode 6                            // przy każdej nowej wersji o 1 więcej
+        versionName '1.5'
     }
     signingConfigs {
         wydanie {
@@ -38,7 +38,7 @@ android {
 // gra jest w katalogu wyżej: te same pliki trafiają na stronę i do aplikacji
 def gra = tasks.register('gra', Sync) {
     from(rootProject.file('..')) {
-        include 'index.html', '*.js', 'tex/**', 'silnik/**', 'lib/**', 'ikony/ikona-192.png', 'manifest.webmanifest'
+        include 'index.html', '*.js', '*.css', 'tex/**', 'glosy/**', 'silnik/**', 'lib/**', 'ikony/ikona-192.png', 'manifest.webmanifest'
     }
     into layout.buildDirectory.dir('gra/gra')
 }

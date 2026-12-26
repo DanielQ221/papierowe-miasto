@@ -36,7 +36,7 @@
 #padH{right:96px;bottom:14px}#padH b{width:66px;height:46px;border-radius:15px;background:#ffe08ab8;font-size:13.5px;font-weight:800;color:var(--ink)}#padH b.on{background:#ffb84d}
 #padW{left:12px;grid-template-columns:repeat(3,56px);gap:4px}#padW b{width:56px;height:56px;border-radius:16px}#padW svg{width:28px;height:28px}#padW b:nth-child(1){grid-area:1/2}#padW b:nth-child(2){grid-area:2/1}#padW b:nth-child(3){grid-area:2/2}#padW b:nth-child(4){grid-area:2/3}
 #acts{position:fixed;right:14px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}#acts button{min-height:48px;border-radius:24px;padding:5px 17px;font-size:16px;border-width:2.5px;touch-action:none;opacity:.93}#acts #jump{background:#ffc93cd0}
-.car.arrows #acts{right:auto;left:12px;bottom:92px;flex-direction:row-reverse;gap:7px}.car.arrows #acts button{min-height:42px;padding:4px 13px;font-size:15px}
+.car.arrows #acts{right:auto;left:12px;bottom:101px;flex-direction:row-reverse;gap:7px}.car.arrows #acts button{min-height:42px;padding:4px 13px;font-size:15px}
 html:not(.mouse) body.foot:not(.lewa) :is(#stick,#padW),html:not(.mouse) body.car.joy:not(.lewa) #stick{left:auto;right:16px}html:not(.mouse) body:is(.foot,.car.joy):not(.lewa) #acts{right:auto;left:14px;align-items:flex-start}
 body.car.joy #padH{left:146px;right:auto}html:not(.mouse) body.car.joy:not(.lewa) #padH{left:auto;right:146px}
 /* komputer */

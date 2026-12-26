@@ -19,6 +19,9 @@ Silnik to folder `silnik/`. Liczy ruch, zderzenia, upadki i animacje. Obraz rysu
 | `scena.js` | sektory świata, stopnie szczegółów, punkty modeli, słownik grafiki |
 | `place.js` | rozstawianie skoczni i przedmiotów w świecie |
 | `podglad.js` | podgląd dla twórcy |
+| `droga.js` | szukanie drogi dla ludzi i pojazdów wokół przeszkód |
+| `rozpad.js` | rozpadanie się przedmiotów na kawałki, siano |
+| `tasma.js` | taśma ostrzegawcza i wiatr |
 
 `game.js` łączy silnik z grą w funkcji `Silnik.start({...})`: podaje wysokość terenu, przeszkody i scenę.
 
@@ -113,6 +116,14 @@ Dopisz mebel do `FURN` w `meble.js`. Pole `light: [x, y, z, kolor, moc]` robi z 
 ### Strój do pracy
 
 Dopisz wygląd do `STROJE` w `stroj.js` i wywołaj `Stroj.praca('nazwa')`, gdy zaczyna się praca.
+
+### Ogień, woda i dym
+
+`ogien.js` rysuje wszystkie drobiny jednym poleceniem. `Ogien.nowy({ x, y, z, s, pole: [szer, wys, głęb], h })` rozpala ogień, `Ogien.struga(x, y, z, vx, vy, vz, dt)` leje wodę, która go gasi, `Ogien.wybuch(x, y, z, s)` robi wybuch, a `Ogien.dym`, `Ogien.iskry` i `Ogien.kurz` pojedyncze kłęby. `gdyZgasnie` w opisie ognia uruchamia się po ugaszeniu.
+
+### Taśma i wiatr
+
+`Silnik.tasma.nowa(punkty)` rozwiesza taśmę między słupkami. Sama faluje, pęka od auta i ciągnie się za nim. `Silnik.tasma.wiatr(x, z, wynik)` podaje wiatr w danym miejscu, więc mogą z niego korzystać też dym i liście.
 
 ## Podgląd
 
