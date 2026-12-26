@@ -4,8 +4,16 @@ const View = (() => {
   let S = 1;
   // w aplikacji na Androida pełny ekran i obrót robi sam telefon
   const nat = window.Telefon || null; if (nat) { mouse = false; try { want = localStorage.getItem('pm-obrot') !== '0'; } catch { want = true; } }
+  // Wygląd z osobnego pliku. Gdy telefon go nie przyjmie (zerwana sieć, zły typ pliku), treść trafia na stronę wprost.
+  async function styl(href) {
+    let l = [...document.querySelectorAll('link[rel=stylesheet]')].find(q => q.getAttribute('href') === href);
+    if (!l) { l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; await new Promise(ok => { l.onload = l.onerror = ok; document.head.append(l); setTimeout(ok, 8000); }); }
+    let jest = false; try { jest = !!l.sheet && l.sheet.cssRules.length > 0; } catch {} if (jest) return true;
+    for (let i = 0; i < 3; i++) try { const r = await fetch(href, { cache: 'reload' }); if (!r.ok) throw Error(r.status); const s = document.createElement('style'); s.textContent = await r.text(); l.after(s); dispatchEvent(new Event('resize')); return true; } catch { await new Promise(ok => setTimeout(ok, 700 * (i + 1))); }
+    return false;
+  }
   const V = {
-    nat,
+    nat, styl,
     // w i h to rozmiar układu gry, a s mówi, ile razy jest on powiększony na tym ekranie
     app, get s() { return S; }, get w() { return (rot ? innerHeight : innerWidth) / S; }, get h() { return (rot ? innerWidth : innerHeight) / S; }, get rot() { return rot; }, get mouse() { return mouse; }, get touch() { return !mouse; },
     // punkt i prostokąt przeliczone na układ gry
@@ -46,5 +54,5 @@ const View = (() => {
   const gesto = () => { matchMedia(`(resolution:${devicePixelRatio}dppx)`).addEventListener('change', () => { fit(); gesto(); }, { once: true }); }; try { gesto(); } catch {}
   // laptop z ekranem dotykowym: liczy się to, czego ktoś właśnie używa
   addEventListener('pointerdown', e => { const m = e.pointerType === 'mouse'; if (m !== mouse) { mouse = m; fit(); } }, true); addEventListener('keydown', e => { if (!mouse && e.isTrusted && /^(Key|Arrow|Space)/.test(e.code) && matchMedia('(any-pointer:fine)').matches) { mouse = true; fit(); } });
-  if (nat) nat.obrot(want); fit(); return V;
+  if (nat) nat.obrot(want); fit(); styl('ekran.css'); return V;
 })();

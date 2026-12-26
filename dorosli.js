@@ -25,7 +25,7 @@ const Dorosli = (() => {
   async function wczytaj(S, api) {
     if (!on) return false; if (!await jest()) { api.say('Ta wersja gry nie ma trybu 18+.', 5000); return false; }
     try { await Promise.all(window.AKCJA_PLIKI.map(f => skrypt('akcja/' + f))); } catch (e) { console.error(e); api.say('Nie udało się wczytać trybu 18+. Sprawdź internet i spróbuj jeszcze raz.', 6000); return false; }
-    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'akcja/akcja.css'; document.head.append(css); document.documentElement.classList.add('t18'); window.Akcja.start(S, api); return true;
+    await View.styl('akcja/akcja.css'); document.documentElement.classList.add('t18'); window.Akcja.start(S, api); return true;
   }
 
   // ---------- okna ----------
@@ -45,7 +45,7 @@ const Dorosli = (() => {
     const b = win('Tryb 18+'), f = pole('W którym roku się urodziłeś lub urodziłaś?', { ph: 'RRRR' }), z = el('p', 'zle'); b.append(el('p', '', 'Ta część gry jest tylko dla osób pełnoletnich. Jest w niej broń, strzelaniny, krew, pożary i przestępczość. Ma osobny zapis, a zwykła gra się nie zmienia.'), f, z, btn('Dalej', () => { const r = +f.i.value, t = new Date().getFullYear(); if (!(r > t - 120 && r <= t)) { z.textContent = 'Wpisz rok czterema cyframi.'; return; } if (t - r < 19) { zapisz({ ...dane(), blok: Date.now() + 864e5 }); menu(); return; } nowyPin('Ustaw PIN'); }, 'go wide'));
   }
   function nowyPin(tyt) {
-    const b = win(tyt), a = pole('Nowy PIN, cztery cyfry', { haslo: 1 }), c = pole('Powtórz PIN', { haslo: 1 }), z = el('p', 'zle'); b.append(el('p', '', 'PIN jest potrzebny przy każdym wejściu do trybu 18+. Nie podawaj go dzieciom. Gra nie zna go w całości, więc go zapamiętaj.'), a, c, z, btn('Zapisz PIN', async () => { if (a.i.value.length < 4) return z.textContent = 'PIN ma cztery cyfry.'; if (a.i.value !== c.i.value) return z.textContent = 'Te dwa PIN-y się różnią.'; if (/^(\d)\1{3}$|^1234$|^4321$/.test(a.i.value)) return z.textContent = 'Ten PIN łatwo zgadnąć. Wybierz inny.'; const sol = nowaSol(); zapisz({ sol, pin: await skrot(a.i.value, sol), zle: 0 }); if (on) { const q = win('Tryb 18+'); q.append(el('p', '', 'PIN zmieniony.')); return; } wejdz(); }, 'go wide'));
+    const b = win(tyt), a = pole('Nowy PIN, cztery cyfry', { haslo: 1 }), c = pole('Powtórz PIN', { haslo: 1 }), z = el('p', 'zle'), para = el('div', 'pin2'); para.append(a, c); b.append(el('p', '', 'PIN jest potrzebny przy każdym wejściu do trybu 18+. Nie podawaj go dzieciom. Gra nie zna go w całości, więc go zapamiętaj.'), para, z, btn('Zapisz PIN', async () => { if (a.i.value.length < 4) return z.textContent = 'PIN ma cztery cyfry.'; if (a.i.value !== c.i.value) return z.textContent = 'Te dwa PIN-y się różnią.'; if (/^(\d)\1{3}$|^1234$|^4321$/.test(a.i.value)) return z.textContent = 'Ten PIN łatwo zgadnąć. Wybierz inny.'; const sol = nowaSol(); zapisz({ sol, pin: await skrot(a.i.value, sol), zle: 0 }); if (on) { const q = win('Tryb 18+'); q.append(el('p', '', 'PIN zmieniony.')); return; } wejdz(); }, 'go wide'));
   }
   function spytaj() {
     const d0 = dane(), b = win('Tryb 18+'), f = pole('PIN', { haslo: 1 }), z = el('p', 'zle'), ok = btn('Wejdź', async () => {

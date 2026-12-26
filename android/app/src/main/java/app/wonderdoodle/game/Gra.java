@@ -177,11 +177,13 @@ public class Gra extends Activity {
         }
     }
 
-    private static boolean tekst(String p) { return p.endsWith(".html") || p.endsWith(".js") || p.endsWith(".webmanifest") || p.endsWith(".txt"); }
+    private static boolean tekst(String p) { return p.endsWith(".html") || p.endsWith(".js") || p.endsWith(".css") || p.endsWith(".webmanifest") || p.endsWith(".txt"); }
     private static String typ(String p) {
         switch (p.substring(p.lastIndexOf('.') + 1)) {
             case "html": return "text/html";
             case "js": return "text/javascript";
+            case "css": return "text/css"; // z innym typem telefon odrzuca wygląd
+            case "mp3": return "audio/mpeg";
             case "webp": return "image/webp";
             case "png": return "image/png";
             case "jpg": return "image/jpeg";

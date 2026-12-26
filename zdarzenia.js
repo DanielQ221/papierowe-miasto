@@ -146,10 +146,11 @@ const Zdarzenia = (() => {
     Object.assign(e, k, { id, t: 0 }); E = e; e.start && e.start(); Snd.chime(); g.say(e.wstep, 6000); City.ui(); return true;
   }
   const wolne = () => { const s = City.state, u = Street.state; return !g.open && !Life.inside && !you.down && !you.tum && !you.sky && !(you.car && you.car.alt > .5) && !s.W && !s.R && !s.E && !Story.on && !u.V && !u.P && !Life.pie && !g.placing && !Warsztat.praca; };
+  const zlec = () => TRYB18 && typeof Zlec !== 'undefined' && !!Zlec.on; // zlecenie 18+ ma pierwszeństwo
   function tick(dt) {
     for (const w of [...resztki]) { w.t += dt; if (w.tick) w.tick(dt); else for (const n of w.L) if (n.g.visible) g.pose(n, 0, Y(n.x, n.z), dt, w.t < 5 ? 'wave' : null); for (const o of w.C) if (!w.tick) moveCar(o.u, dt, 0, 0, 0, false, g.T); const q = Math.min(...[w, ...w.C].map(o => D(o.x, o.z))); if (q > 95 || w.t > 40 && q > 42) { sprzataj(w); resztki.splice(resztki.indexOf(w), 1); } }
-    if (E) { E.t += dt; const e = E; for (const o of e.C) moveCar(o.u, dt, 0, 0, 0, false, g.T); e.tick(dt); if (E === e && (e.t > e.max && !e.st || e.t > e.max + 160 || D(e.x, e.z) > 210 || City.state.W || Story.on)) { if (D(e.x, e.z) > 210 || e.t > e.max) K.toast('Zdarzenie minęło'); koniec(); } return; }
-    if (g.set.zd === false || !wolne()) return; if ((next -= dt) > 0) return; next = 12; const L = Object.keys(LISTA).filter(k => !last.includes(k)); let s = 0; for (const k of L) s += WAGA[k]; let r = Math.random() * s; for (const k of L) if ((r -= WAGA[k]) < 0) { zacznij(k); break; }
+    if (E) { E.t += dt; const e = E; for (const o of e.C) moveCar(o.u, dt, 0, 0, 0, false, g.T); e.tick(dt); if (E === e && (e.t > e.max && !e.st || e.t > e.max + 160 || D(e.x, e.z) > 210 || City.state.W || Story.on || zlec())) { if (D(e.x, e.z) > 210 || e.t > e.max) K.toast('Zdarzenie minęło'); koniec(); } return; }
+    if (g.set.zd === false || !wolne() || zlec()) return; if ((next -= dt) > 0) return; next = 12; const L = Object.keys(LISTA).filter(k => !last.includes(k)); let s = 0; for (const k of L) s += WAGA[k]; let r = Math.random() * s; for (const k of L) if ((r -= WAGA[k]) < 0) { zacznij(k); break; }
   }
   return {
     init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, tick, koniec, zacznij, LISTA, get stan() { return E; }, get text() { return E ? E.text : ''; }, get tgt() { return E ? [E.x, E.z] : null; }, pins: () => E ? [[E.x, E.z, E.kolor || '#ffd23f', '!']] : [],

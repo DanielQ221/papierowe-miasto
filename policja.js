@@ -78,9 +78,10 @@ const Policja = (() => {
     if (p.i < 0) { let b = 7; w.trail.forEach((q, i) => { const e = Math.hypot(q[0] - p.x, q[1] - p.z); if (e < b) { b = e; p.i = i; } }); } else for (let k = Math.min(N - 1, p.i + 9); k >= p.i; k--) if (Math.hypot(w.trail[k][0] - p.x, w.trail[k][1] - p.z) < 5) { p.i = Math.min(N - 1, k + 1); break; }
     const v = Math.min(top * (dd > 60 ? 1.4 : dd > 26 ? 1.2 : 1), dd < 15 ? v0 + 4 : 99); if (blisko && dd < 20) return [you.x, you.z, dd < 6.5 ? Math.min(v, v0 * .92) : v]; if (p.i >= 0) return [...w.trail[p.i], v]; return [...naDroge(you.x + (r ? Math.sin(r.h) * v0 * 2 : 0), you.z + (r ? Math.cos(r.h) * v0 * 2 : 0)), v];
   }
-  const MEGA = ['Zatrzymaj pojazd! Tu policja!', 'Zjedź na bok i zgaś silnik!', 'Kierowco, stop! Nie narażaj ludzi!', 'Zwolnij i stań przy krawężniku!'], PIESZO = ['Stój, policja!', 'Zatrzymaj się!', 'Nie uciekaj, porozmawiajmy!', 'Hej, stój!'];
+  const MEGA = ['Zatrzymaj pojazd! Tu policja!', 'Zjedź na bok i zgaś silnik!', 'Kierowco, stop! Nie narażaj ludzi!', 'Zwolnij i stań przy krawężniku!'], PIESZO = TRYB18 ? ['Stój, policja!', 'Rzuć broń!', 'Ręce do góry!', 'Na ziemię, ale już!'] : ['Stój, policja!', 'Zatrzymaj się!', 'Nie uciekaj, porozmawiajmy!', 'Hej, stój!'];
   // zwraca 'mam', gdy uciekinier jest złapany, i 'zgubiony', gdy gwiazdka gaśnie
   function goni(w, dt, H) {
+    if (TRYB18 && typeof Walka !== 'undefined' && Walka.koniec) return null;
     const L = w.L = H.L, r = you.car, fly = r && r.alt > 4, v0 = r ? Math.abs(r.v) : Math.hypot(you.x - (w.px ?? you.x), you.z - (w.pz ?? you.z)) / Math.max(dt, .001); w.px = you.x; w.pz = you.z; w.t += dt; w.wie ||= { x: you.x, z: you.z, h: r ? r.h : you.h, v: 0 };
     // co kto widzi: na piechotę trudniej wypatrzeć, a w innym aucie jeszcze trudniej
     if (w.auto === undefined) w.auto = r ? r.g : null; const inne = r ? w.auto && w.auto !== r.g : !!w.auto && w.nie > 4, zas = fly ? 60 : w.widac ? (r ? 54 : 40) : inne ? 13 : r ? 40 : 24;

@@ -61,7 +61,7 @@ h1{margin:0;font-weight:800;font-size:clamp(42px,11cqw,84px);line-height:.95;col
 #heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 #heroes button{padding:2px;height:86px;background:#dff1f3}#heroes button[aria-pressed=true]{background:var(--sun)}
 #heroes canvas{height:78px;width:auto;max-width:100%;object-fit:contain}
-.panel{background:#2f2a3380;box-shadow:0 0 0 200px #2f2a3380;align-items:center;justify-content:center;padding:12px;z-index:5}
+.panel{inset:calc(-1*var(--g,0px)) calc(-1*var(--p,0px)) calc(-1*var(--d,0px)) calc(-1*var(--l,0px));background:#2f2a3380;align-items:center;justify-content:center;padding:calc(12px + var(--g,0px)) calc(12px + var(--p,0px)) calc(12px + var(--d,0px)) calc(12px + var(--l,0px));z-index:5}
 .panel>div{background:var(--paper);border-radius:20px;border:2.5px solid var(--ink);width:min(680px,100%);max-height:100%;overflow:auto;padding:16px;user-select:text;-webkit-user-select:text}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 h2{margin:0;font-size:26px;line-height:1.1}
@@ -132,7 +132,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @container app (max-height:480px){#bRadio svg,#bPhone svg{margin:auto}#bNet:not(.on) b{display:none}.mouse :is(#bPhone,#bRadio,#bNet)::after{display:none}}
 
 
-@container app (min-width:600px) and (max-height:480px){#speed{left:50%}}
+@container app (min-width:600px) and (max-height:480px){#speed{left:50%}.car.arrows #speed{left:248px;bottom:16px}}
 
 
 .mouse #bTurn svg:first-child,html:not(.mouse) #bTurn svg:last-child{display:none}#go2+button{margin-top:10px}
@@ -160,7 +160,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #tun{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(720px,calc(100% - 20px));background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:10px;box-sizing:border-box;z-index:6;pointer-events:auto}#tun[hidden]{display:none}#tun .pasek{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}#tun .pasek button{flex:0 0 auto;white-space:nowrap;box-shadow:none}#tun [aria-pressed=true]{background:var(--sun)}#tun .kolor{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;margin:3px}#tun .kolor[aria-pressed=true]{outline:4px solid var(--teal);outline-offset:1px}#tun .dol{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#tun .dol p{flex:1 1 150px;margin:0;font-weight:700}#tun button:disabled{opacity:.55;cursor:default}
 @container app (max-width:520px){#tun .dol p{flex:1 1 100%}#tun .dol button{flex:1 1 40%}}@container app (max-height:480px){#tun{left:auto;right:calc(10px + env(safe-area-inset-right,0px));transform:none;width:min(400px,50%)}#tun .dol p{flex:1 1 100%}#tun .dol button{flex:1 1 40%}}
 #ui:has(#pie:not([hidden])) #kop{visibility:hidden}.car #kop p{display:none}.car #kop{background:none;border:0;box-shadow:none;padding:0;bottom:176px}.car:has(#kop:not([hidden])) #padH{visibility:hidden}@container app (min-width:600px){.car #kop{bottom:112px}}@container app (max-height:480px){.car #kop{bottom:98px}}.tuning #hud>:not(#tun):not(#say){visibility:hidden!important}.tuning #hud>:not(#tun):not(#say) *{visibility:hidden!important}
-.pin{display:flex;flex-direction:column;gap:6px;font-weight:700;margin:10px 0}.pin input{font:inherit;font-size:26px;letter-spacing:.3em;text-align:center;padding:8px;border:3px solid var(--ink);border-radius:14px;width:190px;max-width:100%;box-sizing:border-box;background:#fff}.zle{color:#b3261e;font-weight:700;min-height:1.3em}
+.pin2{display:flex;flex-wrap:wrap;gap:0 18px}.pin{display:flex;flex-direction:column;gap:6px;font-weight:700;margin:10px 0}.pin input{font:inherit;font-size:26px;letter-spacing:.3em;text-align:center;padding:8px;border:3px solid var(--ink);border-radius:14px;width:190px;max-width:100%;box-sizing:border-box;background:#fff}.zle{color:#b3261e;font-weight:700;min-height:1.3em}
 </style><link rel="stylesheet" href="ekran.css"></head><body><div id="app">
 <canvas id="view" aria-label="Wonderdoodle: rysunkowe miasto w 3D"></canvas>
 <div id="ui">
