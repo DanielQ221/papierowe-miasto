@@ -129,7 +129,7 @@ function duze(x, z) { for (const g of DUZE) { const q = g.userData.duzy; if (!g.
 // model ze szkieletem; bones: [rodzic, x, y, z] w pozycji spoczynkowej
 function rigged(kit, bones, ink = Mat.inkSkin) {
   const g = new TH.Group(), geo = kit.geo(true), a = new TH.SkinnedMesh(geo, Mat.skin), B = bones.map(() => new TH.Bone()); bones.forEach(([p, x, y, z], i) => { const q = p < 0 ? [0, 0, 0] : bones[p].slice(1); B[i].position.set(x - q[0], y - q[1], z - q[2]); p < 0 ? a.add(B[i]) : B[p].add(B[i]); });
-  a.updateMatrixWorld(true); const sk = new TH.Skeleton(B); Silnik.scena.slownik.wpisz(sk); a.bind(sk); g.add(a); const b = new TH.SkinnedMesh(kit.line(true), ink); kit.slim(); if (Graf.real) b.geometry = kit.cie(); b.bind(sk, a.bindMatrix); b.castShadow = true; g.add(b); g.userData.bones = B; g.userData.lod = { a, b, k: kit, l: 0 }; return g;
+  a.updateMatrixWorld(true); const sk = new TH.Skeleton(B); Silnik.scena.slownik.wpisz(sk); a.bind(sk); g.add(a); const b = new TH.SkinnedMesh(kit.line(true), ink); kit.slim(); if (Graf.real) b.geometry = kit.cie(); b.bind(sk, a.bindMatrix); b.castShadow = true; g.add(b); g.userData.bones = B; g.userData.spocz = bones; g.userData.lod = { a, b, k: kit, l: 0 }; return g;
 }
 
 // ---------- ludzie ----------

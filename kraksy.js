@@ -50,7 +50,7 @@ const Kraksy = (() => {
   function spada(e, dt) {
     const { n, t } = e, l = n.lalka, m = n.g; e.t0 += dt; if (!m.parent) return true;
     if (e.st === 'leci') { n.x = l.x; n.z = l.z; if (!l.spi) return false; const { wznak, h } = l.lezy; l.koniec(); e.st = 'wstaje'; e.t0 = 0; n.h = wznak ? h + PI : h; e.q = m.quaternion.clone(); e.p = m.position.clone(); [n.x, n.z] = g.push(l.x, l.z, .5); e.y = World.y(n.x, n.z); return false; }
-    const k = Math.min(1, e.t0 / .55), w = gl(k); q1.setFromAxisAngle(m.up, n.h); m.quaternion.copy(e.q).slerp(q1, w); m.position.set(e.p.x + (n.x - e.p.x) * w, e.p.y + (e.y - e.p.y) * w, e.p.z + (n.z - e.p.z) * w); if (Silnik.animacje.graj(n.u, 'wstaje', dt) || k < 1) return false;
+    const k = Math.min(1, e.t0 / .55), w = gl(k); q1.setFromAxisAngle(m.up, n.h); m.quaternion.copy(e.q).slerp(q1, w); m.position.set(e.p.x + (n.x - e.p.x) * w, e.p.y + (e.y - e.p.y) * w, e.p.z + (n.z - e.p.z) * w); const trwa = Silnik.animacje.graj(n.u, 'wstaje', dt) || k < 1; Silnik.ragdoll.oprzyj(m, n.u, e.y); if (trwa) return false;
     m.rotation.set(0, n.h, 0); n.u.wow = 0; n.rh = undefined; n.wx = undefined; n.tum = 0; n.lalka = null; return true;
   }
   const zapomnij = n => { if (!n) return; if (n.lalka) n.lalka.koniec(); n.lalka = null; const i = spadli.findIndex(e => e.n === n); if (i >= 0) spadli.splice(i, 1); n.g.parent && n.g.parent.remove(n.g); };
