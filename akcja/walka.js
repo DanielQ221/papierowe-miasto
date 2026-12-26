@@ -100,7 +100,7 @@ const Walka = (() => {
   // auto z ruchu staje się zwykłym autem bez kierowcy
   function puste(t, ucieka = 1) {
     const i = g.traffic.indexOf(t); if (i < 0) return t; g.traffic.splice(i, 1); S.remove(t.g); const u = t.g.userData, st = Silnik.zniszczenia.stan(t.g), r = City.spawn(t.kind, t.col || u.col, t.x, t.z, t.h, t.lab || '', { from: t, ok: 1 }); try { Silnik.zniszczenia.odtworz(r.g, st); } catch {} r.hp = t.hp; r.v = 0; t.hp = 100; t.wrak = 0; t.panika = 0; if (SPAL.has(t)) { SPAL.set(r, SPAL.get(t)); SPAL.delete(t); }
-    if (ucieka) { const s = City.sideOf(t), n = g.person(someone(Math.random, 'Kierowca'), s[0], s[1], 'Kierowca', ['Zostaw mnie!']); n.tmp = 1; n.g.position.set(s[0], World.y(...s), s[1]); g.npcs.push(n); n.wsi = Wsiad.wysiada(r.g, n.g, { gotowe: () => { n.wsi = null; n.x = n.g.position.x; n.z = n.g.position.z; n.h = n.g.rotation.y; Reakcje.scena('strzaly', r.x, r.z, 7, 20); } }); if (n.wsi) n.wsi.szyb = 2; Ludzie.tymcz(n, 40); r.wysiadl = n; } return r;
+    if (ucieka) { const s = City.sideOf(t), n = g.person(t.g && t.g.userData.kier ? { ...t.g.userData.kier } : someone(Math.random, 'Kierowca'), s[0], s[1], 'Kierowca', ['Zostaw mnie!']); n.tmp = 1; n.g.position.set(s[0], World.y(...s), s[1]); g.npcs.push(n); n.wsi = Wsiad.wysiada(r.g, n.g, { gotowe: () => { n.wsi = null; n.x = n.g.position.x; n.z = n.g.position.z; n.h = n.g.rotation.y; Reakcje.scena('strzaly', r.x, r.z, 7, 20); } }); if (n.wsi) n.wsi.szyb = 2; Ludzie.tymcz(n, 40); r.wysiadl = n; } return r;
   }
   const uciekaKierowca = t => { if (!t.rover && t.v > 7) return; puste(t); };
   function spal(dt) {
