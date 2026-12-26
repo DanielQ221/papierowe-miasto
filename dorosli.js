@@ -37,7 +37,7 @@ const Dorosli = (() => {
     if (on) { const b = win('Tryb 18+'); b.append(el('p', '', 'Grasz w trybie 18+. Po wyjściu wraca zwykła gra z jej własnym zapisem.'), btn('Wyjdź z trybu 18+', wyjdz, 'go wide'), btn('Zmień PIN', () => nowyPin('Zmień PIN'), 'wide')); if (window.Akcja) Akcja.opcje(b); return; }
     const b = win('Tryb 18+'), p = el('p', '', 'Sprawdzam…'); b.append(p); if (!await jest()) { p.textContent = 'Ta wersja gry nie ma trybu 18+. To wydanie dla dzieci.'; return; }
     const d = dane(); if (d.blok && Date.now() < d.blok) { p.textContent = 'Tryb 18+ jest teraz zablokowany na tym urządzeniu.'; return; }
-    d.pin ? spytaj() : wiek();
+    d.pin && !(d.reset && Date.now() > d.reset) ? spytaj() : wiek();
   }
   // pytanie o rok jest neutralne; samego roku gra nie zapisuje
   function wiek() {
@@ -47,12 +47,11 @@ const Dorosli = (() => {
     const b = win(tyt), a = pole('Nowy PIN, cztery cyfry', { haslo: 1 }), c = pole('Powtórz PIN', { haslo: 1 }), z = el('p', 'zle'); b.append(el('p', '', 'PIN jest potrzebny przy każdym wejściu do trybu 18+. Nie podawaj go dzieciom. Gra nie zna go w całości, więc go zapamiętaj.'), a, c, z, btn('Zapisz PIN', async () => { if (a.i.value.length < 4) return z.textContent = 'PIN ma cztery cyfry.'; if (a.i.value !== c.i.value) return z.textContent = 'Te dwa PIN-y się różnią.'; if (/^(\d)\1{3}$|^1234$|^4321$/.test(a.i.value)) return z.textContent = 'Ten PIN łatwo zgadnąć. Wybierz inny.'; const sol = nowaSol(); zapisz({ sol, pin: await skrot(a.i.value, sol), zle: 0 }); if (on) { const q = win('Tryb 18+'); q.append(el('p', '', 'PIN zmieniony.')); return; } wejdz(); }, 'go wide'));
   }
   function spytaj() {
-    const b = win('Tryb 18+'), f = pole('PIN', { haslo: 1 }), z = el('p', 'zle'), ok = btn('Wejdź', async () => {
+    const d0 = dane(), b = win('Tryb 18+'), f = pole('PIN', { haslo: 1 }), z = el('p', 'zle'), ok = btn('Wejdź', async () => {
       const d = dane(), cz = (d.do || 0) - Date.now(); if (cz > 0) return z.textContent = `Za dużo prób. Poczekaj ${Math.ceil(cz / 1000)} s.`; if (f.i.value.length < 4) return z.textContent = 'PIN ma cztery cyfry.'; ok.disabled = true; const h = await skrot(f.i.value, d.sol); ok.disabled = false; f.i.value = '';
-      if (h === d.pin) { zapisz({ ...d, zle: 0, do: 0 }); return wejdz(); } const n = (d.zle || 0) + 1; zapisz({ ...d, zle: n, do: n >= 4 ? Date.now() + 30000 * 2 ** Math.min(6, n - 4) : 0 }); z.textContent = n >= 4 ? 'Zły PIN. Następna próba za chwilę.' : 'Zły PIN.';
-    }, 'go wide'); f.i.onkeydown = e => { if (e.key === 'Enter') ok.click(); }; b.append(f, z, ok, btn('Nie pamiętam PIN-u', () => { const q = win('Nowy PIN'); q.append(el('p', '', 'Bez PIN-u można tylko zacząć od nowa: zapis trybu 18+ zostanie usunięty, a zwykła gra zostaje bez zmian.'), btn('Usuń zapis trybu 18+ i ustaw nowy PIN', () => { kasuj(); wiek(); }, 'wide'), btn('Wróć', spytaj, 'go wide')); }, 'wide'));
+      if (h === d.pin) { zapisz({ ...d, zle: 0, do: 0, reset: 0 }); return wejdz(); } const n = (d.zle || 0) + 1; zapisz({ ...d, zle: n, do: n >= 4 ? Date.now() + 30000 * 2 ** Math.min(6, n - 4) : 0 }); z.textContent = n >= 4 ? 'Zły PIN. Następna próba za chwilę.' : 'Zły PIN.';
+    }, 'go wide'); f.i.onkeydown = e => { if (e.key === 'Enter') ok.click(); }; b.append(f, z, ok, ...(d0.reset ? [el('p', 'nick', `Poproszono o nowy PIN. Będzie można go ustawić za ${Math.max(1, Math.ceil((d0.reset - Date.now()) / 3600000))} godz. Wpisanie dobrego PIN-u anuluje tę prośbę.`)] : [btn('Nie pamiętam PIN-u', () => { const q = win('Nowy PIN'); q.append(el('p', '', 'Żeby nikt nie obszedł blokady od razu, nowy PIN można ustawić dopiero po 24 godzinach. Do tego czasu działa stary PIN, a zapis gry zostaje.'), btn('Poproś o nowy PIN', () => { zapisz({ ...dane(), reset: Date.now() + 864e5 }); spytaj(); }, 'wide'), btn('Wróć', spytaj, 'go wide')); }, 'wide')])); f.i.focus && f.i.focus();
   }
-  function kasuj() { try { for (const k of Object.keys(st)) if (k.startsWith('pm18-')) st.removeItem(k); } catch {} pisz(DANE, null); try { indexedDB.deleteDatabase('papierowe-miasto-18'); } catch {} }
 
   // ---------- w trybie 18+ są sami dorośli ----------
   const NOWE = { 0: { name: 'Nina', skin: '#f6cfb0', hair: '#7a3f22', top: '#2b2f3a', leg: '#3f5f9e', style: 'dlugie', shoe: '#26242b', size: 1.02 }, 1: { name: 'Kamil', skin: '#f1c39f', hair: '#6d4a2a', top: '#1f5f66', leg: '#2f2a33', style: 'krotkie', beard: 'broda', shoe: '#5a3b28', size: 1.08 }, 2: { name: 'Daria', skin: '#b97a50', hair: '#2f2320', top: '#a52f35', leg: '#22252b', style: 'kucyk', shoe: '#f5f1e8', size: 1.03 }, 3: { name: 'Oskar', skin: '#f6d2b8', hair: '#3b2a24', top: '#d9d3c4', leg: '#4a4a66', style: 'jez', sun: 1, shoe: '#26242b', size: 1.1 }, 8: { name: 'Monika', skin: '#8d5a3a', hair: '#1f1715', top: '#5c3f8e', leg: '#2e3a46', style: 'afro', shoe: '#26242b', size: 1.04 } };

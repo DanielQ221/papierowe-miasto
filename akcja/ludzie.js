@@ -62,7 +62,10 @@ const Ludzie = (() => {
     if (n.trup || n.usuniety) return; if (n.wsi) return; if (n.down || n.tum) { n.b.os = null; return; } if (n.nokaut) { if (g.T > n.nokaut) n.nokaut = 0; } if (n.plonie) { biegnieWogniu(n, dt); return; }
     const b = n.b, d0 = D(n.x, n.z), a = Bron.daj(n, n.b0 === 'piesci' ? '' : n.b0); a.w = Bron.T[n.b0]; Bron.czas(n, dt); n.g.visible = d0 < 130; if (d0 > 130 && !n.misja) return; b.t -= dt; const w = a.w, biala = w.typ === 'biala', [a0, a1] = ZAS[n.b0] || [8, 20]; let v = 0, how = null, kier = null; a.kuca = 0; a.cel = 0; a.pitch *= .9;
     if ((b.ct -= dt) < 0) { b.ct = rnd(.3, .5); const c = szukajCelu(n); if (c) { if (c !== n.cel) { b.blad = .11; if (!n.cel && Math.random() < .5) Glosy.mow(n, n.fr === 'policja' ? 'gliny' : n.fr === 'zlodzieje' ? 'napad' : 'gang', { moc: 1 }); b.os = null; } n.cel = c; n.wid = g.T; n.pam = [c.x, c.z]; n.walczy = g.T + 9; } else if (n.cel && (!wrogowie(n, n.cel) || g.T - (n.wid || -99) > 8)) { n.cel = null; b.os = null; ruszaj(n, 'stoi', 1); } }
-    const C = n.cel; if (!C) { spokoj(n, dt); return; } const dx = C.x - n.x, dz = C.z - n.z, d = Math.hypot(dx, dz), kat = Math.atan2(dx, dz), wid = g.T - n.wid < .7;
+    const C = n.cel;
+    // wie o graczu, ale go nie widzi (na przykład zza radiowozu): obchodzi przeszkodę i szuka
+    if (!C && n.wrogG > g.T && !n.stoj && !Life.inside && !Walka.koniec && !you.down && d0 < 60 && (n.fr === 'policja' || d0 < 34)) { b.st = 'szuka'; v = idz(n, you.x, you.z, d0 > 12 ? 4.8 : 3, dt); n.h = b.kier ?? n.h; return ustaw(n, v, dt, null); } if (b.st === 'szuka') ruszaj(n, 'mysli', 0);
+    if (!C) { spokoj(n, dt); return; } const dx = C.x - n.x, dz = C.z - n.z, d = Math.hypot(dx, dz), kat = Math.atan2(dx, dz), wid = g.T - n.wid < .7;
     // ranny bierze nogi za pas
     if (n.hp < n.hpM * .3 && !b.dec && !n.szef) { b.dec = 1; if (Math.random() < (n.fr === 'policja' ? .15 : .4)) { ruszaj(n, 'ucieka', rnd(5, 9)); } }
     if (b.st === 'ucieka') { const s = Math.atan2(n.x - C.x, n.z - C.z) + Math.sin(g.T * .7 + n.x) * .4; v = idz(n, n.x + Math.sin(s) * 6, n.z + Math.cos(s) * 6, 5.4, dt); n.h = b.kier ?? n.h; if (b.t < 0) ruszaj(n, 'mysli', 0); return ustaw(n, v, dt, null); }
