@@ -78,7 +78,8 @@ const Narz = (() => {
   function trzymaj(u, p, k = 1) { const w = u.szer || .3, B = u.bones; reach(B, 3, p[0] + w, p[1], p[2], k, .25); reach(B, 5, p[0] - w, p[1], p[2], k, .25); if (u.rzecz) u.rzecz.position.set(p[0], p[1], p[2]); }
   // chód z ciężarem: nogi idą zwykłym krokiem, ręce trzymają rzecz przed sobą
   function nies(u, dt, vv) { moveHuman(u, dt, vv, 'carry'); const y = 1.26 + Math.sin((u.s ? u.s.ph : 0) * 2) * .02 * Math.min(1, vv); u.bones[1].rotation.x = -.04; trzymaj(u, [0, y, .66]); }
-  function pchaj(u, dt, vv) { moveHuman(u, dt, vv, null); const B = u.bones; B[1].rotation.x = .2; reach(B, 3, .3, 1.02, .5, 1, .2); reach(B, 5, -.3, 1.02, .5, 1, .2); if (u.narz) { u.narz.position.set(0, .02, 1.62); u.narz.rotation.set(-.12, 0, 0); } }
+  function pchaj(u, dt, vv, prz = 0) { // prz 0..1: przechyla taczkę na kole, żeby wysypać
+    moveHuman(u, dt, vv, null); const B = u.bones, t = -.12 + prz * .86, s = Math.sin(t), c = Math.cos(t), wy = .371, wz = 2.434 - prz * .62, py = wy - (.25 * c - .85 * s), pz = wz - (.25 * s + .85 * c), hy = py + .77 * c + 1.1 * s, hz = pz + .77 * s - 1.1 * c; B[1].rotation.x = .2 + prz * .12; for (const [i, x] of [[3, .3], [5, -.3]]) reach(B, i, x, prz ? 1.02 + (hy - 1.02) * Math.min(1, prz * 3) : 1.02, prz ? .5 + (hz - .5) * Math.min(1, prz * 3) : .5, 1, .2); if (u.narz) { u.narz.position.set(0, py, pz); u.narz.rotation.set(t, 0, 0); } }
   // narzędzie do ręki albo z ręki
   function daj(m, n) { const u = m.userData; if (u.narzN === (n || '')) return u.narz; if (u.narz) m.remove(u.narz); u.narz = null; u.narzN = n || ''; if (n) { u.narz = model(n); u.narz.traverse(x => { if (x.isMesh) x.castShadow = true; }); m.add(u.narz); } return u.narz; }
   function wez(m, g, szer = .3) { const u = m.userData; if (u.rzecz) m.remove(u.rzecz); u.rzecz = g || null; u.szer = szer; if (g) { g.rotation.set(0, 0, 0); g.scale.setScalar(1 / (m.scale.x || 1)); m.add(g); } }

@@ -33,12 +33,15 @@ Gra 3D w przeglądarce. Dzieci zwiedzają rysunkowy świat, dodają do niego wł
 - Różne pojazdy: małe auta, sedany, kombi, SUV-y, jeepy, pick-upy i motocykle. Policja ma osobówki, jeepy i motocykle. Drzwi się otwierają, a postać naprawdę wsiada i wysiada.
 - Prawdziwa budowa: fundament, pustaki, cegły, zaprawa, okna, strop, dach i tynk. Postać podnosi, niesie i muruje każdy element. Można postawić gotowy projekt z ekipą albo układać klocki po swojemu.
 - Kopanie naprawdę wybiera ziemię, prawie wszędzie: na trawie, piasku i śniegu łopatą, a beton i asfalt trzeba najpierw rozkuć kilofem albo młotem udarowym na baterię. Ziemia leci na kopiec i można nią dół zasypać. W ogródku kopie się grządki, grabi, sadzi, podlewa i zbiera plony.
+- Piasku naprawdę ubywa: robotnik nabiera go z hałdy do betoniarki, woła, gdy go brakuje albo jest za dużo, a wywrotka dowozi nowy.
 - Place budowy, które co jakiś czas pojawiają się w świecie: ogrodzenie, barakowóz, robotnicy, koparka, wywrotka i rosnący dom. Można tam pracować, a koparką i wywrotką także jeździć i kopać.
 - Strój do pracy: przed pracą gra proponuje przebranie, na przykład kask i kamizelkę, a po pracy powrót do codziennego ubrania. Postać przebiera się za parawanem.
 - Praca społeczna zamiast mandatu: kopanie rowu, sadzenie, murowanie, malowanie płotu, żywopłot, zamiatanie i odśnieżanie.
 - Cztery pory roku. W telefonie w grze wybiera się porę i czas jej trwania.
 - Rozmowy z mieszkańcami: portret, odpowiedzi do wyboru, pytania o drogę i małe zlecenia, na przykład zgubione klucze, podwózka albo wyścig pieszy. Mieszkańcy gadają ze sobą, siadają na ławkach, bawią się w berka i noszą parasole.
 - Losowe zdarzenia: stłuczka innych aut, drzewo na drodze, roboty drogowe, zgubiony piesek, znaleziony portfel, babcia przy przejściu, kotek na drzewie, pęknięta rura, rozsypane paczki, uliczny muzyk i inne. Uczą, co wtedy zrobić, i można je wyłączyć.
+- Pogoń za złodziejem auta: radiowozy jadą za nim po ulicach, potem policjanci gonią go pieszo, zakuwają i odwożą. Można pomóc.
+- Drzwi domów się otwierają, a mieszkańcy przez nie wchodzą i wychodzą. Nikt nie znika na oczach gracza.
 - Mandaty, punkty karne, kontrole drogowe, patrole z radarem i fotoradary. Po 24 punktach prawo jazdy wraca po zdanym egzaminie.
 - Przechodnie chodzą po chodnikach do swoich celów, czekają na zielone i uskakują przed autem. Kierowcy hamują z wyprzedzeniem, ustępują pieszym i karetce, omijają stojące auta.
 - Dźwięki: każdy rodzaj pojazdu ma własny silnik i biegi, traktor terkocze po swojemu, a policja, straż i karetka mają osobne sygnały.
@@ -60,7 +63,9 @@ Na tej stronie wyniki i rysunki zapisują się tylko w przeglądarce gracza. Pod
 Osobna gra akcji w tym samym mieście, tylko dla osób pełnoletnich. Włącza się ją w ustawieniach („Dla dorosłych”), a otwiera ją czterocyfrowy PIN, który trzeba podać przy każdym wejściu. PIN zostaje na urządzeniu jako skrót. Kto go zapomni, ustawi nowy dopiero po 24 godzinach. Tryb ma własny zapis i własne pokoje, a w mieście są sami dorośli.
 
 - Broń biała, pistolety, strzelby, karabiny, snajperka z lunetą, granaty, butelki zapalające i wyrzutnia. Broń wybiera się z koła po stuknięciu w postać.
-- Celowanie, przeładowanie, kucanie, chowanie się za autami, murami i drzewami, strzelanie z auta, walka wręcz. Kamizelka, hełm, pasek życia, apteczki.
+- Celowanie, przeładowanie, strzelanie z auta. Kamizelka, hełm, pasek życia, apteczki.
+- Chowanie się: postać opiera się plecami o mur, za niską osłoną kuca, przesuwa się wzdłuż niej, wychyla zza rogu, strzela na ślepo, przeskakuje przeszkody i robi przewrót. W miejscach strzelanin stoją bariery, worki z piaskiem i skrzynie.
+- Walka wręcz w trzech stylach (uliczny, boks, kopnięcia), a do tego kij: serie ciosów, blok, odbicie ciosu z kontrą i uderzenie bronią z bliska. Przeciwnicy też blokują, odskakują i oddają.
 - Gangi, złodzieje, najemnicy i ochrona, którzy się chowają, wychylają, flankują i uciekają. Policja od trzech gwiazdek strzela.
 - Zdarzenia w mieście: strzelaniny gangów, napady, bójki, zamieszki, płonące auta i domy, które gasi straż.
 - Zbrojownia, apteka i handlarze przy drogach, strzelnica, sześć zleceń i przejmowanie terenów gangów.
@@ -113,7 +118,9 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `mapa.js`, `leczenie.js` | mapa z celem, praca lekarzy |
 | `learn.js` | znaki, pytania, profile i statystyki |
 | `auta.js`, `wsiadanie.js`, `tuning.js` | wygląd aut, wsiadanie i wysiadanie, tuning |
-| `policja.js` | zachowanie policji |
+| `policja.js`, `poscig.js` | zachowanie policji, pogoń za złodziejem |
+| `drzwi.js` | drzwi domów i mieszkańcy, którzy przez nie chodzą |
+| `halda.js` | hałdy piasku, z których ubywa, i brygada przy betoniarce |
 | `pory.js` | pory roku |
 | `ziemia.js`, `narzedzia.js`, `prace.js` | kopanie, ruch z narzędziami, prace społeczne |
 | `lopata.js` | łopata, kilof i młot udarowy: kopanie w dowolnym miejscu |

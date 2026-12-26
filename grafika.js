@@ -3,7 +3,7 @@
 const Graf = (() => {
   const TH = window.THREE; let styl = 'real', rampa = null, niebo = null, gory = null, ren = null, S = null, tryb = 'dzien', zegar = 0; const TUSZ = [];
   // barwy z gry są zapisane „dla oka”; przed liczeniem światła zamieniamy je na ilość światła, a na końcu z powrotem
-  const FILM = 'vec3 film(vec3 x) { x *= .82; float l = dot(x, vec3(.2126, .7152, .0722)); x = max(vec3(0.), mix(vec3(l), x, 1.1)); x = x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14); return pow(clamp(x, 0., 1.), vec3(1. / 2.2)); }\n', LIN = '\ndiffuseColor.rgb = pow(max(diffuseColor.rgb, vec3(0.)), vec3(2.2));\n';
+  const FILM = 'vec3 film(vec3 x) { x *= .82; float l = dot(x, vec3(.2126, .7152, .0722)); x = max(vec3(0.), mix(vec3(l), x, 1.02)); x = x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14); return pow(clamp(x, 0., 1.), vec3(1. / 2.2)); }\n', LIN = '\ndiffuseColor.rgb = pow(max(diffuseColor.rgb, vec3(0.)), vec3(2.2));\n';
   if (TH) for (const [n, przed] of [['toon', '#include <lights_toon_fragment>'], ['lambert', '#include <emissivemap_fragment>']]) { const L = TH.ShaderLib[n]; L.fragmentShader = L.fragmentShader.replace('void main() {', FILM + 'void main() {').replace(przed, n === 'toon' ? LIN + przed : przed + LIN).replace('#include <tonemapping_fragment>', '#include <tonemapping_fragment>\ngl_FragColor.rgb = film(gl_FragColor.rgb);'); }
 
   // szum, z którego powstają chmury, fale i las na zboczach: jeden obrazek 256 na 256, który łączy się na brzegach

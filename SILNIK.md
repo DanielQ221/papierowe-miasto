@@ -109,6 +109,18 @@ Dopisz obiekt do `LISTA` w `zdarzenia.js`. Do sprawdzenia uruchom je w konsoli: 
 
 `ziemia.js` trzyma pola wysokości. `Lopata.pole(x, z)` daje pole w danym miejscu, a `kop`, `bierz` i `syp` zwracają objętość ziemi w metrach sześciennych, więc z dołu na kopiec trafia tyle samo, ile wybrano. Zbocza osypują się same. Warstwa `T` to twardy beton albo asfalt: trzeba go skuć metodą `kuj`.
 
+### Hałda piasku
+
+`new Halda.Kupa(...)` w `halda.js` to siatka wysokości: łopata wybiera z niej garść, brzeg się osypuje, a wywrotka albo taczka dosypuje nowy. `Halda.Brygada` stawia przy niej robotników, którzy kopią, mieszają, wożą i wołają, gdy piasku jest za mało albo za dużo.
+
+### Głosy
+
+`Glosy.mow(osoba, 'temat')` odtwarza zdanie z danego tematu i zwraca jego tekst, więc napis zawsze zgadza się z tym, co słychać. Spis nagrań jest w `glosy/spis.js`: `g/` to głosy ogólne, `b/` budowa, `c/` ulica i policja, `t/` całe kwestie z rozmów.
+
+### Cios i osłona (tryb 18+)
+
+Cios to wpis w `Bron.CIOSY` (`akcja/styl.js`): klatki ruchu, siła, zasięg i miejsce trafienia. Styl walki to lista ciosów w `STYLE`. Osłony stawia moduł `Zapory` w tym samym pliku: dopisz miejsce do `MIEJSCA`, a bariery, worki i skrzynie ustawią się same na wolnym terenie poza jezdnią.
+
 ### Mebel, lampa i jedzenie
 
 Dopisz mebel do `FURN` w `meble.js`. Pole `light: [x, y, z, kolor, moc]` robi z niego lampę, `dz` dodaje drzwiczki na zawiasach, a `suf` wiesza go pod sufitem. Jedzenie i picie to wpisy w `GOODS` i `RECIPES`.
