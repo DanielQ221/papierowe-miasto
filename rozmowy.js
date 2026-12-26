@@ -110,5 +110,5 @@ const Zlecenia = (() => {
     if (s.wiez) { const n = on && on.n, [nm, x, z] = s.wiez; if (!n) return 'fail'; if (!n.jedzie) { r.st = { x: n.x, z: n.z }; if (r.jechal) return 'fail'; return false; } if (!r.jechal) { r.jechal = 1; r.text = 'Zawieź na miejsce: ' + nm; City.ui(); g.say(`${n.name}: Pasy zapięte. Kierunek: ${nm.toLowerCase()}!`, 4000); } r.st = { x, z }; if (you.car !== n.jedzie) { if (you.car || !g.rides.includes(n.jedzie)) { wysiadz(n); return 'fail'; } return false; } if (D(x, z) < 15 && Math.abs(you.car.v) < 1) { wysiadz(n); return true; } return false; }
     return null;
   }
-  return { init(G) { g = G; you = G.you; }, wymysl, start, koniec, npc, krok, get tekst() { return on && Story.on ? 'I jak idzie? Trzymam kciuki!' : ''; }, get on() { return on; } };
+  return { init(G) { g = G; you = G.you; }, wsiadz, wysiadz, wymysl, start, koniec, npc, krok, get tekst() { return on && Story.on ? 'I jak idzie? Trzymam kciuki!' : ''; }, get on() { return on; } };
 })();
