@@ -58,6 +58,7 @@ function twoWheels(k, kind, col, D, U) {
   return k;
 }
 function carKit(kind, col, driver, tu) {
+  if (Zas.ma(kind)) return Zas.auto(kind, col);
   if (Auta.ma(kind)) return Auta.zbuduj(kind, col, driver, tu);
   const k = new Kit(); k.mt = {}; k.cz = {}; const cz = (n, f) => { const a = k.p.length / 3; f(); k.cz[n] = [a, k.p.length / 3]; }, D = shade(col, .72), U = tintUp(col, .45); k.mt[col] = k.mt[D] = k.mt[U] = 'lakier'; k.mt['#cfcac4'] = 'metal'; k.mt['#6d4d3c'] = 'skora'; const dk = '#38333a', gr = '#cfcac4'; k.glass = [];
   const gl = (...a) => k.glass.push(a), bar = (c, z1, y1, z2, y2, w = .09, x = 0) => k.box(c, w, Math.hypot(z2 - z1, y2 - y1), w, x, (y1 + y2) / 2, (z1 + z2) / 2, { r: [Math.atan2(z2 - z1, y2 - y1), 0, 0] });
@@ -114,6 +115,7 @@ function car(kind, col, label, driver, tun) {
   if (driver && !lala) Kier.daj(g, kind);
   return g;
 }
+Zas.wpisz();
 const bokNap = kind => Auta.dane(kind).szer / 2 + .03;
 let plateG = null, tabNr = 0; const geo3 = d => d.g || (d.g = (() => { const g = new TH.BufferGeometry(); g.setAttribute('position', new TH.BufferAttribute(Float32Array.from(d.p), 3)); g.setAttribute('normal', new TH.BufferAttribute(Float32Array.from(d.n), 3)); g.setIndex(Array.from(d.i)); return g; })());
 const pic2 = t => memo('L' + t, () => new TH.CanvasTexture(pen(500, 100, g => { g.font = '800 74px Grandstander,"Comic Sans MS",sans-serif'; g.textAlign = 'center'; g.lineWidth = 12; g.strokeText(t, 250, 76, 480); g.fillStyle = '#fffaf0'; g.fillText(t, 250, 76, 480); })));

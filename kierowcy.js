@@ -4,7 +4,7 @@ const Kier = (() => {
   const T = window.THREE, BEZ = /^(bus|koparka|heli|rower|motor|motocykl|policjamoto)$/, gotowe = new Map(), nr = {};
   const COP = { skin: '#eebb95', hair: '#5a3b28', top: '#1e3566', leg: '#1d2c4d', shoe: '#26242b', style: 'czapka', cap: '#1e3566', badge: 1, vest: 1 };
   const MED = { skin: '#f1c39f', hair: '#5a3b28', top: '#e5483a', leg: '#2f3a55', style: 'krotkie', vest: 1 }, STRAZ = { skin: '#f1c39f', hair: '#5a3b28', top: '#d8322a', leg: '#38333a', style: 'kask', cap: '#ffd23f', vest: 1 }, ROB = { skin: '#e9b48c', hair: '#5a3b28', top: '#f08a24', leg: '#3a4a63', style: 'krotkie', vest: 1 };
-  const ma = kind => REAL && !BEZ.test(kind);
+  const ma = kind => REAL && !BEZ.test(kind) && !Zas.ma(kind);
   // zwykłe auta prowadzą dorośli z ulicy, a wozy służb ich załogi
   function osoby(kind) {
     if (/^policja/.test(kind)) return [COP, { ...COP, skin: '#c98d5b', hair: '#2f2320' }]; if (kind === 'karetka') return [MED]; if (kind === 'straz') return [STRAZ]; if (/^(wywrotka|gruszka)$/.test(kind)) return [ROB];

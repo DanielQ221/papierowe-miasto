@@ -161,7 +161,7 @@ const Auta = (() => {
   }
   // zwykłe auta na ulicach: prawdziwe kolory lakieru, każdy rodzaj nadwozia
   const LAK = ['#b9bec6', '#e9ebee', '#2b2f36', '#1f3f6e', '#8f1f24', '#5b6672', '#c9ccd2', '#2f5a44', '#3f8fd2', '#c8452e', '#6d5a44', '#d9a13a'], ULICA = ['auto', 'auto', 'miejski', 'miejski', 'sedan', 'sedan', 'kombi', 'kombi', 'suv', 'suv', 'jeep', 'pickup'], los = l => l[Math.random() * l.length | 0];
-  const losowe = () => [los(ULICA), los(LAK)];
+  const NOWE = ['lazik', 'wyprawa', 'busik', 'farmer', 'retro', 'retrohb', 'retrokombi'].filter(Zas.ma), losowe = () => [NOWE.length && Math.random() < .24 ? los(NOWE) : los(ULICA), los(LAK)];
   // radiowóz: osobowy, terenowy albo motocykl z policjantem w siodle
   const COP = { skin: '#eebb95', hair: '#5a3b28', top: '#1e3566', leg: '#1d2c4d', shoe: '#26242b', style: 'czapka', cap: '#1e3566', badge: 1, vest: 1 };
   function jezdziec(g, p) { const m = human({ ...COP, skin: los(['#eebb95', '#f6cfb0', '#c98d5b', '#8f5f42']), ...p }, .68); g.userData.auto = 1; mount(g, m); return g; }
