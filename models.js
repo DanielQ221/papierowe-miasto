@@ -74,7 +74,7 @@ class Kit {
     { const { p, n, sn, c, tp, tn, i: I, j: J } = k, P = this.p, N = this.n, M = this.sn, K = this.c, B = this.b, U = this.tp, V = this.tn, Q = this.i, R = this.j; let e = P.length;
       for (let i = 0, l = p.length; i < l; i += 3, e += 3) {
         const X = p[i], Z = p[i + 2], a = n[i], b = n[i + 2], f = sn[i], g = sn[i + 2]; P[e] = (X * C + Z * D) * s + x; P[e + 1] = p[i + 1] * s + y; P[e + 2] = (-X * D + Z * C) * s + z; N[e] = a * C + b * D; N[e + 1] = n[i + 1]; N[e + 2] = -a * D + b * C; M[e] = f * C + g * D; M[e + 1] = sn[i + 1]; M[e + 2] = -f * D + g * C; B.push(0);
-        if (t && c[i] === 1 && c[i + 1] === 0 && c[i + 2] === 1) { K[e] = t[0]; K[e + 1] = t[1]; K[e + 2] = t[2]; } else { K[e] = c[i]; K[e + 1] = c[i + 1]; K[e + 2] = c[i + 2]; }
+        if (t && c[i + 1] === 0 && c[i] > .15 && Math.abs(c[i] - c[i + 2]) < 1e-4) { const f = c[i]; K[e] = t[0] * f; K[e + 1] = t[1] * f; K[e + 2] = t[2] * f; } else { K[e] = c[i]; K[e + 1] = c[i + 1]; K[e + 2] = c[i + 2]; }
       }
       for (let i = 0, l = tp.length, a = U.length; i < l; i++) U[a + i] = tp[i] * s; for (let i = 0, l = tn.length, a = V.length; i < l; i++) V[a + i] = tn[i]; for (let i = 0, l = I.length, a = Q.length; i < l; i++) Q[a + i] = I[i] + at; for (let i = 0, l = J.length, a = R.length; i < l; i++) R[a + i] = J[i] + at; }
     if (k.s) { this.s ||= []; for (const q of k.s) this.s.push(q + at); } return this;

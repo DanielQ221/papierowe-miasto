@@ -12,7 +12,7 @@ const Jakosc = (() => {
     pc: { ostrosc: 1.25, pkt: 2.4, cienie: 3, zasieg: 1.1, rosliny: 1, ruch: 1, tekstury: 1024, efekty: 1, fps: 0, aa: true, dyn: true },
     mocnypc: { ostrosc: 2, pkt: 8.4, cienie: 4, zasieg: 1.4, rosliny: 1.5, ruch: 1, tekstury: 1024, efekty: 1, fps: 0, aa: true, dyn: false },
   }, DRABINA = ['minimalny', 'slaby', 'telefon', 'mocny', 'mocnypc'];
-  const NAZWY = [['auto', 'Sama dobiera'], ['minimalny', 'Bardzo słaby telefon'], ['slaby', 'Słaby telefon'], ['telefon', 'Zwykły telefon'], ['mocny', 'Mocny telefon'], ['pc', 'Komputer'], ['mocnypc', 'Mocny komputer'], ['wlasne', 'Własne']];
+  const NAZWY = [['auto', 'Sama dobiera'], ['minimalny', 'Bardzo niska'], ['slaby', 'Niska'], ['telefon', 'Średnia'], ['mocny', 'Wysoka'], ['pc', 'Wysoka na komputer'], ['mocnypc', 'Realistyczna'], ['wlasne', 'Własne']];
   const POLA = {
     ostrosc: ['Ostrość obrazu', [[.6, 'Bardzo niska'], [.8, 'Niska'], [1, 'Średnia'], [1.35, 'Dobra'], [1.8, 'Wysoka'], [2, 'Pełna']], 'Najmocniej wpływa na płynność.'],
     dyn: ['Ostrość zmienia się sama', [[true, 'Tak'], [false, 'Nie']], 'Gdy robi się ciasno, obraz na chwilę traci trochę ostrości zamiast się przycinać.'],

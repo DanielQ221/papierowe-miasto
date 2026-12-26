@@ -105,7 +105,6 @@ ${Array.from({ length: NC }, (_, i) => `    if (abs(float(i) - uLC.${'xz'[i]}) <
       sm.needsUpdate = true; f0.call(sm, [l], scena, cam); for (const o of ukryte) o.visible = true; ukryte.length = 0; c.swiezy = 0; });
     sm.needsUpdate = false; if (NC) { const C = U.uLC.value; cienie.forEach((c, i) => { const on = c.s && c.l.shadow.map && !c.swiezy && Jakosc.q.cienie > 1; C.setComponent(i * 2, on ? map[sloty.indexOf(c.s)] ?? -1 : -1); C.setComponent(i * 2 + 1, on ? c.v : 0); U['uLM' + i].value = c.l.shadow.map ? c.l.shadow.map.texture : null; U['uLX' + i].value.multiplyMatrices(c.l.shadow.matrix, cam.matrixWorld); }); }
   }
-  let przywroc = 0;
 
   // kierunkowe światło idzie za graczem; jego mapa cieni przesuwa się o całe punkty, żeby krawędzie cieni nie drżały
   const r1 = new TH.Vector3(), r2 = new TH.Vector3(), UP = new TH.Vector3(0, 1, 0);
