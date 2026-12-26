@@ -16,7 +16,7 @@ const Dzwiek = (() => {
     czesc: { p: 5, R: 10, tlo: .7 }, zwierz: { p: 5, R: 10, tlo: .5 }, dzieci: { p: 5, R: 14, tlo: .4 }, _: { p: 5, R: 10, tlo: .55 },
   };
   // ---------- pamięć ----------
-  const LOG = [], TEKST = new Map(), GRA = []; let ostNpc = -99, ostPrz = 5, ostNpcN = null; const BOL = [];
+  const LOG = [], TEKST = new Map(), GRA = []; let ostNpc = -99, ostPrz = 5, ostNpcN = null, ostKto = null; const BOL = [];
   const zapis = (n, kat, t, d, wynik) => { LOG.push({ t: Math.round(T * 100) / 100, kto: n && (n.name || n.n) || (n === you ? 'gracz' : '-'), n, kat, tekst: t || '', d: Math.round(d * 10) / 10, wynik }); if (LOG.length > 600) LOG.shift(); return wynik === 'gra'; };
   const cichoOd = s => T - s, dawno = t => T - (TEKST.get(t) ?? -999);
   const gracz = n => !n || n === you || g && (n === g.hero), odl = n => gracz(n) || !isFinite(n.x + n.z) ? 0 : Math.hypot(n.x - you.x, n.z - you.z);
@@ -33,7 +33,8 @@ const Dzwiek = (() => {
     if (!o.dialog && GRA.some(e => e.n === (n || you) && e.do_ > T)) return zapis(n, kat, '', d, 'już mówi') || null;
     if (!o.dialog) {
       if (n && p > 2 && T < (n.mwN || -1)) return zapis(n, kat, '', d, 'przerwa postaci') || null; if (n && p <= 2 && T < (n.mwP || -1)) return zapis(n, kat, '', d, 'przerwa postaci') || null;
-      if (p >= 5 && n !== ostNpcN && !o.para && cichoOd(ostNpc) < ostPrz * P.przerwa) return zapis(n, kat, '', d, 'przerwa między ludźmi') || null;
+      const odp = o.para && n && (ostKto === n || ostKto && ostKto === n.rozmZ); // odpowiedź rozmówcy nie czeka, ale tylko wtedy, gdy nikt inny nie odezwał się po drodze
+      if (p >= 5 && n !== ostNpcN && !odp && cichoOd(ostNpc) < ostPrz * P.przerwa) return zapis(n, kat, '', d, 'przerwa między ludźmi') || null;
       if (K.tlo && !o.pewne && Math.random() > K.tlo * P.tlo) return zapis(n, kat, '', d, 'woli milczeć') || null;
     }
     // kilka głosów naraz: słychać najważniejszy; równie ważny czeka, a mniej ważny cichnie
@@ -41,7 +42,7 @@ const Dzwiek = (() => {
     return W;
   }
   // po decyzji: zapamiętuje, kto, co i kiedy powiedział
-  function powiedzial(n, kat, t, ile, W, o = {}) { for (const e of W.precz || []) e.stop && e.stop(); zapis(n, kat, t, odl(n), 'gra'); if (t) { TEKST.set(t, T); if (TEKST.size > 400) TEKST.delete(TEKST.keys().next().value); } const P = prof().przerwa; if (n) { n.mwN = T + ile + 25 * P * rnd(1, 1.35); n.mwP = T + ile + 7 * rnd(1, 1.4); (n.mwH ||= []).push([T, t]); if (n.mwH.length > 12) n.mwH.shift(); } if (W.p >= 5) { ostNpc = T + ile; ostPrz = 5 * rnd(1, 1.35); ostNpcN = o.para ? null : n; } const e = { n, p: W.p, kat, t, od: T, do_: T + ile, W }; GRA.push(e); return e; }
+  function powiedzial(n, kat, t, ile, W, o = {}) { for (const e of W.precz || []) e.stop && e.stop(); zapis(n, kat, t, odl(n), 'gra'); if (t) { TEKST.set(t, T); if (TEKST.size > 400) TEKST.delete(TEKST.keys().next().value); } const P = prof().przerwa; if (n) { n.mwN = T + ile + 25 * P * rnd(1, 1.35); n.mwP = T + ile + 7 * rnd(1, 1.4); (n.mwH ||= []).push([T, t]); if (n.mwH.length > 12) n.mwH.shift(); } if (W.p >= 5) { ostNpc = T + ile; ostPrz = 5 * rnd(1, 1.35); ostNpcN = o.para ? null : n; ostKto = n; } const e = { n, p: W.p, kat, t, od: T, do_: T + ile, W }; GRA.push(e); return e; }
   // zdanie, którego nikt w okolicy nie mówił od dwóch minut
   const swieze = t => dawno(t) >= 120;
 
@@ -124,5 +125,5 @@ const Dzwiek = (() => {
   // próbka po przesunięciu suwaka, żeby od razu słychać różnicę
   function probka(k) { if (!Snd.gotowy()) return; for (const e of [...GRA]) e.stop && e.stop(); GRA.length = 0; if (k === 'gZw') przy(you, { gr: k, vol: 1, bezMiejsca: 1 }, () => Snd.voice('dog', 1, 0), 2); else if (k === 'gBol') Glosy.uraz(you, 'jek', { p: 3, R: 10, gr: k }); else if (k !== 'gOto') Glosy.mow(you, 'czesc', { dialog: 1, gr: k }); }
   function cisza() { for (const e of [...GRA]) e.stop && e.stop(); GRA.length = 0; EV.clear(); for (const e of [...AKT]) koniec(e); }
-  return { init(G) { g = G; you = G.you; T = g.T || 0; }, tick, wolno, powiedzial, swieze, uraz, zPredkosci, zObrazen, zwierz, halas, mur, przy, nagranie, zanik, zaslona, polozenie, ucho, cisza, probka, PROFILE, KAT, SZANSA, DOM, ust, odswiez() { napT = 0; for (const q in KAN) kanal(q); }, get log() { return LOG; }, get gra() { return GRA; }, get tory() { return AKT; }, get bol() { return BOL; }, get zdarzenia() { return EV; }, stat, niemy, zeruj() { TEKST.clear(); BOL.length = 0; ostNpc = -99; ostNpcN = null; zwT = -9; LOG.length = 0; } };
+  return { init(G) { g = G; you = G.you; T = g.T || 0; }, tick, wolno, powiedzial, swieze, uraz, zPredkosci, zObrazen, zwierz, halas, mur, przy, nagranie, zanik, zaslona, polozenie, ucho, cisza, probka, PROFILE, KAT, SZANSA, DOM, ust, odswiez() { napT = 0; for (const q in KAN) kanal(q); }, get log() { return LOG; }, get gra() { return GRA; }, get tory() { return AKT; }, get bol() { return BOL; }, get zdarzenia() { return EV; }, stat, niemy, zeruj() { TEKST.clear(); BOL.length = 0; ostNpc = -99; ostNpcN = ostKto = null; zwT = -9; LOG.length = 0; } };
 })();

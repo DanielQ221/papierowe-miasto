@@ -2,6 +2,7 @@
 // Gdy auto stanie (staranowane, rozbite albo z przebitą oponą), złodziej wyskakuje i biegnie pieszo.
 // Łapie go policjant albo gracz; potem są kajdanki, spacer do radiowozu i odjazd.
 const Poscig = (() => {
+  const RADIO = { name: 'radio policyjne' }; // głos z radia nie należy do nikogo na ulicy
   const PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.random() * l.length | 0], angD = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
   let g = null, you = null, S = null; const D = (x, z) => Math.hypot(x - you.x, z - you.z), od = (a, x, z) => Math.hypot(a.x - x, a.z - z), Y = (x, z) => g.floor(x, z);
   const PORZ = []; // auta zostawione na ulicy po złodziejach
@@ -120,7 +121,7 @@ const Poscig = (() => {
     if (e.f === 'auto') jazda(e, dt); else if (e.f === 'staje') { if (!luzem(e.a, dt, false)) Policja.stoj(e.a, dt, false); if (Math.abs(e.a.v) < .7 && e.ft > .5 && !wolne(e.a) || e.ft > 5) wyskakuje(e); } else if (e.f === 'bieg') bieg(e, dt); else if (/kleczy|kuje|prowadzi|wklada/.test(e.f)) aresztuje(e, dt); else if (e.f === 'odjazd') odjazd(e, dt);
     if (!e.C.length) return; e.C.forEach((p, i) => { if (e.f === 'odjazd' || /prowadzi|wklada/.test(e.f)) { Policja.stoj(p, dt, true); } else radiowoz(e, p, i, dt); gliniarz(e, p, dt); });
     // radio: policjanci mówią do siebie, co się dzieje
-    if (!e.over && D(e.a.x, e.a.z) < 130) { const ra = re => { const t = Glosy.mow(null, 'gonimy', { glos: pick([34, 37, 40, 46, 51, 58]), co: re, radio: 1, cicho: 1 }); return t; }; if (e.f === 'bieg' && !e.raB) { e.raB = 1; ra(/porzucił/) || setTimeout(() => City.state.E === e && ra(/porzucił/), 300); } else if (e.f === 'auto' && (e.ra = (e.ra ?? 7) - dt) < 0) { e.ra = rnd(8, 14); ra(Math.abs(e.a.st || 0) > .4 ? /skręca/ : /Widzę|Zajedź|skręca/); } }
+    if (!e.over && D(e.a.x, e.a.z) < 130) { const ra = re => { const t = Glosy.mow(RADIO, 'gonimy', { glos: pick([34, 37, 40, 46, 51, 58]), co: re, radio: 1, cicho: 1 }); return t; }; if (e.f === 'bieg' && !e.raB) { e.raB = 1; ra(/porzucił/) || setTimeout(() => City.state.E === e && ra(/porzucił/), 300); } else if (e.f === 'auto' && (e.ra = (e.ra ?? 7) - dt) < 0) { e.ra = rnd(8, 14); ra(Math.abs(e.a.st || 0) > .4 ? /skręca/ : /Widzę|Zajedź|skręca/); } }
     if ((e.lu = (e.lu ?? 3) - dt) < 0) { e.lu = rnd(4, 8); const c = e.n || e.a, L = g.npcs.filter(n => n.g.visible && !n.down && !n.wsi && !n.cop && od(n, c.x, c.z) < 24 && D(n.x, n.z) < 26); if (L.length && !e.over) { const n = pick(L); Reakcje.patrz(n, c.x, c.z, 4); Glosy.mow(n, 'poscig', { moc: 1 }); } }
   }
   function sprzataj(e, zost) { if (e.n) { if (e.n.wsi) Wsiad.przerwij(e.n.wsi); e.n.g.parent && e.n.g.parent.remove(e.n.g); e.n = null; } for (const p of e.C) { if (p.no) Policja.zdejmij(p.no); if (p.b) g.bezsil(p); S.remove(p.g); } e.C = []; if (e.a.b) g.bezsil(e.a); if (e.a.g.parent) { if (zost && !e.mine && !g.kryte(e.a.x, e.a.z)) PORZ.push(Object.assign(e.a, { v: 0, t: g.T })); else S.remove(e.a.g); } }
