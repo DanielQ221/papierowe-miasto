@@ -101,7 +101,7 @@ const Zlecenia = (() => {
     else if (dy < 12) { n.h = Math.atan2(you.x - n.x, you.z - n.z); how = dy > 4 && g.T % 5 < 2 ? 'wave' : null; } else how = g.T % 14 < 7 ? 'rozglad' : 'mysli'; g.pose(n, v, g.floor(n.x, n.z), dt, how); return true;
   }
   const auto = c => { const s = c.g.userData.spec; return c.g.userData.bones && s.seat && !s.r && !s.fly && !c.g.userData.two; };
-  function wsiadz(n, c) { const s = c.g.userData.spec, u = c.g.userData, k = s.size || (s.hip ? AUTOW : AUTOL); n.jedzie = c; n.g.parent && n.g.parent.remove(n.g); u.bones[0].add(n.g); n.sk = n.g.scale.x; n.g.scale.setScalar(k); n.g.position.set(-s.seat[0] || .35, s.size ? s.seat[1] - 1.1 * k - u.by : s.hip ? s.seat[1] - .5 - 1.1 * k : s.seat[1] - SIADY, s.seat[2]); n.g.rotation.set(0, 0, 0); n.g.visible = true; n.u.grip = null; for (let i = 0; i < 20; i++) moveHuman(n.u, .05, 0, 'sit'); Snd.door(); }
+  function wsiadz(n, c) { const s = c.g.userData.spec, u = c.g.userData, { k, y: ys } = siedzenie(u); n.jedzie = c; n.g.parent && n.g.parent.remove(n.g); u.bones[0].add(n.g); n.sk = n.g.scale.x; n.g.scale.setScalar(k); n.g.position.set(-s.seat[0] || .35, ys, s.seat[2]); n.g.rotation.set(0, 0, 0); n.g.visible = true; n.u.grip = null; for (let i = 0; i < 20; i++) moveHuman(n.u, .05, 0, 'sit'); Snd.door(); }
   function wysiadz(n) { const c = n.jedzie; n.jedzie = 0; n.g.parent && n.g.parent.remove(n.g); g.S.add(n.g); n.g.scale.setScalar(n.sk || LUDZ); const s = Math.sin(c.h), k = Math.cos(c.h), p = g.push(c.x - k * 2.2, c.z + s * 2.2, .5); n.x = p[0]; n.z = p[1]; n.tx = n.hx = n.x; n.tz = n.hz = n.z; n.rh = n.h = c.h; n.g.position.set(n.x, World.y(n.x, n.z), n.z); Snd.door(); }
   // kroki, których nie znała story.js; zwraca prawdę, gdy krok zaliczony
   function krok(r, s, dt) {
