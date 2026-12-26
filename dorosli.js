@@ -62,5 +62,7 @@ const Dorosli = (() => {
 
   return { DZIECI, get on() { return on; }, PRE: on ? 'pm18-' : 'pm-', menu, wejdz, wyjdz, jest, wczytaj, ludzie, imie: n => on && IMIE[n] || n, mowa: n => MOWA[n], gotowe: () => !!dane().pin, init(w) { okno = w; }, skrot };
 })();
-// Styl zapisany w ustawieniach: 'sa' realistyczny, 'real' bajkowy (dotychczasowy), 'rys' rysunkowy.
-const REAL = (() => { try { const q = JSON.parse(localStorage.getItem(Dorosli.PRE + 'set') || '{}'); return q.v30 ? q.styl === 'sa' : q.styl !== 'rys'; } catch { return true; } })();
+// Styl zapisany w ustawieniach: 'sa' realistyczny, 'plusz' pluszowy (dla dzieci), 'real' bajkowy (dotychczasowy), 'rys' rysunkowy.
+const REAL = (() => { try { const q = JSON.parse(localStorage.getItem(Dorosli.PRE + 'set') || '{}'); return q.v30 ? q.styl === 'sa' || q.styl === 'plusz' : q.styl !== 'rys'; } catch { return true; } })();
+// Styl pluszowy (tylko w zwykłej grze): ta sama budowa ciała co w realistycznym, ale grube, miękkie sylwetki, guziki zamiast oczu i filc na wszystkim.
+const PLUSZ = REAL && !window.TRYB18 && (() => { try { return JSON.parse(localStorage.getItem(Dorosli.PRE + 'set') || '{}').styl === 'plusz'; } catch { return false; } })();
