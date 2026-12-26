@@ -21,6 +21,8 @@ const Graf = (() => {
   const PORA = { dzien: ['#2a72c4', '#c6def1', '#6f8aa6', '#48693f', '#fff2d2', [.5, .92, 1]], zachod: ['#3f4f93', '#ffb983', '#7a6484', '#4d4a4a', '#ff9a55', [.47, .85, .82]], noc: ['#050a1c', '#1b2a4d', '#141d36', '#0d1626', '#c9d6ff', [.56, .5, .13]], chmury: ['#74828f', '#c3cbd2', '#7d8a94', '#4f6052', '#e8edf2', [.2, .96, .74]] };
   // światło: niebo i ziemia z góry i z dołu, słońce, lampa, świecenie okien
   const SW = { dzien: { h: .62, hc: '#c4dcff', gc: '#8d7c5e', s: 2.9, sc: '#fff0d8' }, zachod: { h: .5, hc: '#ffc7b0', gc: '#6d5a5c', s: 2.3, sc: '#ff9d58' }, noc: { h: .2, hc: '#7d93e6', gc: '#2c3350', s: .3, sc: '#9db4ff' }, chmury: { h: 1.02, hc: '#dfe7ef', gc: '#8b8578', s: .75, sc: '#eef2f6' } };
+  // w stylu realistycznym słońce jest łagodniejsze, żeby chodniki i piasek nie były prześwietlone
+  const SW_SA = { ...SW, dzien: { ...SW.dzien, s: 1.8, h: .56 }, zachod: { ...SW.zachod, s: 1.8 } };
   let cel = null, ter = null;
   const PORA_SA = { dzien: ['#4d84b8', '#d3d3c3', '#8b8b82', '#5f6547', '#ffe9bd', [.5, .8, 1]], zachod: ['#4b5488', '#f0ad74', '#84695f', '#57504a', '#ff9a50', [.47, .8, .8]] };
   function pora(m) { tryb = m; kolor(); const p = styl === 'sa' && PORA_SA[m] || PORA[m] || PORA.dzien; cel = p; if (!ter) ter = 1; else ter = 0; if (ter === 1) idz(1); }
@@ -52,5 +54,5 @@ void main() { float a = atan(vQ.x, vQ.z), h = vQ.y; vec2 q = vec2(a * 4., h * .0
   // styl realistyczny ma wyblakłe, ciepłe barwy słonecznego miasta; pora dnia zmienia ich siłę
   function kolor() { const q = uKol.value; if (styl === 'sa') { const m = tryb; q.set(m === 'noc' ? .8 : .74, m === 'noc' ? .1 : m === 'zachod' ? .55 : m === 'chmury' ? .55 : .8, .2, m === 'noc' ? .012 : .045); } else q.set(1, 0, 0, 0); }
   function tick(dt, cam) { zegar += dt; if (ter !== null && ter < 1) { ter = Math.min(1, ter + dt / 3); idz(Math.min(1, dt * 1.6)); if (ter === 1) idz(1); } u.uT.value = zegar; u.uKam.value.copy(cam.position); if (niebo) { niebo.position.copy(cam.position); gory.position.set(cam.position.x, cam.position.y * .75, cam.position.z); } if (typeof Pory !== 'undefined' && Pory.snieg !== undefined) u.uSn.value = Pory.snieg; }
-  return { u, SW, zbuduj, nowaRampa, ustaw, tick, pora, get real() { return styl !== 'rys'; }, get sa() { return styl === 'sa'; }, uKol, kolor, get tryb() { return tryb; }, horyzont: u.uH.value, set styl(v) { styl = v; }, get niebo() { return niebo; } };
+  return { u, get SW() { return styl === 'sa' ? SW_SA : SW; }, zbuduj, nowaRampa, ustaw, tick, pora, get real() { return styl !== 'rys'; }, get sa() { return styl === 'sa'; }, uKol, kolor, get tryb() { return tryb; }, horyzont: u.uH.value, set styl(v) { styl = v; }, get niebo() { return niebo; } };
 })();

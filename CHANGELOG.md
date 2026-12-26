@@ -8,7 +8,8 @@ Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane
 - Styl realistyczny w klimacie San Andreas: ulice, budynki, tekstury, światło, nadwozia z chromem.
 - Styl pluszowy dla dzieci: filc, futerko, szwy i guziki, uszyty cały świat.
 - Tryby jakości: bardzo słaby, słaby, zwykły i mocny telefon, komputer i mocny komputer, a do tego dobór automatyczny i ustawienia zaawansowane.
-- Znaki i światła robią się przezroczyste, gdy zasłaniają gracza.
+- Łagodniejsze słońce: chodniki i piasek nie są już prześwietlone.
+- Znaki, światła i korony drzew robią się przezroczyste, gdy zasłaniają gracza.
 
 **Ludzie**
 - Nowe sylwetki z gładką skórą i naturalnymi proporcjami, ubrania układające się na ciele, twarze i dłonie widoczne z daleka.

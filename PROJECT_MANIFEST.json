@@ -52,13 +52,9 @@
     "SILNIK.md"
   ],
   "foldery": {
-    "narzedzia-tworcy": {
-      "pliki": 500,
-      "bajty": 872577
-    },
     "(główny)": {
       "pliki": 74,
-      "bajty": 2008546
+      "bajty": 2008884
     },
     "akcja": {
       "pliki": 47,
@@ -80,6 +76,10 @@
       "pliki": 9,
       "bajty": 815112
     },
+    "narzedzia-tworcy": {
+      "pliki": 500,
+      "bajty": 872577
+    },
     "pc": {
       "pliki": 6,
       "bajty": 14624
@@ -99,7 +99,7 @@
   },
   "razem": {
     "pliki": 933,
-    "bajty": 65099219
+    "bajty": 65099557
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -244,8 +244,8 @@
     {
       "plik": "grafika.js",
       "opis": "Grafika: światło liczone tak jak w prawdziwym świecie, filmowe odwzorowanie barw, niebo z chmurami,",
-      "bajty": 11666,
-      "sha256": "02845300ffe84470c455b39f232095f0ca22f7cdd6f08f93770663a06a872eda"
+      "bajty": 11917,
+      "sha256": "90ed8068d913a8e8f8a511eca2b7b1a4d2e0ce27292f1256a297ef38b9b4f4b2"
     },
     {
       "plik": "tex.js",
