@@ -24,7 +24,7 @@ const Gest = {
 const Zycie = (() => {
   const TH = window.THREE, PI = Math.PI, pick = l => l[Math.random() * l.length | 0], rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let g = null, you = null, T = 0, dl = [], pog = null, chat = 0, zal = 0; const godz = () => Life.d ? Life.d.t / 60 % 24 : 12, Y = (x, z) => World.y(x, z), noc = () => { const h = godz(); return h >= 22 || h < 5.5; };
-  const DZIECI = /Hania|Kuba|Zosia|Olek|Lena|Ala|Bartek|Staś|Nela|Iga|Tosia|Ignacy|Ania|Franek|Maciek|Julka|Kacper/, dziecko = n => DZIECI.test(n.name || ''), ona = n => /a$/.test((n.name || '').split(' ')[0]) && !/^Kuba/.test(n.name || '') || /^Pani|^Królowa|^Babcia/.test(n.name || '');
+  const DZIECI = /Hania|Kuba|Zosia|Olek|Lena|Ala|Bartek|Staś|Nela|Iga|Tosia|Ignacy|Ania|Franek|Maciek|Julka|Kacper/, dziecko = n => !TRYB18 && DZIECI.test(n.name || ''), ona = n => /a$/.test((n.name || '').split(' ')[0]) && !/^Kuba/.test(n.name || '') || /^Pani|^Królowa|^Babcia/.test(n.name || '');
   // „Zrobił{|a}” zmienia się zależnie od tego, kto mówi
   const plec = (s, n) => s.replace(/\{([^|}]*)\|([^}]*)\}/g, (_, a, b) => ona(n) ? b : a);
 

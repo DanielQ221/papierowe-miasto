@@ -1,0 +1,64 @@
+// Tryb 18+: osobna gra dla dorosłych. Domyślnie jest wyłączony, a otwiera go PIN ustawiony przez dorosłego.
+// Ma własny zapis i własne pokoje, nie ma w nim dzieci, a jego kod leży w folderze „akcja” i wczytuje się dopiero po podaniu PIN-u.
+// Wydanie dla dzieci może nie mieć tego folderu: wtedy gra mówi, że ta wersja nie ma trybu 18+.
+const Dorosli = (() => {
+  const WEJSCIE = 'pm-18-wejscie', DANE = 'pm-18', WAZNE = 120000, st = window.localStorage;
+  const czyt = k => { try { return st.getItem(k); } catch { return null; } }, pisz = (k, v) => { try { v === null ? st.removeItem(k) : st.setItem(k, v); } catch {} };
+  // wejście jest jednorazowe: znacznik z godziną żyje dwie minuty i znika przy starcie
+  const swiezy = v => { const t = +v; return t > 0 && Math.abs(Date.now() - t) < WAZNE; };
+  let on = false; { const a = czyt(WEJSCIE), b = /^pm18:(\d+)$/.exec(window.name || ''); if (swiezy(a) || b && swiezy(b[1])) on = true; if (a) pisz(WEJSCIE, null); if (b) window.name = ''; }
+  window.TRYB18 = on;
+  const dane = () => { try { return JSON.parse(czyt(DANE)) || {}; } catch { return {}; } }, zapisz = o => pisz(DANE, JSON.stringify(o));
+
+  // ---------- PIN: na urządzeniu zostaje tylko skrót z losową solą ----------
+  const hex = b => [...b].map(v => v.toString(16).padStart(2, '0')).join('');
+  async function skrot(pin, sol) {
+    const t = 'wonderdoodle|' + sol + '|' + pin; try { if (window.crypto && crypto.subtle) { let b = new TextEncoder().encode(t); for (let i = 0; i < 200; i++) b = new Uint8Array(await crypto.subtle.digest('SHA-256', b)); return 's' + hex(b); } } catch {}
+    let a = 2166136261, c = 5381; for (let r = 0; r < 4000; r++) for (let i = 0; i < t.length; i++) { a = Math.imul(a ^ t.charCodeAt(i) ^ r, 16777619) >>> 0; c = (Math.imul(c, 33) ^ a) >>> 0; } return 'f' + a.toString(16) + c.toString(16);
+  }
+  const nowaSol = () => { try { return hex(crypto.getRandomValues(new Uint8Array(8))); } catch { return Math.random().toString(16).slice(2); } };
+
+  // ---------- czy ta wersja gry ma tryb 18+ ----------
+  let probka = null; const skrypt = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = () => ok(1); s.onerror = () => no(Error(src)); document.head.append(s); });
+  const jest = () => probka ||= skrypt('akcja/spis.js').then(() => Array.isArray(window.AKCJA_PLIKI), () => false);
+  async function wczytaj(S, api) {
+    if (!on) return false; if (!await jest()) { api.say('Ta wersja gry nie ma trybu 18+.', 5000); return false; }
+    try { await Promise.all(window.AKCJA_PLIKI.map(f => skrypt('akcja/' + f))); } catch (e) { console.error(e); api.say('Nie udało się wczytać trybu 18+. Sprawdź internet i spróbuj jeszcze raz.', 6000); return false; }
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'akcja/akcja.css'; document.head.append(css); document.documentElement.classList.add('t18'); window.Akcja.start(S, api); return true;
+  }
+
+  // ---------- okna ----------
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, btn = (x, f, c) => { const b = el('button', c, x); b.onclick = f; return b; };
+  let okno = null; const win = t => okno(t);
+  function pole(etyk, o = {}) { const w = el('label', 'pin'), i = el('input'); w.append(el('span', '', etyk)); i.type = o.haslo ? 'password' : 'text'; i.inputMode = 'numeric'; i.maxLength = 4; i.autocomplete = 'off'; i.placeholder = '••••'; if (o.ph) i.placeholder = o.ph; i.oninput = () => { i.value = i.value.replace(/\D/g, '').slice(0, 4); }; w.append(i); w.i = i; return w; }
+  function wejdz() { pisz(WEJSCIE, String(Date.now())); try { window.name = 'pm18:' + Date.now(); } catch {} const b = win('Tryb 18+'); b.append(el('p', '', 'Uruchamiam grę w trybie 18+…')); setTimeout(() => { b.append(el('p', '', 'Jeśli gra nie ruszy sama, odśwież stronę w ciągu dwóch minut.')); }, 5000); setTimeout(() => location.reload(), 150); }
+  const wyjdz = () => { pisz(WEJSCIE, null); try { window.name = ''; } catch {} location.reload(); };
+  async function menu() {
+    if (on) { const b = win('Tryb 18+'); b.append(el('p', '', 'Grasz w trybie 18+. Po wyjściu wraca zwykła gra z jej własnym zapisem.'), btn('Wyjdź z trybu 18+', wyjdz, 'go wide'), btn('Zmień PIN', () => nowyPin('Zmień PIN'), 'wide')); if (window.Akcja) Akcja.opcje(b); return; }
+    const b = win('Tryb 18+'), p = el('p', '', 'Sprawdzam…'); b.append(p); if (!await jest()) { p.textContent = 'Ta wersja gry nie ma trybu 18+. To wydanie dla dzieci.'; return; }
+    const d = dane(); if (d.blok && Date.now() < d.blok) { p.textContent = 'Tryb 18+ jest teraz zablokowany na tym urządzeniu.'; return; }
+    d.pin ? spytaj() : wiek();
+  }
+  // pytanie o rok jest neutralne; samego roku gra nie zapisuje
+  function wiek() {
+    const b = win('Tryb 18+'), f = pole('W którym roku się urodziłeś lub urodziłaś?', { ph: 'RRRR' }), z = el('p', 'zle'); b.append(el('p', '', 'Ta część gry jest tylko dla osób pełnoletnich. Jest w niej broń, strzelaniny, krew, pożary i przestępczość. Ma osobny zapis, a zwykła gra się nie zmienia.'), f, z, btn('Dalej', () => { const r = +f.i.value, t = new Date().getFullYear(); if (!(r > t - 120 && r <= t)) { z.textContent = 'Wpisz rok czterema cyframi.'; return; } if (t - r < 19) { zapisz({ ...dane(), blok: Date.now() + 864e5 }); menu(); return; } nowyPin('Ustaw PIN'); }, 'go wide'));
+  }
+  function nowyPin(tyt) {
+    const b = win(tyt), a = pole('Nowy PIN, cztery cyfry', { haslo: 1 }), c = pole('Powtórz PIN', { haslo: 1 }), z = el('p', 'zle'); b.append(el('p', '', 'PIN jest potrzebny przy każdym wejściu do trybu 18+. Nie podawaj go dzieciom. Gra nie zna go w całości, więc go zapamiętaj.'), a, c, z, btn('Zapisz PIN', async () => { if (a.i.value.length < 4) return z.textContent = 'PIN ma cztery cyfry.'; if (a.i.value !== c.i.value) return z.textContent = 'Te dwa PIN-y się różnią.'; if (/^(\d)\1{3}$|^1234$|^4321$/.test(a.i.value)) return z.textContent = 'Ten PIN łatwo zgadnąć. Wybierz inny.'; const sol = nowaSol(); zapisz({ sol, pin: await skrot(a.i.value, sol), zle: 0 }); if (on) { const q = win('Tryb 18+'); q.append(el('p', '', 'PIN zmieniony.')); return; } wejdz(); }, 'go wide'));
+  }
+  function spytaj() {
+    const b = win('Tryb 18+'), f = pole('PIN', { haslo: 1 }), z = el('p', 'zle'), ok = btn('Wejdź', async () => {
+      const d = dane(), cz = (d.do || 0) - Date.now(); if (cz > 0) return z.textContent = `Za dużo prób. Poczekaj ${Math.ceil(cz / 1000)} s.`; if (f.i.value.length < 4) return z.textContent = 'PIN ma cztery cyfry.'; ok.disabled = true; const h = await skrot(f.i.value, d.sol); ok.disabled = false; f.i.value = '';
+      if (h === d.pin) { zapisz({ ...d, zle: 0, do: 0 }); return wejdz(); } const n = (d.zle || 0) + 1; zapisz({ ...d, zle: n, do: n >= 4 ? Date.now() + 30000 * 2 ** Math.min(6, n - 4) : 0 }); z.textContent = n >= 4 ? 'Zły PIN. Następna próba za chwilę.' : 'Zły PIN.';
+    }, 'go wide'); f.i.onkeydown = e => { if (e.key === 'Enter') ok.click(); }; b.append(f, z, ok, btn('Nie pamiętam PIN-u', () => { const q = win('Nowy PIN'); q.append(el('p', '', 'Bez PIN-u można tylko zacząć od nowa: zapis trybu 18+ zostanie usunięty, a zwykła gra zostaje bez zmian.'), btn('Usuń zapis trybu 18+ i ustaw nowy PIN', () => { kasuj(); wiek(); }, 'wide'), btn('Wróć', spytaj, 'go wide')); }, 'wide'));
+  }
+  function kasuj() { try { for (const k of Object.keys(st)) if (k.startsWith('pm18-')) st.removeItem(k); } catch {} pisz(DANE, null); try { indexedDB.deleteDatabase('papierowe-miasto-18'); } catch {} }
+
+  // ---------- w trybie 18+ są sami dorośli ----------
+  const NOWE = { 0: { name: 'Nina', skin: '#f6cfb0', hair: '#7a3f22', top: '#2b2f3a', leg: '#3f5f9e', style: 'dlugie', shoe: '#26242b', size: 1.02 }, 1: { name: 'Kamil', skin: '#f1c39f', hair: '#6d4a2a', top: '#1f5f66', leg: '#2f2a33', style: 'krotkie', beard: 'broda', shoe: '#5a3b28', size: 1.08 }, 2: { name: 'Daria', skin: '#b97a50', hair: '#2f2320', top: '#a52f35', leg: '#22252b', style: 'kucyk', shoe: '#f5f1e8', size: 1.03 }, 3: { name: 'Oskar', skin: '#f6d2b8', hair: '#3b2a24', top: '#d9d3c4', leg: '#4a4a66', style: 'jez', sun: 1, shoe: '#26242b', size: 1.1 }, 8: { name: 'Monika', skin: '#8d5a3a', hair: '#1f1715', top: '#5c3f8e', leg: '#2e3a46', style: 'afro', shoe: '#26242b', size: 1.04 } };
+  const IMIE = { Hania: 'Nina', Kuba: 'Kamil', Zosia: 'Daria', Olek: 'Oskar', Lena: 'Monika' };
+  const MOWA = { Nina: ['Po zmroku trzymaj się oświetlonych ulic.', 'Wczoraj znowu strzelali przy rondzie.'], Kamil: ['Dobre auto trzymaj w garażu, bo zniknie.', 'Zbrojownia? Czerwony szyld, blisko komendy.'], Daria: ['Policja nie nadąża. Miej oczy dookoła głowy.', 'Słyszałam syreny całą noc.'], Oskar: ['Jak zaczną strzelać, chowaj się za autem.', 'Kamizelka to najlepszy zakup w tym mieście.'], Monika: ['Straż gasi dziś trzeci pożar.', 'Uważaj na ludzi w czerwonych bluzach.'] };
+  const ludzie = L => { if (on) for (const i in NOWE) L[i] = NOWE[i]; return L; };
+
+  return { get on() { return on; }, PRE: on ? 'pm18-' : 'pm-', menu, wejdz, wyjdz, jest, wczytaj, ludzie, imie: n => on && IMIE[n] || n, mowa: n => MOWA[n], gotowe: () => !!dane().pin, init(w) { okno = w; }, skrot };
+})();

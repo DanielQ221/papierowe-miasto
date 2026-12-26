@@ -139,7 +139,7 @@ const Zdarzenia = (() => {
     // przebita opona we własnym aucie
     gwozdz() { const r = you.car; if (!r || g.set.help || !r.g.userData.lod || r.g.userData.two || r.g.userData.flak || Math.abs(r.v) < 5) return null; const i = pick([1, 2]); Silnik.zniszczenia.guma(r.g, i); Silnik.emit('guma', { r, i }); return { chwila: 1 }; },
   };
-  const WAGA = { stluczka: 3, awaria: 3, piesek: 3, portfel: 2, drzewo: 2, roboty: 2, zwierzaki: 3, babcia: 3, paczki: 3, kosz: 2, torebka: 2, gwozdz: 1, rura: 3, kotek: 3, balonik: 3, grajek: 3, turystka: 2, lancuch: 3, dziecko: 3 };
+  const WAGA = { stluczka: 3, awaria: 3, piesek: 3, portfel: 2, drzewo: 2, roboty: 2, zwierzaki: 3, babcia: 3, paczki: 3, kosz: 2, torebka: 2, gwozdz: 1, rura: 3, kotek: 3, balonik: 3, grajek: 3, turystka: 2, lancuch: 3, dziecko: 3 }; if (TRYB18) for (const k of ['dziecko', 'balonik', 'grajek', 'babcia']) WAGA[k] = 0;
 
   function zacznij(id) {
     if (E) return false; E0 = { L: [], C: [], A: [], M: [], R: [] }; const e = LISTA[id](), k = E0; E0 = null; if (!e) { sprzataj(k); return false; } last.push(id); if (last.length > 9) last.shift(); if (e.chwila) { sprzataj(k); next = rnd(90, 150); return true; }

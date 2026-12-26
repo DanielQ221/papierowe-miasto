@@ -160,6 +160,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #tun{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(720px,calc(100% - 20px));background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:10px;box-sizing:border-box;z-index:6;pointer-events:auto}#tun[hidden]{display:none}#tun .pasek{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}#tun .pasek button{flex:0 0 auto;white-space:nowrap;box-shadow:none}#tun [aria-pressed=true]{background:var(--sun)}#tun .kolor{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;margin:3px}#tun .kolor[aria-pressed=true]{outline:4px solid var(--teal);outline-offset:1px}#tun .dol{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#tun .dol p{flex:1 1 150px;margin:0;font-weight:700}#tun button:disabled{opacity:.55;cursor:default}
 @container app (max-width:520px){#tun .dol p{flex:1 1 100%}#tun .dol button{flex:1 1 40%}}@container app (max-height:480px){#tun{left:auto;right:calc(10px + env(safe-area-inset-right,0px));transform:none;width:min(400px,50%)}#tun .dol p{flex:1 1 100%}#tun .dol button{flex:1 1 40%}}
 #ui:has(#pie:not([hidden])) #kop{visibility:hidden}.car #kop p{display:none}.car #kop{background:none;border:0;box-shadow:none;padding:0;bottom:176px}.car:has(#kop:not([hidden])) #padH{visibility:hidden}@container app (min-width:600px){.car #kop{bottom:112px}}@container app (max-height:480px){.car #kop{bottom:98px}}.tuning #hud>:not(#tun):not(#say){visibility:hidden!important}.tuning #hud>:not(#tun):not(#say) *{visibility:hidden!important}
+.pin{display:flex;flex-direction:column;gap:6px;font-weight:700;margin:10px 0}.pin input{font:inherit;font-size:26px;letter-spacing:.3em;text-align:center;padding:8px;border:3px solid var(--ink);border-radius:14px;width:190px;max-width:100%;box-sizing:border-box;background:#fff}.zle{color:#b3261e;font-weight:700;min-height:1.3em}
 </style><link rel="stylesheet" href="ekran.css"></head><body><div id="app">
 <canvas id="view" aria-label="Wonderdoodle: rysunkowe miasto w 3D"></canvas>
 <div id="ui">
@@ -192,7 +193,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  <div id="tun" hidden><div id="tunD" class="pasek" aria-label="Działy tuningu"></div><div id="tunO" class="pasek"></div><div class="dol"><p id="tunT"></p><button id="tunK" class="go">Załóż</button><button id="tunX">Gotowe</button></div></div>
 </div>
 <div id="pie" hidden role="group" aria-label="Co robimy?"></div><div id="toast" hidden role="status"></div><div id="fade" hidden><span id="fadeT"></span></div>
-<div id="start" class="full"><h1>Wonder<br>doodle</h1><section><p id="load">Buduję świat z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><div id="go2"><button id="bWear">Stwórz postać</button><button id="play" class="go">Graj</button></div><div id="go3"><button id="bTurn2" class="wide">Graj w poziomie</button><button id="bInst" class="alt wide" hidden>Zainstaluj grę</button></div></div></section></div>
+<div id="start" class="full"><h1>Wonder<br>doodle</h1><section><p id="load">Buduję świat z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><div id="go2"><button id="bWear">Stwórz postać</button><button id="play" class="go">Graj</button></div><div id="go3"><button id="bTurn2" class="wide">Graj w poziomie</button><button id="bInst" class="alt wide" hidden>Zainstaluj grę</button><button id="b18s" class="wide" hidden>Tryb 18+</button></div></div></section></div>
 
 <div id="menu" class="full panel" hidden><div role="dialog" aria-label="Menu">
  <div class="head"><h2>Menu</h2><button data-x>Zamknij</button></div>
@@ -251,6 +252,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  <div class="set"><h3><label for="vMus">Głośność muzyki</label></h3><input id="vMus" type="range" min="0" max="100"></div>
  <div class="set"><h3>Styl grafiki</h3><div class="opt" id="o-styl"></div></div>
  <div class="set"><h3>Grafika</h3><div class="opt" id="o-gfx"></div></div>
+ <div class="set"><h3>Dla dorosłych</h3><div class="opt"><button id="b18">Tryb 18+</button></div><p>Osobna gra akcji dla osób pełnoletnich, z własnym zapisem. Jest wyłączona, a otwiera ją PIN, który ustawia dorosły.</p></div>
 </div></div>
 
 <div id="photo" class="full panel" hidden><div role="dialog" aria-label="Rysunek z kartki">
@@ -291,7 +293,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 </div>
 </div>
 <script src="lib/three.min.js"></script>
-<script src="view.js"></script><script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="grafika.js"></script><script src="tex.js"></script><script src="models.js"></script><script src="silnik/rdzen.js"></script><script src="silnik/kolizje.js"></script><script src="silnik/pojazdy.js"></script><script src="silnik/ragdoll.js"></script><script src="silnik/animacje.js"></script><script src="silnik/rzeczy.js"></script><script src="silnik/zniszczenia.js"></script><script src="silnik/rozpad.js"></script>
+<script src="dorosli.js"></script><script src="view.js"></script><script src="art.js"></script><script src="learn.js"></script><script src="scan.js"></script><script src="rules.js"></script><script src="grafika.js"></script><script src="tex.js"></script><script src="models.js"></script><script src="silnik/rdzen.js"></script><script src="silnik/kolizje.js"></script><script src="silnik/pojazdy.js"></script><script src="silnik/ragdoll.js"></script><script src="silnik/animacje.js"></script><script src="silnik/rzeczy.js"></script><script src="silnik/zniszczenia.js"></script><script src="silnik/rozpad.js"></script>
 <script src="silnik/tasma.js"></script><script src="ogien.js"></script>
 <script src="silnik/zderzenia.js"></script><script src="silnik/nawierzchnie.js"></script>
 <script src="silnik/droga.js"></script><script src="silnik/bryly.js"></script><script src="silnik/scena.js"></script><script src="silnik/place.js"></script><script src="silnik/podglad.js"></script><script src="cars.js"></script><script src="auta.js"></script><script src="maszyny.js"></script><script src="wsiadanie.js"></script><script src="policja.js"></script><script src="pory.js"></script><script src="ziemia.js"></script><script src="narzedzia.js"></script><script src="lopata.js"></script><script src="buduj.js"></script><script src="prace.js"></script>

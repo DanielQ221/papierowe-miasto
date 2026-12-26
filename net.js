@@ -1,7 +1,7 @@
 // Gra razem: pokój z kodem. Każdy widzi postacie i pojazdy znajomych, a rozmawia się tylko gotowymi zdaniami.
 // W aplikacji Claude łączy to „room”, a na zwykłej stronie przeglądarki łączą się ze sobą bezpośrednio (PeerJS).
 const Net = (() => {
-  const MAX = 12, ABC = 'ABCDEFGHJKLMNPRSTUWXYZ23456789', SDK = 'lib/peerjs.min.js', PRE = 'papierowe-miasto-7-';
+  const MAX = 12, ABC = 'ABCDEFGHJKLMNPRSTUWXYZ23456789', SDK = 'lib/peerjs.min.js', PRE = 'papierowe-miasto-7-' + (TRYB18 ? '18-' : ''), POKOJ = k => (TRYB18 ? '18-' : '') + k;
   const TALK = [['Cześć!', 'wave'], ['Chodź za mną!', 'wave'], ['Poczekaj!', 'stop'], ['Super!', 'cheer'], ['Dziękuję!', 'wave'], ['Pomożesz mi?', 'wave'], ['Tańczymy!', 'dance'], ['Uwaga, pasy!', 'stop'], ['Zapraszam do domu!', 'wave'], ['Muszę kończyć. Pa!', 'wave']], DOT = ['#e5483a', '#3f8fd2', '#7fb74e', '#8e5aa8', '#f08a24', '#1f8a8c', '#c86f8e', '#a5532f', '#5d5f6b', '#2f4a7d', '#4fae9a', '#d1495b'];
   const TALL = { bus: 3.9, straz: 3.5, karetka: 3.3, van: 2.9, heli: 3.3, traktor: 3.2, koparka: 3.6, wywrotka: 3.4, gruszka: 3.4, rower: 2.9, motor: 2.8 };
   const angDiff = (a, b) => { const d = (a - b) % 6.283185307; return d > PI ? d - 6.283185307 : d < -PI ? d + 6.283185307 : d; };
@@ -14,7 +14,7 @@ const Net = (() => {
   function look(p) { const o = {}; if (!p || typeof p !== 'object') p = PEOPLE[0]; for (const k of COLS) if (hex(p[k])) o[k] = p[k]; for (const k of WORDS) if (!(k in o) && word(p[k])) o[k] = p[k]; for (const k of FLAGS) if (!(k in o) && (p[k] === 1 || p[k] === true)) o[k] = 1; for (const k of ['skin', 'hair', 'top', 'leg']) o[k] = o[k] || PEOPLE[0][k]; o.style = o.style || 'jez'; if (/czapka|kask/.test(o.style) || o.hat) o.cap = o.cap || '#ffc93c'; o.fat = num(p.fat, .9, 1.35, 1); o.size = num(p.size, .7, 1.2, 1); return o; }
   const r2 = v => Math.round(v * 100) / 100;
   function mine() {
-    const y = g.you, r = y.car, u = r && r.g.userData, inn = Life.inside, o = { v: 7, k: code, n: Players.me().name.slice(0, 16), l: look(g.hero.p) };
+    const y = g.you, r = y.car, u = r && r.g.userData, inn = Life.inside, o = { v: 7, k: POKOJ(code), n: Players.me().name.slice(0, 16), l: look(g.hero.p) };
     o.p = [r2(y.x), r2(r ? r.g.position.y : (y.sy || 0) + y.y), r2(y.z), r2(r ? r.h : y.h), r2(r ? r.v : Math.hypot(y.x - (last.x ?? y.x), y.z - (last.z ?? y.z)) / Math.max(.05, last.dt || .1)), r ? r2(r.st || 0) : 0];
     o.c = r ? u.tu ? [u.car || 'auto', hex(u.col) || '#ff8fa3', u.tu] : [u.car || 'auto', hex(u.col) || '#ff8fa3'] : null; o.f = (inn ? 1 : 0) | (r && r.siren ? 2 : 0) | (y.down || y.tum ? 4 : 0) | (u && u.hand ? 8 : 0); o.w = !r && Dom.je ? 'eat' : !r && y.how && y.howT > g.T ? word(y.how) : ''; last.x = y.x; last.z = y.z; return o;
   }
@@ -23,7 +23,7 @@ const Net = (() => {
   // ---------- połączenie w aplikacji Claude ----------
   async function viaRoom(E) {
     let room = null; const wait = new Promise(r => setTimeout(() => r('late'), 75000)); try { room = await Promise.race([window.claude.use('room'), wait]); } catch {} if (E !== epoch) return null; if (!room || room === 'late') throw Error('room');
-    let offs = [], live = true, keys = new Set(); const feed = ps => { if (!live) return; const L = new Map(); for (const p of ps) { const s = p.presence; if (p.isMe || !s || typeof s !== 'object' || s.k !== code) continue; if (L.size < MAX - 1) L.set(String(p.peer), s); } sync(L); };
+    let offs = [], live = true, keys = new Set(); const feed = ps => { if (!live) return; const L = new Map(); for (const p of ps) { const s = p.presence; if (p.isMe || !s || typeof s !== 'object' || s.k !== POKOJ(code)) continue; if (L.size < MAX - 1) L.set(String(p.peer), s); } sync(L); };
     const off = room.onPeers(q => feed(q.peers), () => set('lost')); offs.push(off); if (room.onConnection) offs.push(room.onConnection(c => { if (!live) return; if (!c) set('lost'); else { set('on'); push2(true); } }));
     setTimeout(() => { try { feed(room.peers()); } catch {} }, 50);
     return { send(d) { if (!live) return; for (const k in d) keys.add(k); try { const p = room.presence(d); p && p.catch && p.catch(() => {}); } catch {} }, close() { live = false; const d = {}; for (const k of keys) d[k] = null; try { const p = room.presence(d); p && p.catch && p.catch(() => {}); } catch {} for (const f of offs) try { typeof f === 'function' && f(); } catch {} } };
@@ -64,7 +64,7 @@ const Net = (() => {
   function set(s, t = '') { if (state === s && note === t) return; state = s; note = t; badge(); if (vis()) panel(); }
   async function open(k, first) { // first: true zakładam, false dołączam, brak: wracam po zerwaniu
     const E = ++epoch; code = k; if (first !== undefined) { out = {}; race = null; tries = 0; } set('wait'); let l = null; try { l = window.claude ? await viaRoom(E) : await viaPeer(E, first); } catch (e) { if (E !== epoch) return; const m = e.message; if (first === undefined && !window.claude) return again(); return stop(m === 'zajete' ? 'Ten kod jest zajęty. Załóż pokój jeszcze raz.' : m === 'brak' ? 'Nie ma pokoju o takim kodzie. Sprawdź kod i czy znajomy ma teraz otwartą grę.' : m === 'room' ? 'Tutaj nie da się połączyć graczy. Trzeba być zalogowanym w Claude i mieć zaproszenie do tej gry.' : 'Nie udało się połączyć. Sprawdź internet i spróbuj jeszcze raz.'); }
-    if (E !== epoch) { l && l.close(); return; } if (!l) return; link = l; for (const q in last) if (q[0] === '_') delete last[q]; push2(true); set('on'); if (first !== undefined) { Snd.magic(); try { sessionStorage.setItem('pm-pokoj', code); } catch {} } else setTimeout(() => { if (E === epoch) tries = 0; }, 30000);
+    if (E !== epoch) { l && l.close(); return; } if (!l) return; link = l; for (const q in last) if (q[0] === '_') delete last[q]; push2(true); set('on'); if (first !== undefined) { Snd.magic(); try { sessionStorage.setItem(Dorosli.PRE + 'pokoj', code); } catch {} } else setTimeout(() => { if (E === epoch) tries = 0; }, 30000);
   }
   function stop(t = '') { epoch++; if (link) link.close(); link = null; for (const id of [...who.keys()]) gone(id); race = null; out = {}; set('off', t); if (t && !vis()) g.say(t, 6000); }
 
@@ -113,10 +113,10 @@ const Net = (() => {
       const c = el('div', 'netk'); c.append(el('span', '', state === 'on' ? 'Kod pokoju' : 'Łączę…'), el('b', '', code)); b.append(c); if (state !== 'on') P(window.claude ? 'To może potrwać nawet minutę. Możesz w tym czasie grać dalej.' : 'Szukam pokoju…');
       if (state === 'on') { const L = site(), row = el('div', 'row'); if (L) row.append(btn('Kopiuj zaproszenie', async () => { try { await navigator.clipboard.writeText(L); g.say('Skopiowane. Wyślij link znajomym.', 3000); } catch { g.say(L, 9000); } }, 'go')); row.append(btn('Wyścig do gwiazdy', () => { g.hide(); start(); push2(); }, L ? 'alt' : 'go')); b.append(row);
         b.append(el('h3', '', 'Powiedz')); const T = el('div', 'nett'); TALK.forEach((t, i) => T.append(btn(t[0], () => { g.hide(); speak(i); }))); b.append(T); b.append(el('h3', '', `W pokoju: ${who.size + 1}`)); if (!who.size) P('Na razie jesteś tu sam lub sama. Podaj znajomym kod.'); const G = el('div', 'list'); for (const o of who.values()) { const r = el('div'), w = el('div'), n = el('b', '', o.name); n.style.color = o.dot; w.append(n, el('span', '', o.f & 1 ? 'w budynku' : `${Math.round(near(o))} m stąd`)); r.append(w, btn('Przenieś mnie tam', () => meet(o))); G.append(r); } b.append(G); }
-      b.append(btn('Wyjdź z pokoju', () => { try { sessionStorage.removeItem('pm-pokoj'); } catch {} stop(); }, 'wide')); P('Każdy ma w grze własny ruch uliczny, monety i zadania. Wspólne są postacie, pojazdy, rozmowy i wyścigi.', 'nick');
+      b.append(btn('Wyjdź z pokoju', () => { try { sessionStorage.removeItem(Dorosli.PRE + 'pokoj'); } catch {} stop(); }, 'wide')); P('Każdy ma w grze własny ruch uliczny, monety i zadania. Wspólne są postacie, pojazdy, rozmowy i wyścigi.', 'nick');
     }
   }
-  function preset() { let k = ''; try { k = codeOf(new URLSearchParams(location.search).get('pokoj')) || codeOf(sessionStorage.getItem('pm-pokoj')); } catch {} return k; }
+  function preset() { let k = ''; try { k = codeOf(new URLSearchParams(location.search).get('pokoj')) || codeOf(sessionStorage.getItem(Dorosli.PRE + 'pokoj')); } catch {} return k; }
   addEventListener('pagehide', () => { if (link) { link.close(); link = null; } }); let hid = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) hid = performance.now(); else if (state === 'on' && !window.claude && performance.now() - hid > 9000 && link) { const l = link; link = null; l.close(); tries = 0; again(); } });
 
   return {

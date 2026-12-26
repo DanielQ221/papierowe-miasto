@@ -100,12 +100,12 @@ for (const k in SIGNS) QUIZ.push({ id: 'z' + k, c: 'z', sign: k, q: 'Co oznacza 
 // Pierwszy gracz ma id 'a' i dawne klucze zapisu, dlatego wcześniejsze wyniki zostają.
 const Players = (() => {
   let d = { cur: 'a', list: [{ id: 'a', name: 'Gracz 1', u: 0 }] };
-  try { const x = JSON.parse(localStorage.getItem('pm-players')); if (x && x.list?.some(p => !p.gone)) d = x; } catch {}
+  try { const x = JSON.parse(localStorage.getItem(Dorosli.PRE + 'players')); if (x && x.list?.some(p => !p.gone)) d = x; } catch {}
   const live = () => d.list.filter(p => !p.gone), me = () => live().find(p => p.id === d.cur) || live()[0]; d.cur = me().id;
-  const save = () => { try { localStorage.setItem('pm-players', JSON.stringify(d)); } catch {} };
+  const save = () => { try { localStorage.setItem(Dorosli.PRE + 'players', JSON.stringify(d)); } catch {} };
   const clean = n => String(n).replace(/\s+/g, ' ').trim().slice(0, 16);
   return {
-    live, me, clean, get all() { return d.list; }, key: (k, id = d.cur) => 'pm-' + k + (id === 'a' ? '' : '-' + id),
+    live, me, clean, get all() { return d.list; }, key: (k, id = d.cur) => Dorosli.PRE + k + (id === 'a' ? '' : '-' + id),
     pick(id) { d.cur = id; save(); }, add(name) { const p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: clean(name), u: Date.now() }; d.list.push(p); save(); return p; },
     rename(id, name) { const p = d.list.find(q => q.id === id); p.name = clean(name); p.u = Date.now(); save(); }, remove(id) { const p = d.list.find(q => q.id === id); p.gone = 1; p.name = ''; p.u = Date.now(); save(); },
     merge(list) { for (const q of list) { if (!q || typeof q.id !== 'string') continue; const p = d.list.find(x => x.id === q.id); if (!p) d.list.push({ ...q }); else if ((q.u || 0) > (p.u || 0)) Object.assign(p, q); } if (!live().length) this.add('Gracz 1'); d.cur = me().id; save(); },
@@ -129,7 +129,7 @@ const Stats = (() => {
   async function link() { if (!db) return; const t = ++turn, id = Players.me().id; doc = null; try { const d = ref(id), g = await d.get(); if (t !== turn || (g.metadata?.fromCache && !g.exists)) return; if (g.exists) s = merge(s, plain(g.data())); doc = d; where = 'cloud'; local(); dirty = true; push(true); } catch {} }
   async function people() { if (!db) return; try { await db.doc(`data/users/${uid}/players`).set({ list: plain(Players.all) }); } catch {} }
   const save = () => { dirty = true; local(); push(); };
-  (async () => { try { const [b, user] = await Promise.all([window.claude?.use('db'), window.claude?.use('user')]); const id = await user?.id(); if (!b || !id) return; db = b; uid = id; const was = Players.me().id, g = await db.doc(`data/users/${uid}/players`).get(); if (g.exists) { const l = plain(g.data()).list || [], fresh = Players.all.length === 1 && !Players.all[0].u; Players.merge(l); if (fresh && Players.live().length > 1) Stats.pickMe = true; } if (g.exists || !g.metadata?.fromCache) people(); if (Players.me().id !== was) s = read(Players.me().id); await link(); await Promise.all(Players.live().filter(p => p.id !== Players.me().id).map(async p => { try { const g = await ref(p.id).get(); if (g.exists && p.id !== Players.me().id) localStorage.setItem(Players.key('stats', p.id), JSON.stringify(merge(read(p.id), plain(g.data())))); } catch {} })); Stats.synced = true; Stats.onSync && Stats.onSync(); } catch {} })();
+  (async () => { if (TRYB18) return; try { const [b, user] = await Promise.all([window.claude?.use('db'), window.claude?.use('user')]); const id = await user?.id(); if (!b || !id) return; db = b; uid = id; const was = Players.me().id, g = await db.doc(`data/users/${uid}/players`).get(); if (g.exists) { const l = plain(g.data()).list || [], fresh = Players.all.length === 1 && !Players.all[0].u; Players.merge(l); if (fresh && Players.live().length > 1) Stats.pickMe = true; } if (g.exists || !g.metadata?.fromCache) people(); if (Players.me().id !== was) s = read(Players.me().id); await link(); await Promise.all(Players.live().filter(p => p.id !== Players.me().id).map(async p => { try { const g = await ref(p.id).get(); if (g.exists && p.id !== Players.me().id) localStorage.setItem(Players.key('stats', p.id), JSON.stringify(merge(read(p.id), plain(g.data())))); } catch {} })); Stats.synced = true; Stats.onSync && Stats.onSync(); } catch {} })();
   addEventListener('visibilitychange', () => { if (document.hidden) { local(); push(true); } });
   const today = () => { const k = day(); if (!s.days[k]) { s.days[k] = { ok: 0, n: 0, t: 0, bad: 0 }; const ks = Object.keys(s.days).sort(); while (ks.length > 60) delete s.days[ks.shift()]; } return s.days[k]; };
   return {

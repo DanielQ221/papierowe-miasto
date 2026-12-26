@@ -29,6 +29,7 @@ const PEOPLE = [
   { name: 'Pani doktor Ewa', skin: '#f6cfb0', hair: '#a63f22', top: '#ffffff', leg: '#6fb7c8', style: 'loki' },
   { name: 'Strażak Marek', skin: '#eebb95', hair: '#3b2a24', top: '#b52a22', leg: '#2f2a33', style: 'kask', cap: '#e5483a' },
 ];
+Dorosli.ludzie(PEOPLE);
 function drawPerson(p) {
   return sticker(pen(170, 300, g => {
     const { skin: S, hair: H, top: T, leg: L } = p;

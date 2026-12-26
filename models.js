@@ -164,6 +164,7 @@ function humanKit(p) {
   if (p.pearl) for (let i = 0; i < 9; i++) { const a = -1.2 + i * .3; k.ball('#fffdf4', .04, Math.sin(a) * .24, 1.95 - Math.cos(a) * .08, .12 + Math.cos(a) * .17, { b: 1, n: 6, m: 4 }); }
   if (p.purse) { k.rb(p.purse, .16, .3, .36, .05, -.6, 1.02, .02, { b: 1 }); k.rb('#ffd23f', .18, .05, .08, .02, -.6, 1.1, .02, { b: 1, f: 1 }); k.add(G3.ring(.09, PI, 10), p.purse, -.6, 1.16, .02, { b: 1, s: [.14, .62, .4], r: [0, PI / 2, 0] }); }
   if (p.cane) { k.cap('#8a5a3a', .035, .03, .92, -.56, .94, .1, { b: 6, n: 6 }); k.add(G3.ring(.24, PI, 8), '#8a5a3a', -.56, .95, .18, { b: 6, s: .09, r: [0, PI / 2, 0] }); }
+  if (p.chusta) { k.ball(p.chusta, [.6, .33, .575], 0, 2.32, .025, { b: 2, n: 16, m: 9 }); k.rb(p.chusta, .2, .2, .08, .03, 0, 2.3, -.56, { b: 2, r: [.3, 0, .3] }); }
   if (hat) { k.ball(p.cap, [.62, .46, .6], 0, 2.72, -.03, { b: 2, n: 14 }); ht === 'kask' ? (k.cyl(p.cap, .74, .07, 0, 2.72, .04, { b: 2, n: 16 }), k.rb(light, .16, .1, 1, .04, 0, 3.15, -.03, { b: 2 })) : (k.rb(p.cap, .74, .07, .5, .03, 0, 2.76, .62, { b: 2, r: [.12, 0, 0] }), k.ball('#ffffff', .07, 0, 3.17, -.03, { b: 2, n: 6 })); if (p.badge) k.ball('#ffd23f', [.11, .11, .04], 0, 2.93, .55, { b: 2, n: 6 }); }
   if (rob || p.hat === 'helm' || p.hat === 'kuch') robocze(k, p, rob, light);
   if (p.fat && p.fat !== 1) for (let i = 0; i < k.b.length; i++) if (k.b[i] < 2) { const f = 1 + (p.fat - 1) * Math.exp(-(((k.p[i * 3 + 1] - 1.42) / .42) ** 2)); k.p[i * 3] *= f; k.p[i * 3 + 2] *= f * (p.fat > 1.05 && k.p[i * 3 + 2] > 0 ? 1.06 : 1); }
@@ -194,11 +195,11 @@ function robocze(k, p, R, light) {
 }
 const bareKit = k => { k.mt = {}; return k; };
 const kitOf = new Map(); const memo = (k, f) => { if (!kitOf.has(k)) kitOf.set(k, f()); return kitOf.get(k); };
-const bodyOf = p => memo('h' + JSON.stringify([p.skin, p.hair, p.top, p.leg, p.style, p.cap, p.vest, p.bag, p.skirt, p.short, p.badge, p.wings, p.cape, p.crown, p.bow, p.glasses, p.eye, p.pat, p.lpat, p.shoe, p.hat, p.fat, p.beard, p.tie, p.dress, p.purse, p.pearl, p.frec, p.coat, p.scarf, p.sun, p.cane, p.old, p.rob, p.apr]), () => { const k = humanKit(p); k.slim(); return k; });
+const bodyOf = p => memo('h' + JSON.stringify([p.skin, p.hair, p.top, p.leg, p.style, p.cap, p.vest, p.bag, p.skirt, p.short, p.badge, p.wings, p.cape, p.crown, p.bow, p.glasses, p.eye, p.pat, p.lpat, p.shoe, p.hat, p.fat, p.beard, p.tie, p.dress, p.purse, p.pearl, p.frec, p.coat, p.scarf, p.chusta, p.sun, p.cane, p.old, p.rob, p.apr]), () => { const k = humanKit(p); k.slim(); return k; });
 // w wolnej chwili szyje następnych mieszkańców, żeby gra nie szarpała, gdy ktoś się pojawi
 const warm = () => { for (const t in FOLK) { const L = FOLK[t]; for (const n of [1, 2]) { const p = L[(L.at + n) % L.length]; if (!p.ok) { p.ok = 1; bodyOf(p); return true; } } } return false; };
 // GLOWA: głowa jest mniejsza niż w lalce, dzięki temu człowiek ma naturalne proporcje; dzieci mają ją trochę większą
-const GLOWA = .76, human = (p, scale = 1) => { const g = rigged(bodyOf(p), HB), z = p.size || 1; g.scale.setScalar(scale * z); g.userData.kind = 'human'; g.userData.bones[2].scale.setScalar(GLOWA * (z < .9 ? 1.1 : 1)); return g; };
+const GLOWA = window.TRYB18 ? .66 : .76, human = (p, scale = 1) => { const g = rigged(bodyOf(p), HB), z = p.size || 1; g.scale.setScalar(scale * z); g.userData.kind = 'human'; g.userData.bones[2].scale.setScalar(GLOWA * (z < .9 ? 1.1 : 1)); return g; };
 const SKINS = ['#f6cfb0', '#f1c39f', '#e2a97e', '#b97a50', '#8d5a3a', '#f3d3bd'], HAIR = ['#2f2320', '#5a3b28', '#8a4b2a', '#e0a63c', '#c9c3bd', '#a63f22'], TOPS = ['#e5483a', '#1f8a8c', '#ffc93c', '#7fb74e', '#8e5aa8', '#f08a24', '#3f8fd2', '#ff8fa3', '#f0f0ea'], LEGS = ['#3f5f9e', '#6b4a3a', '#4a4a66', '#355070', '#2e7f86', '#7a4a6a'];
 // mieszkańcy: talia stu różnych ludzi, wydawana po kolei, więc nikt się nie powtarza
 const FOLK = { M: [], W: [], B: [], G: [] }, BOYS = 'Kuba Olek Staś Bartek Franek Maciek Kacper Antek Wojtek Leon Tymek Igor Adaś Filip', GIRLS = 'Ala Nela Iga Ania Julka Tosia Zosia Hania Lena Maja Pola Ola Basia Amelka';
@@ -212,7 +213,7 @@ const FOLK = { M: [], W: [], B: [], G: [] }, BOYS = 'Kuba Olek Staś Bartek Fran
   for (const t in FOLK) FOLK[t].at = 0;
 })();
 const kindOf = n => !n ? 0 : /^(Pani|Babcia|Pielęg|Królowa|Policjantka)/.test(n) ? 'W' : /^(Pan |Pan$|Dziadek|Majster|Doktor|Kierowca|Pasażer)/.test(n) ? 'M' : new RegExp('\\b' + n + '\\b').test(BOYS) ? 'B' : new RegExp('\\b' + n + '\\b').test(GIRLS) ? 'G' : 0;
-const someone = (r, name) => { let q = 0; for (let i = 0; i < 8; i++) q = r(); const t = kindOf(name) || 'MWBGMW'[q * 6 | 0], L = FOLK[t]; L.at = (L.at + 1) % L.length; return { ...L[L.at] }; };
+const someone = (r, name) => { let q = 0; for (let i = 0; i < 8; i++) q = r(); let t = kindOf(name) || 'MWBGMW'[q * 6 | 0]; if (TRYB18) t = { B: 'M', G: 'W' }[t] || t; const L = FOLK[t]; L.at = (L.at + 1) % L.length; return { ...L[L.at] }; };
 // ręka (3 lewa, 5 prawa) albo noga (7, 9) sięga dokładnie do punktu podanego w układzie postaci
 const iq = TH && new TH.Quaternion(), iq2 = TH && new TH.Quaternion(), iv = TH && new TH.Vector3(), iw = TH && new TH.Vector3(), ix = TH && new TH.Vector3(1, 0, 0);
 function reach(B, i, x, y, z, k, out = .5) {

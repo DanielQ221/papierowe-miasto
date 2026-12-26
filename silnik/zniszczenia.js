@@ -91,5 +91,7 @@ Silnik.zniszczenia = (() => {
     for (let i = luzne.length - 1; i >= 0; i--) { const o = luzne[i]; if (T - o.t > 45 && Math.hypot(o.R.p.x - x, o.R.p.z - z) > 14 || luzne.length > 22 && !i || Math.hypot(o.R.p.x - x, o.R.p.z - z) > 90) { Silnik.rzeczy.usun(o.R); luzne.splice(i, 1); } }
     for (const g of [...ranne]) if (!g.parent) napraw(g);
   } });
-  return { KRUCHE, maska(g) { const u = g.userData; if (!u.lod || !(u.lod.k.mk)) return; const w = kopia(g); if (!w.maska) maska(g, w); }, zlam, postaw, taran, wgniec, uderz, skrzyw, napraw, guma, stan, odtworz, losowo, wyrwane, ranne, luzne };
+  // spalony wrak: cała blacha robi się czarna
+  function czarny(g) { const w = kopia(g); if (!w || w.czarny) return; w.czarny = 1; const A = w.own.color.array, m = A.BYTES_PER_ELEMENT === 4 ? .02 : 5; for (let i = 0; i < A.length; i += 3) { const j = (A[i] + A[i + 1] + A[i + 2]) / 3; A[i] = j * .1 + m * 1.25; A[i + 1] = j * .095 + m; A[i + 2] = j * .09 + m * .85; } w.own.color.needsUpdate = true; }
+  return { KRUCHE, czarny, maska(g) { const u = g.userData; if (!u.lod || !(u.lod.k.mk)) return; const w = kopia(g); if (!w.maska) maska(g, w); }, zlam, postaw, taran, wgniec, uderz, skrzyw, napraw, guma, stan, odtworz, losowo, wyrwane, ranne, luzne };
 })();
