@@ -54,6 +54,7 @@ const Warsztat = (() => {
   // ---------- ekipa: auto służb przyjeżdża drogą, ludzie wysiadają, pracują i odjeżdżają ----------
   // o: { kind, col, label, x, z, ludzie: [opis], miejsca: [[x, z]], czas, how, siren, co(dt, e), po(e), przed: odległość przed miejscem }
   function ekipa(o) {
+    if (o.kind === 'straz' && !Poz.w.strazp || o.kind === 'karetka' && !Poz.w.pogot) return null;
     const a = Road.at(o.x, o.z); if (a.d > 34) return null; const v = a.v, nx = v ? o.x - a.off : o.x, nz = v ? o.z : o.z - a.off; let best = null; for (const s of [1, -1]) { const dir = v ? [0, s] : [s, 0]; let L = 0; for (let q = 6; q <= 90; q += 6) { const x = nx - dir[0] * q, z = nz - dir[1] * q, r = Road.at(x, z); if (r.d > 3.4 || World.wet(x, z)) break; L = q; } if (!best || L > best.L) best = { dir, L }; }
     const { dir } = best, L = Math.max(best.L, 26), [rx, rz] = right(dir), p = o.przed ?? 9, m = car(o.kind, o.col, o.label || '', 1), e = { ...o, xo: o.x, zo: o.z, g: m, x: nx - dir[0] * L + rx * 2.5, z: nz - dir[1] * L + rz * 2.5, h: Math.atan2(dir[0], dir[1]), v: 12, dir, len: m.userData.len, st: 'jedzie', t: 0, via: o.bokiem ? [[nx - dir[0] * 15 + rx * 2.2, nz - dir[1] * 15 + rz * 2.2], [nx - dir[0] * 6 + rx * (2.5 - o.bokiem), nz - dir[1] * 6 + rz * (2.5 - o.bokiem)], [nx + dir[0] * 4 + rx * (2.5 - o.bokiem), nz + dir[1] * 4 + rz * (2.5 - o.bokiem)]] : null, cel: [nx - dir[0] * p + rx * 2.5, nz - dir[1] * p + rz * 2.5], L: [] }; g.S.add(m); poloz(e); ekipy.push(e); return e;
   }

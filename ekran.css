@@ -83,5 +83,6 @@ body.car.joy #padH{left:146px;right:auto}html:not(.mouse) body.car.joy:not(.lewa
 body.car.joy #padH{left:calc(28px + 118px*var(--gal,1))}html:not(.mouse) body.car.joy:not(.lewa) #padH{left:auto;right:calc(28px + 118px*var(--gal,1))}
 #stick,.pad,#acts,#rzad>button{opacity:var(--prz,1)}.mocneP #stick{background:#fffaf0c0}.mocneP .pad b{background:#fffaf0f0}.mocneP #padR b{background:#bfe5b4}.mocneP #padR b+b{background:#f7c1b8}
 .beztla #say{background:none;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000}.bezimion #say .kto{display:none}
-.bezmapy #hud #map{display:none!important}.czysty #hud :is(#map,#wallet,#needs,#stanA,#task,#card,#speed .zb,#gw:not(:has(.on))){display:none!important}
+.bezmapy #hud #map{display:none!important}.czysty #hud :is(#map,#wallet,#needs,#zdrA,#stanA,#task,#card,#speed .zb,#gw:not(:has(.on))){display:none!important}
+#zdrA{min-height:0;padding:3px 10px;font-size:12.5px;border-width:2px;box-shadow:none;background:#fff1ea;color:#a5301f}#zdrA[data-co=zimno]{background:#e8f3fb;color:#1f4f7a}#zdrA[hidden]{display:none}
 #odg{align-self:flex-start;background:#17141d99;color:#fff;border-radius:9px;padding:3px 9px;font-size:calc(13px*var(--nap,1));font-style:italic;pointer-events:none}#odg[hidden]{display:none}

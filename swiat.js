@@ -47,7 +47,7 @@ const Pogoda = (() => {
     if (Life.d && g.T - uprz > 240 && !g.open) { const t = s.lod > .45 ? 'Uwaga, gołoledź! Hamuj wcześniej i ruszaj łagodnie.' : s.mgla > .5 ? 'Gęsta mgła. Zwolnij i włącz światła.' : cel.burza && s.opad > .5 ? 'Nadciąga burza. Schowaj się w budynku albo w aucie, nie pod drzewem.' : ''; if (t) { uprz = g.T; if (w.podpow) g.say(t, 4500); } } if ((zap += dt) > 25) { zap = 0; zapisz(); }
   }
   // błysk, a po chwili grzmot: im dalej, tym później
-  function piorun() { grom = 7 + Math.random() * 16; const d = .3 + Math.random() * 3.4; swit = .22; setTimeout(() => { if (typeof Snd !== 'undefined' && Snd.grom) Snd.grom(Math.max(.25, 1 - d / 5)); }, d * 1000); }
+  function piorun() { grom = 7 + Math.random() * 16; const d = .3 + Math.random() * 3.4; swit = .22; setTimeout(() => { if (typeof Snd !== 'undefined' && Snd.grom) Snd.grom(Math.max(.25, 1 - d / 5)); Dzwiek.opis('grom'); }, d * 1000); }
   // czy daleko widać: 1 w jasny dzień, blisko 0 w nocnej mgle; światła latarni pomagają
   function widok(x, z) { const n = World.mode === 'noc' ? (x !== undefined && lampa(x, z) ? .75 : .38) : World.mode === 'zachod' ? .85 : 1; return n * (1 - s.mgla * .8) * (1 - (bylo ? s.opad * .28 : 0)); }
   function lampa(x, z) { return (g.lists(x, z).lights || []).some(q => Math.abs(q[0] - x) < 9 && Math.abs(q[2] - z) < 9); }

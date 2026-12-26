@@ -68,7 +68,7 @@ const Halda = (() => {
     }
     // idzie do punktu w świecie
     do_(n, x, z, v, dt, ruch, tol = .1) { const [a, b] = this.c.lok(x, z); return this.c.idz(n, a, b, v, dt, ruch, tol); }
-    wsyp(kto) { this.wsad++; const b = this.wlot; Snd.piach(g.volOf(b[0], b[2], 40) * .5, g.panOf(b[0], b[2])); g.dust(b[0], b[1] - .1, b[2], '#e2cfa4', 1, .3); if (kto === 'gracz') this.gr = (this.gr || 0) + 1; if (this.wsad >= this.ile && this.st === 'syp') { this.st = 'miesza'; this.cz = 9; if (kto === 'gracz') { K.pay(4); K.toast('Pełna betoniarka: 4 monety'); wola(this.n, 'pomoc'); } } else if (this.st !== 'syp' && kto === 'gracz') { if (g.T - (this.zpT || -9) > 5) { this.zpT = g.T; zNapisem(this.n, 'zapelna'); this.n.u.mina = 'zly'; this.n.u.minaT = 2; } } }
+    wsyp(kto) { this.wsad++; const b = this.wlot; Snd.piach(g.volOf(b[0], b[2], 40) * .5, g.panOf(b[0], b[2])); g.dust(b[0], b[1] - .1, b[2], '#e2cfa4', 1, .3); if (kto === 'gracz') this.gr = (this.gr || 0) + 1; if (this.wsad >= this.ile && this.st === 'syp') { this.st = 'miesza'; this.cz = 9; if (kto === 'gracz') { K.pay(Kasa.stawka(4)); K.toast('Pełna betoniarka: 4 monety'); wola(this.n, 'pomoc'); } } else if (this.st !== 'syp' && kto === 'gracz') { if (g.T - (this.zpT || -9) > 5) { this.zpT = g.T; zNapisem(this.n, 'zapelna'); this.n.u.mina = 'zly'; this.n.u.minaT = 2; } } }
     // ---------- człowiek z łopatą ----------
     kopacz(dt) {
       const n = this.n, c = this.c, k = this.k, lp = v => Narz.chodZ(n.u, n.g, 'szpadel', dt, v), pe = v => Narz.chodZ(n.u, n.g, 'szpadel', dt, v, 1); if (n.down || n.tum) { n.fz = 'mysli'; naLopate(n.u, 0); return; }

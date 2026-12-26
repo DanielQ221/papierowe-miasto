@@ -102,8 +102,8 @@ const Plac = (() => {
     init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, nearby, koniec, czy: (x, z, m) => czy(x, z, m) || Budowy.czy(x, z, m), mat: ziemia, szukaj, otworz, sw: (a, b) => sw(a, b), MIEJSCA,
     wCzasie(b) { return A && A.dom === b; },
     wywrotka(m) { const t = naTir(); if (!t) return null; const q = Math.hypot(t.dokad[0] - m.x, t.dokad[1] - m.z); return q > 2.6 && q < 5 ? t : null; },
-    lyzka(m, v) { if (!A || !A.kop || A.kop.gracz !== m.c || v < .05 || !czy(m.x, m.z, 3)) return; const k = A.kop; if (++k.lyzek <= 15) K.pay(2); if (k.lyzek === 15) mow('Piękny wykop! Masz fach w ręku. Dalej możesz kopać dla przyjemności.', 5000); },
-    rzad(b) { if (A && A.dom === b) { K.pay(5); City.resp && City.resp(1); if (Math.random() < .3) mow(pick(RADY), 3000); } },
+    lyzka(m, v) { if (!A || !A.kop || A.kop.gracz !== m.c || v < .05 || !czy(m.x, m.z, 3)) return; const k = A.kop; if (++k.lyzek <= 15) K.pay(Kasa.stawka(2)); if (k.lyzek === 15) mow('Piękny wykop! Masz fach w ręku. Dalej możesz kopać dla przyjemności.', 5000); },
+    rzad(b) { if (A && A.dom === b) { K.pay(Kasa.stawka(5)); City.resp && City.resp(1); if (Math.random() < .3) mow(pick(RADY), 3000); } },
     get solids() { const L = []; if (A) { if (A.wyw) L.push(A.wyw); } return L; }, get auta() { return A ? [A.kop && !A.kop.gracz && A.kop, A.wyw].filter(Boolean).map(m => ({ x: m.x, z: m.z, v: m === A.kop ? m.u.ram.gaz * 3.4 : m.v * 2.4 + (m.u.kip.a !== m.u.kip.cel ? 4 : 0), kind: m.kind })) : []; },
     get pins() { return A ? [[A.x, A.z, '#f08a24', 'B']] : []; }, get A() { return A; },
     tick(dt) {

@@ -34,7 +34,9 @@ const Klucze = (() => {
   function szarpnij(r, st) { const p = Wsiad.miejsce(r.g, g.hero.g, st); g.dojdz(r, st, () => { you.how = 'use'; you.howT = g.T + .55; you.h = r.h - st * PI / 2; Snd.click(); setTimeout(() => Snd.click(), 170); K.toast('Zamknięte'); r.rez = null; r.szarp = g.T; Wiedza.zajscie('szarpie', { r, x: r.x, z: r.z }); }, p); }
   function przesiadka(r) { if (you.car !== r) return; if (zajety(r, 1)) return lekko('Za kierownicą ktoś siedzi.'); r.pasaz = 0; g.sit(r); Snd.click(); zasiada(r); }
   // za kierownicą: silnik rusza sam albo czeka na kluczyk
-  function zasiada(r) { const k = stan(r); r.siln = 0; if (r.pasaz || r.kind === 'rower' || r.kind === 'own' || r.g.userData.lodz) { r.siln = r.pasaz ? 0 : 1; return; } if (!k.klucz) { lekko('Nie ma kluczyków.'); return; } if (Poz.w.silnika) setTimeout(() => you.car === r && !r.pasaz && odpal(r), 160); }
+  const pasow = r => !r.pasaz && !r.g.userData.two && !r.g.userData.lodz && !r.g.userData.spec.fly && r.kind !== 'traktor' && r.kind !== 'own';
+  function zapnij() { you.pasy = true; Snd.click(); }
+  function zasiada(r) { const k = stan(r); r.siln = 0; you.pasy = !pasow(r) || !!Poz.w.pasy || !!g.set.help; if (you.pasy && pasow(r)) setTimeout(() => you.car === r && Snd.click(), 420); if (r.pasaz || r.kind === 'rower' || r.kind === 'own' || r.g.userData.lodz) { r.siln = r.pasaz ? 0 : 1; return; } if (!k.klucz) { lekko('Nie ma kluczyków.'); return; } if (Poz.w.silnika) setTimeout(() => you.car === r && !r.pasaz && odpal(r), 160); }
   function odpal(r) { if (r.siln || !stan(r).klucz) return; r.siln = 1; if (typeof Podz !== 'undefined') return Podz.rozruch(r); Snd.start(); }
   let szuk = null;
   function szukaj(r) { szuk = { r, t: 2.4, co: 'klucz' }; you.how = 'use'; you.howT = g.T + 2.4; Snd.papier ? Snd.papier() : Snd.click(); }
@@ -47,7 +49,7 @@ const Klucze = (() => {
   function wAucie() {
     const r = you.car, L = []; if (!r) return L; if (r.npc) { L.push([1, r.npc.stan ? 'Jedźmy dalej' : 'Proszę stanąć', () => { r.npc.stan = r.npc.stan ? 0 : 1; }, 1]); return L; } if (r.pasaz) { if (!zajety(r, 1)) L.push([.5, 'Za kierownicę', () => przesiadka(r), 1]); return L; } const k = stan(r);
     if (!r.siln && Math.abs(r.v) < 1 && r.kind !== 'rower') { if (k.klucz) L.push([.5, 'Uruchom silnik', () => odpal(r), 1]); else if (!szuk) { if (!k.szukane) L.push([.5, 'Poszukaj kluczyków', () => szukaj(r), 1]); else if (kryt()) L.push([.6, 'Odpal bez kluczyka', () => naKrotko(r), 1]); } }
-    if (r.siln && Podz.ma(r) && !g.set.help) { if (Poz.w.skrzyn === 'recz' && r.b && !r.g.userData.two) { L.push([.7, 'Bieg +', () => bieg(1), 1], [.8, 'Bieg −', () => bieg(-1), 1]); } else if (Poz.w.tempo && Math.abs(r.v) > 8 && Silnik.nawierzchnie.pod(r.x, r.z) === 'road' || r.tmp) L.push([.9, r.tmp ? 'Wyłącz tempomat' : 'Tempomat', tempomat, 1]); } return L;
+    if (you.pasy === false) L.push([.4, 'Zapnij pasy', zapnij, 1]); if (r.siln && Podz.ma(r) && !g.set.help) { if (Poz.w.skrzyn === 'recz' && r.b && !r.g.userData.two) { L.push([.7, 'Bieg +', () => bieg(1), 1], [.8, 'Bieg −', () => bieg(-1), 1]); } else if (Poz.w.tempo && Math.abs(r.v) > 8 && Silnik.nawierzchnie.pod(r.x, r.z) === 'road' || r.tmp) L.push([.9, r.tmp ? 'Wyłącz tempomat' : 'Tempomat', tempomat, 1]); } return L;
   }
   function bieg(d) { const r = you.car; if (!r || !r.b || Poz.w.skrzyn !== 'recz') return; if (r.b.zmien(d)) { Snd.click(); K.toast('Bieg ' + (r.b.bieg + 1)); } }
   function tempomat() { const r = you.car; if (!r || g.set.help || !Poz.w.tempo) return; if (r.tmp) { r.tmp = 0; K.toast('Tempomat wyłączony'); } else if (r.v > 8) { r.tmp = r.v; Snd.beep(); K.toast('Tempomat ' + Math.round(r.v * 3.6) + ' km/h'); } }
