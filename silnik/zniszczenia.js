@@ -46,7 +46,7 @@ Silnik.zniszczenia = (() => {
   // auto dostaje własną kopię punktów dopiero przy pierwszym uderzeniu
   function kopia(g) {
     const q = g.userData.lod; if (!q) return null; if (q.wl) return q.wl; const k = q.k, src = k.geo(true).attributes, own = { position: src.position.clone(), normal: src.normal.clone(), color: src.color.clone() }, mk = base => { const x = new TH.BufferGeometry(); for (const n in base.attributes) x.setAttribute(n, own[n] || base.attributes[n]); x.setIndex(base.index); x.boundingSphere = base.boundingSphere; return x; }, G = mk(k.geo(true)), L = mk(k.line(true)), F = mk(k.far());
-    q.wl = { k, src, own, L: [G, L, F], sz: [], poz: [], dod: [], od: new Set(), przod: 0, h: [], flak: 0 }; q.k = { geo: () => G, line: () => L, far: () => F, cz: k.cz, mk: k.mk }; q.l = 0; q.a.geometry = G; q.b.geometry = L; q.b.visible = true; ranne.add(g); return q.wl;
+    q.wl = { k, src, own, L: [G, L, F], sz: [], poz: [], dod: [], od: new Set(), przod: 0, h: [], flak: 0 }; { const Z = {}; q.k = { geo: () => G, line: () => L, far: () => F, dal: n => Z[n] ||= mk(k.dal(n)), cie: () => Z.c ||= mk(k.cie()), cz: k.cz, mk: k.mk }; } q.l = 0; q.a.geometry = G; q.b.geometry = Graf.real ? q.k.cie() : L; q.b.visible = true; ranne.add(g); return q.wl;
   }
   // P i d w układzie auta: miejsce i kierunek wgniecenia
   function wgniec(g, P, d, sila, cicho) {

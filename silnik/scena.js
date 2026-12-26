@@ -1,7 +1,7 @@
 // Silnik gry: scena. Sektory świata, stopnie szczegółów, punkty modeli i magazyn grafiki.
 // Układ przypomina RenderWare: model (klump) ma ramki, a gotowe siatki i tekstury leżą w jednym słowniku.
 Silnik.scena = (() => {
-  const T3 = typeof THREE !== 'undefined' ? THREE : null, BLISKO = 24, DALEKO = 50; let env = null, nast = 0, zegar = 0;
+  const T3 = typeof THREE !== 'undefined' ? THREE : null, BLISKO = 24, DALEKO = 50; let env = null, nast = 0, zegar = 0, duz = 0;
 
   // ---------- sektory: jedna wielka siatka podzielona na kwadraty ----------
   // Punkty są wspólne, każdy sektor ma tylko własną listę trójkątów i kulę do sprawdzania, czy go widać.
@@ -17,7 +17,10 @@ Silnik.scena = (() => {
 
   // ---------- stopnie szczegółów ----------
   // blisko: wszystko; dalej: bez drobiazgów; daleko: bez obrysu
-  function szczegol(g, d) { const q = g.userData.lod; if (!q) return; const l = d < BLISKO ? 0 : d < DALEKO ? 1 : 2; if (l === q.l) return; q.l = l; q.a.geometry = l ? q.k.far() : q.k.geo(true); q.b.geometry = l ? q.k.far() : q.k.line(true); q.b.visible = l < 2; }
+  function szczegol(g, d) { const q = g.userData.lod; if (!q) return; const zb = typeof Jakosc !== 'undefined' ? .55 + Jakosc.q.zasieg * .45 : 1, l = d < BLISKO * zb ? 0 : d < DALEKO * zb ? 1 : 2; if (l === q.l) return; q.l = l; if (Graf.real) { q.a.geometry = l ? q.k.dal(l) : q.k.geo(true); q.b.geometry = q.k.cie(); q.b.visible = l < 2; drobne(g, l < 2); return; } q.a.geometry = l ? q.k.far() : q.k.geo(true); q.b.geometry = l ? q.k.far() : q.k.line(true); q.b.visible = l < 2; }
+
+  // małe części doczepione do modelu (lampki, wycieraczki, znaczki) z daleka nie są rysowane
+  function drobne(g, on) { const u = g.userData; if (!u.drobne) { u.drobne = []; const R = u.lod.a.geometry.boundingSphere ? u.lod.a.geometry.boundingSphere.radius : 1; g.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o === u.rider || !o.geometry) return; o.geometry.boundingSphere || o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius < R * .16) u.drobne.push(o); }); } for (const o of u.drobne) o.layers.mask = on ? 1 : 0; }
 
   // ---------- ramki: nazwane punkty na modelu auta ----------
   const v = T3 && new T3.Vector3(), PKT = { przod: d => [0, .7, d.L / 2], tyl: d => [0, .7, -d.L / 2], wydech: d => [-d.szer * .28, .34, -d.L / 2 - .05], wydech2: d => [d.szer * .28, .34, -d.L / 2 - .05], dach: d => [0, d.wys, 0], maska: d => [0, d.wys * .6, d.L * .3], bak: d => [d.szer / 2, d.wys * .5, -d.L * .3] };
@@ -37,6 +40,6 @@ Silnik.scena = (() => {
     } };
 
   Silnik.system('scena', { order: 90, start(e) { env = e; },
-    klatka(dt) { const S = env.scena.children, [x, z] = env.kamera ? env.kamera() : env.gracz(), n = Math.ceil(S.length / 6), swoj = env.swoj && env.swoj(); for (let i = 0; i < n; i++) { const o = S[nast = (nast + 1) % S.length]; if (o && o.userData.lod) szczegol(o, o === swoj ? 0 : Math.hypot(o.position.x - x, o.position.z - z)); } if ((zegar += dt) > 24) { zegar = 0; slownik.przeglad(); } } });
+    klatka(dt) { const S = env.scena.children, [x, z] = env.kamera ? env.kamera() : env.gracz(), n = Math.ceil(S.length / 6), swoj = env.swoj && env.swoj(); for (let i = 0; i < n; i++) { const o = S[nast = (nast + 1) % S.length]; if (o && o.userData.lod) szczegol(o, o === swoj ? 0 : Math.hypot(o.position.x - x, o.position.z - z)); } if ((duz -= dt) < 0) { duz = .4; duze(x, z); } if ((zegar += dt) > 24) { zegar = 0; slownik.przeglad(); } } });
   return { sektory, podzial, szczegol, punkt, PKT, slownik };
 })();

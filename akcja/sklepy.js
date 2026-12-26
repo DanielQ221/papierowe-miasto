@@ -59,7 +59,7 @@ const Sklepy = (() => {
     okno, apteka, lecz, pic, KIT, HAN, tick(dt) { if (!Life.inside) handlarze(dt); }, kolizja: (x, z, r) => { for (const h of HAN.values()) if (!h.pusty && Math.abs(x - h.x) < 3 && Math.abs(z - h.z) < 3) { const d = Math.hypot(x - h.x, z - h.z) || .01, R = .95 + r; if (d < R) return [h.x + (x - h.x) / d * R, h.z + (z - h.z) / d * R]; } return null; },
     nearby() { const h = !you.car && blisko(); return h ? [[1, 'Kup broń', () => { Glosy.mow(h.n, 'zbrojownia', { moc: 1 }); okno('bron', { t: 'Handlarz z furgonetką', rabat: .85, oferta: h.of, bezStrz: 1 }); }]] : []; },
     FN: { zbrojownia: () => { rabat = 1; okno('bron', { rabat: 1 }); }, ochrona: () => okno('ochrona', { rabat: 1 }), amunicja: () => okno('amunicja', { rabat: 1 }), apteka },
-    menuNpc: n => n.menu === 'zbrojownia' ? ['Pokaż broń', () => { if (n.inside) Glosy.mow(null, 'zbrojownia', { cicho: 0 }); okno('bron', { rabat: 1 }); }, 'go'] : n.menu === 'apteka' ? ['Kup leki', apteka, 'go'] : null,
+    menuNpc: n => n.menu === 'zbrojownia' ? ['Pokaż broń', () => { if (n.inside) Glosy.mow(Inn.folk[0] || null, 'zbrojownia', { cicho: 0 }); okno('bron', { rabat: 1 }); }, 'go'] : n.menu === 'apteka' ? ['Kup leki', apteka, 'go'] : null,
     piny: () => [...HAN.values()].filter(h => !h.pusty && h.n && !h.n.trup).map(h => ({ x: h.x, z: h.z, c: '#6b4a30', t: 'Handlarz' })), start(G) { g = G; you = G.you; K = Life.kit; },
   };
 })();

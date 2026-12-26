@@ -18,7 +18,7 @@ const Wsiad = (() => {
   function uchyl(g, k, st = 1) { const u = g.userData; if (u.drz) { u.drz[st > 0 ? 0 : 1].rotation.y = (st > 0 ? -1 : 1) * O * k; return; } const D = drzwi(u); if (!D) return; D.g.visible = k > .004; for (const [p, e] of D.el) p.rotation.y = e * (D.har ? 1.45 : O) * k; }
   // gdzie stanąć, gdzie jest próg i gdzie siedzenie (w układzie auta)
   function plan(g, m, st) {
-    const u = g.userData, s = u.spec, k0 = m.userData.sk0 || LUDZ; if (!u.bones || !s.seat || m.userData.kind !== 'human') return null; const k1 = s.size || (s.hip ? .46 : .5), sy = s.size ? s.seat[1] - 1.1 * k1 : s.hip ? s.seat[1] - .5 - 1.1 * k1 + u.by : s.seat[1] - .28 - .5 + u.by, P = { u, k0, k1, dwa: !!u.two, siad: [s.seat[0], sy, s.seat[2]] };
+    const u = g.userData, s = u.spec, k0 = m.userData.sk0 || LUDZ; if (!u.bones || !s.seat || m.userData.kind !== 'human') return null; const k1 = s.size || (s.hip ? AUTOW : AUTOL), sy = s.size ? s.seat[1] - 1.1 * k1 : s.hip ? s.seat[1] - .5 - 1.1 * k1 + u.by : s.seat[1] - SIADY + u.by, P = { u, k0, k1, dwa: !!u.two, siad: [s.seat[0], sy, s.seat[2]] };
     if (P.dwa) return Object.assign(P, { st: 1, stoi: [.78, s.seat[2] + .16], h: PI, prog: [.42, s.seat[2] + .06], og: .35 });
     if (u.drz) { const [sx, , sz, hx, z0, z1] = u.sam, w = st < 0 ? -1 : 1; P.siad[0] *= w; return Object.assign(P, { st: w, stoi: [w * (hx + .62), z0 + .1], uchwyt: [w * (hx + .04), 1.0, z0 + .16], prog: [w * (hx + .3), (z0 + z1) / 2 - .12], og: .5, hx }); }
     const D = DRZWI[u.car]; if (D) { const w = Math.sign(D[0]), h = (D[1] + D[2]) / 2; return Object.assign(P, { st: w, stoi: [D[0] + w * .75, D[5] ? h : D[1] + .05], uchwyt: [D[0] + w * .05, Math.min(1.35, D[4] - .2), D[1] + .15], prog: [D[0] + w * .34, h], og: .5, wys: D[3] }); }

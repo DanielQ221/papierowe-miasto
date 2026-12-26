@@ -62,3 +62,5 @@ const Dorosli = (() => {
 
   return { DZIECI, get on() { return on; }, PRE: on ? 'pm18-' : 'pm-', menu, wejdz, wyjdz, jest, wczytaj, ludzie, imie: n => on && IMIE[n] || n, mowa: n => MOWA[n], gotowe: () => !!dane().pin, init(w) { okno = w; }, skrot };
 })();
+// Styl zapisany w ustawieniach: 'sa' realistyczny, 'real' bajkowy (dotychczasowy), 'rys' rysunkowy.
+const REAL = (() => { try { const q = JSON.parse(localStorage.getItem(Dorosli.PRE + 'set') || '{}'); return q.v30 ? q.styl === 'sa' : q.styl !== 'rys'; } catch { return true; } })();

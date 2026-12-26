@@ -107,7 +107,7 @@ const Bron = (() => {
   // ---------- dźwięki ----------
   // blisko: trzask, uderzenie i ogon; daleko: tylko stłumiony pomruk z opóźnieniem
   function huk(w, x, z, mocno = 1) {
-    const d = Math.hypot(x - g.you.x, z - g.you.z); if (d > 190) return; const [v, f, nis, og] = w.gl || [1, 1200, 150, .15], p = g.panOf(x, z), q = Math.max(0, 1 - d / 190) ** 1.7 * v * mocno, at = d / 340, bl = Math.max(0, 1 - d / 60);
+    const d = Math.hypot(x - g.you.x, z - g.you.z); if (d > 190) return; Dzwiek.halas(x, z, 34 * mocno, 'huk'); const [v, f, nis, og] = w.gl || [1, 1200, 150, .15], p = g.panOf(x, z), q = Math.max(0, 1 - d / 190) ** 1.7 * v * mocno, at = d / 340, bl = Math.max(0, 1 - d / 60);
     if (bl > 0) { Snd.burst(.022, 3800, { ft: 'highpass', vol: .5 * q * bl, pan: p, at, a: .001 }); Snd.burst(.05 + og * .3, f * 1.6, { to: f * .35, ft: 'lowpass', vol: .85 * q, pan: p, at, a: .001 }); Snd.note([[nis, 0], [nis * .3, 1]], .09 + og * .5, { type: 'sine', vol: .6 * q, pan: p, at, a: .001 }); }
     Snd.burst(.25 + og * 2.2, bl ? f * .5 : 420, { to: 90, ft: 'lowpass', vol: (bl ? .26 : .4) * q, pan: p * .6, at: at + .02, a: .01 }); if (bl > .3) Snd.burst(.18 + og, f * .7, { to: 200, vol: .08 * q, q: .6, pan: -p * .5, at: at + .11 + og * .4, a: .02 });
   }
