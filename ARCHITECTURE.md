@@ -73,6 +73,18 @@ Moduły dostają wspólny obiekt `api` z `game.js` (w testach `window.gra.api`):
 ### Gracz
 `life.js` (potrzeby, plecak, dom), `inside.js`, `meble.js`, `dom.js` (wnętrza), `story.js` (misje), `learn.js` (przepisy, profile), `rules.js`, `scan.js`, `rysunki.js`, `art.js` (kartki i rysunki), `mapa.js`, `net.js` (gra razem).
 
+### Zasady kolizji (od 3.1)
+- Bryły rzeczy powstają same z części modelu (`k.br` w `Kit`). Część z `f: 1` to drobiazg bez bryły. Gdy kształt jest zrobiony ręcznie, dopisz `k.br.push([x, z, połowa szer., połowa dł., obrót, dół, góra])`.
+- Bryła niższa niż pół metra jest stopniem (`st`): człowiek na nią wchodzi, a auto o nią zahacza.
+- Zwierzęta to kapsuły (`Fauna.styk`), meble to prostokąty z modelu (`bryla` w `inside.js`).
+- Marsz dzieli się na kroki do 22 cm (`game.js`), dlatego cienki płot zatrzymuje także biegnącego.
+
+### Dwa tryby, jeden wygląd (od 3.1)
+`dorosli.js` trzyma wspólne ustawienia i wygląd bohatera. Osobne dla trybu 18+ są tylko klucze `przepisy`, `needs`, `crime`, `zd`, `help`, `day` oraz zapis gry. Nowe ustawienie jest wspólne samo z siebie.
+
+### Rzeczy w dłoniach
+`dlon`, `doReki` i `wDloni` w `models.js` liczą prawdziwe miejsce dłoni z kości. Nowy przedmiot przypinaj nimi, a nie stałą odległością od tułowia.
+
 ### Dźwięk
 | Plik | Zadanie |
 | --- | --- |

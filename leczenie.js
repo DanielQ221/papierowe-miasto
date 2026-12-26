@@ -4,7 +4,7 @@ const Leczenie = (() => {
   let g = null, you = null; const PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], angD = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b)), V = () => new TH.Vector3(), a = V(), b = V(), c = V(), gl = k => k * k * (3 - 2 * k);
   // ---------- sprzęt ----------
   const SP = {
-    stetoskop: k => { k.cyl('#c3ced6', .06, .03, 0, 0, 0, { n: 14 }); k.cyl('#2f3a55', .066, .012, 0, .02, 0, { n: 14 }); k.cap('#2f3a55', .014, .014, .3, 0, .17, .04, { r: [.25, 0, 0], n: 6 }); },
+    stetoskop: k => { k.cyl('#c3ced6', .06, .03, 0, 0, 0, { n: 14 }); k.cyl('#2f3a55', .066, .012, 0, .02, 0, { n: 14 }); k.cap('#2f3a55', .014, .014, .3, 0, .32, .07, { r: [.25, 0, 0], n: 6 }); },
     slowka: k => { k.add(G3.ring(.1, PI * 1.25, 14), '#2f3a55', 0, -.05, 0, { s: [.2, .3, .2], r: [.3, 0, PI * .875] }); k.cap('#2f3a55', .014, .014, .22, 0, -.34, .06, { n: 6, r: [-.2, 0, 0] }); },
     mankiet: k => { k.cyl('#3f6fa8', .17, .24, 0, 0, 0, { n: 16 }); k.cyl('#2f4f7a', .175, .05, 0, .1, 0, { n: 16 }); k.rb('#d9e6ee', .1, .1, .03, .02, .02, 0, .17); },
     gruszka: k => { k.ball('#2b2f36', [.055, .08, .055], 0, 0, 0, { n: 10 }); k.cap('#2b2f36', .012, .012, .2, 0, .14, 0, { n: 5 }); k.cyl('#e8eef4', .05, .03, 0, -.12, .03, { r: [PI / 2, 0, 0], n: 14 }); },

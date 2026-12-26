@@ -23,6 +23,11 @@ Uruchamia się je w folderze `testy`, na przykład `node niezm.js`. Kilka naraz:
 | `ekran.js 740 360 1 nazwa`, `uk18.js 740 360 1 0 nazwa` | układ ekranu w obu trybach |
 | `stary.js`, `zapis.js`, `dzieci.js` | stare zapisy, osobne zapisy trybów, wydanie dla dzieci |
 | `a1`–`a5`, `c1`–`c5`, `m1`–`m3`, `s1`, `pin`, `skl2`, `roz1` | tryb 18+ |
+| `sc.js 0 sa plik.js nazwa` | puszcza krótką scenę w wybranym trybie (0 lub 18) i stylu (`sa`, `real`, `rys`, `plusz`); sceny poniżej |
+| `runp.sh "0 sa 60,60"`, `runn.sh "18 real 60,60"` | czy bohater, ludzie i zwierzęta nie wchodzą w ściany, płoty i siebie |
+| `sc.js … pomiarw.js+wne.js` ze zmienną `ARG=dom:1,SZPITAL` | to samo we wnętrzach; `meb.js` sprawdza dojście do mebli |
+| `rece.js`, `z3.js`, `desz.js` | czy rzeczy leżą w dłoniach, patrol z radarem, służby bez parasoli |
+| `hud4.js`, `wsp.js` | przyciski w aucie 18+, wspólne ustawienia i wygląd w obu trybach |
 | `app1.js apk` | gra z plików wskazanych w `D`, z ograniczeniami aplikacji na Androida |
 | `pc/proba.js folder` | program na komputer w wersji dla Linuksa |
 

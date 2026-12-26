@@ -54,15 +54,25 @@ const Dorosli = (() => {
     }, 'go wide'); f.i.onkeydown = e => { if (e.key === 'Enter') ok.click(); }; b.append(f, z, ok, ...(d0.reset ? [el('p', 'nick', `Poproszono o nowy PIN. Będzie można go ustawić za ${Math.max(1, Math.ceil((d0.reset - Date.now()) / 3600000))} godz. Wpisanie dobrego PIN-u anuluje tę prośbę.`)] : [btn('Nie pamiętam PIN-u', () => { const q = win('Nowy PIN'); q.append(el('p', '', 'Żeby nikt nie obszedł blokady od razu, nowy PIN można ustawić dopiero po 24 godzinach. Do tego czasu działa stary PIN, a zapis gry zostaje.'), btn('Poproś o nowy PIN', () => { zapisz({ ...dane(), reset: Date.now() + 864e5 }); spytaj(); }, 'wide'), btn('Wróć', spytaj, 'go wide')); }, 'wide')])); f.i.focus && f.i.focus();
   }
 
+  // ---------- wspólny wygląd obu trybów ----------
+  // obraz, dźwięk, sterowanie i wygląd bohatera są wspólne; osobne jest tylko to, co dotyczy samej rozgrywki
+  const SWOJE = /^(przepisy|needs|crime|zd|help|day)$/, js = k => { try { return JSON.parse(czyt(k)) || {}; } catch { return {}; } };
+  function ustaw() { let z = js('pm-set'); if (!on) return z; const o = js('pm18-set'); if (!Object.keys(z).length) return o; if (!z.v30) z = { ...z, v30: 1, styl: z.styl === 'rys' ? 'rys' : 'sa' }; for (const k in z) if (!SWOJE.test(k)) o[k] = z[k]; return o; }
+  function zapiszUstaw(s) { pisz(on ? 'pm18-set' : 'pm-set', JSON.stringify(s)); if (!on) return; const z = js('pm-set'); for (const k in s) if (!SWOJE.test(k)) z[k] = s[k]; pisz('pm-set', JSON.stringify(z)); }
+  // bohater z trybu zwykłego przechodzi do 18+ w tym samym wyglądzie; zmieniony tylko tutaj zostaje, dopóki tamten się nie zmieni
+  const dorosly = L => L && L.style === 'kitki' ? { ...L, style: 'kucyk' } : L;
+  function wyglad() { if (!on) return null; const id = js('pm-players').cur || 'a', q = id === 'a' ? '' : '-' + id, L = js('pm-life' + q).look || null, h = czyt('pm-hero' + q) ?? (L ? 'me' : null); if (h === null || h !== 'me' && !/^\d+$/.test(h)) return null; const znak = h + '|' + JSON.stringify(L); if (czyt('pm18-wyglad') === znak) return null; pisz('pm18-wyglad', znak); return { hero: h, look: dorosly(L) }; }
+
   // ---------- w trybie 18+ są sami dorośli ----------
-  const NOWE = { 0: { name: 'Nina', skin: '#f6cfb0', hair: '#7a3f22', top: '#2b2f3a', leg: '#3f5f9e', style: 'dlugie', shoe: '#26242b', size: 1.02 }, 1: { name: 'Kamil', skin: '#f1c39f', hair: '#6d4a2a', top: '#1f5f66', leg: '#2f2a33', style: 'krotkie', beard: 'broda', shoe: '#5a3b28', size: 1.08 }, 2: { name: 'Daria', skin: '#b97a50', hair: '#2f2320', top: '#a52f35', leg: '#22252b', style: 'kucyk', shoe: '#f5f1e8', size: 1.03 }, 3: { name: 'Oskar', skin: '#f6d2b8', hair: '#3b2a24', top: '#d9d3c4', leg: '#4a4a66', style: 'jez', sun: 1, shoe: '#26242b', size: 1.1 }, 8: { name: 'Monika', skin: '#8d5a3a', hair: '#1f1715', top: '#5c3f8e', leg: '#2e3a46', style: 'afro', shoe: '#26242b', size: 1.04 } };
+  // ci sami mieszkańcy co w zwykłej grze: te same twarze, włosy i ubrania, tylko dorosłe imiona i nikogo z dziecięcą fryzurą
+  const NOWE = { 0: 'Nina', 1: 'Kamil', 2: 'Daria', 3: 'Oskar', 8: 'Monika' };
   const IMIE = { Hania: 'Nina', Kuba: 'Kamil', Zosia: 'Daria', Olek: 'Oskar', Lena: 'Monika' };
   const MOWA = { Nina: ['Po zmroku trzymaj się oświetlonych ulic.', 'Wczoraj znowu strzelali przy rondzie.'], Kamil: ['Dobre auto trzymaj w garażu, bo zniknie.', 'Zbrojownia? Czerwony szyld, blisko komendy.'], Daria: ['Policja nie nadąża. Miej oczy dookoła głowy.', 'Słyszałam syreny całą noc.'], Oskar: ['Jak zaczną strzelać, chowaj się za autem.', 'Kamizelka to najlepszy zakup w tym mieście.'], Monika: ['Straż gasi dziś trzeci pożar.', 'Uważaj na ludzi w czerwonych bluzach.'] };
-  const ludzie = L => { if (on) for (const i in NOWE) L[i] = NOWE[i]; return L; };
+  const ludzie = L => { if (on) for (const i in NOWE) L[i] = { ...dorosly(L[i]), name: NOWE[i] }; return L; };
 
-  return { DZIECI, get on() { return on; }, PRE: on ? 'pm18-' : 'pm-', menu, wejdz, wyjdz, jest, wczytaj, ludzie, imie: n => on && IMIE[n] || n, mowa: n => MOWA[n], gotowe: () => !!dane().pin, init(w) { okno = w; }, skrot };
+  return { DZIECI, get on() { return on; }, PRE: on ? 'pm18-' : 'pm-', menu, wejdz, wyjdz, jest, wczytaj, ustaw, zapiszUstaw, wyglad, ludzie, imie: n => on && IMIE[n] || n, mowa: n => MOWA[n], gotowe: () => !!dane().pin, init(w) { okno = w; }, skrot };
 })();
 // Styl zapisany w ustawieniach: 'sa' realistyczny, 'plusz' pluszowy (dla dzieci), 'real' bajkowy (dotychczasowy), 'rys' rysunkowy.
-const REAL = (() => { try { const q = JSON.parse(localStorage.getItem(Dorosli.PRE + 'set') || '{}'); return q.v30 ? q.styl === 'sa' || q.styl === 'plusz' : q.styl !== 'rys'; } catch { return true; } })();
-// Styl pluszowy (tylko w zwykłej grze): ta sama budowa ciała co w realistycznym, ale grube, miękkie sylwetki, guziki zamiast oczu i filc na wszystkim.
-const PLUSZ = REAL && !window.TRYB18 && (() => { try { return JSON.parse(localStorage.getItem(Dorosli.PRE + 'set') || '{}').styl === 'plusz'; } catch { return false; } })();
+const REAL = (() => { try { const q = Dorosli.ustaw(); return q.v30 ? q.styl === 'sa' || q.styl === 'plusz' : q.styl !== 'rys'; } catch { return true; } })();
+// Styl pluszowy: ta sama budowa ciała co w realistycznym, ale grube, miękkie sylwetki, guziki zamiast oczu i filc na wszystkim.
+const PLUSZ = REAL && Dorosli.ustaw().styl === 'plusz';

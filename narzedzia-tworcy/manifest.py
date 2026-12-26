@@ -12,7 +12,7 @@ kod = [f for f in re.findall(r'<script src="([^"]+)"', open('index.html').read()
 M = {
   'nazwa': 'Wonderdoodle', 'wersja': re.search(r"versionName '([^']+)'", g).group(1), 'data': '2026-12-26',
   'repozytorium': 'https://github.com/DanielQ221/papierowe-miasto', 'galaz': 'main',
-  'poprzednia_stabilna': {'wersja': '2.2', 'commit': 'e866e0b'},
+  'poprzednia_stabilna': {'wersja': '3.0', 'commit': '139f5ff'},
   'platformy': {
     'przegladarka': 'WebGL 2, Chrome, Edge, Firefox, Safari', 
     'android': {'id': 'app.wonderdoodle.game', 'versionCode': int(re.search(r'versionCode (\d+)', g).group(1)), 'minSdk': 26, 'targetSdk': 36},

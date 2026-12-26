@@ -1,6 +1,6 @@
 # Wonderdoodle
 
-Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 3.0.
+Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 3.1.
 
 | Dokument | Co w nim jest |
 | --- | --- |

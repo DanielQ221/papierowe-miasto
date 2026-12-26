@@ -26,9 +26,10 @@ Silnik.bryly = (() => {
   }
   // ---------- obrysy rzeczy stojących ----------
   // k.br: części modelu zapisane przez Kit: [x, z, pół szerokości, pół długości, obrót, dół, góra]; ziemia(x, z) wysokość terenu w świecie
+  // niskie rzeczy (skrzynka, siedzisko, stopień) mają st: wchodzi się na nie jak na schodek
   function kwadrat(t, br, X, Z, ziemia, pomin) {
     const S = t.siatka = new Map(); let n = 0; for (const e of br) {
-      const x = X + e[0], zz = Z + e[1], y = ziemia(x, zz), hi = e[6] - y, lo = e[5] - y; if (hi < .5 || lo > 1.35 || pomin(x, zz, e)) continue; const c = Math.cos(e[4]), s = Math.sin(e[4]), q = { x, z: zz, a: Math.max(.06, e[2]), b: Math.max(.06, e[3]), s, c, r: 0, y0: e[5], y1: e[6], o: e.o || null }; q.R = Math.hypot(q.a, q.b); n++;
+      const x = X + e[0], zz = Z + e[1], y = ziemia(x, zz), hi = e[6] - y, lo = e[5] - y; if (hi < .2 || lo > 1.35 || pomin(x, zz, e)) continue; const c = Math.cos(e[4]), s = Math.sin(e[4]), q = { x, z: zz, a: Math.max(.06, e[2]), b: Math.max(.06, e[3]), s, c, r: 0, y0: e[5], y1: e[6], o: e.o || null, st: hi < .5 ? .5 : 0 }; q.R = Math.hypot(q.a, q.b); n++;
       for (let i = Math.floor((x - q.R - 1.4) / KRATA); i <= Math.floor((x + q.R + 1.4) / KRATA); i++) for (let j = Math.floor((zz - q.R - 1.4) / KRATA); j <= Math.floor((zz + q.R + 1.4) / KRATA); j++) { const w = i * 4096 + j; S.has(w) ? S.get(w).push(q) : S.set(w, [q]); }
     } return n;
   }

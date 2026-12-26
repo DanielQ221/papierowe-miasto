@@ -50,7 +50,7 @@ Potrzebne: Node.js 20 lub nowszy, `curl`, `unzip`, Python 3 z biblioteką Pillow
 ```
 cd pc
 npm install
-node buduj.mjs win ../gotowe      # instalator Wonderdoodle-3.0-instalator.exe
+node buduj.mjs win ../gotowe      # instalator Wonderdoodle-3.1-instalator.exe
 node buduj.mjs linux              # wersja do sprawdzenia na Linuksie: build/Wonderdoodle-linux
 ```
 

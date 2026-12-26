@@ -2,6 +2,28 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 3.1 (26 grudnia 2026)
+
+**Kolizje, w obu trybach**
+- Zwierzęta mają bryły dopasowane do ciała, więc nie da się wejść w krowę, konia ani smoka. Auta zatrzymują się na ich prawdziwej długości.
+- Płoty, siatki budowy, słupki ganków, donice, grządki, klimatyzatory, niskie murki i schodki baraków mają swoje bryły. Niski stopień wchodzi się nogami.
+- Beczki, skrzynie i piłki się przesuwają, a oparte o ścianę zatrzymują gracza.
+- Meble w domach i sklepach: bohater nie wchodzi już w łapy misia, wezgłowia łóżek ani w ciasne kąty przy ścianach.
+- Szybki marsz jest liczony małymi krokami, więc nie przeskakuje przez cienkie przeszkody.
+
+**Tryb 18+ wygląda tak samo jak zwykły**
+- Te same postacie, style, tryby grafiki, sterowanie i wygląd bohatera. Zmiana w jednym trybie działa od razu w drugim.
+- Różni się tylko akcja i przestępczość. Zapis, PIN i pokoje są nadal osobne, a w mieście 18+ są sami dorośli.
+
+**Rzeczy w dłoniach**
+- Radar, lizak, parasol, telefon, gitara, balon, narzędzia, taczka, kij i broń leżą w dłoniach w każdym stylu.
+- Policjanci, strażacy, ratownicy i robotnicy nie noszą parasoli ani telefonów. Policjant ma tylko policyjne wyposażenie i nie staje tuż przed słupem.
+
+**Inne**
+- Przycisk strzału w aucie nie zasłania przycisku „Wysiądź” w żadnym układzie ekranu.
+- Kierowcę widać przez szyby.
+- Grządki mają drewnianą ramę i ziemię.
+
 ## 3.0 (26 grudnia 2026)
 
 **Grafika**

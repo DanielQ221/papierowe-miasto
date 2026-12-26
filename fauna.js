@@ -299,7 +299,19 @@ function sieg(u) { const g = u.gz, a = u.spec, y0 = g.py[0] - g.sy, z0 = g.py[1]
   const Y = (x, z) => World.y(x, z), los = b => b.los ??= Math.random();
   function start(G) { g = G; you = G.you; } function swiat(h) { hook = h; }
   // wspólny opis zwierzęcia w świecie; każdy, kto stawia zwierzę, korzysta z tej funkcji
-  function nowe(gr, x, z, o) { const u = gr.userData, a = u.spec; return { g: gr, u, n: a.n, k: a.s, gat: a.k, x, z, hx: x, hz: z, tx: x, tz: z, R: 9, h: Math.random() * 6.28, s: u.skala, cr: a.promien * u.skala, wys: a.oko * u.skala, masa: a.masa * u.skala ** 3, sp: a.chod * u.skala, bg: a.bieg * Math.sqrt(u.skala), v: 0, st: 'stoi', wait: Math.random() * 4, mys: Math.random(), ...o }; }
+  // bryła zwierzęcia: odcinek wzdłuż grzbietu od zadu do pyska, pogrubiony o połowę szerokości ciała (cr); oF i oB: jak daleko sięga w przód i w tył od środka
+  const dlugosc = (a, s) => ({ oF: Math.max(0, ((a.ptak ? a.L * .5 : a.L * .4 + a.kl * (Math.cos(a.sk) * a.sn + a.gl * .85 + .07)) - a.promien * .85) * s), oB: Math.max(0, (a.L * (a.k === 'smok' ? 1.08 : .5) - a.promien * .8) * s) });
+  const NP = [0, 0, 0]; function najblizej(b, x, z) { const s = si(b.h), c = co(b.h), q = cl((x - b.x) * s + (z - b.z) * c, -b.oB, b.oF); NP[0] = b.x + s * q; NP[1] = b.z + c * q; NP[2] = Math.hypot(x - NP[0], z - NP[1]) - b.cr; return NP; }
+  // o ile odsunąć koło o promieniu r, żeby nie wchodziło w ciało zwierzęcia; null, gdy się nie dotykają
+  function styk(b, x, z, r) { const R = b.oF + b.oB + b.cr + r; if (Math.abs(x - b.x) > R || Math.abs(z - b.z) > R) return null; const q = najblizej(b, x, z), g1 = r - q[2]; if (g1 <= 0) return null; let dx = x - q[0], dz = z - q[1], d = Math.hypot(dx, dz); if (d < .02) { dx = co(b.h); dz = -si(b.h); d = 1; } return [dx / d * g1, dz / d * g1]; }
+  // przód i zad nie wchodzą w płot, ścianę ani auto: ciało odsuwa się, a gdy nie ma miejsca, ruch się nie udaje
+  function miejsce(b) { const r = b.cr * .9, s = si(b.h), c = co(b.h); let q = 0; for (const o of [b.oF, -b.oB]) { const x = b.x + s * o, z = b.z + c * o, p = g.push(x, z, r); const dx = p[0] - x, dz = p[1] - z, d = Math.hypot(dx, dz); if (d > .001) { b.x += dx; b.z += dz; q = Math.max(q, d); } } return q; }
+  function dopasuj(b, x0, z0, h0, dt) {
+    const x1 = b.x, z1 = b.z, q = miejsce(b); let zle = q > .02 && (Math.hypot(b.x - x1, b.z - z1) > .35 + b.v * dt || miejsce(b) > .06);
+    if (!zle && !you.car && !Life.inside && !(you.y > b.wys)) { const p = najblizej(b, you.x, you.z)[2]; if (p < .22) { const X = b.x, Z = b.z, H = b.h; b.x = x0; b.z = z0; b.h = h0; const p0 = najblizej(b, you.x, you.z)[2]; b.x = X; b.z = Z; b.h = H; zle = p < p0 - .001; } }
+    if (!zle) { b.blok = 0; return; } b.x = x0; b.z = z0; b.h = h0; b.v *= .5; if ((b.blok = (b.blok || 0) + dt) > .7) { b.blok = 0; if (Math.random() < .5) stan(b, 'stoi', rnd(1, 3)); else b.omin = [b.h + rnd(-1.4, 1.4), T + .8]; }
+  }
+  function nowe(gr, x, z, o) { const u = gr.userData, a = u.spec; return { ...dlugosc(a, u.skala), g: gr, u, n: a.n, k: a.s, gat: a.k, x, z, hx: x, hz: z, tx: x, tz: z, R: 9, h: Math.random() * 6.28, s: u.skala, cr: a.promien * u.skala, wys: a.oko * u.skala, masa: a.masa * u.skala ** 3, sp: a.chod * u.skala, bg: a.bieg * Math.sqrt(u.skala), v: 0, st: 'stoi', wait: Math.random() * 4, mys: Math.random(), ...o }; }
   const wolne = (b, x, z, r = b.cr) => !!b.u.swim === World.wet(x, z, b.u.swim ? -1 : 1) && (q => q > 7.1 + r || q > Road.at(b.x, b.z).d + .02)(Road.at(x, z).d) && hook.free(x, z, r);
   function stan(b, st, t) { b.st = st; b.wait = t; b.zm = T; }
   function dokad(b, R = b.R) { for (let i = 0; i < 7; i++) { const a = Math.random() * 6.28, r = (.25 + Math.random() * .75) * R, x = b.hx + co(a) * r, z = b.hz + si(a) * r; if (wolne(b, x, z)) { b.tx = x; b.tz = z; stan(b, 'idzie', 20); return true; } } return false; }
@@ -322,7 +334,7 @@ function sieg(u) { const g = u.gz, a = u.spec, y0 = g.py[0] - g.sy, z0 = g.py[1]
     const idzie = !you.car && PR > .6, szybko = you.car ? Math.abs(you.car.v) > 4 : you.run && idzie; if (szybko && d < c.pb || idzie && d < c.pl + b.cr) { if (c.pb) { if ((b.boi = (b.boi || 0) + .3) > .25 + los(b) * .5) { b.boi = 0; uciekaj(b, you.x, you.z); return; } } } else b.boi = 0;
     if (d < c.cz && b.st !== 'czujny' && b.st !== 'podchodzi' && T > (b.zau || 0)) { b.zau = T + rnd(9, 26); b.pat = [you.x, you.z, T + rnd(1.5, 4.5)]; if (c.pl > 1.5 || Math.random() < .5) { if (b.st !== 'lezy' && b.st !== 'siedzi') stan(b, 'czujny', rnd(1.2, 3.4)); } if (a.s === 'dog' && b.gat === 'pies') b.u.mer = 3; if (Math.random() < c.cie && !szybko && b.st !== 'lezy') { stan(b, 'podchodzi', rnd(5, 10)); Dzwiek.zwierz(b, 'wita', .7); } }
     // rozsuwa się, gdy zwierzęta weszły w siebie
-    for (const q of World.beasts) { if (q === b || q.gl) continue; const x = b.x - q.x, z = b.z - q.z, m = b.cr + q.cr; if (Math.abs(x) > m + .3 || Math.abs(z) > m + .3) continue; const l = Math.hypot(x, z) || .01; if (l < m) { const k = Math.min(.12, m - l), X = b.x + x / l * k, Z = b.z + z / l * k; if (hook.free(X, Z, b.cr)) { b.x = X; b.z = Z; } if (b.st === 'idzie' && Math.random() < .3) stan(b, 'stoi', rnd(.5, 2)); } }
+    for (const q of World.beasts) { if (q === b || q.gl) continue; if (Math.abs(b.x - q.x) > 6 || Math.abs(b.z - q.z) > 6) continue; const s = si(b.h), c = co(b.h); for (const o of [0, b.oF, -b.oB]) { const e = styk(q, b.x + s * o, b.z + c * o, b.cr); if (!e) continue; const l = Math.hypot(e[0], e[1]), k = Math.min(.14, l) / l, X = b.x + e[0] * k, Z = b.z + e[1] * k; if (hook.free(X, Z, b.cr)) { b.x = X; b.z = Z; } if (b.st === 'idzie' && Math.random() < .3) stan(b, 'stoi', rnd(.5, 2)); break; } }
     if (b.wait > 0) return;
     // co dalej: zajęcia dobiera charakter i pora dnia
     const noc = World.mode === 'noc', nocny = /lis|jezyk|dzik|wilk|kot|mysz|szczur/.test(b.gat), od = c.od * (noc && !nocny ? 2.2 : noc ? .5 : nocny ? 1.4 : 1), r = Math.random(); if (Math.hypot(b.x - b.hx, b.z - b.hz) > b.R * 1.4 && T > (b.wroc || 0)) { if (wolne(b, b.hx, b.hz)) { b.tx = b.hx; b.tz = b.hz; stan(b, 'idzie', 30); return; } }
@@ -331,10 +343,10 @@ function sieg(u) { const g = u.gz, a = u.spec, y0 = g.py[0] - g.sy, z0 = g.py[1]
   }
   const G2 = [0, 0]; function glowa(b, x, z, wy) { const a = b.u.spec, dx = x - b.x, dz = z - b.z, l = Math.hypot(dx, dz); G2[0] = cl(angD(Math.atan2(dx, dz), b.h), -1.3, 1.3); G2[1] = cl(-Math.atan2(wy - b.wys, Math.max(.4, l)), -.55, .4); return G2; }
   function krok(b, dt, d) {
-    const a = b.u.spec, u = b.u; b.wait -= dt; let cel = 0, poza = null, o = null; const wok = d < 45;
+    const a = b.u.spec, u = b.u, x0 = b.x, z0 = b.z, h0 = b.h; b.wait -= dt; let cel = 0, poza = null, o = null; const wok = d < 45;
     if (b.lot) { lot(b, dt); return; }
     if (b.st === 'idzie' || b.st === 'ucieka' || b.st === 'podchodzi') {
-      if (b.st === 'podchodzi') { const m = b.cr + .75; b.tx = you.x; b.tz = you.z; if (d < m + .25 || d > 16 || you.car || b.wait < 0) { b.pat = [you.x, you.z, T + 4]; if (a.s === 'dog') u.mer = 4; stan(b, a.s === 'dog' ? 'siedzi' : 'czujny', rnd(3, 7)); b.zau = T + rnd(25, 60); } }
+      if (b.st === 'podchodzi') { const m = b.oF + b.cr + .42; b.tx = you.x; b.tz = you.z; if (d < m + .25 || d > 16 || you.car || b.wait < 0) { b.pat = [you.x, you.z, T + 4]; if (a.s === 'dog') u.mer = 4; stan(b, a.s === 'dog' ? 'siedzi' : 'czujny', rnd(3, 7)); b.zau = T + rnd(25, 60); } }
       const dx = b.tx - b.x, dz = b.tz - b.z, q = Math.hypot(dx, dz); if (q < Math.max(.25, b.cr)) { if (b.st === 'idzie') stan(b, Math.random() < a.ch.je ? 'je' : 'stoi', rnd(3, 11)); } else {
         cel = b.st === 'ucieka' ? b.bg * .82 : b.st === 'podchodzi' ? b.sp * 1.5 : b.sp; if (b.kul > 0) cel *= .5; if (b.st !== 'ucieka') cel = Math.min(cel, q * 2 + .15);
         let chce = Math.atan2(dx, dz) + (b.zyg > 0 || a.hop && b.st === 'ucieka' ? si(T * 5 + los(b) * 9) * .7 : 0); if (b.omin && b.omin[1] > T) chce = b.omin[0]; const e = angD(chce, b.h), tr = (b.st === 'ucieka' ? 5 : 2.6) / (1 + a.kl * .9 || 1.4); b.h += cl(e, -tr * dt, tr * dt); if (Math.abs(e) > 1.1 && b.st !== 'ucieka') cel *= .3;
@@ -344,6 +356,7 @@ function sieg(u) { const g = u.gz, a = u.spec, y0 = g.py[0] - g.sy, z0 = g.py[1]
     b.v += (cel - b.v) * (1 - Math.exp(-dt * (cel > b.v ? 3.2 : 6)));
     if (b.v > .03) { const s = si(b.h), c = co(b.h), v = b.v * dt, X = b.x + s * v, Z = b.z + c * v, w = b.cr + v; if ((b.spr = (b.spr || 0) - dt) < 0) { b.spr = b.st === 'ucieka' ? .06 : .12; const p = b.cr + Math.min(.6, a.L * b.s * .3), F = q => { const h = b.h + q; return wolne(b, b.x + si(h) * (p + .1), b.z + co(h) * (p + .1)); }; b.ok = F(0); if (!b.ok) { b.stuck = (b.stuck || 0) + b.spr; for (const q of [.7, -.7, 1.4, -1.4, 2.2]) if (F(q)) { b.omin = [b.h + q, T + .7]; break; } if (b.stuck > 1.6) { b.stuck = 0; b.omin = null; b.fast = 0; stan(b, 'stoi', rnd(1, 3)); } } else b.stuck = 0; } if (b.ok || wolne(b, X, Z)) { b.x = X; b.z = Z; } else b.v *= .4; }
     if (b.pat && b.pat[2] > T && b.st !== 'ucieka' && b.st !== 'je') { o = OP; OP.glowa = glowa(b, b.pat[0], b.pat[1], b.pat[0] === you.x ? 1.5 : 1); if (b.st === 'czujny' && Math.abs(G2[0]) > 1 && b.v < .1) b.h += Math.sign(G2[0]) * dt * 1.6; } else if (d < 3.2 && !you.car && b.st !== 'je' && b.st !== 'lezy' && a.ch.cie > .1) { o = OP; OP.glowa = glowa(b, you.x, you.z, 1.4); }
+    if (wok && b.oF > .3 && !u.swim && (b.h !== h0 || b.x !== x0 || b.z !== z0 || !b.ulo)) { b.ulo = 1; dopasuj(b, x0, z0, h0, dt); }
     u.flap = b.st === 'ucieka' && a.ptak; u.strach = Math.max(0, (u.strach || 0) - dt); ruch(u, dt, u.swim ? 0 : b.v, poza, o); postaw(b, wok);
   }
   const OP = { glowa: null };
@@ -360,5 +373,5 @@ function sieg(u) { const g = u.gz, a = u.spec, y0 = g.py[0] - g.sy, z0 = g.py[1]
   // gatunki dokładane do krain: własna liczba losowa, żeby reszta świata wyglądała tak jak dawniej. [gatunek, ile, młode, na ile się rozchodzą]
   const KRAINY = { las: [['wilk', 2, 0, 24], ['dzik', 2, 3, 16]], gory: [['wilk', 2, 0, 24]], jesien: [['dzik', 1, 2, 16], ['sarna', 2, 1, 16]], farma: [['mysz', 3, 0, 4], ['golab', 5, 0, 5]], pola: [['mysz', 3, 0, 4]], wies: [['golab', 6, 0, 5], ['mysz', 2, 0, 4]], miasto: [['golab', 9, 0, 6], ['szczur', 2, 0, 5]], plaza: [['golab', 5, 0, 6]] };
   function dodatki(kr, B, z) { let q = z * 1e4 + 7; const los1 = () => (q = (q * 9301 + 49297) % 233280) / 233280; for (const [n, ile, mlode, R] of KRAINY[kr] || []) for (let p = 0; p < 24; p++) { const x = (14 + los1() * 76) * (los1() < .5 ? 1 : -1), z = (14 + los1() * 76) * (los1() < .5 ? 1 : -1); if (!B.ok(x, z, 2)) continue; for (let i = 0; i < ile + mlode; i++) { const a = los1() * 6.28, r = .6 + los1() * 2.4; B.beast(n, x + si(a) * r, z + co(a) * r, R, i < ile ? 1 : .6, { h: los1() * 6.28, wait: los1() * 4 }); } break; } }
-  return { dodatki, zapas, model, ma, miary, nowe, ruch, tick, start, swiat, uciekaj, stan, osobnik, opis, postaw, GAT: { ...G, ...P }, CH };
+  return { dodatki, zapas, model, ma, miary, nowe, styk, najblizej, ruch, tick, start, swiat, uciekaj, stan, osobnik, opis, postaw, GAT: { ...G, ...P }, CH };
 })();

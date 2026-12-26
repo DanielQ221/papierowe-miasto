@@ -24,7 +24,10 @@ html.t18:not(.mouse) body.foot:not(.lewa) #walka18{right:auto;left:12px;transfor
 /* telefon w poziomie: ten przycisk stoi obok przycisków walki, żeby nie wchodził pod broń, życie i pieniądze */
 @container app (min-width:600px) and (max-height:560px){.t18 body.foot #acts #act{right:204px;bottom:0;min-height:46px}html.t18:not(.mouse) body.foot:not(.lewa) #acts #act{right:auto;left:204px}}
 /* w aucie zostaje tylko strzał */
-#walka18.auto{width:60px;height:60px;bottom:68px;right:96px;transform:none!important}#walka18.auto button:not(#b18s1){display:none}#walka18.auto #b18s1{bottom:0;width:58px;height:58px}#walka18.auto #b18s1 svg{width:31px;height:31px;transform:none!important}
+#walka18.auto{width:60px;height:60px;bottom:14px;right:172px;transform:none!important}
+.car.joy.lewa #walka18.auto{right:calc(var(--acts,130px) + 26px)}.car.joy:not(.lewa) #walka18.auto{right:224px}
+@container app (max-width:599px){.car.arrows #walka18.auto{right:94px;bottom:158px}.car.joy.lewa #walka18.auto{right:36px;bottom:calc(var(--acth,150px) + 28px)}.car.joy:not(.lewa) #walka18.auto{right:46px;bottom:148px}}
+#walka18.auto button:not(#b18s1){display:none}#walka18.auto #b18s1{bottom:0;width:58px;height:58px}#walka18.auto #b18s1 svg{width:31px;height:31px;transform:none!important}
 .mouse #walka18{display:none}.mouse body.foot #acts #act{position:static}.t18.mouse body.foot #acts{gap:10px;right:18px;bottom:20px}
 .t18 #hud.edit :is(#walka18,#cel18){display:none}#ui:has(#pie:not([hidden])) #walka18{visibility:hidden}
 /* koło broni */

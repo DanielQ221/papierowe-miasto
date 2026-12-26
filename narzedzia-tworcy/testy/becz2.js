@@ -1,0 +1,5 @@
+// bohater wchodzi w stosy przedmiotów (rzeczywiste położenie, obrócona bryła)
+HUD(0);const y=gra.you;gra.set.przepisy=false;const [X,Z0]=ARG.split(',').map(Number);y.x=X;y.z=Z0;K(20);const out=[];let n=0,zle=0,mn=9;const v=new THREE.Vector3(),q=new THREE.Quaternion();
+const L=Silnik.rzeczy.wszystkie.filter(o=>!o.g&&Math.hypot(o.p.x-X,o.p.z-Z0)<60&&!o.t.kula);
+for(const o of L.slice(0,26)){const a=n*2.4;y.x=o.p.x+Math.sin(a)*2;y.z=o.p.z+Math.cos(a)*2;y.y=0;if(!gra.free(y.x,y.z,.45))continue;n++;let w=9,wp='';idz(Math.atan2(o.p.x-y.x,o.p.z-y.z),36,()=>{if(y.y>.2||y.down)return;const Y=(y.sy||0)+.5;for(const e of L){v.set(y.x-e.p.x,Y-e.p.y,y.z-e.p.z).applyQuaternion(q.copy(e.q).conjugate());const P=e.t.pol,d=Math.max(Math.abs(v.x)-P[0],Math.abs(v.y)-P[1],Math.abs(v.z)-P[2]);if(d<w){w=d;wp=e.n+' '+e.p.x.toFixed(1)+'/'+e.p.z.toFixed(1)}}});mn=Math.min(mn,w);if(w<.13){zle++;out.push(w.toFixed(2)+' '+wp)}}
+return 'przedmiotów '+n+' najbliżej '+mn.toFixed(2)+' złych '+zle+'\n'+out.slice(0,12).join('\n');

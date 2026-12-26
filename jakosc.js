@@ -43,7 +43,7 @@ const Jakosc = (() => {
   const zp = p => p === 2.5 ? 'pc' : DRABINA[p];
 
   // ---------- co jest teraz włączone ----------
-  const zap = (() => { try { return JSON.parse(L.get('set', '{}')) || {}; } catch { return {}; } })(); let tryb = zap.gfx || 'auto', wl = zap.gz || null, st = 2, skala = 1, licz = !!zap.fpsl; if (tryb === 'ladna') tryb = 'mocny'; if (tryb === 'szybka') tryb = 'slaby'; if (!NAZWY.some(q => q[0] === tryb)) tryb = 'auto';
+  const zap = Dorosli.ustaw(); let tryb = zap.gfx || 'auto', wl = zap.gz || null, st = 2, skala = 1, licz = !!zap.fpsl; if (tryb === 'ladna') tryb = 'mocny'; if (tryb === 'szybka') tryb = 'slaby'; if (!NAZWY.some(q => q[0] === tryb)) tryb = 'auto';
   const q = { nazwa: '' }; let sprzet = 2, sufit = 9;
   function wez() { let n = tryb; if (tryb === 'auto') n = zp(st); const T = tryb === 'wlasne' ? { ...TRYBY.telefon, ...wl } : TRYBY[n]; Object.assign(q, T); q.nazwa = n; if (tryb === 'wlasne') q.pkt = q.ostrosc >= 1.8 ? 8.4 : q.ostrosc >= 1.35 ? 2.6 : q.ostrosc >= 1 ? 1.5 : q.ostrosc >= .8 ? .72 : .42; q.licznik = licz; return q; }
   sprzet = rozpoznaj(); { const u = JSON.parse(L.get('gfxauto', 'null') || 'null'); st = u && u.s === sprzet ? u.p : sprzet; } wez(); const start = { ...q };

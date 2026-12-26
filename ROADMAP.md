@@ -1,9 +1,9 @@
 # Plan rozwoju
 
-Stan: wersja 3.0 zamyka wszystkie prośby właściciela zgłoszone do 26 grudnia 2026. Nie ma rozpoczętych i przerwanych funkcji. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
+Stan: wersja 3.1 zamyka wszystkie prośby właściciela zgłoszone do 26 grudnia 2026. Nie ma rozpoczętych i przerwanych funkcji. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
 
 ## P0: błędy krytyczne
-Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gry 3.0 jeszcze nikt nie sprawdził.
+Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gry 3.1 jeszcze nikt nie sprawdził.
 
 1. Uruchomić instalator na prawdziwym Windows 10 lub 11: start, dźwięk, pełny ekran, zapis po ponownym włączeniu.
 2. Sprawdzić płynność na słabym telefonie w trybie „Sama dobiera”. Pomoże licznik klatek w ustawieniach zaawansowanych.
@@ -41,5 +41,5 @@ Ostatnie zadania to długie testy obu trybów, zwalnianie pamięci, szycie zwier
 
 ## Od czego zacząć następną sesję
 1. Przeczytać `CONTINUE_PROJECT.md`.
-2. Zapytać właściciela o wrażenia z 3.0 na telefonie i komputerze.
+2. Zapytać właściciela o wrażenia z 3.1 na telefonie i komputerze.
 3. Naprawić to, co zgłosi, potem punkty P1.

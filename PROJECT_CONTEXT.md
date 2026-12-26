@@ -5,7 +5,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 ## W skrócie
 
 - **Nazwa:** Wonderdoodle. Wcześniejsze nazwy: „Papierowe miasto”, potem „Doodle Zoom”. Repozytorium i zapisy gry nadal używają starej nazwy, bo jej zmiana skasowałaby postępy graczy.
-- **Wersja:** 3.0, zapisana 26 grudnia 2026.
+- **Wersja:** 3.1, zapisana 26 grudnia 2026.
 - **Co to jest:** gra 3D z otwartym światem. Dzieci uczą się w niej polskich przepisów ruchu drogowego i wkładają do świata własne rysunki. Jest też osobny tryb 18+ zamknięty PIN-em.
 - **Gdzie działa:** przeglądarka, aplikacja na Androida, program na Windows.
 - **Kto gra i zleca:** właściciel projektu, który pisze po polsku i gra głównie na telefonie w poziomie, w zainstalowanej aplikacji. Odpowiadać jej trzeba po polsku, krótko i prostym językiem.
@@ -20,7 +20,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 
 ## Wymagania właściciela
 
-Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 3.0. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
+Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 3.1. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
 
 | Obszar | Wymaganie | Stan |
 | --- | --- | --- |

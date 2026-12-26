@@ -1,0 +1,1 @@
+HUD(0);const y=gra.you;y.x=54.5;y.z=54;K(20);for(let i=0;i<4;i++)Life.d.bed[i]={k:['marchew','truskawka','slonecznik','dynia'][i],t:-9e9,w:1,g:1};K(20);Z(54.6,2.4,55.4,49.6,.3,48.6);await S('a');return JSON.stringify(Life.d.bed).slice(0,300);

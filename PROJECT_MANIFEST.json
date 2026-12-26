@@ -1,23 +1,23 @@
 {
   "nazwa": "Wonderdoodle",
-  "wersja": "3.0",
+  "wersja": "3.1",
   "data": "2026-12-26",
   "repozytorium": "https://github.com/DanielQ221/papierowe-miasto",
   "galaz": "main",
   "poprzednia_stabilna": {
-    "wersja": "2.2",
-    "commit": "e866e0b"
+    "wersja": "3.0",
+    "commit": "139f5ff"
   },
   "platformy": {
     "przegladarka": "WebGL 2, Chrome, Edge, Firefox, Safari",
     "android": {
       "id": "app.wonderdoodle.game",
-      "versionCode": 11,
+      "versionCode": 12,
       "minSdk": 26,
       "targetSdk": 36
     },
     "windows": {
-      "wersja": "3.0.0",
+      "wersja": "3.1.0",
       "electron": "45.8.2",
       "instalator": "NSIS",
       "system": "Windows 10 lub nowszy, 64 bity"
@@ -52,13 +52,17 @@
     "SILNIK.md"
   ],
   "foldery": {
+    "narzedzia-tworcy": {
+      "pliki": 525,
+      "bajty": 911603
+    },
     "(główny)": {
       "pliki": 74,
-      "bajty": 2009590
+      "bajty": 2022870
     },
     "akcja": {
       "pliki": 47,
-      "bajty": 2278467
+      "bajty": 2279129
     },
     "android": {
       "pliki": 14,
@@ -76,17 +80,13 @@
       "pliki": 9,
       "bajty": 815112
     },
-    "narzedzia-tworcy": {
-      "pliki": 501,
-      "bajty": 875612
-    },
     "pc": {
       "pliki": 6,
       "bajty": 14794
     },
     "silnik": {
       "pliki": 17,
-      "bajty": 147836
+      "bajty": 148346
     },
     "sklep": {
       "pliki": 11,
@@ -98,8 +98,8 @@
     }
   },
   "razem": {
-    "pliki": 934,
-    "bajty": 65103468
+    "pliki": 958,
+    "bajty": 65153911
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -202,14 +202,14 @@
     {
       "plik": "dorosli.js",
       "opis": "Tryb 18+: osobna gra dla dorosłych. Domyślnie jest wyłączony, a otwiera go PIN ustawiony przez dorosłego.",
-      "bajty": 10355,
-      "sha256": "7e954e8ddc6d93943a056f3c5a2c97f143e49f018ee90a214331c39f0b8f7b48"
+      "bajty": 11140,
+      "sha256": "96a046a8864d5ca6dae94ba4cc6e705ec8e145fb07410a793bf9a4a8cd8ad742"
     },
     {
       "plik": "jakosc.js",
       "opis": "Jakość obrazu i płynność: tryby dla słabych i mocnych telefonów oraz komputerów,",
-      "bajty": 11565,
-      "sha256": "725b5432a3adcb2b7a198bc99bd65c247b1f0d4c909867e69983f84f0c201567"
+      "bajty": 11493,
+      "sha256": "645067f5e43d670109788ad5f41cfe77c5c545c1ae472fc7510867d307594740"
     },
     {
       "plik": "view.js",
@@ -268,8 +268,8 @@
     {
       "plik": "models.js",
       "opis": "Modele 3D budowane w kodzie: postacie ze szkieletem, zwierzęta, auta, drzewa i budynki.",
-      "bajty": 112879,
-      "sha256": "3436d5745716da11c1a2d267b4afd6c6e69db89314583c9f0d42a25cf11c056b"
+      "bajty": 115004,
+      "sha256": "e358f756dadca68ac26bbb15966fc84eb5c145ffc68d365feaf7ca61d4149d72"
     },
     {
       "plik": "siadanie.js",
@@ -280,14 +280,14 @@
     {
       "plik": "otoczenie.js",
       "opis": "Otoczenie w stylu realistycznym: drzewa z kart z liśćmi, domy, sklepy, bloki, latarnie i płoty.",
-      "bajty": 22222,
-      "sha256": "83f1f81cde0e08ec43a5c0ea97975acce4998e98fec8b26f62bdacde1d2574f8"
+      "bajty": 22439,
+      "sha256": "18e8b3c75ac1a864ed610e70148bdb370e30f37913c6c683362a451e66fdbaff"
     },
     {
       "plik": "fauna.js",
       "opis": "Zwierzęta: modele w prawdziwych rozmiarach (metry), chód dopasowany do długości nóg, bryły kolizji i zachowanie gatunków.",
-      "bajty": 78558,
-      "sha256": "fa166c0732b4a5ed78003afffb117a38d5eb117ed7232816a10253abb389648a"
+      "bajty": 81079,
+      "sha256": "39cebfe3b57044ac58477f421cd17e018c459f362e73c37348eb4fb33031e4ca"
     },
     {
       "plik": "silnik/rdzen.js",
@@ -322,8 +322,8 @@
     {
       "plik": "silnik/rzeczy.js",
       "opis": "Silnik gry, część 6: przedmioty z fizyką. Pudła, pachołki, beczki, opony i piłki leżą i nie kosztują nic,",
-      "bajty": 10532,
-      "sha256": "46663093d47d4f09fc2daa7aa8a32cefd03ce55e356a1a2cdc2d820a5682acfb"
+      "bajty": 10924,
+      "sha256": "092c1dd405499cf3cb4cfc958a992535a78de6bf42741d1a01ef1df083dbcfd3"
     },
     {
       "plik": "silnik/zniszczenia.js",
@@ -370,8 +370,8 @@
     {
       "plik": "silnik/bryly.js",
       "opis": "Silnik gry, część 9: bryły. Każdy pojazd to obrócony prostokąt, a każda rzecz w świecie ma obrys policzony z własnego modelu.",
-      "bajty": 4866,
-      "sha256": "acf9e3cf6a1641463d9ee260cd0428957babdd7e74e4a70925275571486e90c6"
+      "bajty": 4984,
+      "sha256": "365c9617f04f0b20e5c41dea923ddec46f6b858c3170ee39f92c73295ee91394"
     },
     {
       "plik": "silnik/scena.js",
@@ -394,8 +394,8 @@
     {
       "plik": "cars.js",
       "opis": "Pojazdy: przód w stronę +z. Kości: 0 nadwozie, 1-4 koła, 5 kierownica (rower: widelec, 6 korba, 7-8 pedały).",
-      "bajty": 45892,
-      "sha256": "d916fc788c930ad1bae1b689d62f30164eec37d83323ae79c1d2fe750c5c30d2"
+      "bajty": 45960,
+      "sha256": "79c49698bef63fbd0946c226e8fcc48eeb07601c93d7fab1e351b111ae6b0df0"
     },
     {
       "plik": "kierowcy.js",
@@ -406,14 +406,14 @@
     {
       "plik": "auta.js",
       "opis": "Auta osobowe: jedna funkcja buduje każde nadwozie z tabeli wymiarów. Przednie drzwi to osobne części na zawiasach.",
-      "bajty": 49002,
-      "sha256": "1645a4122ecce525d047f3be29cc08a8934ee152af5a50d445ac00a03ffa4867"
+      "bajty": 49001,
+      "sha256": "77bd32603e36c7a747fd013fe80a1b5b3c0033f6b6686502c8e7b31c6a40db50"
     },
     {
       "plik": "maszyny.js",
       "opis": "Maszyny budowlane, które naprawdę pracują: koparka z obracaną kabiną i ramieniem na siłownikach,",
-      "bajty": 28729,
-      "sha256": "af4f409823f9c4fafbc36fa1bcf698eeeef019ca9aafef4dce13a263c18b5762"
+      "bajty": 28773,
+      "sha256": "36fee0c1de5ede6e614aaecfc8c9654f7b9fb831a88da1baed097d2a3365434f"
     },
     {
       "plik": "wsiadanie.js",
@@ -442,8 +442,8 @@
     {
       "plik": "narzedzia.js",
       "opis": "Praca rękami: narzędzia i ruchy. Ruch opisują same dane: tory dłoni, narzędzia, bioder i stóp w czasie,",
-      "bajty": 21476,
-      "sha256": "0a508d8542813b600f55002ec4471f99d8594afae21a851a00ef5052e4161e98"
+      "bajty": 21616,
+      "sha256": "e58e238ddd0f72d076af673a1cb69b6d34a15d6c6c7e3d1a7d7665e94ae213c0"
     },
     {
       "plik": "lopata.js",
@@ -484,14 +484,14 @@
     {
       "plik": "plac.js",
       "opis": "Place budowy spotykane w świecie: ogrodzenie, buda, robotnicy, koparka, wywrotka, żuraw i betoniarka.",
-      "bajty": 27377,
-      "sha256": "c4f4d8c35ddbd949d8b85a5dce39912f15f8f07d05ebc8ac46866ada9eedb7b0"
+      "bajty": 27413,
+      "sha256": "1816bd193ba979f72840b3573d61235d17ef2f8390aac2f7346ef9e0f9e206f3"
     },
     {
       "plik": "budowy.js",
       "opis": "Budowy przy mieście: bloki i domy w różnych stadiach. Rusztowanie, winda na materiał, żuraw, gruszka z betonem,",
-      "bajty": 63282,
-      "sha256": "45f24d65c724289bd4f15aa4884e47bcb763c4257bd2d054bf8450ba4886b4d5"
+      "bajty": 63323,
+      "sha256": "1959a7b0dffdd45a582830c0de2ad509766180cfb8f772c612c673c255f2afb3"
     },
     {
       "plik": "tuning.js",
@@ -502,8 +502,8 @@
     {
       "plik": "zycie.js",
       "opis": "Życie miasta: naturalne gesty, zajęcia mieszkańców, pogawędki z dymkami, parasole i reakcje na gracza.",
-      "bajty": 23622,
-      "sha256": "c4236332cd12917a2a7a03fde38e5deafc0fc345fe0c2b785a4a95574e170935"
+      "bajty": 24385,
+      "sha256": "1586bbad071069f45af352d9f950faa0395f371dd07250cc814ec718646eabb8"
     },
     {
       "plik": "poscig.js",
@@ -556,26 +556,26 @@
     {
       "plik": "world.js",
       "opis": "Świat bez granic: środek miasta i dookoła kwadraty 224 m, budowane z ziarna, gdy gracz się zbliża.",
-      "bajty": 88283,
-      "sha256": "fb7ebcd707d670d6a8cfcc74675b6fa5ffe7f892540752dc1e2638076a8687f9"
+      "bajty": 88975,
+      "sha256": "1342a669a4a95ddcf2b6a08484253261b9b85fd1be77c8c754ae6b4cdcd2bcaf"
     },
     {
       "plik": "inside.js",
       "opis": "Wnętrza budynków: meble, tapety, podłogi i pokoje oglądane jak domek dla lalek.",
-      "bajty": 70368,
-      "sha256": "0e79976a2a2d29afed4e5e08a629084e13897d58001ee7313145386c7e5b5e0e"
+      "bajty": 71385,
+      "sha256": "bce6da2aeec1daf9a27c7649059bf13399ed0a367a71955c31d8aed0f2b32428"
     },
     {
       "plik": "leczenie.js",
       "opis": "Leczenie: lekarze, pielęgniarki i ratownicy naprawdę zajmują się pacjentem. Dłonie sięgają do konkretnego miejsca na ciele",
       "bajty": 24383,
-      "sha256": "0733316e3312bfecacecbbebe3dd70e222b69187511e69125981a409d761b967"
+      "sha256": "d937e5522a64bc6b1d4b581e42aab9645c8b1c299af89c73522e3b914f5d6a01"
     },
     {
       "plik": "life.js",
       "opis": "Życie w bajce: potrzeby, plecak, monety, przyjaźnie, ogródek, gotowanie, praca, dom i skarby.",
-      "bajty": 84590,
-      "sha256": "ad1842c8d9d21e8bfdf198573057c7ee27d88d6761f133b232e9ad35753f0ec9"
+      "bajty": 84800,
+      "sha256": "c4a957951bcccf2ceb0d7cca628cf95e8bcd7820cc638e884e42897b811e65a8"
     },
     {
       "plik": "meble.js",
@@ -604,8 +604,8 @@
     {
       "plik": "street.js",
       "opis": "Życie ulicy: potrącenia, karetka i szpital, mandaty, patrole przy drogach, fotoradary oraz rozum przechodniów.",
-      "bajty": 48724,
-      "sha256": "b73e122bf2136c88905b97e3cdd56f6fa1e9b9b6d5bacfce0649fe985b9aa43a"
+      "bajty": 49221,
+      "sha256": "ec9673b71cabe2e94c57373a0814888f8eee6b874d30505aaadbd4357354f6c0"
     },
     {
       "plik": "warsztat.js",
@@ -616,8 +616,8 @@
     {
       "plik": "zdarzenia.js",
       "opis": "Losowe zdarzenia jak w życiu: co jakiś czas w pobliżu gracza coś się dzieje i można pomóc.",
-      "bajty": 40596,
-      "sha256": "0adb9eb664ae732caf28410f783b08b1b95e211e376f554977141e1e5e10ee72"
+      "bajty": 40835,
+      "sha256": "d36b513eeb1a35f9cce414b245fe4a7b6a023675b16ccdd4c82dee3ff2e53c01"
     },
     {
       "plik": "kraksy.js",
@@ -628,8 +628,8 @@
     {
       "plik": "potracenia.js",
       "opis": "Potrącenia: człowiek leci jak lalka, leży, jęczy i wstaje, a każde zwierzę reaguje po swojemu:",
-      "bajty": 23471,
-      "sha256": "5425be9792770d96ec1086d80b3a8e1bbd2f56c0567fa8da84d033c496dd7b6a"
+      "bajty": 23605,
+      "sha256": "ee72961ad123bf1216bf39ec123370f7210fd4d3f33c1d43158ba03ee3d651b6"
     },
     {
       "plik": "reakcje.js",
@@ -652,8 +652,8 @@
     {
       "plik": "game.js",
       "opis": "---------- zapis w przeglądarce ----------",
-      "bajty": 182329,
-      "sha256": "c1e74c152ef97e8d0046d6d56a8a5424e4d3fec73cf165ecd8907a19f810d41e"
+      "bajty": 183345,
+      "sha256": "3caa90aa5836cbcb7b0183167f1450e2a1ca0607dc2d86663e96c91c5d5e6833"
     },
     {
       "plik": "akcja/akcja.js",
@@ -664,8 +664,8 @@
     {
       "plik": "akcja/bron.js",
       "opis": "Tryb 18+, część 1: broń. Modele zbudowane z brył, trzymanie w dłoniach, celowanie, odrzut, przeładowanie,",
-      "bajty": 29237,
-      "sha256": "ad56d2c8443fd020c1b90da586864c557ea9142e7e68965ed93b8a520007fc30"
+      "bajty": 29247,
+      "sha256": "a2c0136d7c0cf7a47597ca32f24aaab12b8fff4a1b8fb8c60313af9c09360dbc"
     },
     {
       "plik": "akcja/chaos.js",
@@ -682,8 +682,8 @@
     {
       "plik": "akcja/hud.js",
       "opis": "Tryb 18+, część 7: ekran. Broń z amunicją, życie i kamizelka pod mapą, celownik, koło wyboru broni, przyciski walki,",
-      "bajty": 14041,
-      "sha256": "b78d71251e6307ec93b72fae5f5d02ed21c3091dc9c11ac377f734ec9ff2e409"
+      "bajty": 14359,
+      "sha256": "2870ea0783e21865d3fe6ab33c5b515ee6fcd37ad18459377e06d4d051943d81"
     },
     {
       "plik": "akcja/ludzie.js",
@@ -725,7 +725,7 @@
       "plik": "android/app/build.gradle",
       "opis": "klucz do podpisu trzymaj poza repozytorium: android/klucz.properties (plik, haslo, alias)",
       "bajty": 2106,
-      "sha256": "37a0af8f6643e6d5c3245aa1f5f62b204956121fb838f6314c829a8b84536774"
+      "sha256": "e29652abe52480bc12d7b2d1747408a0afd1d19f897dd755992cfe31f625e679"
     },
     {
       "plik": "pc/main.js",

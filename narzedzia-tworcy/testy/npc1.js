@@ -1,0 +1,13 @@
+// ludzie, zwierzęta i auta w świecie: czy ktoś stoi w ścianie, płocie, rzeczy albo w kimś innym
+HUD(0);const y=gra.you;gra.set.przepisy=false;const [X,Z0]=ARG.split(',').map(Number);y.x=X;y.z=Z0;for(let i=0;i<300&&(!World.tile(X,Z0)||World.jobs);i++)K(1);
+const t0=performance.now(),bad=new Map(),ile={l:0,z:0,p:0};const zl=(k,d,p)=>{const b=bad.get(k);if(!b)bad.set(k,[+d.toFixed(2),1,p.map(v=>v.toFixed(1)).join('/')]);else{b[1]++;if(d<b[0]){b[0]=+d.toFixed(2);b[2]=p.map(v=>v.toFixed(1)).join('/')}}};
+for(let r=0;r<9&&performance.now()-t0<36000;r++){for(let i=0;i<150;i++){K(1)}
+ const ruch=p=>{const u=p.userData;return !!(u.car||u.len&&u.spec)};const cel=[];for(const c of gra.S.children){const u=c.userData;if(!c.visible||u.kind!=='human'&&u.kind!=='beast'||c===HEROG())continue;if(Math.hypot(c.position.x-y.x,c.position.z-y.z)<34)cel.push(c)}for(const b of World.beasts)if(!cel.includes(b.g)&&b.g.visible&&Math.hypot(b.x-y.x,b.z-y.z)<34)cel.push(b.g);
+ const G=zbierz(y.x,y.z,35,.3,1.1,ruch);
+ for(const c of cel){const u=c.userData,n=u.os,p=c.position,gy=World.y(p.x,p.z);if(Math.abs(p.y-gy)>.35)continue;if(u.kind==='human'){if(n&&(n.wsi||n.jedzie||n.siedzi||n.down||n.tum)||u.sat)continue;ile.l++;const d=najbl(G,p.x,p.z);if(d[0]<.13){let nm='';for(let q=d[1][0];q;q=q.parent)nm=(q.name||q.userData.nazwa||'')||nm;zl('człowiek '+(n&&n.name||'?')+' w '+d[1][1]+(d[1][0].isInstancedMesh?' inst':'')+' v'+d[1][0].geometry.attributes.position.count+nm,d[0],[p.x,p.z])}
+   for(const e of cel){if(e===c||e.userData.kind!=='human'||!e.visible)continue;const q=e.position,D=Math.hypot(q.x-p.x,q.z-p.z);if(D<.38&&Math.abs(q.y-p.y)<1&&!(e.userData.sat))zl('dwoje ludzi '+(n&&n.name||'?')+'+'+(e.userData.os&&e.userData.os.name||'?'),D,[p.x,p.z])}
+   for(const b of World.beasts)if(!b.tum&&!b.lot&&b.masa>6){const e=Fauna.styk(b,p.x,p.z,.12);if(e)zl('człowiek '+(n&&n.name||'?')+' w zwierzęciu '+b.gat,-Math.hypot(e[0],e[1]),[p.x,p.z])}
+  }else{const b=World.beasts.find(q=>q.g===c);if(!b||b.lot||b.tum)continue;ile.z++;const s=Math.sin(b.h),k=Math.cos(b.h);for(const o of [b.oF,0,-b.oB]){const a=b.x+s*o,w=b.z+k*o,d=najbl(G,a,w);if(d[0]<b.cr*.45){zl('zwierzę '+b.gat+' w '+d[1][1]+(d[1][0].isInstancedMesh?' inst':'')+' v'+d[1][0].geometry.attributes.position.count,d[0],[a,w]);break}}
+   for(const q of World.beasts)if(q!==b&&!q.lot&&!q.tum){for(const o of [b.oF,0,-b.oB]){const e=Fauna.styk(q,b.x+s*o,b.z+k*o,b.cr*.4);if(e){zl('zwierzę '+b.gat+' w '+q.gat,-Math.hypot(e[0],e[1]),[b.x,b.z]);break}}}}}
+ ile.p++;}
+return World.at(X,Z0)+' ludzi '+ile.l+' zwierząt '+ile.z+' pomiarów '+ile.p+'\n'+[...bad].sort((a,b)=>b[1][1]-a[1][1]).slice(0,24).map(([k,v])=>k+' '+v.join(' ')).join('\n');

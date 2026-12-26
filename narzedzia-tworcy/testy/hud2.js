@@ -1,0 +1,6 @@
+const y=gra.you; gra.set.crime=0;Walka.J.bron.pistolet={m:12,z:40};
+const w=gra.ride(car('sedan','#2b2f3a',''),-20,2.5,Math.PI/2,'sedan');w.own='t';w.pal=90;y.x=-20;y.z=2.5;gra.enter(w,1);K(60);y.touch=0;gra.draw();await S('a');
+const B=[...document.querySelectorAll('#hud button,#hud .btn,#hud [role=button],#walka18 button,#acts button,#pad button,#pad *')].filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return e.matches('button')&&r.width>8&&s.visibility!=='hidden'&&s.opacity!=='0'&&e.checkVisibility()}).map(e=>{const r=e.getBoundingClientRect();return{n:(e.id||e.textContent.trim().slice(0,14)||e.getAttribute('aria-label')),x:r.left,y:r.top,X:r.right,Y:r.bottom}});
+const o=[];for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],w=Math.min(a.X,b.X)-Math.max(a.x,b.x),h=Math.min(a.Y,b.Y)-Math.max(a.y,b.y);if(w>1&&h>1)o.push(a.n+' × '+b.n+' '+w.toFixed(0)+'x'+h.toFixed(0))}
+const poza=B.filter(a=>a.x<-1||a.y<-1||a.X>innerWidth+1||a.Y>innerHeight+1).map(a=>a.n);
+return innerWidth+'x'+innerHeight+' przycisków '+B.length+' nakłada: '+(o.join('; ')||'nic')+' poza: '+(poza.join()||'nic')+' | '+B.map(a=>a.n+' '+a.x.toFixed()+','+a.y.toFixed()+'-'+a.X.toFixed()+','+a.Y.toFixed()).join('; ');

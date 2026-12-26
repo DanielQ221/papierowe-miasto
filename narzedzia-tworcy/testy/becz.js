@@ -1,0 +1,3 @@
+// dopchnięcie beczki do ściany domu: bohater nie może w nią wejść
+HUD(0);const y=gra.you;gra.set.przepisy=false;y.x=20;y.z=-20;K(20);const out=[];
+for(const n of ['beczka','karton','pilka','opona','pacholek']){const s=World.tile(14,-25).solid.find(q=>Math.abs(q.x-14)<1&&Math.abs(q.z+25)<1);const zf=s.z+s.b;const o=Silnik.rzeczy.dodaj(n,s.x+3.4,zf+1.6);y.x=s.x+3.4;y.z=zf+3.6;y.y=0;K(4);let mn=9;for(let i=0;i<70;i++){[y.x,y.z]=push(y.x,y.z-.12,.46,null,(y.sy||0)+y.y);[y.x,y.z]=Silnik.rzeczy.pieszy(y.x,(y.sy||0)+y.y,y.z,0,-3.6);K(1);if(i>40)mn=Math.min(mn,Math.hypot(o.p.x-y.x,o.p.z-y.z)-o.t.r)}out.push(n+' '+mn.toFixed(2)+' bohater od ściany '+(y.z-zf).toFixed(2)+' rzecz '+(o.p.z-zf).toFixed(2)+' bok '+(o.p.x-y.x).toFixed(2));Silnik.rzeczy.usun(o)}return out.join('\n');

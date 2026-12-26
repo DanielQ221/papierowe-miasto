@@ -1,0 +1,3 @@
+// deszcz: służby bez parasoli i telefonów, inni ludzie mogą mieć
+HUD(0);const y=gra.you;Pory.pogoda='rain';const zle=new Set(),ma=new Set();let sl=0;for(const [x,z] of [[20,-14],[-60,20],[60,60],[10,60]]){y.x=x;y.z=z;y.y=0;for(let r=0;r<10;r++){K(30);for(const n of gra.npcs){if(n.g.visible===false||n.u.kind!=='human')continue;const p=n.p||{};const sluz=n.cop||p.badge||p.vest||p.style==='kask'||/Polic|Straż|Ratow|Medyk|Robotn|lekarz/i.test(n.name||'')||n.u.ak;if(sluz)sl++;if(sluz&&(n.par||n.tel))zle.add(n.name+(n.par?' parasol':' telefon'));if(!sluz&&n.par)ma.add(n.name)}}}
+return 'służby sprawdzone '+sl+' z prywatnymi rzeczami: '+([...zle].join(', ')||'nikt')+'; parasole mają: '+[...ma].slice(0,8).join(', ');

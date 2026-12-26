@@ -4,7 +4,7 @@
 
 Otwórz https://claude.ai/code, wybierz repozytorium `papierowe-miasto` i wklej:
 
-> Wracamy do gry Wonderdoodle. Kod jest w tym repozytorium, gałąź `main`, wersja 3.0.
+> Wracamy do gry Wonderdoodle. Kod jest w tym repozytorium, gałąź `main`, wersja 3.1.
 >
 > Zanim cokolwiek zmienisz, przeczytaj w tej kolejności: `PROJECT_CONTEXT.md` (wymagania i decyzje), `ARCHITECTURE.md`, `GAME_DESIGN.md`, `KNOWN_BUGS.md`, `ROADMAP.md`, `SILNIK.md` i `BUILD_INSTRUCTIONS.md`. Nie buduj gry od nowa i nie usuwaj działających funkcji.
 >
@@ -18,24 +18,25 @@ Do zbudowania aplikacji na telefon dołącz w rozmowie plik `wonderdoodle-klucz-
 
 ## Gdy nie ma repozytorium
 
-Rozpakuj `Wonderdoodle-3.0-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. Cała historia zmian, razem z wersją 2.2, jest w pliku `Wonderdoodle-historia.bundle` (`git clone Wonderdoodle-historia.bundle wonderdoodle`).
+Rozpakuj `Wonderdoodle-3.1-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. Cała historia zmian, razem z wersjami 2.2 i 3.0, jest w pliku `Wonderdoodle-historia.bundle` (`git clone Wonderdoodle-historia.bundle wonderdoodle`).
 
 ## Zabezpieczone wersje
 
 | Wersja | Gdzie |
 | --- | --- |
-| 3.0, bieżąca | gałąź `main` na GitHubie, `Wonderdoodle-3.0-caly-projekt.zip`, znacznik `v3.0` w pliku z historią |
-| 2.2, poprzednia stabilna | commit `e866e0b` na GitHubie, `Wonderdoodle-2.2-caly-projekt.zip`, znacznik `v2.2` w pliku z historią |
+| 3.1, bieżąca | gałąź `main` na GitHubie, `Wonderdoodle-3.1-caly-projekt.zip`, znacznik `v3.1` w pliku z historią |
+| 3.0, poprzednia stabilna | commit `139f5ff` na GitHubie, `Wonderdoodle-3.0-caly-projekt.zip`, znacznik `v3.0` w pliku z historią |
+| 2.2, starsza | commit `e866e0b` na GitHubie, `Wonderdoodle-2.2-caly-projekt.zip`, znacznik `v2.2` w pliku z historią |
 
-Powrót do wersji 2.2 na próbę: `git switch --detach e866e0b`, a potem `git switch main`. Znaczników nie ma na GitHubie: sesja Claude nie miała prawa ich tam dodać.
+Powrót do wersji 3.0 na próbę: `git switch --detach 139f5ff`, a potem `git switch main`. Znaczników nie ma na GitHubie: sesja Claude nie miała prawa ich tam dodać.
 
 ## Co jest gotowe
 
-Wszystkie prośby do 26 grudnia 2026. Nic nie zostało przerwane w połowie. Wersję 3.0 sprawdziły testy automatyczne i granie w przeglądarce, ale nie prawdziwy telefon ani prawdziwy Windows.
+Wszystkie prośby do 26 grudnia 2026. Nic nie zostało przerwane w połowie. Wersję 3.1 sprawdziły testy automatyczne i granie w przeglądarce, ale nie prawdziwy telefon ani prawdziwy Windows.
 
 ## Od czego zacząć
 
-1. Zapytaj o wrażenia z wersji 3.0 na telefonie i komputerze.
+1. Zapytaj o wrażenia z wersji 3.1 na telefonie i komputerze.
 2. Napraw zgłoszone błędy, a potem weź punkty P1 z `ROADMAP.md`.
 
 ## Czego nie wolno zmieniać bez zgody właściciela
