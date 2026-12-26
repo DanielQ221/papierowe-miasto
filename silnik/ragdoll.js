@@ -3,7 +3,7 @@
 Silnik.ragdoll = (() => {
   // punkty: biodra L P, barki L P, głowa, łokcie, dłonie, kolana, stopy, klatka, plecy
   // smukła sylwetka stylu realistycznego i stara, okrągła lalka stylu rysunkowego mają własne wymiary
-  const P0 = REAL ? [[.11, 1.08, 0], [-.11, 1.08, 0], [.262, 1.78, 0], [-.262, 1.78, 0], [0, 2.187, .01], [.297, 1.38, 0], [-.297, 1.38, 0], [.317, .97, 0], [-.317, .97, 0], [.11, .62, .01], [-.11, .62, .01], [.11, .12, 0], [-.11, .12, 0], [0, 1.5, .13]] : [[.2, 1.08, 0], [-.2, 1.08, 0], [.42, 1.8, 0], [-.42, 1.8, 0], [0, 2.62, .02], [.52, 1.4, 0], [-.52, 1.4, 0], [.56, 1, 0], [-.56, 1, 0], [.2, .62, .02], [-.2, .62, .02], [.2, .12, 0], [-.2, .12, 0], [0, 1.5, .26]],
+  const P0 = REAL ? [[.11, 1.08, 0], [-.11, 1.08, 0], [.25, 1.78, 0], [-.25, 1.78, 0], [0, 2.187, .01], [.27, 1.38, 0], [-.27, 1.38, 0], [.285, .97, .01], [-.285, .97, .01], [.11, .62, .01], [-.11, .62, .01], [.11, .12, 0], [-.11, .12, 0], [0, 1.5, .13]] : [[.2, 1.08, 0], [-.2, 1.08, 0], [.42, 1.8, 0], [-.42, 1.8, 0], [0, 2.62, .02], [.52, 1.4, 0], [-.52, 1.4, 0], [.56, 1, 0], [-.56, 1, 0], [.2, .62, .02], [-.2, .62, .02], [.2, .12, 0], [-.2, .12, 0], [0, 1.5, .26]],
     RAD = REAL ? [.07, .07, .06, .06, .06, .04, .04, .03, .03, .05, .05, .04, .04, .05] : [.14, .14, .12, .12, .28, .07, .07, .08, .08, .08, .08, .08, .08, .1], WAGA = [1, 1, 1, 1, .8, 1.6, 1.6, 2, 2, 1.3, 1.3, 1.6, 1.6, 1];
   const PRET = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2], [13, 0], [13, 1], [13, 2], [13, 3], [4, 2], [4, 3], [2, 5], [5, 7], [3, 6], [6, 8], [0, 9], [9, 11], [1, 10], [10, 12]].map(([a, b]) => [a, b, Math.hypot(P0[a][0] - P0[b][0], P0[a][1] - P0[b][1], P0[a][2] - P0[b][2])]);
   // stawy nie zginają się bez końca: najmniejsze odległości między punktami
@@ -13,7 +13,7 @@ Silnik.ragdoll = (() => {
   // Żaden nie może zejść pod ziemię, więc leżący człowiek opiera się na ciele, a nie na środku kości.
   // Kość: [rodzic, punkt początku, punkt końca]; tułów opiera się na biodrach i barkach.
   const WARSTWA = .03, KIER = []; for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) for (const k of [-1, 0, 1]) if (i || j || k) KIER.push([i, j, k]);
-  const KON = { 3: [2, 5], 4: [5, 7], 5: [3, 6], 6: [6, 8], 7: [0, 9], 8: [9, 11], 9: [1, 10], 10: [10, 12] }, OBR = Array.from({ length: 11 }, () => new TH.Quaternion()), GDZIE = Array.from({ length: 11 }, () => new TH.Vector3()), S1 = V();
+  const KON = { 3: [2, 5], 4: [5, 7], 5: [3, 6], 6: [6, 8], 7: [0, 9], 8: [9, 11], 9: [1, 10], 10: [10, 12] }, OBR = Array.from({ length: 11 }, () => new TH.Quaternion()), GDZIE = Array.from({ length: 11 }, () => new TH.Vector3()), S1 = V(), b_ = V();
   // najbardziej wystające punkty każdej kości, liczone raz na model (człowiek albo zwierzę)
   function punkty(u) {
     const k = u.lod && u.lod.k; if (!k || !u.spocz) return null; const zr = k.wzor || k; if (zr.pkt) return zr.pkt; const A = (k.g || k.geo(true)).attributes, P = A.position.array, I = A.skinIndex.array, W = A.skinWeight && A.skinWeight.array, R = u.spocz.map(q => q.slice(1)), czl = u.kind === 'human', naj = R.map(() => null), O = [];
@@ -37,15 +37,32 @@ Silnik.ragdoll = (() => {
       pose.forEach((v, i) => { this.p[i] = v.clone(); a.copy(v).sub(c); X.set(ox * krec, bok, oz * krec).cross(a); this.w[i] = v.clone().sub(b.set(ped.x + X.x + (Math.random() - .5) * .8, ped.y + X.y, ped.z + X.z + (Math.random() - .5) * .8).multiplyScalar(h)); }); this.pret = PRET.map(([i, j, l]) => [i, j, l * s]); this.min = MIN.map(([i, j, l]) => [i, j, l * s]); this.stuk = 0; this.st = wypukle(o.u); if (this.st) { const B = o.u.bones; this.st = { R: this.st.R, O: this.st.O.map((L, b) => { const { x, y, z } = B[b].scale; return Math.abs(x - 1) + Math.abs(y - 1) + Math.abs(z - 1) < .06 ? L : L.map(v => ({ ...v, p: [v.p[0] * x, v.p[1] * y, v.p[2] * z] })); }) }; } all.add(this);
     }
     // bieżąca poza modelu jako punkty, żeby przejście w upadek było płynne
-    zmodelu(o) { const B = o.u.bones, W = (i, x, y, z) => new TH.Vector3(x, y, z).applyMatrix4(B[i].matrixWorld); return REAL ? [W(0, .11, -.02, 0), W(0, -.11, -.02, 0), W(3, 0, 0, 0), W(5, 0, 0, 0), W(2, 0, .6, .02), W(4, 0, 0, 0), W(6, 0, 0, 0), W(4, .02, -.41, 0), W(6, -.02, -.41, 0), W(8, 0, 0, .01), W(10, 0, 0, .01), W(8, 0, -.5, 0), W(10, 0, -.5, 0), W(1, 0, .3, .13)] : [W(0, .2, 0, 0), W(0, -.2, 0, 0), W(3, 0, 0, 0), W(5, 0, 0, 0), W(2, 0, .6, .02), W(4, 0, 0, 0), W(6, 0, 0, 0), W(4, .04, -.4, 0), W(6, -.04, -.4, 0), W(8, 0, 0, .02), W(10, 0, 0, .02), W(8, 0, -.5, 0), W(10, 0, -.5, 0), W(1, 0, .3, .26)]; }
+    zmodelu(o) { const B = o.u.bones, W = (i, x, y, z) => new TH.Vector3(x, y, z).applyMatrix4(B[i].matrixWorld); return REAL ? [W(0, .11, -.02, 0), W(0, -.11, -.02, 0), W(3, 0, 0, 0), W(5, 0, 0, 0), W(2, 0, .6, .02), W(4, 0, 0, 0), W(6, 0, 0, 0), W(4, .015, -.41, .01), W(6, -.015, -.41, .01), W(8, 0, 0, .01), W(10, 0, 0, .01), W(8, 0, -.5, 0), W(10, 0, -.5, 0), W(1, 0, .3, .13)] : [W(0, .2, 0, 0), W(0, -.2, 0, 0), W(3, 0, 0, 0), W(5, 0, 0, 0), W(2, 0, .6, .02), W(4, 0, 0, 0), W(6, 0, 0, 0), W(4, .04, -.4, 0), W(6, -.04, -.4, 0), W(8, 0, 0, .02), W(10, 0, 0, .02), W(8, 0, -.5, 0), W(10, 0, -.5, 0), W(1, 0, .3, .26)]; }
     get x() { return this.p[13].x; } get z() { return this.p[13].z; } get y() { return this.p[13].y; }
     krok(h) {
       if (this.spi) return; this.t += h; const G = Silnik.G * 1.35 * h * h, P = this.p, W = this.w, s = this.s; let ruch = 0; const gr = this.gr ||= []; if ((this.licz = (this.licz || 0) + 1) % 4 === 1) for (let i = 0; i < 14; i++) gr[i] = K.ziemia(P[i].x, P[i].z, P[i].y + .3);
-      for (let i = 0; i < 14; i++) { const p = P[i], w = W[i], vx = (p.x - w.x) * .9985, vy = (p.y - w.y) * .9985, vz = (p.z - w.z) * .9985; w.copy(p); p.x += vx; p.y += vy - G; p.z += vz; ruch += Math.abs(vx) + Math.abs(vy) + Math.abs(vz); }
-      for (let it = 0; it < 5; it++) { for (const [i, j, l] of this.pret) { a.copy(P[j]).sub(P[i]); const d = a.length() || 1e-6, wi = WAGA[i], wj = WAGA[j], k = (d - l) / d / (wi + wj); P[i].addScaledVector(a, k * wi); P[j].addScaledVector(a, -k * wj); } for (const [i, j, l] of this.min) { a.copy(P[j]).sub(P[i]); const d = a.length() || 1e-6; if (d < l) { const k = (d - l) / d / 2; P[i].addScaledVector(a, k); P[j].addScaledVector(a, -k); } }
+      let nz = 0; for (let i = 0; i < 14; i++) if (P[i].y - gr[i] < .3 * s) nz++; this.lez = nz > 8 ? (this.lez || 0) + h : 0; const tl = this.lez > .8 ? .965 : .9985; // leżące ciało wytraca ruch
+      for (let i = 0; i < 14; i++) { const p = P[i], w = W[i], vx = (p.x - w.x) * tl, vy = (p.y - w.y) * tl, vz = (p.z - w.z) * tl; w.copy(p); p.x += vx; p.y += vy - G; p.z += vz; ruch += Math.abs(vx) + Math.abs(vy) + Math.abs(vz); }
+      for (let it = 0; it < 5; it++) { if (REAL && it < 3 && !this.bezst) this.stawy(); for (const [i, j, l] of this.pret) { a.copy(P[j]).sub(P[i]); const d = a.length() || 1e-6, wi = WAGA[i], wj = WAGA[j], k = (d - l) / d / (wi + wj); P[i].addScaledVector(a, k * wi); P[j].addScaledVector(a, -k * wj); } for (const [i, j, l] of this.min) { a.copy(P[j]).sub(P[i]); const d = a.length() || 1e-6; if (d < l) { const k = (d - l) / d / 2; P[i].addScaledVector(a, k); P[j].addScaledVector(a, -k); } }
         for (let i = 0; i < 14; i++) { const y = gr[i] + RAD[i] * s, p = P[i], w = W[i]; if (p.y < y) { if (!it) { const v = (w.y - p.y) / h; if (v > 3 && this.t - this.stuk > .12) { this.stuk = this.t; Silnik.emit('stuk', { lalka: this, sila: v, x: p.x, y, z: p.z }); } } p.y = y; w.y = Math.min(w.y, y + (y - w.y) * 0); if (w.y > y) w.y = y; w.x += (p.x - w.x) * .16; w.z += (p.z - w.z) * .16; } } }
       if (this.st) this.styk(gr);
       this.ruch = ruch / 14 / h; if (this.t > .5 && this.ruch < .55) this.cisza += h; else this.cisza = 0; if (this.cisza > .3 || this.t > 6) this.spi = true;
+    }
+    // Granice stawów liczone względem tułowia: kolano zgina się tylko do tyłu, udo nie wychodzi za plecy ani w szpagat, łokieć nie przegina się w drugą stronę, głowa nie leży na ramieniu.
+    stawy() {
+      const P = this.p, W = this.w; X.copy(P[2]).sub(P[3]).add(a.copy(P[0]).sub(P[1])).normalize(); Y.copy(P[2]).add(P[3]).sub(P[0]).sub(P[1]).normalize(); Z.copy(X).cross(Y).normalize(); Y.copy(Z).cross(X);
+      // Para sił jak w prawdziwym stawie: dalszy punkt j wraca, staw i oraz bliższa część r dostają odwrotność, więc całe ciało nie odjeżdża ani się nie kręci.
+      const pcha = (r, i, j, os, ile, m = .22) => { const c = ile * m, e = c * P[j].distanceTo(P[i]) / Math.max(.2, P[r].distanceTo(P[i])), S = (q, v) => { P[q].addScaledVector(os, v); W[q].addScaledVector(os, v * .8); }; S(j, c); S(i, -c - e); S(r, e); };
+      for (const [b, k, st, bok] of [[0, 9, 11, 1], [1, 10, 12, -1]]) {
+        a.copy(P[k]).sub(P[b]); const l = a.length() || 1e-6, prz = a.dot(Z) / l, bk = a.dot(X) * bok / l, dol = -a.dot(Y) / l;
+        if (prz < -.35) pcha(b + 2, b, k, Z, (-.35 - prz) * l); if (bk > .62) pcha(b + 2, b, k, X, (.62 - bk) * l * bok); if (bk < -.3) pcha(b + 2, b, k, X, (-.3 - bk) * l * bok); if (dol < -.45) pcha(b + 2, b, k, Y, (dol + .45) * l);
+        S1.copy(X).cross(a).divideScalar(l); const g = S1.length(); if (g < .35) continue; S1.divideScalar(g); b_.copy(P[st]).sub(P[k]); const e = b_.dot(S1), m = b_.length() || 1e-6; if (e < .02 * m) pcha(b, k, st, S1, .02 * m - e, .3); const u = b_.dot(X) * bok / m; if (Math.abs(u) > .45) pcha(b, k, st, X, (Math.sign(u) * .45 - u) * m * bok);
+      }
+      for (const [b, l, d, bok] of [[2, 5, 7, 1], [3, 6, 8, -1]]) {
+        a.copy(P[l]).sub(P[b]); const n = a.length() || 1e-6, prz = a.dot(Z) / n, bk = a.dot(X) * bok / n; if (prz < -.6) pcha(b - 2, b, l, Z, (-.6 - prz) * n); if (bk < -.35) pcha(b - 2, b, l, X, (-.35 - bk) * n * bok);
+        b_.copy(P[d]).sub(P[l]); const m = b_.length() || 1e-6, p2 = b_.dot(Z) / m; if (p2 < -.3 && prz > -.45) pcha(b, l, d, Z, (-.3 - p2) * m); const g2 = b_.dot(X) * bok / m; if (g2 > .75) pcha(b, l, d, X, (.75 - g2) * m * bok);
+      }
+      a.copy(P[2]).add(P[3]).multiplyScalar(.5); b_.copy(P[4]).sub(a); const l = b_.length() || 1e-6, gy = b_.dot(Y) / l, gx = b_.dot(X) / l, gz = b_.dot(Z) / l; if (Math.abs(gx) > .4) for (const h of [0, 1]) pcha(h, 13, 4, X, (Math.sign(gx) * .4 - gx) * l, .1); if (gz < -.4) for (const h of [0, 1]) pcha(h, 13, 4, Z, (-.4 - gz) * l, .1); if (gz > .55) for (const h of [0, 1]) pcha(h, 13, 4, Z, (.55 - gz) * l, .1); if (gy < .8) for (const h of [0, 1]) pcha(h, 13, 4, Y, (.8 - gy) * l * .5, .1);
     }
     // obroty i położenia kości wynikające z punktów: te same, które potem dostaje model
     kosci() {
