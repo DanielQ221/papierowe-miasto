@@ -44,10 +44,27 @@ const Potr = (() => {
   }
   // łapy i głowa wiszą zgodnie z ciążeniem i obrotem ciała
   function luz(b, dt, kop) {
-    const t = b.tum, B = b.u.bones, w = t.T0.w; a.set(0, -1, 0).applyQuaternion(q1.copy(t.T0.q).conjugate()); const fowl = b.u.kind === 'fowl', nogi = fowl ? [2, 3] : [2, 3, 4, 5], om = Math.min(8, w.length()); const spr = (i, os, cel, sila = 38) => { const k = t.k[i], j = os === 'x' ? 0 : 2; k[j + 1] += (cel - k[j]) * sila * dt - k[j + 1] * 5.5 * dt + (Math.random() - .5) * om * 2.4 * dt * 8; k[j] = cl(k[j] + k[j + 1] * dt, -1.5, 1.5); B[i].rotation[os] = k[j]; };
+    const t = b.tum, B = b.u.bones, w = t.T0.w; a.set(0, -1, 0).applyQuaternion(q1.copy(t.T0.q).conjugate()); const fowl = b.u.kind === 'fowl', nogi = fowl ? [2, 3] : [2, 3, 4, 5], om = Math.min(8, w.length()); for (let i = 1; i < B.length; i++) B[i].rotation.y = 0; const spr = (i, os, cel, sila = 38) => { const k = t.k[i], j = os === 'x' ? 0 : 2; k[j + 1] += (cel - k[j]) * sila * dt - k[j + 1] * 5.5 * dt + (Math.random() - .5) * om * 2.4 * dt * 8; k[j] = cl(k[j] + k[j + 1] * dt, -1.5, 1.5); B[i].rotation[os] = k[j]; };
     nogi.forEach((i, j) => { const bok = j % 2 ? -1 : 1, prz = fowl ? 0 : j < 2 ? 1 : -1, x = Math.atan2(-a.z, Math.max(.25, -a.y + .35)) * .8 + prz * .12; spr(i, 'x', cl(-x, -1.2, 1.2) + (kop ? Math.sin(g.T * 13 + j * 2.1) * kop : 0)); spr(i, 'z', cl(a.x * .55 + (a.y > .3 ? bok * .35 : 0), -.7, .7)); }); spr(1, 'x', cl(-a.z * .3 + (a.y > 0 ? -.5 : .25), -.8, .9), 26); spr(1, 'z', cl(a.x * .5, -.6, .6), 26); spr(1, 'y', 0); if (B[11]) { for (const i of [7, 8, 9, 10]) spr(i, 'x', (i < 9 ? .55 : -.5) + (kop ? Math.sin(g.T * 11 + i) * kop * .5 : 0)); spr(11, 'x', cl(-a.z * .3, -.5, .5), 26); } if (B[6] && !fowl) { spr(6, 'x', -a.z * .4, 20); spr(6, 'z', a.x * .6, 20); }
   }
-  function zwierz(b, dt) {
+  // Leżące zwierzę opiera się o ziemię całym ciałem: nogi, szyja i ogon odchylają się od podłoża, a tułów nie zapada się ani nie wisi.
+  const p0 = new TH.Vector3(), p1 = new TH.Vector3(), p2 = new TH.Vector3(), os = new TH.Vector3(), qa = new TH.Quaternion(), qb = new TH.Quaternion();
+  function skrajne(u) { // dla każdej kości najdalsze punkty modelu w czternastu kierunkach
+    const k = u.lod.k; if (k.skraj) return k.skraj; const G = k.geo(true).attributes, P = G.position.array, I = G.skinIndex, Q = u.spocz, D = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]; for (const x of [1, -1]) for (const y of [1, -1]) for (const z of [1, -1]) D.push([x * .577, y * .577, z * .577]); const L = Q.map(() => D.map(() => [-1e9, 0, 0, 0]));
+    for (let i = 0; i < I.count; i++) { const j = I.getX(i), x = P[i * 3] - Q[j][1], y = P[i * 3 + 1] - Q[j][2], z = P[i * 3 + 2] - Q[j][3]; for (let q = 0; q < 14; q++) { const d = D[q][0] * x + D[q][1] * y + D[q][2] * z, m = L[j][q]; if (d > m[0]) { m[0] = d; m[1] = x; m[2] = y; m[3] = z; } } } return k.skraj = L.map(m => m.filter(q => q[0] > -1e8));
+  }
+  const LANC = [[2, 7], [3, 8], [4, 9], [5, 10], [1, 11], [6]], LANCP = [[2], [3], [1], [4], [5]];
+  function podeprzyj(b, dt, osiada) {
+    const u = b.u, B = u.bones, W = b.tum.T0 && b.tum.T0.g; if (!W || !u.lod || !u.spocz) return; const S = skrajne(u), y0 = World.y(b.x, b.z), e = .4, sx = (World.y(b.x + e, b.z) - y0) / e, sz = (World.y(b.x, b.z + e) - y0) / e, grunt = p => y0 + cl(sx, -.8, .8) * (p.x - b.x) + cl(sz, -.8, .8) * (p.z - b.z); W.updateMatrixWorld(true);
+    const naj = L => { let m = -1e9; for (const j of L) if (B[j]) for (const q of S[j]) { p0.set(q[1], q[2], q[3]).applyMatrix4(B[j].matrixWorld); const g0 = grunt(p0) - p0.y; if (g0 > m) { m = g0; p1.copy(p0); } } return m; };
+    const kula = b.tum.R.kula; if (!kula) for (const L of u.kind === 'fowl' ? LANCP : LANC) for (let n = 0; n < 2; n++) {
+      const i = L[0]; if (!B[i]) break; const m = naj(L); if (m < .004) break; p2.setFromMatrixPosition(B[i].matrixWorld); p0.copy(p1).sub(p2); const l = p0.length(), h = Math.hypot(p0.x, p0.z); if (l < .01 || h < l * .05) break; const kat = Math.asin(cl((p0.y + m) / l, -1, 1)) - Math.asin(cl(p0.y / l, -1, 1)); os.set(-p0.z / h, 0, p0.x / h); qa.setFromAxisAngle(os, Math.min(kat, 1.1));
+      B[i].parent.getWorldQuaternion(qb); B[i].quaternion.premultiply(qa.premultiply(qb.clone().invert()).multiply(qb)); B[i].updateMatrixWorld(true);
+    }
+    const m = naj(kula ? [0, 1] : B.map((_, i) => i)); if (m > .003) W.position.y += osiada ? Math.min(m, .02 + dt * 2) : m; else if (osiada && m < -.006) W.position.y -= Math.min(-m, dt * .5);
+  }
+  function zwierz(b, dt) { const t = b.tum, w = t.st, k = krokZ(b, dt); if (b.tum === t && t.T0 && t.st !== 'otrz' && t.T0.p.y < World.y(b.x, b.z) + b.u.spec.L * b.s) podeprzyj(b, dt, w === 'lezy' && t.st === 'lezy'); return k; }
+  function krokZ(b, dt) {
     const t = b.tum, R = t.R, u = b.u, B = u.bones; t.t += dt; if (!World.beasts.includes(b)) { if (t.T0) { t.T0.g && t.T0.g.parent && t.T0.g.parent.remove(t.T0.g); Silnik.rzeczy.usun(t.T0); } b.tum = null; return true; }
     if (t.st === 'chwieje') { // za ciężkie, żeby upaść: zatacza się i ryczy
       const k = Math.min(1, t.t / 1.4), e = Math.sin(t.t * 7) * (1 - k) * .16; b.x += t.d[0] * (1 - k) * 1.3 * dt; b.z += t.d[1] * (1 - k) * 1.3 * dt; b.g.position.set(b.x, World.y(b.x, b.z), b.z); b.g.rotation.set(Math.abs(e) * .3, b.h, e); moveBeast(u, dt, .6); if (k < 1) return false; Dzwiek.zwierz(b, 'zly'); b.tum = null; b.g.rotation.set(0, b.h, 0); b.pet = 1.6; return true; }
@@ -57,11 +74,14 @@ const Potr = (() => {
       if (R.lapy && t.t > .16) { q1.setFromAxisAngle(b.g.up, Math.atan2(o.v.x, o.v.z)); o.q.slerp(q1, Math.min(1, dt * 7)); o.w.multiplyScalar(1 - Math.min(1, dt * 7)); for (const i of [2, 3]) B[i].rotation.x = -.7; for (const i of [4, 5]) B[i].rotation.x = .7; B[6].rotation.x = Math.sin(t.t * 20) * .8; }
       if (R.kula) { for (const i of [2, 3, 4, 5]) B[i].scale.setScalar(.05); B[1].rotation.x = 1.5; B[1].position.z = b.p1 ??= B[1].position.z; }
       // na grzbiecie nie poleży: przewala się na bok
-      if (!R.kula) { a.set(0, 1, 0).applyQuaternion(o.q); if (a.y < -.45 && o.v.lengthSq() < 4) { a.set(0, 0, 1).applyQuaternion(o.q); o.budz(); o.w.addScaledVector(a, 9 * dt * (t.str ||= Math.random() < .5 ? 1 : -1)); } } t.cicho = o.v.lengthSq() < .35 && o.w.lengthSq() < .9 ? (t.cicho || 0) + dt : 0; if (o.spi && t.t > .5 || t.cicho > .3 || t.t > 6) { t.st = 'lezy'; t.t = 0; o.spi = false; o.v.set(0, 0, 0); o.w.set(0, 0, 0); o.spi = true; } return false;
+      if (!R.kula) { a.set(0, 1, 0).applyQuaternion(o.q); if (a.y < -.45 && o.v.lengthSq() < 4) { a.set(0, 0, 1).applyQuaternion(o.q); o.budz(); o.w.addScaledVector(a, 9 * dt * (t.str ||= Math.random() < .5 ? 1 : -1)); } } if (o.p.y - World.y(b.x, b.z) < Math.max(...o.t.pol) * 1.25) t.zie = (t.zie || 0) + dt; if (t.zie > .25) { const h = 1 - Math.min(.5, dt * (R.kula ? .8 : 7) * (t.zie - .2)); o.w.multiplyScalar(h); o.v.x *= h; o.v.z *= h; } // ziemia wyhamowuje toczenie
+      t.cicho = t.zie > .8 && !R.kula && o.v.y * o.v.y < .4 || o.v.lengthSq() < .35 && o.w.lengthSq() < .9 ? (t.cicho || 0) + dt : 0; if (o.spi && t.t > .5 || t.cicho > .3 || t.t > 6) { t.st = 'lezy'; t.t = 0; o.spi = false; o.v.set(0, 0, 0); o.w.set(0, 0, 0); o.spi = true; } return false;
     }
     if (t.st === 'lezy') {
+      if (!R.kula) { // zawsze kończy na boku: z grzbietu się przetacza, a gdy wylądowało na łapach, uginają się pod nim i kładzie się
+        const u1 = a.set(0, 1, 0).applyQuaternion(o.q).y, r1 = a.set(1, 0, 0).applyQuaternion(o.q).y, s0 = t.strona ||= Math.abs(r1) > .05 ? Math.sign(r1) : Math.random() < .5 ? 1 : -1, br = Math.atan2(r1 * s0, u1), kat = cl(1.45 - br, -2.4 * dt, 2.4 * dt); if (Math.abs(kat) > .0005) { o.q.multiply(q1.setFromAxisAngle(a.set(0, 0, 1), s0 * kat)); o.g.quaternion.copy(o.q); } }
       const od = Math.sin(g.T * (R.udaje ? 1 : 3.2)) * .022; B[0].scale.set(1 + od, 1 + od, 1); if (!R.kula) { luz(b, dt, 0); if (t.t > t.lez * .5) { const k = Math.min(1, (t.t - t.lez * .5) * 2); a.set(0, 1, 0).applyQuaternion(q1.copy(o.q).conjugate()); B[1].rotation.z += (cl(-a.x * .9, -.8, .8) * k - B[1].rotation.z) * Math.min(1, dt * 5); B[1].rotation.x += (-.35 * k - B[1].rotation.x) * Math.min(1, dt * 5); if (!t.gl) { t.gl = 1; t.glos(); } } } else if (t.t > t.lez - 1.2) { for (const i of [2, 3, 4, 5]) B[i].scale.setScalar(cl((t.t - t.lez + 1.2) / 1.2, .05, 1)); B[1].rotation.x = 1.5 * (1 - cl((t.t - t.lez + 1.2) / 1.2, 0, 1)); }
-      if (t.t < t.lez) return false; B[0].scale.set(1, 1, 1); t.st = 'wstaje'; t.t = 0; t.q = o.q.clone(); t.p = o.p.clone(); const [x, z] = g.push(o.p.x, o.p.z, .5); b.x = x; b.z = z; a.set(0, 0, 1).applyQuaternion(o.q); b.h = Math.abs(a.y) > .9 ? b.h : Math.atan2(a.x, a.z); t.p2 = new TH.Vector3(x, World.y(x, z) + u.by0 * b.s, z); return false;
+      if (t.t < t.lez) return false; B[0].scale.set(1, 1, 1); t.st = 'wstaje'; t.t = 0; t.q = o.q.clone(); t.p = o.g.position.clone(); const [x, z] = g.push(o.p.x, o.p.z, .5); b.x = x; b.z = z; a.set(0, 0, 1).applyQuaternion(o.q); b.h = Math.abs(a.y) > .9 ? b.h : Math.atan2(a.x, a.z); t.p2 = new TH.Vector3(x, World.y(x, z) + u.by0 * b.s, z); return false;
     }
     const W = o.g;
     if (t.st === 'wstaje') {

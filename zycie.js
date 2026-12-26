@@ -67,7 +67,7 @@ const Zycie = (() => {
     if (r < .78 && PRACE[n.name] && g.pogoda() !== 'rain') { const [k, s] = PRACE[n.name]; n.zaj = { k: Gest[k] ? 'gest' : 'narz', g: k, t: rnd(7, 13), s }; if (dy < 16 && Math.random() < .5) dymek(n, s, 2.8); return; }
     const L = ['rozglad', 'telefon', 'dzwoni', 'mysli', 'zegarek', 'rozciaga', 'biodra']; n.zaj = { k: 'gest', g: dziecko(n) ? pick(['rozglad', 'rozciaga', 'biodra', 'smiech']) : pick(L), t: rnd(3.5, 8) };
   }
-  function koniec(n) { const z = n.zaj; if (!z) return; n.zaj = null; telefon(n, false); n.siedzi = 0; if (n.u) n.u.sat = 0; if (z.k === 'narz') Narz.pusc(n.g); if (z.l) z.l.zajete = null; if (z.m && z.m.zaj && z.m.zaj.m === n) koniec(z.m); n.wait = rnd(.5, 3); n.tx = n.x; n.tz = n.z; n.stoi = 0; }
+  function koniec(n) { const z = n.zaj; if (!z) return; n.zaj = null; telefon(n, false); n.siedzi = 0; if (n.u) { n.u.sat = 0; n.u.siad = null; } if (z.k === 'narz') Narz.pusc(n.g); if (z.l) z.l.zajete = null; if (z.m && z.m.zaj && z.m.zaj.m === n) koniec(z.m); n.wait = rnd(.5, 3); n.tx = n.x; n.tz = n.z; n.stoi = 0; }
   // wieczorem mieszkaniec idzie do najbliższych drzwi i wchodzi do domu, rano z niego wychodzi; znika od razu tylko poza wzrokiem gracza
   function doDomu(n, dt) {
     if (n.domK === undefined || n.domK && !n.domK.kol && n.domKT !== World.tile(n.hx, n.hz)) { let b = null, bd = 70; const t = n.domKT = World.tile(n.hx, n.hz); for (const o of (t && t.doors) || []) { const q = Math.hypot(o.x - n.hx, o.z - n.hz) + (o.kol ? 0 : 40); if (q < bd) { bd = q; b = o; } } n.domK = b; }
