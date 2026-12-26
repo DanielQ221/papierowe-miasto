@@ -87,8 +87,8 @@ const Zdarzenia = (() => {
     kosz() {
       const t = World.tile(you.x, you.z); if (!t || !t.kr) return null; const L = t.kr.filter(o => o.n === 'kosz' && !o.off && D(o.x, o.z) > 14 && D(o.x, o.z) < 60); if (!L.length) return null; const o = pick(L);
       return { text: 'Pali się kosz', x: o.x, z: o.z, gap: 0, wstep: 'Ktoś zaprószył ogień i pali się kosz na śmieci. Zgaś go gaśnicą!', max: 120,
-        tick(dt) { if (o.off) { koniec(); return; } if (D(o.x, o.z) < 80) { if ((this.gap -= dt) < 0) { this.gap = 9; Reakcje.scena('ogien', o.x, o.z, 12, 16); } if (Math.random() < dt * 22) g.puff2(o.x + rnd(-.2, .2), o.y + 1.1, o.z + rnd(-.2, .2), { vy: rnd(1.6, 3), s: rnd(.25, .45), grow: -.2, life: .5, c: pick(['#ffb52e', '#ff7a2e', '#ffe38a']), a: .95 }); if (Math.random() < dt * 4) g.puff2(o.x, o.y + 2, o.z, { vy: 2, s: .5, grow: 1, life: 1.8, c: '#6b6570', a: .6 }); } },
-        near() { return this.st ? [] : [[o, 'Gaś', () => { this.st = 1; you.h = ku(you, o.x, o.z); Snd.shower(); Warsztat.piana(o.x, o.y + 1.1, o.z, () => { nagroda(10, 'Ogień zgaszony! Mały pożar trzeba gasić od razu, a przy dużym dzwonić na 112.'); koniec(); }); Warsztat.praca.stop = () => { this.st = 0; }; }]]; } };
+        tick(dt) { if (o.off) { koniec(); return; } if (D(o.x, o.z) < 80) { if ((this.gap -= dt) < 0) { this.gap = 9; Reakcje.scena('ogien', o.x, o.z, 12, 16); } if (!this.og) this.og = Ogien.nowy({ x: o.x, y: o.y + .95, z: o.z, s: .62, moc: .5 }); } }, stop() { if (this.og) Ogien.usun(this.og); },
+        near() { return this.st ? [] : [[o, 'Gaś', () => { this.st = 1; you.h = ku(you, o.x, o.z); Snd.shower(); Warsztat.piana(o.x, o.y + 1.1, o.z, () => { for (let i = 0; i < 5; i++) Ogien.dym(o.x, o.y + 1.2, o.z, { c: '#dcdad6' }); nagroda(10, 'Ogień zgaszony! Mały pożar trzeba gasić od razu, a przy dużym dzwonić na 112.'); koniec(); }); Warsztat.praca.stop = () => { this.st = 0; }; }]]; } };
     },
     // złodziej torebki ucieka pieszo
     torebka() {
