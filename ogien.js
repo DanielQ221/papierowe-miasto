@@ -97,5 +97,7 @@ void main() { float r = length(vU), n = texture2D(uN, vU * .16 + vK.z).r * .6 + 
     KOL.sort((a, b) => b.d - a.d); let i = 0; for (const a of KOL) { const z = a.t / a.life, q = kol(a.c), wej = Math.min(1, a.t / a.wch), al = a.a * wej * (a.k === 1 ? Math.min(1, (1 - z) * 1.6) : a.k === 4 ? 1 - z : Math.min(1, (1 - z) * 3)); A[i * 4] = a.x; A[i * 4 + 1] = a.y; A[i * 4 + 2] = a.z; A[i * 4 + 3] = a.s; B[i * 4] = q.r; B[i * 4 + 1] = q.g; B[i * 4 + 2] = q.b; B[i * 4 + 3] = al; C[i * 4] = a.k; C[i * 4 + 1] = a.sd; C[i * 4 + 2] = z; C[i * 4 + 3] = a.r; D[i * 4] = a.vx; D[i * 4 + 1] = a.vy; D[i * 4 + 2] = a.vz; D[i * 4 + 3] = a.k < 2 ? a.y0 : 0; i++; }
     const G = mesh.geometry; G.instanceCount = i; mesh.visible = i > 0; for (const n of ['A', 'B', 'C', 'D']) { const b = G.attributes[n]; b.updateRange.offset = 0; b.updateRange.count = i * b.itemSize; b.needsUpdate = i > 0; } if (S.fog) { mesh.material.uniforms.uF0.value = S.fog.near; mesh.material.uniforms.uF1.value = S.fog.far; } Plamy.tick(dt);
   }
-  return { start, tick, dodaj, dym, plomien, iskry, blysk, kurz, wybuch, nowy, zgas, usun, lej, struga, wplusk, plamy: Plamy, F, czysc() { F.clear(); for (const a of L) a.zyje = false; Plamy.czysc(); }, get ile() { return KOL.length; } };
+  // większe ogniska oświetlają okolicę (swiatlo.js)
+  const zrodla = f => { for (const o of F) if (o.moc > .12) f(o, o.x, o.y + 1.1, o.z, Math.min(2.2, o.s * .5 + o.moc) * (.88 + Math.sin(T * 13 + o.x) * .08 + Math.sin(T * 21) * .06)); };
+  return { zrodla, start, tick, dodaj, dym, plomien, iskry, blysk, kurz, wybuch, nowy, zgas, usun, lej, struga, wplusk, plamy: Plamy, F, czysc() { F.clear(); for (const a of L) a.zyje = false; Plamy.czysc(); }, get ile() { return KOL.length; } };
 })();
