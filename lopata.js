@@ -99,7 +99,7 @@ const Lopata = (() => {
   const CZ = { kop: 'Kop', kuj: 'Rozbij', luz: 'Rozluźnij', dem: 'Podważ' }, ostrzW = () => { const H = Life.d && Life.d.home, M = Warsztat.MIEJSCE; return M && Math.hypot(you.x - M[0], you.z - M[1]) < 26 || City.przyDomu && City.przyDomu(); };
   // wybór narzędzia; tępe można naostrzyć w warsztacie albo przy domu
   function skrzynka() { const L = Object.keys(NA).map(n => [NA[n] + (n === 'mlot' ? ` (bateria ${Math.round(moc().bat)}%)` : stN(n) < 60 ? ` (${Math.round(stN(n))}%)` : ''), () => zmien(n), 'go']), st = stN(tr.n); if (st < 85 && ostrzW()) L.push([`Naostrz: ${K.money(4)}`, () => { if (!K.buy(4)) return; c().narz[tr.n] = 100; Snd.kilof(.4); K.toast(NA[tr.n] + ' jak nowe narzędzie'); pasek(); zapisz(); }]); if (!City.suit && Stroj.STROJE.kopanie) L.push(['Przebierz się w strój do kopania', () => Stroj.zmien('kopanie')]); const [x, z] = cel(), p = jest(x, z); if (p) L.push([p.ozn ? 'Zbierz pachołki' : 'Ustaw pachołki', oznacz]); K.pie('Co bierzesz do ręki?', L); }
-  function nearby() { if (!tr || Prace.robi || you.car) return []; const { q } = coTu(), L = [[-7, CZ[q.t] || 'Kop', () => kop()]]; if (!q.t && q.narz && q.narz !== tr.n) L.push([-6.9, 'Weź: ' + NA[q.narz], () => zmien(q.narz)]); return L; }
+  function nearby() { if (!tr || Prace.robi || you.car) return []; const { q } = coTu(), L = [[-7, CZ[q.t] || 'Kop', () => kop()]]; if (!q.t && q.narz && q.narz !== tr.n) L.push([-6.9, 'Weź: ' + NA[q.narz].split(' ')[0].toLowerCase(), () => zmien(q.narz), 1]); return L; }
 
   // ---------- czas ----------
   let dz = []; function tick(dt) {

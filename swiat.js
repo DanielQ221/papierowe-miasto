@@ -10,7 +10,9 @@ const Swiat = (() => {
   const ruch = () => Poz.w.ruch * szczyt(), piesi = () => Poz.w.piesi * Math.min(1.2, szczyt() * (Pogoda.s.opad > .5 ? .7 : 1));
   // jak szybko biegnie zegar: 1 przy dobie trwającej ok. 12 minut
   const zegar = () => Poz.w.stopczas ? 0 : 12 / Math.max(3, Poz.w.doba);
-  return { DNI, SKR, tyg, godz, dzien, weekend, szczyt, ruch, piesi, zegar, nazwa: () => DNI[tyg()], skrot: () => SKR[tyg()] };
+  // przeskok czasu (sen, czekanie w warsztacie): wszystkie systemy przeżywają te same minuty
+  const skokL = []; function skok(min) { if (!(min > 0)) return; Pogoda.przeskocz(min); if (typeof Ogrod !== 'undefined') Ogrod.minuty(min); for (const f of skokL) f(min); }
+  return { skok, poSkoku: f => skokL.push(f), DNI, SKR, tyg, godz, dzien, weekend, szczyt, ruch, piesi, zegar, nazwa: () => DNI[tyg()], skrot: () => SKR[tyg()] };
 })();
 
 const Pogoda = (() => {
