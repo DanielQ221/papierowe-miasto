@@ -1,0 +1,53 @@
+// Wonderdoodle na komputer: okno z grą. Gra leży w katalogu obok (gra/) i działa bez internetu.
+const { app, BrowserWindow, protocol, net, Menu, ipcMain, session } = require('electron');
+const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url');
+const GRA = path.join(__dirname, 'gra'), ADRES = 'wonderdoodle://gra/index.html';
+
+// mocna karta graficzna na laptopach z dwiema i dźwięk od razu po starcie
+app.commandLine.appendSwitch('force_high_performance_gpu');
+app.commandLine.appendSwitch('ignore-gpu-blocklist');
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+// własny adres, stały dla wszystkich wersji: dzięki temu zapisy gry zostają po aktualizacji
+protocol.registerSchemesAsPrivileged([{ scheme: 'wonderdoodle', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
+
+const PLIK = () => path.join(app.getPath('userData'), 'okno.json');
+const czytaj = () => { try { return JSON.parse(fs.readFileSync(PLIK(), 'utf8')); } catch { return {}; } };
+let okno = null;
+
+function otworz() {
+  const o = { pelny: true, w: 1280, h: 720, ...czytaj() };
+  okno = new BrowserWindow({
+    width: Math.max(800, o.w), height: Math.max(450, o.h), minWidth: 640, minHeight: 360, fullscreen: !!o.pelny, title: 'Wonderdoodle', backgroundColor: '#fffaf0', autoHideMenuBar: true, show: false,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, backgroundThrottling: true }
+  });
+  okno.once('ready-to-show', () => okno.show());
+  okno.webContents.on('before-input-event', (e, k) => { if (k.type === 'keyDown' && (k.key === 'F11' || k.key === 'Enter' && k.alt)) { e.preventDefault(); okno.setFullScreen(!okno.isFullScreen()); } });
+  // gra niczego nie otwiera na zewnątrz
+  okno.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  okno.webContents.on('will-navigate', (e, u) => { if (!u.startsWith('wonderdoodle://gra/')) e.preventDefault(); });
+  // najpierw okno znika (gra sama się wtedy zapisuje), a dopiero potem program się kończy
+  let koniec = 0;
+  okno.on('close', e => { if (koniec) return; koniec = 1; e.preventDefault(); try { const [w, h] = okno.isFullScreen() ? [o.w, o.h] : okno.getSize(); fs.writeFileSync(PLIK(), JSON.stringify({ pelny: okno.isFullScreen(), w, h })); } catch {} okno.hide(); setTimeout(() => { try { okno.webContents.session.flushStorageData(); } catch {} setTimeout(() => okno && okno.destroy(), 250); }, 450); });
+  okno.on('closed', () => { okno = null; });
+  okno.loadURL(ADRES);
+}
+
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on('second-instance', () => { if (okno) { if (okno.isMinimized()) okno.restore(); okno.focus(); } });
+  ipcMain.on('zamknij', () => okno && okno.close());
+  ipcMain.on('pelny', () => okno && okno.setFullScreen(!okno.isFullScreen()));
+  app.whenReady().then(() => {
+    Menu.setApplicationMenu(null);
+    protocol.handle('wonderdoodle', async q => {
+      const u = new URL(q.url), p = path.normalize(path.join(GRA, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname)));
+      if (u.host !== 'gra' || p !== GRA && !p.startsWith(GRA + path.sep) || !fs.existsSync(p)) return new Response('', { status: 404 });
+      return net.fetch(pathToFileURL(p).toString());
+    });
+    // bez połączeń z siecią i tylko te zgody, z których gra korzysta
+    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (q, dalej) => dalej({ cancel: true }));
+    const ZGODY = new Set(['media', 'fullscreen', 'pointerLock', 'screen-wake-lock']); session.defaultSession.setPermissionRequestHandler((w, co, dalej) => dalej(ZGODY.has(co))); session.defaultSession.setPermissionCheckHandler((w, co) => ZGODY.has(co));
+    otworz();
+  });
+  app.on('window-all-closed', () => app.quit());
+}

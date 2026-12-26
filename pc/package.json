@@ -1,0 +1,11 @@
+{
+  "name": "wonderdoodle",
+  "productName": "Wonderdoodle",
+  "version": "3.0.0",
+  "description": "Wonderdoodle na komputer",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": {
+    "resedit": "^2.0.3"
+  }
+}

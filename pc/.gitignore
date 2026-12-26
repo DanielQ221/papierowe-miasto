@@ -1,0 +1,4 @@
+node_modules/
+build/
+gotowe/
+package-lock.json

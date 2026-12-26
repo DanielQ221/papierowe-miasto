@@ -226,7 +226,7 @@ const Walka = (() => {
   }
   // cios: trafia każdego przed postacią; blok zatrzymuje większość siły, a mocne ciosy przewracają
   let padT = -99; function uderz(n, w, k, h, mnoz = 1) {
-    const C = Bron.CIOSY[k], hero = n === HERO, s = Math.sin(h), c = Math.cos(h); let ile = 0, blok = 0;
+    const C = Bron.CIOSY[k], hero = n === HERO, s = Math.sin(h), c = Math.cos(h); let ile = 0, blok = 0; if (!C.moc) return; // rzut granatem to nie cios
     for (const o of [...ludzie(), ...(hero || you.car ? [] : [HERO])]) {
       if (o === n || o.trup || o.down || o.tum || o.u === n.u) continue; const dx = o.x - n.x, dz = o.z - n.z, d = Math.hypot(dx, dz); if (d > C.zas || Math.abs(angD(Math.atan2(dx, dz), h)) > .95) continue; if (!hero && n.fr && o.fr === n.fr) continue; if (o === HERO && you.unikT > g.T) continue;
       const q = Styl.przezBlok(o, { kto: n, lam: C.lam }), pad = q > .5 && !o.down && Math.random() < C.pad, y = o.g.position.y + (C.gdzie === 'nogi' ? .5 : C.gdzie === 'brzuch' ? .95 : 1.45); if (q < 1) blok++; if (!q) continue; ile++; if (q === 1) Styl.trafiony(o, { cios: k });

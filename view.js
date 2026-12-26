@@ -44,7 +44,7 @@ const View = (() => {
     app.classList.toggle('rot', rot); root.classList.toggle('mouse', mouse); app.style.width = V.w + 'px'; app.style.height = V.h + 'px'; app.style.transform = (rot ? `translateX(${innerWidth}px) rotate(90deg) ` : '') + (S === 1 ? '' : `scale(${S})`); for (const f of L) f();
   }
   const save = () => { try { localStorage.setItem('pm-obrot', want ? '1' : '0'); } catch {} };
-  async function full(on) { if (nat) return true; try { if (on === false || document.fullscreenElement && on !== true) await document.exitFullscreen(); else if (!document.fullscreenElement) await root.requestFullscreen({ navigationUI: 'hide' }); return true; } catch { return false; } }
+  async function full(on) { if (nat) return true; if (window.Komputer) { if (on === undefined) Komputer.pelny(); return true; } try { if (on === false || document.fullscreenElement && on !== true) await document.exitFullscreen(); else if (!document.fullscreenElement) await root.requestFullscreen({ navigationUI: 'hide' }); return true; } catch { return false; } }
   // najpierw prosimy telefon o prawdziwy obrót, a gdy odmówi, obracamy samą grę
   async function turn() { const wide = V.w > V.h; want = !wide; save(); if (nat) { nat.obrot(want); return !wide; } if (wide) { try { screen.orientation.unlock(); } catch {} if (document.fullscreenElement) await full(false); } else if (await full(true)) { try { await screen.orientation.lock('landscape'); } catch {} } fit(); return !wide; }
   // na telefonie gra zaczyna się na pełnym ekranie, jeśli telefon na to pozwala
