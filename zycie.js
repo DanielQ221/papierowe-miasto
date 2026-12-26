@@ -42,7 +42,7 @@ const Zycie = (() => {
   function telefon(n, on) { if (on === !!n.tel) return; if (on) { n.tel = rzecz('telefon'); n.tel.position.set(0, -.47, .1); n.tel.rotation.x = -.5; n.u.bones[6].add(n.tel); } else { n.tel.parent && n.tel.parent.remove(n.tel); n.tel = null; } }
   function parasol(n, on) { if (on === !!n.par) return; if (on) { n.par = rzecz('parasol', ['#e5483a', '#3f8fd2', '#ffc93c', '#7fb74e', '#8e5aa8', '#ff8fb8'][(n.name || 'a').length % 6]); n.par.position.set(-.3, 1.42, .42); n.par.rotation.x = -.08; n.g.add(n.par); } else { n.par.parent && n.par.parent.remove(n.par); n.par = null; } }
   // co robią ręce, gdy nikt nie wybrał gestu: deszcz, mróz, telefon w marszu
-  function domyslna(n, v, how) { if (!n.u || n.u.kind !== 'human' || !g || n === g.hero || Life.inside || !n.name) return how; if (n.dsz === undefined) { let h = 0; for (const c of n.name) h = (h * 31 + c.charCodeAt(0)) % 97; n.dsz = h % 10; } const pada = g.pogoda() === 'rain'; parasol(n, pada && n.dsz < 8 && !n.siedzi && !n.jedzie); if (n.par && (!how || Gest[how] || how === 'wave')) return 'parasol'; if (!how && Pory.zima && v < .3 && n.dsz > 6) return 'zimno'; return how; }
+  function domyslna(n, v, how) { if (!n.u || n.u.kind !== 'human' || !g || n === g.hero || Life.inside || !n.name || n.stoiTu) return how; if (n.dsz === undefined) { let h = 0; for (const c of n.name) h = (h * 31 + c.charCodeAt(0)) % 97; n.dsz = h % 10; } const pada = g.pogoda() === 'rain'; parasol(n, pada && n.dsz < 8 && !n.siedzi && !n.jedzie); if (n.par && (!how || Gest[how] || how === 'wave')) return 'parasol'; if (!how && Pory.zima && v < .3 && n.dsz > 6) return 'zimno'; return how; }
 
   // ---------- pogawędki: [kto (0 albo 1), tekst, gest] ----------
   const ROZM = [

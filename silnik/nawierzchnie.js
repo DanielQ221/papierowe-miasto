@@ -14,7 +14,7 @@ Silnik.nawierzchnie = (() => {
     water: { n: 'woda', chwyt: .4, opor: .9, wyb: .02, cap: 14, dz: [.7, 1.4] },
   };
   // jak pojazd radzi sobie poza asfaltem: 1 terenówka, 0 zwykłe auto, poniżej zera niskie albo ciężkie
-  const TEREN = { jeep: 1, pickup: .85, policjasuv: .9, suv: .65, traktor: 1.2, koparka: 1.2, wywrotka: .5, motocykl: .2, policjamoto: .2, motor: .05, rower: .6, sport: -.5, bus: -.35, straz: .1, van: -.1 };
+  const TEREN = { jeep: 1, pickup: .85, policjasuv: .9, suv: .65, traktor: 1.2, koparka: 1.2, wywrotka: .5, gruszka: .45, motocykl: .2, policjamoto: .2, motor: .05, rower: .6, sport: -.5, bus: -.35, straz: .1, van: -.1 };
   const teren = u => TEREN[u.car || u.kind] ?? (u.spec && u.spec.teren || 0);
   const mokro = { dirt: 'mud', grass: 'mud' }; let desz = 0, zima = 0;
   // po czym toczy się koło w tym miejscu
