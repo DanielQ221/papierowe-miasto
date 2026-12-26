@@ -130,14 +130,14 @@ function drawGround(size) {
     g.strokeStyle = '#8db95c'; g.lineWidth = .22; g.beginPath(); let sd = 7; const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 1300; i++) { const x = rn() * 224 - 112, z = rn() * 194 - 112; g.moveTo(x, z); g.lineTo(x - .3, z - .9); g.moveTo(x, z); g.lineTo(x + .5, z - .8); } g.stroke();
     // ulice
     const seg = (w, c, dash) => { g.lineWidth = w; g.strokeStyle = c; g.setLineDash(dash || []); g.lineCap = dash ? 'butt' : 'round'; for (const r of ROADS) { g.beginPath(); g.moveTo(r[0], r[1]); g.lineTo(r[2], r[3]); g.stroke(); } };
-    seg(14.4, '#a9a498'); seg(14.1, '#e6ddd0'); seg(10.6, '#bcb8b0'); seg(10, '#55525c'); seg(.32, '#fffaf0', [2.2, 1.8]); g.setLineDash([]);
+    seg(14.4, '#a9a498'); seg(14.1, '#e6ddd0'); seg(10.6, '#bcb8b0'); seg(10, '#55525c'); seg(.32, '#f8fbff', [2.2, 1.8]); g.setLineDash([]);
     C(0, 0, 18.95, 18.95, '#a9a498'); C(0, 0, 18.8, 18.8, '#e6ddd0'); C(0, 0, 16.8, 16.8, '#bcb8b0'); C(0, 0, 16.5, 16.5, '#55525c');
-    g.strokeStyle = '#fffaf0'; g.lineWidth = .32; g.setLineDash([2.2, 1.8]); g.beginPath(); g.arc(0, 0, 11.5, 0, 7); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = '#f8fbff'; g.lineWidth = .32; g.setLineDash([2.2, 1.8]); g.beginPath(); g.arc(0, 0, 11.5, 0, 7); g.stroke(); g.setLineDash([]);
     C(0, 0, 6.8, 6.8, '#bcb8b0'); C(0, 0, 6.5, 6.5, '#a9d873');
     for (const [a, b] of [[5, 0], [-5, 0], [0, 5], [0, -5]]) R(a ? (a > 0 ? 16 : -21) : -5, b ? (b > 0 ? 16 : -21) : -5, a ? 5 : 10, b ? 5 : 10, '#55525c');
-    for (const [x, z, v] of [...ZEBRA, ...PASY]) for (let i = -4; i <= 4; i += 2) v ? R(x - 2, z + i - .5, 4, 1, '#fffaf0') : R(x + i - .5, z - 2, 1, 4, '#fffaf0');
+    for (const [x, z, v] of [...ZEBRA, ...PASY]) for (let i = -4; i <= 4; i += 2) v ? R(x - 2, z + i - .5, 4, 1, '#f8fbff') : R(x + i - .5, z - 2, 1, 4, '#f8fbff');
     // parking
-    R(28, -17, 32, 10, '#77737d'); g.strokeStyle = '#fffaf0'; g.lineWidth = .3; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(28 + i * 4, -17); g.lineTo(28 + i * 4, -11); g.stroke(); }
+    R(28, -17, 32, 10, '#77737d'); g.strokeStyle = '#f8fbff'; g.lineWidth = .3; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(28 + i * 4, -17); g.lineTo(28 + i * 4, -11); g.stroke(); }
   });
 }
 // Przykładowa kartka z rysunkami, na niej można sprawdzić wycinanie

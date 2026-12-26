@@ -121,6 +121,8 @@ const Dzwiek = (() => {
     // ważna wypowiedź lekko przycisza tło, ale nigdy go nie wyłącza
     const w = GRA.some(e => e.do_ > T && e.p <= 4) ? .72 : 1; if (Math.abs(napT - w) > .01) { napT = w; Snd.tlo(ust('gOto') / .8 * w); }
   }
+  // próbka po przesunięciu suwaka, żeby od razu słychać różnicę
+  function probka(k) { if (!Snd.gotowy()) return; for (const e of [...GRA]) e.stop && e.stop(); GRA.length = 0; if (k === 'gZw') przy(you, { gr: k, vol: 1, bezMiejsca: 1 }, () => Snd.voice('dog', 1, 0), 2); else if (k === 'gBol') Glosy.uraz(you, 'jek', { p: 3, R: 10, gr: k }); else if (k !== 'gOto') Glosy.mow(you, 'czesc', { dialog: 1, gr: k }); }
   function cisza() { for (const e of [...GRA]) e.stop && e.stop(); GRA.length = 0; EV.clear(); for (const e of [...AKT]) koniec(e); }
-  return { init(G) { g = G; you = G.you; T = g.T || 0; }, tick, wolno, powiedzial, swieze, uraz, zPredkosci, zObrazen, zwierz, halas, mur, przy, nagranie, zanik, zaslona, polozenie, ucho, cisza, PROFILE, KAT, SZANSA, DOM, ust, odswiez() { napT = 0; for (const q in KAN) kanal(q); }, get log() { return LOG; }, get gra() { return GRA; }, get tory() { return AKT; }, get bol() { return BOL; }, get zdarzenia() { return EV; }, stat, niemy, zeruj() { TEKST.clear(); BOL.length = 0; ostNpc = -99; ostNpcN = null; zwT = -9; LOG.length = 0; } };
+  return { init(G) { g = G; you = G.you; T = g.T || 0; }, tick, wolno, powiedzial, swieze, uraz, zPredkosci, zObrazen, zwierz, halas, mur, przy, nagranie, zanik, zaslona, polozenie, ucho, cisza, probka, PROFILE, KAT, SZANSA, DOM, ust, odswiez() { napT = 0; for (const q in KAN) kanal(q); }, get log() { return LOG; }, get gra() { return GRA; }, get tory() { return AKT; }, get bol() { return BOL; }, get zdarzenia() { return EV; }, stat, niemy, zeruj() { TEKST.clear(); BOL.length = 0; ostNpc = -99; ostNpcN = null; zwT = -9; LOG.length = 0; } };
 })();
