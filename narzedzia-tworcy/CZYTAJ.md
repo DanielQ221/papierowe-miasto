@@ -19,6 +19,7 @@ Uruchamia się je w folderze `testy`, na przykład `node niezm.js`. Kilka naraz:
 | `slup.js 0 1` | auta a latarnie, znaki, drzewa i ściany |
 | `zde.js 12 0` | zderzenia: prędkość w m/s i kąt |
 | `karetka3.js`, `interw.js`, `h8.js`, `post.js` | karetka, interwencje policji, pościg, patrole |
+| `razem.js` | gra razem: dwie przeglądarki w jednym pokoju (potrzebne `npm i peer`, ścieżka w zmiennej `PEER`) |
 | `ekran.js 740 360 1 nazwa`, `uk18.js 740 360 1 0 nazwa` | układ ekranu w obu trybach |
 | `stary.js`, `zapis.js`, `dzieci.js` | stare zapisy, osobne zapisy trybów, wydanie dla dzieci |
 | `a1`–`a5`, `c1`–`c5`, `m1`–`m3`, `s1`, `pin`, `skl2`, `roz1` | tryb 18+ |

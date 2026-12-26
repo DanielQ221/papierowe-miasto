@@ -52,9 +52,13 @@
     "SILNIK.md"
   ],
   "foldery": {
+    "narzedzia-tworcy": {
+      "pliki": 501,
+      "bajty": 875612
+    },
     "(główny)": {
       "pliki": 74,
-      "bajty": 2008884
+      "bajty": 2008980
     },
     "akcja": {
       "pliki": 47,
@@ -76,13 +80,9 @@
       "pliki": 9,
       "bajty": 815112
     },
-    "narzedzia-tworcy": {
-      "pliki": 500,
-      "bajty": 872577
-    },
     "pc": {
       "pliki": 6,
-      "bajty": 14624
+      "bajty": 14794
     },
     "silnik": {
       "pliki": 17,
@@ -98,8 +98,8 @@
     }
   },
   "razem": {
-    "pliki": 933,
-    "bajty": 65099557
+    "pliki": 934,
+    "bajty": 65102858
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -730,8 +730,8 @@
     {
       "plik": "pc/main.js",
       "opis": "Wonderdoodle na komputer: okno z grą. Gra leży w katalogu obok (gra/) i działa bez internetu.",
-      "bajty": 4375,
-      "sha256": "7140c1cfd25abdf326ec92651f8b1f353f18b43aca54249e10e639d722b3941b"
+      "bajty": 4545,
+      "sha256": "e1ebd89d1ae1bfc09d9b1831b9a2fbf955cb486735439e6b932403f865e37ed1"
     },
     {
       "plik": "pc/preload.js",

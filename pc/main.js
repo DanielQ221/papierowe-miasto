@@ -44,7 +44,7 @@ else {
       if (u.host !== 'gra' || p !== GRA && !p.startsWith(GRA + path.sep) || !fs.existsSync(p)) return new Response('', { status: 404 });
       return net.fetch(pathToFileURL(p).toString());
     });
-    session.defaultSession.setSpellCheckerEnabled(false);
+    session.defaultSession.setSpellCheckerDictionaryDownloadURL('http://127.0.0.1:9/'); session.defaultSession.setSpellCheckerLanguages([]); session.defaultSession.setSpellCheckerEnabled(false); // żadnego pobierania słownika
     // z internetu korzysta tylko „Gra razem”: łączy graczy przez publiczny serwer PeerJS; wszystko inne jest zablokowane
     session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (q, dalej) => { let ok = false; try { const u = new URL(q.url); ok = u.host === '0.peerjs.com' && /^(https|wss):$/.test(u.protocol); } catch {} dalej({ cancel: !ok }); });
     // i tylko te zgody, których gra potrzebuje
