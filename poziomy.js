@@ -93,6 +93,8 @@ const Poz = (() => {
   N('tempz', 'zdrowie', 'Wpływ temperatury', ['Mały', 'Średni', 'Duży'], [.5, 1, 1.7], 'Mróz i upał męczą, a strój i cień pomagają.', { wyl: 1 });
 
   W('pogtr', 'pogoda', 'Pogoda', [['dyn', 'Zmienia się sama'], ['slonce', 'Słońce'], ['chmury', 'Chmury'], ['deszcz', 'Deszcz'], ['burza', 'Burza'], ['mgla', 'Mgła'], ['snieg', 'Śnieg']], 'dyn', 'Możesz zostawić jedną pogodę na stałe.');
+  W('tempr', 'pogoda', 'Temperatura', [['dyn', 'Zmienia się sama'], ['mroz', 'Mróz, −8°C'], ['chlod', 'Chłód, 6°C'], ['cieplo', 'Ciepło, 20°C'], ['upal', 'Upał, 33°C']], 'dyn', 'Mróz zamienia deszcz w śnieg i robi lód na drogach. W upale szybciej chce się pić i przegrzewa się silnik.');
+  N('chm', 'pogoda', 'Chmury', ['Mało', 'Średnio', 'Dużo'], [.5, 1, 1.6], 'Więcej chmur to chłodniejszy dzień i słabsze słońce. Wyłączone: niebo bez chmur, także w deszczu.', { wyl: 1 });
   N('zmien', 'pogoda', 'Zmienność pogody', NSW, [.5, 1, 1.8], 'Jak często zmienia się niebo.');
   N('opady', 'pogoda', 'Opady', ['Słabe', 'Umiarkowane', 'Intensywne'], [.5, 1, 1.6], 'Ile pada, jak rosną kałuże i jak mokra jest ziemia.', { wyl: 1, moc: 1 });
   N('mgla', 'pogoda', 'Mgła', ['Lekka', 'Umiarkowana', 'Gęsta'], [.5, 1, 1.7], 'Gęsta mgła skraca widok tobie, kierowcom i świadkom.', { wyl: 1 });
@@ -106,9 +108,15 @@ const Poz = (() => {
   N('ceny', 'praca', 'Ceny towarów', NSWe, [.7, 1, 1.4], 'Ile kosztują jedzenie, ubrania i rzeczy.');
   N('culep', 'praca', 'Ceny ulepszeń', NSWe, [.7, 1, 1.4], 'Ile kosztuje tuning, garaż i narzędzia.');
   N('rach', 'praca', 'Rachunki', NSWe, [.5, 1, 1.6], 'Czynsz, prąd i podatki od domów i aut, raz dziennie.', { wyl: 1 });
+  N('startk', 'praca', 'Pieniądze na start', ['Mało', 'Średnio', 'Dużo'], [10, 40, 400], 'Ile monet ma nowa postać. Nie zmienia pieniędzy, które już masz.', { zak: [0, 5000, 10], jed: ' monet' });
   B('bezkon', 'praca', 'Nieograniczone środki', false, 'Pieniędzy nigdy nie brakuje. Przydatne w piaskownicy.');
 
   N('glosn', 'dzwiek', 'Głośność', NSW, [.5, 1, 1.5], 'Wszystkie dźwięki naraz. Osobne grupy ustawisz niżej.', { sprzet: 1, zak: [0, 2, .05] });
+  N('gsil', 'dzwiek', 'Silniki i pojazdy', NSWe, [.5, 1, 1.5], 'Silniki, opony, hamulce i klaksony.', { sprzet: 1, wyl: 1, zak: [0, 2, .05] });
+  N('gsyr', 'dzwiek', 'Syreny', NSWe, [.45, 1, 1.5], 'Radiowozy, karetki i straż.', { sprzet: 1, wyl: 1, zak: [0, 2, .05] });
+  N('gnarz', 'dzwiek', 'Narzędzia i prace', NSWe, [.5, 1, 1.5], 'Łopata, młot, wiertarka, piła i sypanie ziemi.', { sprzet: 1, wyl: 1, zak: [0, 2, .05] });
+  N('gpog', 'dzwiek', 'Deszcz, wiatr i burza', NSWe, [.5, 1, 1.5], 'Odgłosy pogody.', { sprzet: 1, wyl: 1, zak: [0, 2, .05] });
+  N('ggra', 'dzwiek', 'Twoje kroki i ruchy', NSWe, [.5, 1, 1.5], 'Kroki, skoki i lądowanie twojej postaci.', { sprzet: 1, wyl: 1, zak: [0, 2, .05] });
   N('mowa', 'dzwiek', 'Wypowiedzi w tle', RUC, [70, 35, 21], 'Jak długo przechodzień milczy, zanim znowu coś powie. Zawsze musi mieć powód. Ważne ostrzeżenia nie czekają.', { sprzet: 1, zak: [10, 120, 1], jed: ' s', odwr: 1 });
   N('grafj', 'graf', 'Jakość grafiki', NSW, [-1, 0, 1], 'Średnia dobiera wygląd do twojego urządzenia. Niska jest o stopień lżejsza, a wysoka o stopień ładniejsza.', { sprzet: 1, moc: 2, zak: [-2, 2, 1], jed: ' st.' });
   N('szczeg', 'graf', 'Widoczność szczegółów otoczenia', MSD, [.7, 1, 1.35], 'Z jak daleka widać trawę, ludzi, auta i drobne rzeczy.', { sprzet: 1, moc: 2, zak: [.5, 1.6, .05] });
@@ -116,6 +124,10 @@ const Poz = (() => {
   N('napr', 'napisy', 'Wielkość napisów', ['Małe', 'Średnie', 'Duże'], [.85, 1, 1.3], 'Napisy w grze i na przyciskach akcji.', { sprzet: 1, zak: [.7, 1.8, .05] });
   B('napimie', 'napisy', 'Imię mówiącego', true, 'Przed kwestią widać, kto mówi.', { sprzet: 1 });
   B('naptlo', 'napisy', 'Ciemne tło napisów', true, 'Napisy łatwiej przeczytać na jasnym niebie.', { sprzet: 1 });
+  W('napkol', 'napisy', 'Kolor napisów', [['bialy', 'Biały'], ['zolty', 'Żółty'], ['nieb', 'Błękitny']], 'bialy', '', { sprzet: 1 });
+  B('napkon', 'napisy', 'Mocny kontrast', false, 'Czarne tło bez przezroczystości, ramka i grubsze litery.', { sprzet: 1 });
+  N('napcz', 'napisy', 'Czas wyświetlania', KSD, [.7, 1, 1.7], 'Jak długo napis zostaje na ekranie.', { sprzet: 1, zak: [.5, 3, .1] });
+  W('napgdz', 'napisy', 'Miejsce napisów', [['gora', 'U góry z lewej'], ['dol', 'Na dole pośrodku']], 'gora', '', { sprzet: 1 });
   B('napodg', 'napisy', 'Opisy odgłosów', false, 'Ważne dźwięki pojawiają się jako tekst, na przykład [syrena z lewej].', { sprzet: 1 });
 
   N('hud', 'ekran', 'Wielkość przycisków', ['Małe', 'Średnie', 'Duże'], [.86, 1, 1.15], 'Przyciski, mapa i liczniki.', { sprzet: 1, zak: [.7, 1.3, .02] });
@@ -124,11 +136,17 @@ const Poz = (() => {
   B('znaczn', 'ekran', 'Znaczniki miejsc', true, 'Kropki usług i celów na mapach.', { sprzet: 1 });
   B('trasa', 'ekran', 'Podpowiedź trasy', true, 'Fioletowa linia prowadzi do celu.', { sprzet: 1 });
   B('podpow', 'ekran', 'Wskazówki', true, 'Krótkie podpowiedzi, na przykład jakie narzędzie jest potrzebne.', { sprzet: 1 });
+  B('wskaz', 'ekran', 'Wskaźniki auta', true, 'Prędkość, paliwo, stan auta i ograniczenie prędkości.', { sprzet: 1 });
+  B('podloze', 'ekran', 'Opis podłoża', true, 'Przy kopaniu pokazuje, co leży pod narzędziem i jak głęboki jest dół.', { sprzet: 1 });
+  B('zdrw', 'ekran', 'Zdrowie i potrzeby', true, 'Kółka potrzeb i znak urazu pod mapką.', { sprzet: 1 });
   B('hudoff', 'ekran', 'Czysty ekran', false, 'Chowa mapę, liczniki i pieniądze. Zostają tylko przyciski sterowania.', { sprzet: 1 });
 
   N('sczul', 'ster', 'Czułość skrętu', NSW, [.7, 1, 1.35], 'Jak szybko kierownica reaguje na palec.', { sprzet: 1, zak: [.4, 2, .05] });
   N('gczul', 'ster', 'Czułość gazu', NSW, [.7, 1, 1.4], 'Jak szybko rośnie gaz po naciśnięciu.', { sprzet: 1, zak: [.4, 2, .05] });
   N('kczul', 'ster', 'Czułość kamery', NSW, [.65, 1, 1.5], 'Jak szybko obraca się widok.', { sprzet: 1, zak: [.3, 3, .05] });
+  W('widok', 'ster', 'Widok', [['za', 'Zza pleców'], ['auto', 'W aucie z kabiny'], ['oczy', 'Zawsze z oczu postaci']], 'za', 'Na klawiaturze przełącza go klawisz K, a na padzie wciśnięcie prawej gałki. W budynkach i w czasie upadku kamera jest zawsze z boku.', { sprzet: 1 });
+  N('kwys', 'ster', 'Wysokość kamery', NSW, [-.6, 0, 1.2], 'Podnosi albo obniża kamerę za plecami.', { sprzet: 1, zak: [-1, 3, .1], jed: ' m' });
+  N('kplyn', 'ster', 'Szybkość kamery za postacią', NSW, [.5, 1, 1.9], 'Jak szybko kamera wraca za plecy i dogania auto. Niska jest najłagodniejsza.', { sprzet: 1, zak: [.2, 3, .1] });
   N('kdys', 'ster', 'Odległość kamery', MSD, [.75, 1, 1.35], 'Jak daleko za postacią i autem jest kamera.', { sprzet: 1, zak: [.55, 1.8, .05] });
   N('fov', 'ster', 'Kąt widzenia', ['Wąski', 'Średni', 'Szeroki'], [.88, 1, 1.15], 'Szeroki pokazuje więcej, ale wszystko wygląda na dalsze.', { sprzet: 1, zak: [.75, 1.35, .01] });
   N('gal', 'ster', 'Wielkość gałki', ['Mała', 'Średnia', 'Duża'], [.85, 1, 1.25], 'Rozmiar okrągłej gałki do chodzenia i jazdy.', { sprzet: 1, zak: [.7, 1.5, .05] });

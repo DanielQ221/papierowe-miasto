@@ -53,7 +53,7 @@ const Ust = (() => {
   function anuluj() { szkic = Poz.kopia(); ostrz = false; zakres = ''; kom = ''; rys(); }
 
   // ---------- ekran: rzeczy, które zmieniają sam wygląd ----------
-  function stosuj() { const w = Poz.w, a = View.app; View.powieksz(w.hud); a.style.setProperty('--nap', w.napr); a.style.setProperty('--gal', w.gal); a.style.setProperty('--prz', Math.min(1, w.przezr)); for (const [k, v] of [['mocneP', w.przezr > 1.05], ['czysty', w.hudoff], ['bezmapy', !w.minimap], ['beztla', !w.naptlo], ['bezimion', !w.napimie]]) a.classList.toggle(k, !!v); }
+  function stosuj() { const w = Poz.w, a = View.app; View.powieksz(w.hud); a.style.setProperty('--nap', w.napr); a.style.setProperty('--gal', w.gal); a.style.setProperty('--prz', Math.min(1, w.przezr)); for (const [k, v] of [['mocneP', w.przezr > 1.05], ['czysty', w.hudoff], ['bezmapy', !w.minimap], ['beztla', !w.naptlo], ['bezimion', !w.napimie], ['napzol', w.napkol === 'zolty'], ['napnieb', w.napkol === 'nieb'], ['napkon', w.napkon], ['napdol', w.napgdz === 'dol'], ['bezwsk', !w.wskaz], ['bezpodl', !w.podloze], ['bezzdr', !w.zdrw]]) a.classList.toggle(k, !!v); }
 
   function init(G) {
     g = G; $('uTak').onclick = zastosuj; $('uNie').onclick = anuluj; $('uSz').oninput = () => { wpis = $('uSz').value; rys(); $('uTr').scrollTop = 0; }; $('uSz').onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { wpis = $('uSz').value = ''; rys(); } };

@@ -1,6 +1,6 @@
 // Wszystkie dźwięki gry powstają w kodzie (WebAudio), bez plików.
 const Snd = (() => {
-  let A, out, fx, mus, amb, noise, on = true, vol = { fx: .8, mus: .35, wsz: 1 }, eng, syr = [], near = [], loops = {}, chirpT = 2, evT = 6, stepD = 0, barT = 0, bar = 0, cofT = 0, kierT = 0, kierN = false, trabT = 3, kamT = 5, tloV = 1;
+  let A, out, fx, mus, amb, noise, on = true, vol = { fx: .8, mus: .35, wsz: 1 }, eng, syr = [], near = [], loops = {}, chirpT = 2, evT = 6, stepD = 0, barT = 0, bar = 0, cofT = 0, kierT = 0, kierN = false, trabT = 3, kamT = 5, tloV = 1, mn = 1, kSil, kSyr, kPog, kSilA;
   const now = () => A.currentTime, gain = (v, to) => { const g = A.createGain(); g.gain.value = v; g.connect(to); return g; }, glide = (p, v, t = .08) => p.setTargetAtTime(v, now(), t);
   const osc = (type, f, to) => { const o = A.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(); return o; };
   const filt = (type, f, q, to) => { const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
@@ -8,12 +8,12 @@ const Snd = (() => {
   const panner = (p, to) => { if (!A.createStereoPanner) return to; const n = A.createStereoPanner(); n.pan.value = p; n.connect(to); return n; };
   // nuta: f może być listą [częstotliwość, czas 0..1]
   function note(f, len = .12, o = {}) {
-    if (o.vol !== undefined && !(o.vol > .0005)) return;
+    if (!((o.vol ?? .12) * mn > .0005)) return;
     if (!A || !on) return; const t = now() + (o.at || 0), g = A.createGain(), s = A.createOscillator(), F = Array.isArray(f) ? f : [[f, 0]]; s.type = o.type || 'triangle'; s.frequency.setValueAtTime(F[0][0], t); for (const [v, k] of F.slice(1)) s.frequency.exponentialRampToValueAtTime(v, t + k * len);
-    const v = Math.max(.0002, o.vol ?? .12), a = o.a ?? .008; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); if (o.hold) g.gain.setValueAtTime(v, t + len * o.hold); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    const v = Math.max(.0002, (o.vol ?? .12) * mn), a = o.a ?? .008; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); if (o.hold) g.gain.setValueAtTime(v, t + len * o.hold); g.gain.exponentialRampToValueAtTime(.0001, t + len);
     let d = panner(o.pan || 0, o.bus || fx); if (o.lp) d = filt(o.ft || 'lowpass', o.lp, o.q || 1, d); s.connect(g).connect(d); if (o.vib) { const l = A.createOscillator(), lg = A.createGain(); l.frequency.value = o.vib[0]; lg.gain.value = o.vib[1]; l.connect(lg).connect(o.am ? g.gain : s.frequency); l.start(t); l.stop(t + len + .05); } s.start(t); s.stop(t + len + .05);
   }
-  function burst(len, f, o = {}) { if (!A || !on || o.vol !== undefined && !(o.vol > .0005)) return; const t = now() + (o.at || 0), s = A.createBufferSource(), g = A.createGain(), b = A.createBiquadFilter(); s.buffer = noise; b.type = o.ft || 'bandpass'; b.Q.value = o.q ?? 1; b.frequency.setValueAtTime(f, t); if (o.to) b.frequency.exponentialRampToValueAtTime(o.to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(o.vol ?? .2, t + (o.a ?? .005)); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(b).connect(g).connect(panner(o.pan || 0, o.bus || fx)); s.start(t, Math.random()); s.stop(t + len + .02); }
+  function burst(len, f, o = {}) { if (!A || !on || !((o.vol ?? .2) * mn > .0005)) return; const t = now() + (o.at || 0), s = A.createBufferSource(), g = A.createGain(), b = A.createBiquadFilter(); s.buffer = noise; b.type = o.ft || 'bandpass'; b.Q.value = o.q ?? 1; b.frequency.setValueAtTime(f, t); if (o.to) b.frequency.exponentialRampToValueAtTime(o.to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime((o.vol ?? .2) * mn, t + (o.a ?? .005)); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(b).connect(g).connect(panner(o.pan || 0, o.bus || fx)); s.start(t, Math.random()); s.stop(t + len + .02); }
   const HORN = { auto: [392, 494], sport: [523, 659], taxi: [440, 554], van: [330, 415], bus: [185, 233], straz: [147, 185], policja: [392, 466], karetka: [370, 466], traktor: [262, 311], koparka: [220, 277], wywrotka: [165, 208], gruszka: [165, 208], own: [587, 740], rower: [1568, 2093], motor: [494, 622], heli: [330, 392] };
   // Silniki: każdy rodzaj ma własny takt. kat: kiedy pracują cylindry w cyklu, f1/f2 brzmienie wydechu, tl jak szybko gaśnie, sz szum, st stuk diesla
   const SIL = {
@@ -51,8 +51,9 @@ const Snd = (() => {
   function init() {
     if (A) { A.resume(); return; } A = new (window.AudioContext || window.webkitAudioContext)(); A.resume(); const c = A.createDynamicsCompressor(); c.connect(A.destination); out = gain(on ? 1.5 * vol.wsz : 0, c); fx = gain(vol.fx, out); amb = gain(vol.fx * .8, out); mus = gain(vol.mus, out);
     noise = A.createBuffer(1, A.sampleRate * 2, A.sampleRate); const d = noise.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b = (b + .02 * w) / 1.02; d[i] = w * .55 + b * 1.6; } let dc = 0; for (const v of d) dc += v; dc /= d.length; for (let i = 0; i < d.length; i++) d[i] -= dc;
-    eng = motor(fx); Object.assign(eng, { obr: 800, bieg: 0, zm: 0, gz: 0 }); for (let i = 0; i < 3; i++) { const p = A.createStereoPanner ? A.createStereoPanner() : gain(1, fx); if (p.pan) p.connect(fx); const e = motor(p); e.p = p.pan; near.push(e); } syr = [syrena(fx), syrena(fx)];
-    const L = (k, type, f, q, to = amb) => { const g = gain(0, to), b = filt(type, f, q, g); hiss(b); loops[k] = { g: g.gain, f: b.frequency }; }; L('hucz', 'bandpass', 170, 5); L('piskh', 'bandpass', 2700, 14); L('ogien', 'lowpass', 420, .7); L('ogien2', 'bandpass', 1500, .4); L('wind', 'bandpass', 420, .6); L('city', 'lowpass', 190, .8); L('water', 'bandpass', 900, .5); L('rain', 'highpass', 2400, .3); L('skid', 'bandpass', 1500, 5, fx); L('roll', 'lowpass', 320, .5, fx);
+    { const w = Poz.w; kSil = gain(w.gsil, fx); kSilA = gain(w.gsil, amb); kSyr = gain(w.gsyr, fx); kPog = gain(w.gpog, amb); }
+    eng = motor(kSil); Object.assign(eng, { obr: 800, bieg: 0, zm: 0, gz: 0 }); for (let i = 0; i < 3; i++) { const p = A.createStereoPanner ? A.createStereoPanner() : gain(1, kSil); if (p.pan) p.connect(kSil); const e = motor(p); e.p = p.pan; near.push(e); } syr = [syrena(kSyr), syrena(kSyr)];
+    const L = (k, type, f, q, to = amb) => { const g = gain(0, to), b = filt(type, f, q, g); hiss(b); loops[k] = { g: g.gain, f: b.frequency }; }; L('hucz', 'bandpass', 170, 5, kSilA); L('piskh', 'bandpass', 2700, 14, kSilA); L('ogien', 'lowpass', 420, .7); L('ogien2', 'bandpass', 1500, .4); L('wind', 'bandpass', 420, .6, kPog); L('city', 'lowpass', 190, .8); L('water', 'bandpass', 900, .5); L('rain', 'highpass', 2400, .3, kPog); L('skid', 'bandpass', 1500, 5, kSil); L('roll', 'lowpass', 320, .5, kSil);
     { const g = gain(0, amb), tr = gain(.5, g), o = osc('sine', 4300, tr); osc('square', 14, gain(.5, tr.gain)); loops.cricket = { g: g.gain, f: o.frequency }; } 
     document.addEventListener('visibilitychange', () => document.hidden ? A.suspend() : A.resume());
   }
@@ -70,7 +71,7 @@ const Snd = (() => {
     noca: { ch: [[175, 262, 330], [165, 247, 294], [147, 220, 262], [196, 247, 349]], p: [523, 659, 784, 880, 988, 1175], b: 3, d: 4, sh: 1 },
   }; let song = SONG.miasto, talkT = 0;
   function music() { if (vol.mus < .01 || !on) { barT = now() + .1; return; } if (barT < now() - 1) barT = now() + .1; while (barT < now() + .4) { const g = song, t = Math.max(0, barT - now()), ch = g.ch[(bar >> 1) % 4], n = g.w ? 6 : 8, b = g.b / n; note(ch[0] / 2, g.b * .45, { type: 'sine', vol: .22, bus: mus, at: t, a: .01 }); if (g.pizz) note(ch[1] / 2, .2, { vol: .16, bus: mus, at: t + g.b / 2 }); ch.forEach((f, i) => { note(f, g.pizz ? .16 : .55, { vol: .06, bus: mus, at: t + b * (i + 1) * (g.w ? 1 : 1.5) }); if (g.w) note(f, .5, { vol: .045, bus: mus, at: t + b * (i + 3) }); }); for (let i = 0; i < n; i++) if ((bar * 7 + i * 5 + (bar >> 3)) % 11 < g.d) { const f = g.p[(bar * 3 + i * 2 + (bar >> 2)) % 6]; note(f, g.bell ? .8 : .34, { type: 'sine', vol: .11, bus: mus, at: t + i * b }); if (g.bell) note(f * 3, .3, { type: 'sine', vol: .018, bus: mus, at: t + i * b }); } if (g.sh && bar % 4 === 3) for (let i = 0; i < 9; i++) note(1175 * 1.122 ** (i * 1.4), .5, { type: 'sine', vol: .018, bus: mus, at: t + i * .07 }); barT += g.b; bar++; } }
-  return {
+  const wyn = {
     biegi: k => (ENG[k] || ENG.auto).k, init, note, burst, get A() { return A; }, get fx() { return fx; },
     // wszystko, co zagra funkcja f, trafia do podanego węzła, na przykład w konkretne miejsce świata
     przez(w, f) { if (!A || !on) return; const b = fx; fx = w; try { f(); } finally { fx = b; } },
@@ -124,7 +125,7 @@ const Snd = (() => {
     // wnętrza: tylko muzyka, kroki i przytłumiona ulica
     // pętle silników liczą się przy wczytywaniu, po jednej na wywołanie
     grzej() { for (const n in SIL) if (!fale[n]) { fala(n); return true; } return false; },
-    room(dt, v) { if (!A || !on || A.state !== 'running') return; this.quiet(); if (v > .5) { stepD += v * dt; if (stepD > 1.6) { stepD = 0; burst(.06, 420 * (.9 + Math.random() * .2), { vol: .18, ft: 'lowpass' }); note(150, .04, { type: 'sine', vol: .1 }); } } music(); },
+    room(dt, v) { if (!A || !on || A.state !== 'running') return; this.quiet(); if (v > .5) { stepD += v * dt; if (stepD > 1.6) { stepD = 0; const k = Poz.w.ggra; burst(.06, 420 * (.9 + Math.random() * .2), { vol: .18 * k, ft: 'lowpass' }); note(150, .04, { type: 'sine', vol: .1 * k }); } } music(); },
     // co klatkę: s = {car, v, gas, steer, off, foot, surf, urban, water, night, rain, wind, birds, cars:[{d,p,v,k}], siren:{d,p}, step}
     tick(dt, s) {
       if (!A || !on || A.state !== 'running') return; const v = Math.abs(s.v || 0), g = s.car && ENG[s.car];
@@ -139,8 +140,13 @@ const Snd = (() => {
       near.forEach((e, i) => { const c = s.cars[i], k = c ? Math.max(0, 1 - c.d / 48) ** 2 : 0, q = c && ENG[c.k] || (c && c.k === 'rower' ? null : ENG.auto); if (!c || !q) { glide(e.g, 0, .12); return; } const u = Math.abs(c.v), K = q.k; let b = 0; while (b < K.length - 1 && u > K[b]) b++; const k0 = b ? K[b - 1] * .45 : 0, r = (u - k0) / (K[b] - k0), obr = q.id + (q.mx - q.id) * Math.min(.9, .75 * r), vr = e.kto === c.kto ? Math.max(-30, Math.min(30, (e.d - c.d) / Math.max(dt, .001))) : 0; e.kto = c.kto; e.d = c.d; e.vr = (e.vr || 0) + (vr - (e.vr || 0)) * Math.min(1, dt * 5); e.gra(q, obr, u > 1 ? .45 : .05, k * .8, e.vr / 260); if (e.p) glide(e.p, c.p); });
       const L = loops, w = now(); glide(L.wind.g, s.wind * (.05 + .03 * Math.sin(w * .37)) + (g ? Math.min(.09, v * .003) : 0), .5); glide(L.wind.f, 380 + 170 * Math.sin(w * .23) + v * 12, .5); glide(L.city.g, s.urban * .3, 1); glide(L.water.g, s.water * (.09 + .035 * Math.sin(w * .8)), .3); glide(L.rain.g, s.rain * .09, .5); glide(L.cricket.g, s.night * .008 * (1 - s.urban * .6), 1);
       syr.forEach((e, i) => { const c = (s.syreny || [])[i]; if (!c) return e.glos(0, 0, 0); const T3 = TRYB[c.k] || TRYB.pol; e.graj(SYR[c.m] ? c.m : w % 11 < 6.5 ? T3[0] : T3[1]); const vr = e.kto === c.kto ? Math.max(-40, Math.min(40, (e.d - c.d) / Math.max(dt, .001))) : 0; e.kto = c.kto; e.d = c.d; e.dv += (vr - e.dv) * Math.min(1, dt * 4); e.glos(Math.max(0, 1 - c.d / 110) ** 1.8 * (i ? .1 : .15), c.p || 0, e.dv * 6); if (c.k === 'str' && c.d < 60 && (trabT -= dt) < 0) { trabT = 5 + Math.random() * 4; this.horn('straz', .9 * (1 - c.d / 70), c.p || 0); } });
-      if (s.foot) { stepD += v * dt; if (stepD > 1.75) { stepD = 0; const [f, vv] = { road: [900, .1], grass: [2100, .07], snow: [1300, .13], water: [1100, .17], sand: [2600, .09], dirt: [1500, .1], ice: [3200, .05] }[s.surf] || [900, .1]; burst(s.surf === 'water' ? .18 : .07, f * (.9 + Math.random() * .25), { vol: vv }); } }
+      if (s.foot) { stepD += v * dt; if (stepD > 1.75) { stepD = 0; let [f, vv] = { road: [900, .1], grass: [2100, .07], snow: [1300, .13], water: [1100, .17], sand: [2600, .09], dirt: [1500, .1], ice: [3200, .05] }[s.surf] || [900, .1]; vv *= Poz.w.ggra; burst(s.surf === 'water' ? .18 : .07, f * (.9 + Math.random() * .25), { vol: vv }); } }
       if ((chirpT -= dt) < 0) { chirpT = 1.5 + Math.random() * 6; if (s.birds && !s.night && !s.rain) this.przez(amb, () => VOICE.bird(.35 + Math.random() * .5, Math.random() * 1.6 - .8)); } if ((evT -= dt) < 0) { evT = 14 + Math.random() * 26; this.przez(amb, () => { if (s.urban > .5 && !s.night) Math.random() < .55 ? this.horn(['auto', 'taxi', 'bus', 'van'][Math.random() * 4 | 0], .1, Math.random() * 1.6 - .8) : this.bell(.4); else if (s.night && Math.random() < .5) VOICE.owl(.5, Math.random() * 1.6 - .8); }); } music();
     },
   };
+  // osobne głośności: dźwięki z danej grupy grają z własnym mnożnikiem z ustawień
+  const GRUPY = { gsil: ['horn', 'brake', 'hiss', 'start'], gnarz: ['dig', 'szpadel', 'piach', 'ubij', 'kilof', 'udar', 'wiertarka', 'hammer', 'sypie', 'siano'], gpog: ['thunder', 'grom'], ggra: ['jump', 'land', 'boing'] };
+  for (const w in GRUPY) for (const k of GRUPY[w]) { const f = wyn[k]; wyn[k] = function (...a) { const b = mn; mn = b * Poz.w[w]; try { return f.apply(this, a); } finally { mn = b; } }; }
+  Poz.na('*', () => { if (!A) return; const w = Poz.w; glide(kSil.gain, w.gsil); glide(kSilA.gain, w.gsil); glide(kSyr.gain, w.gsyr); glide(kPog.gain, w.gpog); });
+  return wyn;
 })();
