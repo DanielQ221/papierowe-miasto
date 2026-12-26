@@ -148,7 +148,7 @@ function humanKit(p) {
   k.ball(L, [.37, .26, .29], 0, 1.12, 0, { b: 0 });
   if (p.style === 'kok' || p.skirt) k.cyl(L, .5, .55, 0, .98, 0, { t: .62, b: 0, n: 12 });
   k.add(G3.cap(.3, .35, .5, 12), T, 0, 1.8, 0, { s: [1.05, 1, .86], b: 1 }); if (p.vest) k.add(G3.cap(.315, .365, .5, 12), '#f7e04b', 0, 1.79, 0, { s: [1.05, .96, .88], b: 1 });
-  for (const y of [1.42, 1.62]) k.add(G3.ring(.09, 2 * PI, 14), p.vest ? '#e9eef2' : light, 0, y, 0, { r: [PI / 2, 0, 0], s: [.365, .31, .5], b: 1 });
+  if (p.vest || p.pat === 'paski') for (const y of [1.42, 1.62]) k.add(G3.ring(.09, 2 * PI, 14), p.vest ? '#e9eef2' : light, 0, y, 0, { r: [PI / 2, 0, 0], s: [.365, .31, .5], b: 1 });
   k.cyl(S, .13, .22, 0, 2.08, 0, { b: 1 }); if (p.bag) { k.rb(p.bag, .5, .56, .28, .1, 0, 1.6, -.4, { b: 1 }); k.rb(light, .34, .24, .1, .04, 0, 1.5, -.56, { b: 1 }); }
   for (const s of [1, -1]) {
     const A = s > 0 ? 3 : 5, F = A + 1, U = s > 0 ? 7 : 9, D = U + 1;
@@ -262,8 +262,8 @@ function reach(B, i, x, y, z, k, out = .5) {
 }
 // pod kaskiem nie ma kapelusza ani wysokiej fryzury; zdjęcie kasku przywraca poprzedni wygląd
 function podKask(u, tak) {
-  const q = u.lod, p = u.osoba; if (!REAL || !q || !p) return; let k = q.przed; if (tak) { if (k || !(p.hat || p.crown || p.bow || p.chusta || /^(czapka|kask|afro|loki|kok|irokez|kitki)$/.test(p.style || ''))) return; q.przed = q.k; k = bodyOf({ ...p, hat: 0, crown: 0, bow: 0, chusta: 0, style: /^(dlugie|kucyk|warkocz|lysy|lysina)$/.test(p.style || '') ? p.style : 'krotkie' }); } else if (!k) return; else q.przed = null;
-  q.k = k; q.l = 0; q.a.geometry = k.geo(true); k.line(true); k.slim(); q.b.geometry = k.cie(); q.b.visible = true;
+  const q = u.lod, p = u.osoba; if (!q || !p) return; let k = q.przed; if (tak) { if (k || !(p.hat || p.crown || p.bow || p.chusta || /^(czapka|kask|afro|loki|kok|irokez|kitki)$/.test(p.style || ''))) return; q.przed = q.k; k = bodyOf({ ...p, hat: 0, crown: 0, bow: 0, chusta: 0, style: /^(dlugie|kucyk|warkocz|lysy|lysina)$/.test(p.style || '') ? p.style : 'krotkie' }); } else if (!k) return; else q.przed = null;
+  q.k = k; q.l = 0; q.a.geometry = k.geo(true); k.line(true); if (Graf.real) k.slim(); q.b.geometry = Graf.real ? k.cie() : k.line(true); q.b.visible = true;
 }
 // ruch: v prędkość, how: walk | sit | bike | jump | wave
 // ludzie na dworze są niżsi od aut i mieszczą się w drzwiach; w środku domów wszystko jest trochę większe
