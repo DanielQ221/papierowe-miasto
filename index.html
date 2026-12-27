@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl" data-wydanie="pelne"><head><meta charset="utf-8">
-<title>Wonderdoodle</title>
+<title>LITTLE CITY: SAN VENTURA</title>
 <meta name="claude:search" content="Gra 3D dla dzieci z otwartym światem. Dziecko prowadzi auta i koparkę, buduje dom z cegieł, urządza własny dom, gotuje, rozmawia z mieszkańcami, wykonuje misje. Pory roku, place budowy, karetka, policja. Gra wieloosobowa z kodem pokoju. Osobny tryb 18+ (broń, krew) jest wyłączony i otwiera go tylko PIN dorosłego. Działa na telefonie i komputerze. Rysunek z kartki zamienia się w model. Nauka polskich przepisów ruchu drogowego, egzamin, profile. Kids open world multiplayer game, road safety.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf0"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -54,7 +54,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .full{position:fixed;inset:0;display:flex}
 #start{flex-direction:column;justify-content:space-between;align-items:center;padding:clamp(20px,6cqh,64px) 16px 24px;text-align:center;pointer-events:none}
 #start>*{pointer-events:auto}
-h1{margin:0;font-weight:800;font-size:clamp(42px,11cqw,84px);line-height:.95;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;padding:8px}
+h1{margin:0;font-weight:800;font-size:clamp(42px,11cqw,84px);line-height:.95;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;padding:8px;text-align:center}h1 small{display:block;font-size:.74em;color:var(--sun);margin-top:.06em}
 #go3{display:flex;gap:10px}
 #start section{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:14px 18px 18px;width:min(460px,100%)}
 #start p{margin:0 0 10px}#go2{display:flex;gap:10px}#go2 button{flex:1;min-height:56px;font-size:18px}#go2 .go{font-size:22px}#start{overflow:auto}
@@ -123,10 +123,10 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){#pie button,#toast,.fire{animation:none}}
 
 @container app (max-width:380px){#heroes button{height:70px}#heroes canvas{height:62px}#start{padding-top:16px}#speed{width:92px;left:calc(50% + 43px)}#speed b{font-size:24px}}
-@container app (max-height:680px) and (min-width:600px){#start{padding-block:10px;gap:8px}h1{font-size:clamp(34px,9cqh,60px)}h1 br{display:none}#start section{width:min(620px,100%);padding:10px 14px 12px}#heroes{grid-template-columns:repeat(8,1fr)}#heroes button{height:66px}#heroes canvas{height:58px}}
+@container app (max-height:680px) and (min-width:600px){#start{padding-block:10px;gap:8px}h1{font-size:clamp(34px,9cqh,60px)}h1 small{display:inline;font-size:1em;margin:0 0 0 .3em}#start section{width:min(620px,100%);padding:10px 14px 12px}#heroes{grid-template-columns:repeat(8,1fr)}#heroes button{height:66px}#heroes canvas{height:58px}}
 
 @container app (max-width:480px){}
-@container app (max-height:480px){#place,#bud,#kop{bottom:14px}#kop{padding:6px 8px;bottom:8px}#kop button{min-height:40px;padding:4px 11px;font-size:15px}#kop p{margin:0 0 4px;font-size:14px}#pie{bottom:14px;width:calc(100cqw - 420px)}#pie button{min-height:44px;padding:4px 14px}#build{bottom:6px}.pv canvas{height:120px}.fires{height:200px}.keys button{height:110px}#start{padding-block:8px}h1{font-size:34px}h1 br{display:none}#start section{padding:8px 14px 10px}#heroes{grid-template-columns:repeat(8,1fr);margin-bottom:8px}#heroes button{height:58px}#heroes canvas{height:50px}}
+@container app (max-height:480px){#place,#bud,#kop{bottom:14px}#kop{padding:6px 8px;bottom:8px}#kop button{min-height:40px;padding:4px 11px;font-size:15px}#kop p{margin:0 0 4px;font-size:14px}#pie{bottom:14px;width:calc(100cqw - 420px)}#pie button{min-height:44px;padding:4px 14px}#build{bottom:6px}.pv canvas{height:120px}.fires{height:200px}.keys button{height:110px}#start{padding-block:8px}h1{font-size:34px}h1 small{display:inline;font-size:1em;margin:0 0 0 .3em}#start section{padding:8px 14px 10px}#heroes{grid-template-columns:repeat(8,1fr);margin-bottom:8px}#heroes button{height:58px}#heroes canvas{height:50px}}
 /* komunikaty: tuż nad sterowaniem, a gdy na dole coś się wybiera, u góry */
 @container app (max-width:599px){#bRadio svg,#bPhone svg{margin:auto}#toast{font-size:22px}#bNet:not(.on) b{display:none}}
 @container app (max-height:480px){#bRadio svg,#bPhone svg{margin:auto}#bNet:not(.on) b{display:none}.mouse :is(#bPhone,#bRadio,#bNet)::after{display:none}}
@@ -162,7 +162,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #ui:has(#pie:not([hidden])) #kop{visibility:hidden}.car #kop p{display:none}.car #kop{background:none;border:0;box-shadow:none;padding:0;bottom:176px}.car:has(#kop:not([hidden])) #padH{visibility:hidden}@container app (min-width:600px){.car #kop{bottom:112px}}@container app (max-height:480px){.car #kop{bottom:98px}}.tuning #hud>:not(#tun):not(#say){visibility:hidden!important}.tuning #hud>:not(#tun):not(#say) *{visibility:hidden!important}
 .pin2{display:flex;flex-wrap:wrap;gap:0 18px}.pin{display:flex;flex-direction:column;gap:6px;font-weight:700;margin:10px 0}.pin input{font:inherit;font-size:26px;letter-spacing:.3em;text-align:center;padding:8px;border:3px solid var(--ink);border-radius:14px;width:190px;max-width:100%;box-sizing:border-box;background:#fff}.zle{color:#b3261e;font-weight:700;min-height:1.3em}
 </style><link rel="stylesheet" href="ekran.css"></head><body><div id="app">
-<canvas id="view" aria-label="Wonderdoodle: rysunkowe miasto w 3D"></canvas>
+<canvas id="view" aria-label="LITTLE CITY: SAN VENTURA, miasto w 3D"></canvas>
 <div id="ui">
 <div id="hud" hidden>
  <div id="lewo">
@@ -194,7 +194,7 @@ label.r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
  <div id="tun" hidden><div id="tunD" class="pasek" aria-label="Działy tuningu"></div><div id="tunO" class="pasek"></div><div class="dol"><p id="tunT"></p><button id="tunK" class="go">Załóż</button><button id="tunX">Gotowe</button></div></div>
 </div>
 <div id="pie" hidden role="group" aria-label="Co robimy?"></div><div id="toast" hidden role="status"></div><div id="fade" hidden><span id="fadeT"></span></div>
-<div id="start" class="full"><h1>Wonder<br>doodle</h1><section><p id="load">Buduję świat z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><div id="go2"><button id="bWear">Stwórz postać</button><button id="play" class="go">Graj</button></div><div id="go3"><button id="bTurn2" class="wide">Graj w poziomie</button><button id="bInst" class="alt wide" hidden>Zainstaluj grę</button><button id="b18s" class="wide" hidden>Tryb 18+</button></div></div></section></div>
+<div id="start" class="full"><h1>Little City<small>San Ventura</small></h1><section><p id="load">Buduję świat z papieru…</p><div id="ready" hidden><button id="bWho" class="alt wide" style="margin:0 0 10px">Gracz 1</button><p>Wybierz postać:</p><div id="heroes"></div><div id="go2"><button id="bWear">Stwórz postać</button><button id="play" class="go">Graj</button></div><div id="go3"><button id="bTurn2" class="wide">Graj w poziomie</button><button id="bInst" class="alt wide" hidden>Zainstaluj grę</button><button id="b18s" class="wide" hidden>Tryb 18+</button></div></div></section></div>
 
 <div id="menu" class="full panel" hidden><div role="dialog" aria-label="Menu">
  <div class="head"><h2>Menu</h2><button data-x>Zamknij</button></div>

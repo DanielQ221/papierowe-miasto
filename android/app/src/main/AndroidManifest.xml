@@ -20,6 +20,7 @@
 
         <activity
             android:name=".Gra"
+            android:label="@string/krotka"
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="sensorLandscape"

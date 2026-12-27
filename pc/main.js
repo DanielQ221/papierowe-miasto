@@ -1,4 +1,4 @@
-// Wonderdoodle na komputer: okno z grą. Gra leży w katalogu obok (gra/) i działa bez internetu.
+// LITTLE CITY: SAN VENTURA na komputer: okno z grą. Gra leży w katalogu obok (gra/) i działa bez internetu.
 const { app, BrowserWindow, protocol, net, Menu, ipcMain, session } = require('electron');
 const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url');
 const GRA = path.join(__dirname, 'gra'), ADRES = 'wonderdoodle://gra/index.html';
@@ -10,6 +10,9 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 // własny adres, stały dla wszystkich wersji: dzięki temu zapisy gry zostają po aktualizacji
 protocol.registerSchemesAsPrivileged([{ scheme: 'wonderdoodle', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 
+// zapisy z wcześniejszych wersji leżą w katalogu o starej nazwie gry, więc on się nie zmienia (chyba że ktoś poda własny katalog)
+if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', path.join(app.getPath('appData'), 'Wonderdoodle'));
+
 const PLIK = () => path.join(app.getPath('userData'), 'okno.json');
 const czytaj = () => { try { return JSON.parse(fs.readFileSync(PLIK(), 'utf8')); } catch { return {}; } };
 let okno = null;
@@ -17,7 +20,7 @@ let okno = null;
 function otworz() {
   const o = { pelny: true, w: 1280, h: 720, ...czytaj() };
   okno = new BrowserWindow({
-    width: Math.max(800, o.w), height: Math.max(450, o.h), minWidth: 640, minHeight: 360, fullscreen: !!o.pelny, title: 'Wonderdoodle', backgroundColor: '#fffaf0', autoHideMenuBar: true, show: false,
+    width: Math.max(800, o.w), height: Math.max(450, o.h), minWidth: 640, minHeight: 360, fullscreen: !!o.pelny, title: 'LITTLE CITY: SAN VENTURA', backgroundColor: '#fffaf0', autoHideMenuBar: true, show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, backgroundThrottling: true }
   });
   const pokaz = () => { if (okno && !okno.isVisible()) okno.show(); }; okno.once('ready-to-show', pokaz); setTimeout(pokaz, 5000); // okno pojawia się także wtedy, gdy karta graficzna długo się budzi

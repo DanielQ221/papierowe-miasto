@@ -16,7 +16,7 @@ fs.rmSync(path.join(P, 'resources', 'default_app.asar'), { force: true }); const
 const A = path.join(P, 'resources', 'app'), G = path.join(A, 'gra'); fs.mkdirSync(G, { recursive: true });
 for (const f of ['main.js', 'preload.js']) fs.copyFileSync(path.join(TU, f), path.join(A, f)); fs.writeFileSync(path.join(A, 'package.json'), JSON.stringify({ name: PK.name, productName: PK.productName, version: PK.version, main: PK.main, description: PK.description }));
 for (const f of fs.readdirSync(REPO)) if (f === 'index.html' || f === 'manifest.webmanifest' || /\.(js|css)$/.test(f)) fs.copyFileSync(path.join(REPO, f), path.join(G, f));
-for (const d of ['tex', 'glosy', 'silnik', 'lib', 'akcja', 'ikony']) fs.cpSync(path.join(REPO, d), path.join(G, d), { recursive: true });
+for (const d of ['tex', 'glosy', 'silnik', 'lib', 'akcja', 'ikony', 'ventura']) fs.cpSync(path.join(REPO, d), path.join(G, d), { recursive: true });
 
 // 3. ikona i nazwa programu
 const ICO = path.join(ROB, 'ikona.ico'); ex('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGBA").save(sys.argv[2],sizes=[(s,s) for s in (16,24,32,48,64,128,256)])', path.join(REPO, 'ikony', 'ikona-512.png'), ICO]);
@@ -32,5 +32,5 @@ const D = [''], F = []; (function idz(d) { for (const e of fs.readdirSync(path.j
 const w = s => s.replace(/\//g, '\\').replace(/\$/g, '$$$$'), dir = q => q.includes('/') ? q.slice(0, q.lastIndexOf('/')) : '';
 let I = '', ost = null; for (const q of [...F].sort((x, y) => dir(x) < dir(y) ? -1 : dir(x) > dir(y) ? 1 : 0)) { if (dir(q) !== ost) { ost = dir(q); I += `SetOutPath "$INSTDIR${ost ? '\\' + w(ost) : ''}"\n`; } I += `File "${path.join(P, q).replace(/\$/g, '$$$$')}"\n`; }
 fs.writeFileSync(path.join(ROB, 'instaluj.nsh'), I); fs.writeFileSync(path.join(ROB, 'usun.nsh'), F.map(q => `Delete "$INSTDIR\\${w(q)}"\n`).join('') + D.slice(1).sort((x, y) => y.length - x.length).map(q => `RMDir "$INSTDIR\\${w(q)}"\n`).join(''));
-const INST = path.join(WYJ, `Wonderdoodle-${PK.version.replace(/\.0$/, '')}-instalator.exe`); ex('makensis', ['-V2', '-INPUTCHARSET', 'UTF8', `-DWERSJA=${PK.version}`, `-DWYJSCIE=${INST}`, `-DIKONA=${ICO}`, `-DLISTA=${ROB}`, path.join(TU, 'instalator.nsi')], { stdio: 'inherit' });
+const INST = path.join(WYJ, `LittleCity-${PK.version.replace(/\.0$/, '')}-instalator.exe`); ex('makensis', ['-V2', '-INPUTCHARSET', 'UTF8', `-DWERSJA=${PK.version}`, `-DWYJSCIE=${INST}`, `-DIKONA=${ICO}`, `-DLISTA=${ROB}`, path.join(TU, 'instalator.nsi')], { stdio: 'inherit' });
 console.log(`plików ${F.length}, instalator ${(fs.statSync(INST).size / 1e6).toFixed(1)} MB ${licz(INST)}`);

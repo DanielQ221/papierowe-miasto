@@ -188,6 +188,7 @@ public class Gra extends Activity {
             case "png": return "image/png";
             case "jpg": return "image/jpeg";
             case "woff2": return "font/woff2";
+            case "bin": return "application/octet-stream"; // dane miasta San Ventura
             case "webmanifest": return "application/manifest+json";
             default: return "text/plain";
         }

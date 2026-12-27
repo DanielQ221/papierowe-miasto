@@ -1,8 +1,8 @@
 {
  "id": "./",
- "name": "Wonderdoodle",
- "short_name": "Wonderdoodle",
- "description": "Rysunkowy otwarty świat 3D dla dzieci: narysuj, wskocz i jedź!",
+ "name": "LITTLE CITY: SAN VENTURA",
+ "short_name": "Little City",
+ "description": "Słoneczne miasto nad morzem w 3D: jeździj, zwiedzaj, pomagaj i poznawaj przepisy.",
  "lang": "pl",
  "start_url": "./",
  "scope": "./",

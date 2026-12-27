@@ -1,8 +1,8 @@
 {
   "name": "wonderdoodle",
-  "productName": "Wonderdoodle",
-  "version": "5.0.0",
-  "description": "Wonderdoodle na komputer",
+  "productName": "LITTLE CITY: SAN VENTURA",
+  "version": "6.0.0",
+  "description": "LITTLE CITY: SAN VENTURA na komputer",
   "main": "main.js",
   "private": true,
   "devDependencies": {
