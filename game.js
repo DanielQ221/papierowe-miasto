@@ -468,7 +468,7 @@ function tick(dt) {
   } else if (you.pod) { podnoszeKrok(dt); surf = 'road';
   } else if (you.wsp) { Um.wspinaj(dt); surf = 'road';
   } else if (Um.plynie(dt, mx, mz, mag)) { surf = 'water'; foot = false; gas = 0;
-  } else if (Rysunki.trzyma(dt, mag) || Stroj.trzyma(dt, mag) || Prace.trzyma(dt, mag)) { surf = 'road';
+  } else if (Rysunki.trzyma(dt, mag) || Stroj.trzyma(dt, mag) || Rozrywka.trzyma(dt) || Prace.trzyma(dt, mag)) { surf = 'road';
   } else {
     const wet = !(you.sy > 2) && inWater(you.x, you.z), v = (8 + .3 * City.lvl('kondycja')) * mag * (wet ? .5 : 1) * Um.tempo() * (window.Akcja ? Akcja.tempo() : 1) * Zdrowie.tempo() * (ocz.on && you.tyl ? .55 : 1) * (1 - .6 * (you.kk || 0)), px = you.x, pz = you.z; surf = World.surf(px, pz); foot = mag > .1 && you.y < .1; gas = 0; you.run = mag > .85 && !you.ku && Zdrowie.bieg();
     if (mag > .1) { const n = Math.ceil(v * dt / .22), k = v * dt / n; for (let i = 0; i < n; i++) [you.x, you.z] = push(you.x + mx * k, you.z + mz * k, .46, null, (you.sy || 0) + you.y); { const a = Math.atan2(mx, mz), q = angDiff(a, you.yaw); you.tyl = ocz.on && Math.abs(q) > 1.9; you.h = !ocz.on ? a : you.yaw + (you.tyl ? angDiff(q + Math.PI, 0) : clamp(q, -.9, .9)); if (!manual && Poz.w.kwroc && !(window.Akcja && Akcja.celuje())) you.yaw += Math.sin(q) * dt * .9 * Poz.w.kplyn; } }
