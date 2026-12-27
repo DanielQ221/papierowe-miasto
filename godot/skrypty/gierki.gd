@@ -59,6 +59,9 @@ func _gui_input(e: InputEvent) -> void:
 		if e.keycode == KEY_SPACE: dotyk(Vector2(size.x * .5, size.y * .6)); accept_event()
 		elif k >= 0: accept_event(); dotyk(odpowiedz(k).get_center() if typ == "quiz" else (Vector2(size.x * (.2 if k == 0 else .8), size.y * .6) if typ in ["trening", "lody"] else pole(k).get_center()))
 
+func _input(e: InputEvent) -> void:   # drugi kciuk też się liczy
+	if e is InputEventScreenTouch and e.pressed and e.index > 0: dotyk(e.position)
+
 func dotyk(p: Vector2) -> void:
 	if kon >= 0 or t < 0: return
 	match typ:

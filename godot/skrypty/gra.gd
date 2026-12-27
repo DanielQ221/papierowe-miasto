@@ -427,10 +427,24 @@ func _przepisy() -> void:   # krótka podpowiedź po wjeździe na czerwonym
 
 func _process(dt: float) -> void:
 	for o in _gw: if o.visible: o.rotation.y += dt * 1.6
-	_kamera(minf(dt, .05)); _fpn += 1; _fps += dt
+	_kamera(minf(dt, .05)); _odslon(); _fpn += 1; _fps += dt
 	if _fps > 2.5:
 		var f := _fpn / _fps; _fpn = 0; _fps = 0; if ust.fps: fpsl.text = "%d kl./s, obraz %d%%" % [int(f), int(get_viewport().scaling_3d_scale * 100)]
 		if OS.has_feature("mobile") and gramy: var v := get_viewport(); v.scaling_3d_scale = clampf(v.scaling_3d_scale + (-.07 if f < 32 else (.04 if f > 54 else 0.0)), .5, skala)
+
+var _skryte: Array = []
+func _odslon() -> void:   # kto stanie tuż przed obiektywem, nie zasłania widoku
+	var c := kam.global_position; var f := -kam.global_basis.z; var ce := Vector2(f.x, f.z).normalized(); var zas := maxf(1.1, _kd * .55); var pol := _kd > 2.0
+	var bl := func(w: Node3D) -> bool:
+		var p := w.global_position; if c.y - p.y < -.4 or c.y - p.y > 3.2: return false
+		var d := Vector2(p.x - c.x, p.z - c.z); if d.length() < 1.1: return true
+		var z := d.dot(ce); return pol and z > 0 and z < zas and absf(d.dot(ce.orthogonal())) < .42
+	for w in _skryte.duplicate():
+		if not is_instance_valid(w): _skryte.erase(w)
+		elif not bl.call(w): w.visible = true; _skryte.erase(w)
+	if wn.srodek or not zaj.film_.is_empty(): return
+	for o: Dictionary in ludzie.os_: if o.w.visible and bl.call(o.w): o.w.visible = false; _skryte.append(o.w)
+	for o: Dictionary in stali.M: if o.w and o.w.visible and bl.call(o.w): o.w.visible = false; _skryte.append(o.w)
 
 func _kamera(dt: float) -> void:
 	var c := kam; _wol += dt

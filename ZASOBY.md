@@ -44,6 +44,9 @@ Strony itch.io i kenney.nl nie pozwalają na automatyczne pobieranie, dlatego mo
 | Postacie, auta i ruchy | przeniesione z Wonderdoodle | własne |
 | Dźwięki w `godot/dzwieki/` | własne, robi je `godot/narzedzia/dzwieki.py` | własne |
 | Głosy w `godot/glosy/` | z Wonderdoodle, syntezator Piper, polskie głosy CC0 | CC0 |
+| Wnętrza, towary, zwierzęta, stroje, rowery, łodzie (`godot/modele/`) i tekstury `wn_*` | przeniesione z Wonderdoodle przez `godot/narzedzia/modele2.py`; część mebli pochodzi z Poly Haven i KayKit | własne i CC0 |
+| Muzyka w `godot/radio/`, dźwięki zwierząt i sklepów | własne, liczy je `godot/narzedzia/dzwieki2.py` | własne |
+| Obrazy `obraz0-5.webp`, miniatury w `godot/modele/mini/` | zdjęcia z samej gry | własne |
 | Bebas Neue, Grandstander, Monoton, Pacifico | Google Fonts | SIL OFL 1.1 |
 
 `Grandstander-Gruby.ttf` to ten sam krój z ustaloną grubością 650, bo silnik rysował odmianę zmienną jako puste litery.

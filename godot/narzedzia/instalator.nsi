@@ -1,5 +1,5 @@
 ; Instalator gry Little City: San Ventura dla Windows.
-; makensis -DWERSJA=0.1.0 -DPLIKI=<folder z exe i pck> -DIKONA=<ikona.ico> -DWYJSCIE=<plik.exe> instalator.nsi
+; makensis -DWERSJA=0.2.0 -DPLIKI=<folder z exe i pck> -DIKONA=<ikona.ico> -DWYJSCIE=<plik.exe> instalator.nsi
 ; Instaluje tylko dla obecnego użytkownika, więc nie pyta o hasło administratora.
 Unicode true
 ManifestDPIAware true

@@ -161,12 +161,12 @@ func _limit(a: Auto, t: Dictionary, s: Dictionary) -> float:
 			for b: Auto in auta:   # inne auto na tym samym skrzyżowaniu liczy się tylko wtedy, gdy stoi na moim łuku
 				if not _razem(a, b): continue
 				var bf: Vector3 = b.global_basis.z * (b.opis.mx[2] - .9); var bp := b.global_position; var bl := Geometry3D.get_closest_point_to_segment(Vector3(q.x, bp.y, q.z), bp - bf, bp + bf)
-				if Vector2(bl.x - q.x, bl.z - q.z).length() < 2.15: lim = minf(lim, maxf(0.0, b.v * b.global_basis.z.dot(f)) + (sqrt(maxf(0, m - dl - 1.4) * 6.0) if m - dl > 1.6 else 0.0))
+				if Vector2(bl.x - q.x, bl.z - q.z).length() < 2.15: lim = minf(lim, maxf(0.0, b.v * b.global_basis.z.dot(f)) + (sqrt(maxf(0, m - dl - 1.9) * 5.0) if m - dl > 2.0 else 0.0))
 	for o: Array in gra.przeszkody(a):   # [miejsce, pół długości, prędkość wzdłuż, pół szerokości, auto]
 		if o[4] != null and _razem(a, o[4]): continue
 		var d: Vector3 = o[0] - p; var z := d.dot(f); if z < 0 or z > 26: continue
 		var x := absf(d.dot(r)); if x > o[3] + 1.1 or absf(d.y) > 3: continue
-		var od: float = z - dl - o[1] - 1.6; lim = minf(lim, maxf(0.0, o[2]) + sqrt(maxf(0, od) * 6.5) if od > .2 else 0.0)
+		var od: float = z - dl - o[1] - 1.9; lim = minf(lim, maxf(0.0, o[2]) + sqrt(maxf(0, od) * 6.5) if od > .2 else 0.0)
 	return lim
 
 # punkty toru przez skrzyżowanie: 5 m przed, łuk, 8 m za

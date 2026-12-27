@@ -24,6 +24,7 @@ func _initialize() -> void:
 		"wyscigi": await wyscigi()
 		"drzwi": await drzwi()
 		"zapis": await zapis()
+		"gierki": await gierki()
 		_: await wnetrza(int(cz.right(1)))
 	print("RAZEM ", cz, " bledow ", zle); quit()
 
@@ -153,6 +154,23 @@ func wnetrza(cz: int) -> void:
 		for q: Array in W.npc.duplicate(): await tel(q[1] + (W.pok.position + Vector3(0, 0, W.D * .5 - 1.4) - q[1]).normalized() * 1.2); W.rozmawiaj(q); await czek(.2); if paused: G.menu._wstecz() if false else G.graj()
 			
 		G.gracz.st = "norm"; await tel(W.pok.position + Vector3(0, 0, W.D * .5 - .6)); await rob("Wyjdź"); await czek(1.6); var w: Vector3 = W.prog(i); ok("wyszedł z " + sz, not W.srodek and G.gracz.global_position.distance_to(w) < 1.6 and G.gracz.st == "norm" and G.sw.visible, "%.1f m od progu" % G.gracz.global_position.distance_to(w))
+
+func gierki() -> void:
+	for ty: String in ["melodia", "lody", "cel", "trening", "quiz", "taniec"]:
+		var k0: int = Z.kasa; var s0: float = Z.kond; Z.gierka(ty); await process_frame; await process_frame; var g: Control = null
+		for o in G.menu.find_children("*", "Control", true, false): if o is Gierki: g = o
+		ok("gra jest: " + ty, g != null); if g == null: continue
+		var wy := [-1]; g.koniec.connect(func(n: int): wy[0] = n); var n := 0; var bok := 0
+		while wy[0] < 0 and n < 4200 and is_instance_valid(g):
+			n += 1; await process_frame; if not is_instance_valid(g) or g.kon >= 0 or g.t < 0: continue
+			match ty:
+				"melodia": if not g.pok and n % 8 == 0: g.dotyk(g.pole(g.L[g.kro]).get_center())
+				"lody": if g.L.size(): var q: Dictionary = g.L.reduce(func(a, b): return a if a.y > b.y and a.y < .8 else b); g.cx = q.x
+				"cel": if absf(g._kr() - .5) < .05: g.dotyk(Vector2.ZERO); for i in 20: await process_frame
+				"trening": if n % 6 == 0: bok = 1 - bok; g.dotyk(Vector2(g.size.x * (.2 + .6 * bok), g.size.y * .6))
+				"quiz": if g.kom == "": g.dotyk(g.odpowiedz(g.odp.find(1)).get_center())
+				"taniec": for q: Dictionary in g.L: if q.ok == 0 and absf(q.t - g.t) < .02: g.dotyk(g.pole(q.k).get_center())
+		await process_frame; await process_frame; ok("wygrana: " + ty, wy[0] > 2 and (Z.kasa > k0 or Z.kond > s0 or ty == "cel") and not paused, "wynik %d, +%d zł, siły %.0f" % [wy[0], Z.kasa - k0, Z.kond])
 
 func zapis() -> void:
 	Z.kasa = 777; Z.stroj = "sport"; Z.stroje.append("sport"); Z.wlosy = "d81f1c"; Z.muszle = [1, 5]; Z.medale["x"] = [12.5, 1]; Z.auto_r = "jeep"; Z.garaz.append("jeep"); Z.plecak["bukiet"] = 2; Z.kond = 130.0; Z.dzien = 4; Z.lornetka = true; Z.rower_k = "3f7fc8"; G.kto = "h4"; G.zapisz(); G.queue_free(); await process_frame; await process_frame; await start(); G.graj(); await czek(.5)

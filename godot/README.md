@@ -1,6 +1,6 @@
 # LITTLE CITY: SAN VENTURA
 
-Bajkowe postacie w słonecznym mieście nad morzem. Silnik Godot 4.8, etap 1 z 6. Poprzednia gra, Wonderdoodle 5.0, zostaje bez zmian na gałęzi `main`.
+Bajkowe postacie w słonecznym mieście nad morzem. Silnik Godot 4.8, wersja 0.2, etap 2 z 6. Poprzednia gra, Wonderdoodle 5.0, zostaje bez zmian na gałęzi `main`.
 
 ## Co działa w etapie 1
 
@@ -11,6 +11,18 @@ Bajkowe postacie w słonecznym mieście nad morzem. Silnik Godot 4.8, etap 1 z 6
 - Ruch uliczny ze światłami i pierwszeństwem, przechodnie z polskimi głosami.
 - 12 miejsc do odkrycia, mapa, 11 postaci do wyboru, zapis gry, 4 poziomy grafiki.
 - Sterowanie: palce, klawiatura z myszą, pad.
+
+## Co doszło w etapie 2 (wersja 0.2)
+
+- **Kamera i sterowanie:** kamera sama płynie za plecy, oddala się przy szybkiej jeździe, omija ściany i ma płynne przybliżanie dwoma palcami albo kółkiem myszy. Ludzie stojący tuż przed obiektywem znikają z obrazu.
+- **32 wnętrza za 144 drzwiami:** kawiarnie, sklepy, dom, hotel, szkoła, galeria, warsztat, salon aut. Można siadać, spać, jeść, kupować, rozmawiać i używać sprzętów.
+- **Pieniądze i prace:** taksówka, karetka, autobus, kurier, pizza, sprzątanie plaży, zagubiony pies, farma, kieszonkowe, taniec, quiz, koszykówka.
+- **7 wyścigów** z medalami: autem, rowerem, motorówką i pieszo.
+- **Sklepy z autami, rowerami i strojami,** lakiernia, fryzjer, szafa w domu.
+- **Nowe pojazdy:** rowery, motorówki, traktor.
+- **Nowe miejsca:** farma ze zwierzętami, obozowisko z ogniskiem nad jeziorem, plac zabaw, boiska, przejażdżka diabelskim młynem.
+- **Życie ulic:** rowerzyści, psy na smyczy, mewy, ludzie na ławkach i leżakach, rozmowy.
+- **Sześć małych gier,** radio z własną muzyką, tryb filmowy z widokami miasta, nawigacja z trasą na drodze.
 
 ## Uruchomienie i budowanie
 
@@ -25,7 +37,7 @@ Bajkowe postacie w słonecznym mieście nad morzem. Silnik Godot 4.8, etap 1 z 6
 
 | Folder | Zawartość |
 | --- | --- |
-| `skrypty/` | gra: `gra.gd` łączy całość, `gracz`, `auto`, `ruch`, `ludzie`, `swiat`, `hud`, `menu`, `dzwiek`, `postac`, `teren` |
+| `skrypty/` | gra: `gra.gd` łączy całość, `gracz`, `auto`, `ruch`, `ludzie`, `swiat`, `hud`, `menu`, `dzwiek`, `postac`, `teren`; etap 2: `zajecia` (pieniądze, prace, wyścigi, miejsca), `wnetrza`, `stali` (siedzący, rowerzyści), `zwierzeta`, `rower`, `lodz`, `gierki` |
 | `narzedzia/` | budowanie miasta, modeli, tekstur, dźwięków i mapy, nie trafia do gotowej gry |
 | `shadery/` | materiały |
 | `swiat/` | gotowe miasto i dane ulic |
@@ -34,6 +46,8 @@ Bajkowe postacie w słonecznym mieście nad morzem. Silnik Godot 4.8, etap 1 z 6
 ## Próby
 
 `godot --headless --path . --fixed-fps 60 -s testy/calosc.gd -- b` (`b` woda i dachowanie, `c` gwiazdki i zapis, `d` ludzie). Część `a` (dotyk) i `testy/klik.gd` (menu) wymagają okna 1520×720. `testy/ruchtest.gd -- 1 0 -80 120` sprawdza ruch uliczny, `testy/jazda.gd -- sport bus` jazdę. `testy/wsiadanie.gd -- 1` wsiada i wysiada 14 razy, `testy/wyjazd.gd` sprawdza wyjazd z miejsca postojowego.
+
+Etap 2 sprawdza `testy/etap2.gd -- część`. Części: `miejsca`, `kursy`, `prace`, `wyscigi`, `drzwi`, `zapis`, `gierki`, `wn0`, `wn1`, `wn2`, `wn3`. Błędy odczytu JSON w części `zapis` są zamierzone, bo próba psuje plik zapisu.
 
 ## Pułapki
 
@@ -46,8 +60,8 @@ Bajkowe postacie w słonecznym mieście nad morzem. Silnik Godot 4.8, etap 1 z 6
 ## Plan
 
 1. Pierwsza część: miasto nad morzem, chodzenie, auta, ruch, przechodnie, doba, dotyk (**gotowe**)
-2. Całe miasto: wejścia do budynków, wczytywanie kawałkami, więcej dźwięków i głosów
-3. Życie: plan dnia mieszkańców, policja i przepisy, praca, sklepy, dom, przeniesienie starego zapisu
+2. Żywe miasto: wnętrza, prace, sklepy, wyścigi, zwierzęta, rowery, łodzie, kamera (**gotowe**)
+3. Życie: plan dnia mieszkańców, policja i przepisy, więcej głosów, przeniesienie starego zapisu
 4. Fabuła: misje, ekipa, dzielnice, szkoły, umiejętności
 5. Reszta: krainy bajkowe, budowa, rysunki dzieci, gra razem, tryb 18+
 6. Zamiana: nowa wersja zastępuje starą

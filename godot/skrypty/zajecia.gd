@@ -573,8 +573,8 @@ func podaruj(o: Dictionary) -> void:
 		if int(plecak.get(n, 0)) <= 0: continue
 		plecak[n] = int(plecak[n]) - 1; gra.gracz.p.graj("siega", 1.2, .15); gra.gracz._lad = .9; o.st = "macha"; o.cz = 4.0; o.w.graj("cieszy"); o.hej = 20.0; plus("prezenty"); gra.powiedz("%s: Dla mnie? Dziękuję, jaka niespodzianka!" % towary()[n][0]); gra.dz.graj("zbierz", null, -4); gra.zapisz(); return
 
-func pokaz_auto(w: Node3D, p: Vector3, h: float) -> void: _pok = Auto.new(auto_r, Color(auto_k)); (_pok as Auto).freeze = true; w.add_child(_pok); _pok.position = p; _pok.rotation.y = h; (_pok as Auto).set_physics_process(false)
-func wystawa(w: Node3D, p: Vector3) -> void: var a := Auto.new(["sport", "jeep", "retro", "sedan"][dzien % 4], Color(LAKIERY[dzien * 5 % 12][1])); a.freeze = true; w.add_child(a); a.position = p; a.rotation.y = .7; a.set_physics_process(false)
+func pokaz_auto(w: Node3D, p: Vector3, h: float) -> void: _pok = Auto.new(auto_r, Color(auto_k)); (_pok as Auto).freeze = true; _pok.position = p; _pok.rotation.y = h; w.add_child(_pok); (_pok as Auto).set_physics_process(false)
+func wystawa(w: Node3D, p: Vector3) -> void: var a := Auto.new(["sport", "jeep", "retro", "sedan"][dzien % 4], Color(LAKIERY[dzien * 5 % 12][1])); a.freeze = true; a.position = p; a.rotation.y = .7; w.add_child(a); a.set_physics_process(false)
 func podglad(k: String) -> void:   # lakier na aucie w warsztacie, jeszcze przed zapłatą
 	gra.moje.mat.set_shader_parameter("lakier", Color(k)); if is_instance_valid(_pok) and _pok: _pok.mat.set_shader_parameter("lakier", Color(k))
 func lakier(k: String) -> void: auto_k = k; gra.moje.kolor = Color(k); podglad(k)

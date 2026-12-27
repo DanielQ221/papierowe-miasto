@@ -75,9 +75,9 @@ Dom gracza, szkoła, szpital, straż, policja i sklepy z obecnej gry dostają mi
 ## 8. Etapy
 Każdy etap kończy się grywalną wersją na telefon.
 
-1. **Pierwsza część:** fragment miasta nad morzem, bajkowa postać, chodzenie, bieg, skok, jedno i więcej aut do prowadzenia, ruch uliczny, przechodnie, doba z zachodem i nocą, sterowanie dotykiem.
-2. **Całe miasto:** wszystkie dzielnice, wczytywanie kawałkami, mapa, wejścia do budynków, dźwięki i głosy.
-3. **Życie:** mieszkańcy z planem dnia, policja i przepisy, praca, sklepy, dom, zapis i przeniesienie starego zapisu.
+1. **Pierwsza część (gotowa, wersja 0.1):** fragment miasta nad morzem, bajkowa postać, chodzenie, bieg, skok, jedno i więcej aut do prowadzenia, ruch uliczny, przechodnie, doba z zachodem i nocą, sterowanie dotykiem.
+2. **Żywe miasto (gotowe, wersja 0.2):** kamera i sterowanie w stylu San Andreas, wnętrza, prace, sklepy, wyścigi, zwierzęta, rowery i łodzie, farma i obozowisko, radio.
+3. **Życie:** mieszkańcy z planem dnia, policja i przepisy, wczytywanie kawałkami, więcej głosów, przeniesienie starego zapisu.
 4. **Fabuła:** wszystkie misje, ekipa, dzielnice, szkoły, umiejętności.
 5. **Reszta:** krainy bajkowe, budowa, rysunki dzieci, gra razem, tryb 18+.
 6. **Zamiana:** nowa wersja zastępuje starą na telefonie, komputerze i stronie.

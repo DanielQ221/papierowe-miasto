@@ -4,8 +4,9 @@ extends Node3D
 
 const Y := 900.0
 const WYS := 3.4
-const OB_Y := 1.72
-const OB_Z := .1
+const OB_Y := 1.495
+const ZA := 7.0
+const OB_Z := .058
 # szyld nad drzwiami -> [pokój, nazwa, usługa, towary]
 const TYPY := {
 	"KAWIARNIA MEWA": ["kawiarnia", "Kawiarnia Mewa", "towar", ["kakao", "herbata", "ciastko", "tort", "kanapka", "nalesniki"]],
@@ -157,11 +158,11 @@ func _bryla(b: StaticBody3D, p: Vector3, r: Vector3, h := 0.0) -> void:
 
 func _zbuduj() -> void:
 	var J: Dictionary = dane()[typ[0]]; W = J.w; D = J.d; pok = Node3D.new(); var pd := prog(_dr); pok.position = Vector3(pd.x, Y, pd.z); add_child(pok); var los := absi(hash(szyld + str(_dr)))
-	var x := W * .5; var z := D * .5; var up := Vector3.UP; var S := [[Vector3(-x, 0, -z), Vector3(W, 0, 0), Vector3.BACK], [Vector3(-x, 0, z), Vector3(W, 0, 0), Vector3.FORWARD], [Vector3(-x, 0, -z), Vector3(0, 0, D), Vector3.RIGHT], [Vector3(x, 0, -z), Vector3(0, 0, D), Vector3.LEFT]]
+	var x := W * .5; var z := D * .5; var up := Vector3.UP; var S := [[Vector3(-x, 0, -z), Vector3(W, 0, 0), Vector3.BACK], [Vector3(-x, 0, z), Vector3(W, 0, 0), Vector3.FORWARD], [Vector3(-x, 0, -z), Vector3(0, 0, D + ZA), Vector3.RIGHT], [Vector3(x, 0, -z), Vector3(0, 0, D + ZA), Vector3.LEFT]]   # boki, podłoga i sufit sięgają za ścianę z drzwiami, żeby kamera nie widziała pustki
 	_siatka(_mat(Color.WHITE, "wn_s_" + J.sciana), func(s: SurfaceTool): for q: Array in S: _q(s, q[0], q[1], up * WYS, q[2], .42))
-	_siatka(_mat(Color.WHITE, "wn_p_" + J.podloga, .45), func(s: SurfaceTool): _q(s, Vector3(-x, 0, -z), Vector3(W, 0, 0), Vector3(0, 0, D), up, .42))
+	_siatka(_mat(Color.WHITE, "wn_p_" + J.podloga, .45), func(s: SurfaceTool): _q(s, Vector3(-x, 0, -z), Vector3(W, 0, 0), Vector3(0, 0, D + ZA), up, .42))
 	_siatka(_mat(Color("f7f2e8")), func(s: SurfaceTool):
-		_q(s, Vector3(-x, WYS, -z), Vector3(W, 0, 0), Vector3(0, 0, D), Vector3.DOWN)
+		_q(s, Vector3(-x, WYS, -z), Vector3(W, 0, 0), Vector3(0, 0, D + ZA), Vector3.DOWN)
 		for q: Array in S:
 			if q[2] == Vector3.FORWARD: continue
 			var d: Vector3 = q[1]; var c: Vector3 = q[0] + d * .5; var n: Vector3 = q[2]; var r := d.abs()
@@ -215,8 +216,9 @@ func _ktory(im: String, los: int) -> String:   # z imienia: kobieta albo mężcz
 	if im == "Aspirant Zuza": return "h7"
 	return ("W" if im.begins_with("Pani") or im.ends_with("ka Lidka") or im.contains("Fela") or im.contains("Jagna") or im.contains("Ola") or im.contains("Maja") else "M") + str((los + im.length()) % 7)
 
+var _ob := 0
 func _obraz(q: Array, los: int) -> void:   # widok miasta w ramie
-	var a: float = q[3] * PI * .5; var o := MeshInstance3D.new(); var m := QuadMesh.new(); m.size = Vector2(1.06, .74); o.mesh = m; var t := StandardMaterial3D.new(); t.albedo_texture = load("res://tex/obraz%d.webp" % ((los + int(q[1] * 7)) % 6)); t.roughness = .8; o.material_override = t; o.position = Vector3(q[1], OB_Y, q[2]) + Vector3(sin(a), 0, cos(a)) * OB_Z; o.rotation.y = a; pok.add_child(o)
+	var a: float = q[3] * PI * .5; var o := MeshInstance3D.new(); var m := QuadMesh.new(); m.size = Vector2(.92, .75); o.mesh = m; var t := StandardMaterial3D.new(); t.albedo_texture = load("res://tex/obraz%d.webp" % ((los + _ob) % 6)); _ob += 1; t.uv1_scale.x = .85; t.uv1_offset.x = .075; t.roughness = .8; o.material_override = t; o.position = Vector3(q[1], OB_Y, q[2]) + Vector3(sin(a), 0, cos(a)) * OB_Z; o.rotation.y = a; pok.add_child(o)
 
 func _brzeg(q: Array) -> Vector3: return Vector3(sin(q[2]), 0, cos(q[2])) * (.3 if q[0] == "lawaDrew" else 0.0)   # głęboka ława: siada się na jej brzegu
 
