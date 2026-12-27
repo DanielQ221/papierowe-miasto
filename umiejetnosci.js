@@ -85,7 +85,7 @@ const Um = (() => {
 
   return Nowe.dodaj('um', {
     init(api) { g = api; you = g.you; K = Life.kit; Object.assign(K.SK, { motocykl: 'Motocykl i quad', latanie: 'Latanie', lodz: 'Łodzie', plywanie: 'Pływanie i nurkowanie', sila: 'Siła i wspinanie' }); trzymaj('jump', 'g'); trzymaj('kuc', 'd'); pas = document.createElement('div'); pas.hidden = true; pas.innerHTML = '<b></b><i><u></u></i>'; pas.setAttribute('role', 'img'); g.$('hud').append(pas); },
-    tick, chwyt, skokMoc, tempo, skok, wspinaj, plynie, wWodzie, moznaNur, napisy, cel, wierzch, glab, powietrze, nurek: 0, klatkaKam: 0, zanurz: v => trz.d = v, wynurzaj: v => trz.g = v,
+    tick, chwyt, skokMoc, tempo, skok, wspinaj, plynie, wWodzie, moznaNur, napisy, celWsp: cel, wierzch, glab, powietrze, nurek: 0, klatkaKam: 0, zanurz: v => trz.d = v, wynurzaj: v => trz.g = v,
     get tlen() { return tch; }, set tlen(v) { tch = v; }, get zmeczenie() { return zm; }, set zmeczenie(v) { zm = v; if (!v) zmecz = 0; },
   });
 })();

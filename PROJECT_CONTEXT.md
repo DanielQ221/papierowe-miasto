@@ -5,7 +5,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 ## W skrócie
 
 - **Nazwa:** Wonderdoodle. Wcześniejsze nazwy: „Papierowe miasto”, potem „Doodle Zoom”. Repozytorium i zapisy gry nadal używają starej nazwy, bo jej zmiana skasowałaby postępy graczy.
-- **Wersja:** 4.2, zapisana 27 grudnia 2026.
+- **Wersja:** 5.0, zapisana 27 grudnia 2026.
 - **Co to jest:** gra 3D z otwartym światem. Dzieci uczą się w niej polskich przepisów ruchu drogowego i wkładają do świata własne rysunki. Jest też osobny tryb 18+ zamknięty PIN-em.
 - **Gdzie działa:** przeglądarka, aplikacja na Androida, program na Windows.
 - **Kto gra i zleca:** właściciel projektu, który pisze po polsku i gra głównie na telefonie w poziomie, w zainstalowanej aplikacji. Odpowiadać trzeba po polsku, krótko i prostym językiem.
@@ -20,7 +20,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 
 ## Wymagania właściciela
 
-Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 4.2. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
+Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 5.0. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
 
 | Obszar | Wymaganie | Stan |
 | --- | --- | --- |
@@ -52,6 +52,9 @@ Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 4.2. Szcz
 | Rozgrywka | Szpadel nie przebija betonu, wsiadanie jednym przyciskiem, pościg dopiero po zgłoszeniu | jest |
 | Rozgrywka | Mieszkańcy z pamięcią i planem dnia, świadkowie, części aut, ogród, ekonomia, zajęcia bez fabuły | jest |
 | Zapis | Kilka miejsc, szybki zapis, kopie, stare zapisy się wczytują | jest |
+| Świat | Żywe, intensywne kolory: trawa z kwiatami, ciepłe chodniki, złoty piasek, głębokie niebo i woda | jest |
+| Rozgrywka | Mechanika podobna do GTA San Andreas, ale własna mapa, postacie i misje: postęp krain, wybór zleceniodawcy, umiejętności, ekipa, dzielnice, rozrywka, sekrety | jest |
+| Pojazdy | Łódź, samolot, quad i pociąg oraz szkoły z medalami | jest |
 | Tryb 18+ | Osobny: broń, walka wręcz, osłony, gangi, sklepy z bronią, życie i kamizelka, zlecenia, chaos | jest |
 
 ## Decyzje, których nie zmienia się bez zgody właściciela

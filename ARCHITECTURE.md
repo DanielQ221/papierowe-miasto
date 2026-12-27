@@ -56,6 +56,14 @@ Moduły dostają wspólny obiekt `api` z `game.js` (w testach `window.gra.api`):
 | `chod.js`, `kroki.js` | ruch ludzi z krokiem dopasowanym do prędkości, stawy skokowe, odgłosy kroków |
 | `wnetrza.js` | meble i towary sklepów, plany pomieszczeń |
 | `misje.js` | drugi rozdział fabuły i dekoracje festiwalu w parku |
+| `nowe.js` | wspólna podstawa modułów 5.0: `Nowe.dodaj(id, { init, tick, nearby, pins, … })`, zapis w `Life.d.n5`, chwilowa kamera |
+| `umiejetnosci.js`, `zatoka.js` | umiejętności, wspinanie, nurkowanie; woda i dno zatoki |
+| `flota.js`, `pociag.js` | łodzie, samolot i quad; tor, stacje, przejazdy i pociągi |
+| `trasy.js`, `szkoly.js` | trasy z bramkami i szkoły z medalami |
+| `kroki5.js`, `krainy.js`, `watki.js` | nowe kroki misji, gospodarze krain i cztery historie |
+| `ekipa.js`, `dzielnice.js` | znajomi, którzy idą z graczem; odzyskiwanie dzielnic |
+| `rozrywka.js`, `sekrety.js` | kosz, taniec, bilard, wyścigi, fryzjer; kredki, lunety i skoki |
+| `akcja/teren.js` | tylko 18+: tereny gangów |
 | `models.js` | klasa `Kit` (budowanie siatek), materiały `Mat`, `human`, `rigged`, ruch postaci, pamięć modeli `memo` |
 | `real.js`, `siadanie.js`, `stroj.js` | sylwetki ludzi, siadanie i leżenie, ubrania do pracy |
 | `fauna.js` | zwierzęta: wymiary, chód, zachowanie |

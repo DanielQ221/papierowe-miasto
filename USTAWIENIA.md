@@ -125,6 +125,7 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Potrzeby postaci | tak / nie | tak | Jedzenie, sen, czystość, zabawa i przyjaciele. Wyłączone znikają z ekranu. |
 | Głód i pragnienie | Wolne (0,5×) / Średnie (1×) / Szybkie (1,6×) / wyłączone | Średnie (1×); zakres 0,25×–2,4× | Jak szybko trzeba coś zjeść i wypić. |
 | Zmęczenie | Wolne (0,5×) / Średnie (1×) / Szybkie (1,6×) / wyłączone | Średnie (1×); zakres 0,25×–2,4× | Jak szybko postać robi się śpiąca. |
+| Zadyszka po biegu | tak / nie | tak | Długi bieg męczy i postać na chwilę zwalnia. Trening wydłuża bieg. |
 | Obrażenia gracza | Lekkie (0,6×) / Średnie (1×) / Poważne (1,5×) | Średnie (1×); zakres 0,3×–2,25× | Jak mocno bolą upadki i uderzenia. |
 | Obrażenia NPC | Lekkie (0,6×) / Średnie (1×) / Poważne (1,5×) | Średnie (1×); zakres 0,3×–2,25× | Jak mocno upadki i uderzenia szkodzą innym. |
 | Nic ci nie może się stać | tak / nie | nie | Postać nie traci zdrowia i nie trafia do szpitala. |

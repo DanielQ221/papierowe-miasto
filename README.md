@@ -1,6 +1,6 @@
 # Wonderdoodle
 
-Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 4.2.
+Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 5.0.
 
 | Dokument | Co w nim jest |
 | --- | --- |
@@ -19,9 +19,14 @@ Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodaj�
 - Własny dom: ponad 100 mebli do kupienia, przestawiania i malowania, tapety, powiększanie i ogródek. Lampy naprawdę świecą, każdą można włączyć i wyłączyć osobno. W szafie wiszą kupione ubrania, a lodówka się otwiera i ma w środku jedzenie. Postać je kanapkę, płatki łyżką i pije z butelki albo kubka.
 - Do prawie każdego budynku można wejść: sklep, szkoła, szpital, poczta, straż, biblioteka, zamek i domki w muchomorach.
 - Życie postaci: potrzeby (można je wyłączyć), pora dnia, przyjaciele, prośby, gotowanie, wędkowanie, skarby, zwierzak i praca w krótkich grach za monety.
-- Misje: 21 zadań w dwóch rozdziałach (zaginione kolory i Szary Baron, potem Festiwal Kolorów w parku) oraz rajdy na trzech trasach.
+- Misje: 21 zadań w dwóch rozdziałach (zaginione kolory i Szary Baron, potem Festiwal Kolorów w parku), 18 misji w czterech równoległych historiach z wyborami i 50 misji gospodarzy krain. Do tego rajdy i wyścigi uliczne.
+- Postęp: procent ukończenia gry, medale szkół, tytuły, nowe domy i pojazdy za poznawanie krain.
+- Ekipa: do dwóch znajomych idzie z graczem, wsiada do auta, łodzi i pociągu i pomaga w misjach.
+- Osiem dzielnic do odzyskania od Szarej Ekipy malowaniem murali, sprzątaniem i pojedynkami.
+- Umiejętności, które się czuje: lepsza przyczepność, dłuższy bieg, wyższy skok, wspinanie i nurkowanie po skarby.
+- Rozrywka: koszykówka, taniec, bilard, wyścigi, fryzjer. Sekrety: 60 złotych kredek, 12 lunet i 22 skoki.
 - Praca: kurier, taksówkarz, kierowca autobusu, pomoc drogowa, transport, targ, mechanik, zarządca domów, operator dźwigu, strażak i policjant. Do tego kurs jazdy, próby na czas, wycieczki, zdjęcia, pływanie i ryby. Zajęcie można przerwać i dokończyć później.
-- Ustawienia rozgrywki: siedem trybów gry, trzy trudności i 123 opcje na trzech poziomach albo z dokładną liczbą. Lista: [USTAWIENIA.md](USTAWIENIA.md).
+- Ustawienia rozgrywki: siedem trybów gry, trzy trudności i 124 opcje na trzech poziomach albo z dokładną liczbą. Lista: [USTAWIENIA.md](USTAWIENIA.md).
 - Świadkowie i zgłoszenia: policja wie tylko to, co ktoś zobaczył i jej przekazał.
 - Mieszkańcy z charakterem, pamięcią, planem dnia i własnymi potrzebami.
 - Zapis w sześciu miejscach, szybki zapis i kopie zapasowe.
@@ -31,7 +36,7 @@ Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodaj�
 - Policja: gwiazdki, pościgi, blokady, śmigłowiec i mandaty. Poziom przestępczości (od wyłączonej do dużej) ustawia się w ustawieniach. W zwykłej grze nie ma broni ani walki.
 - Własny silnik fizyki: auta stoją na sprężynach, przechylają się i skaczą, postacie upadają bezwładnie i same wstają, a kartony, beczki, pachołki, opony i piłki można przewracać i kopać. Opis: [SILNIK.md](SILNIK.md).
 - Skocznie z nagrodą za długość skoku, skok ze śmigłowca z papierowym spadochronem i chodzenie po dachach.
-- Pojazdy: auta, rower, skuter i śmigłowiec. W autach gra radio z kilkoma stacjami.
+- Pojazdy: auta, rower, skuter, quad, śmigłowiec, samolot, łódź motorowa, skuter wodny i pociąg, który można poprowadzić. W autach gra radio z kilkoma stacjami.
 - Kreator postaci: fryzury, kolory, korona, peleryna i skrzydła.
 - Postacie, auta i zwierzęta w pełnym 3D, w prawdziwych rozmiarach. Zwierzęta chodzą, siadają i kładą się jak w naturze, można je głaskać, a do aut wsiadać.
 - Cztery style grafiki: realistyczny, bajkowy, rysunkowy i pluszowy, w którym ludzie i zwierzęta są uszyci jak maskotki.

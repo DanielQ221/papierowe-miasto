@@ -1,23 +1,23 @@
 {
   "nazwa": "Wonderdoodle",
-  "wersja": "4.2",
+  "wersja": "5.0",
   "data": "2026-12-26",
   "repozytorium": "https://github.com/DanielQ221/papierowe-miasto",
   "galaz": "main",
   "poprzednia_stabilna": {
-    "wersja": "4.1",
-    "commit": "44b754f"
+    "wersja": "4.2",
+    "commit": "c9250fb"
   },
   "platformy": {
     "przegladarka": "WebGL 2, Chrome, Edge, Firefox, Safari",
     "android": {
       "id": "app.wonderdoodle.game",
-      "versionCode": 15,
+      "versionCode": 16,
       "minSdk": 26,
       "targetSdk": 36
     },
     "windows": {
-      "wersja": "4.2.0",
+      "wersja": "5.0.0",
       "electron": "45.8.2",
       "instalator": "NSIS",
       "system": "Windows 10 lub nowszy, 64 bity"
@@ -47,6 +47,7 @@
     "JAK-WROCIC.md",
     "KNOWN_BUGS.md",
     "PROJECT_CONTEXT.md",
+    "PROMPT-GRY.md",
     "RAPORT-4.0.md",
     "README.md",
     "ROADMAP.md",
@@ -56,12 +57,12 @@
   ],
   "foldery": {
     "(główny)": {
-      "pliki": 104,
-      "bajty": 6204119
+      "pliki": 119,
+      "bajty": 6618579
     },
     "akcja": {
-      "pliki": 47,
-      "bajty": 2279404
+      "pliki": 48,
+      "bajty": 2294246
     },
     "android": {
       "pliki": 14,
@@ -89,7 +90,7 @@
     },
     "silnik": {
       "pliki": 17,
-      "bajty": 150981
+      "bajty": 153440
     },
     "sklep": {
       "pliki": 11,
@@ -101,8 +102,8 @@
     }
   },
   "razem": {
-    "pliki": 1052,
-    "bajty": 70345706
+    "pliki": 1068,
+    "bajty": 70777467
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -180,6 +181,8 @@
     "rysunki.js",
     "sound.js",
     "glosy/spis.js",
+    "nowe.js",
+    "flota.js",
     "dzwiek.js",
     "kroki.js",
     "glosy.js",
@@ -189,6 +192,9 @@
     "inside.js",
     "leczenie.js",
     "life.js",
+    "umiejetnosci.js",
+    "zatoka.js",
+    "pociag.js",
     "meble.js",
     "zasoby-dom.js",
     "wnetrza.js",
@@ -197,6 +203,15 @@
     "mapa.js",
     "story.js",
     "misje.js",
+    "trasy.js",
+    "szkoly.js",
+    "kroki5.js",
+    "krainy.js",
+    "watki.js",
+    "ekipa.js",
+    "rozrywka.js",
+    "dzielnice.js",
+    "sekrety.js",
     "street.js",
     "warsztat.js",
     "serwis.js",
@@ -214,14 +229,14 @@
     {
       "plik": "index.html",
       "opis": "",
-      "bajty": 52040,
-      "sha256": "05e9e98bb799b1e461c3a5750694401504b2e7eb4c74d571fc0711679e5f7910"
+      "bajty": 52541,
+      "sha256": "fa3d0736b67c53ffdbdb1573bab63e6c6415d33ba7e6ab55c31e3e84ded3d99f"
     },
     {
       "plik": "ekran.css",
       "opis": "",
-      "bajty": 17070,
-      "sha256": "857fcf8e049264494d5139d2b022dfbddbca98fdd1f9f24634252ca384e429d0"
+      "bajty": 22703,
+      "sha256": "807977886fb4c8c4fe2e59dbacb0af10b3d3c69d67e81dc10f1d7e1ed883865a"
     },
     {
       "plik": "lib/three.min.js",
@@ -244,8 +259,8 @@
     {
       "plik": "poziomy.js",
       "opis": "Poziomy świata: jedno miejsce, w którym opisany jest każdy regulowany parametr rozgrywki.",
-      "bajty": 30142,
-      "sha256": "cd49f264592c41a00ccfad41b0e5d85ec0684f97d9ea9b649d48246cd4ca31b4"
+      "bajty": 30271,
+      "sha256": "892674f76a589aef47bf7854ef2a6aaed3d93f4c094b8ece706544c1e84dc95e"
     },
     {
       "plik": "jakosc.js",
@@ -274,8 +289,8 @@
     {
       "plik": "learn.js",
       "opis": "Nauka przepisów: znaki, pytania, statystyki. Stan prawny sprawdzony w grudniu 2026.",
-      "bajty": 38397,
-      "sha256": "d904c67bc537e6fc7658637c68a2d95290fad6e971968326b0ae34b599d8d750"
+      "bajty": 38796,
+      "sha256": "9fda0a759d17888891339eae79a9dfd8dd928a81cf9653edc61abb090c69ceb3"
     },
     {
       "plik": "scan.js",
@@ -292,20 +307,20 @@
     {
       "plik": "grafika.js",
       "opis": "Grafika: światło liczone tak jak w prawdziwym świecie, filmowe odwzorowanie barw, niebo z chmurami,",
-      "bajty": 13763,
-      "sha256": "0c1b94d98cf97cc6f91e4ccf9e4db283589476fdca2d3f9120f9ca1d9cc169bf"
+      "bajty": 14262,
+      "sha256": "10fde007983858ded48162782fc9de710711bb48337e299f179a4ca1cbd3c540"
     },
     {
       "plik": "swiatlo.js",
       "opis": "Światło świata: wędrówka słońca i księżyca, płynne barwy doby (noc, świt, dzień, zachód) oraz prawdziwe lampy:",
-      "bajty": 17006,
-      "sha256": "3ecd06f2a8ae044b388e5c2c0fce973e408ea9c5a7c5cae658e44f741f6445ec"
+      "bajty": 17141,
+      "sha256": "e1ab26ef4b9fc5db64542b6277dd6e8be81d39e6f158cde5f50e9c0882327d65"
     },
     {
       "plik": "tex.js",
       "opis": "Tekstury HD (folder tex, zdjęcia Poly Haven na licencji CC0) i szkła, które nakładają je na modele i ziemię.",
-      "bajty": 29106,
-      "sha256": "fd75381fdd759709544dcabbe8f51c9d093cdc0c8c188c0e2d0ad1f3693aaff5"
+      "bajty": 30057,
+      "sha256": "6805266befd860fd1023e00fe7babcce20766220cb0eb2870615e018a8794d7f"
     },
     {
       "plik": "silnik/skora.js",
@@ -322,8 +337,8 @@
     {
       "plik": "chod.js",
       "opis": "Chód, bieg, skok i lądowanie dwunożnych postaci.",
-      "bajty": 12626,
-      "sha256": "8c1ee275072008c188db028627b9727750af6944363ec59518e73c7c5b3cec35"
+      "bajty": 12627,
+      "sha256": "7ec578ba1c4960158c14a9a6bb5d6e49d6c822b27fb2d20a4fae7fa38b04c0f3"
     },
     {
       "plik": "models.js",
@@ -460,8 +475,8 @@
     {
       "plik": "silnik/place.js",
       "opis": "Silnik gry, część 7: co i gdzie leży. Skocznie, stosy pudeł, pachołki i piłki pojawiają się w kwadratach świata wokół gracza, zawsze w tych samych miejscach.",
-      "bajty": 4406,
-      "sha256": "24b3a146fac3788edb473956f201104da3a1d33d116d460df67a3f95a9f2ee3e"
+      "bajty": 6865,
+      "sha256": "7c7b0df53f018af6bc832a2ffe4f7f2f54a4872aa2b8ce058c42760af3e2e6ab"
     },
     {
       "plik": "silnik/podglad.js",
@@ -472,14 +487,14 @@
     {
       "plik": "cars.js",
       "opis": "Pojazdy: przód w stronę +z. Kości: 0 nadwozie, 1-4 koła, 5 kierownica (rower: widelec, 6 korba, 7-8 pedały).",
-      "bajty": 49441,
-      "sha256": "d05ac8e98d66fe1d64104ae048f7a5e944c375553b9f6f01d6466db802f86f0e"
+      "bajty": 49763,
+      "sha256": "5c4a1951619d0dbb47b5974f5d2ea31ecb0379585d8b3239aad430801b318a2b"
     },
     {
       "plik": "kierowcy.js",
       "opis": "Kierowcy aut na ulicach. Zamiast żywego szkieletu w każdym aucie jest zwykła postać usadzona raz za kierownicą",
-      "bajty": 6233,
-      "sha256": "519b7729111ef93a58707eac7b388ddb1deaeed10decd70745f8e4e76c31e3d0"
+      "bajty": 6242,
+      "sha256": "914637d641d5cd8a16a153818ecdc3a2a1372e2fadb824f964b3cdf7c2d88ec2"
     },
     {
       "plik": "auta.js",
@@ -616,14 +631,14 @@
     {
       "plik": "plac.js",
       "opis": "Place budowy spotykane w świecie: ogrodzenie, buda, robotnicy, koparka, wywrotka, żuraw i betoniarka.",
-      "bajty": 27457,
-      "sha256": "479f5347f520929b95557dcfa0d3cd78e044d41fe28e40b95df6f35d5104d1f1"
+      "bajty": 27498,
+      "sha256": "1b1c5a66a62c05fee2be1d59013a7c5336e41e29aefd0221b941355ca655eaf2"
     },
     {
       "plik": "budowy.js",
       "opis": "Budowy przy mieście: bloki i domy w różnych stadiach. Rusztowanie, winda na materiał, żuraw, gruszka z betonem,",
-      "bajty": 63323,
-      "sha256": "1959a7b0dffdd45a582830c0de2ad509766180cfb8f772c612c673c255f2afb3"
+      "bajty": 63364,
+      "sha256": "e2d23e84b270ddc8f77354cec3a53f2eb31b5dbdac44aa512b95079dbbf15bd4"
     },
     {
       "plik": "tuning.js",
@@ -664,14 +679,26 @@
     {
       "plik": "sound.js",
       "opis": "Wszystkie dźwięki gry powstają w kodzie (WebAudio), bez plików.",
-      "bajty": 43724,
-      "sha256": "8824142d913a60b7ccc7b7cf078a6e586e556a31db9bcfeab21562b65a16e3d8"
+      "bajty": 44021,
+      "sha256": "df9faf5cb27a268df5913e065fc645dedaa95f7a7dd234f8fa29d00735d4fe78"
     },
     {
       "plik": "glosy/spis.js",
       "opis": "Spis nagrań: v to głosy (p płeć, w wiek, r rola, k grupy okrzyków: początek, długość, tekst; b okrzyki z budowy w glosy/b, c pościgi i rozmowy uliczne w glosy/c",
       "bajty": 242141,
       "sha256": "97c19f66b315cb63e4cb9837939e81f0ddfe2b22158335ec6ba456412c94f4d3"
+    },
+    {
+      "plik": "nowe.js",
+      "opis": "Wspólna baza modułów z wersji 5.0. Moduł to obiekt z dowolnymi z tych funkcji:",
+      "bajty": 2985,
+      "sha256": "21381c59647d43818d1ff8cd32190d4e366122aebe657dc1aec56321cdb3be46"
+    },
+    {
+      "plik": "flota.js",
+      "opis": "Flota: motorówka, samolot i quad, którymi da się kierować.",
+      "bajty": 23235,
+      "sha256": "21d5967b51bfdf9f0ecbfb34cb0836cf32455965de23e50a563149c68013d5f2"
     },
     {
       "plik": "dzwiek.js",
@@ -695,7 +722,7 @@
       "plik": "regiony.js",
       "opis": "Nowe rejony: port z promenadą i przystanią, dzielnica przemysłowa z placem manewrowym oraz tunel w górach.",
       "bajty": 34859,
-      "sha256": "343b7f8be531e44ee685c31a487b9ff2b50bc46ca8127c0d6b9f131ea36deb15"
+      "sha256": "82fc49458e3018e33947afb5983144c798d0a525f114556fe9cdb7812c72743f"
     },
     {
       "plik": "kolorowe.js",
@@ -706,8 +733,8 @@
     {
       "plik": "world.js",
       "opis": "Świat bez granic: środek miasta i dookoła kwadraty 224 m, budowane z ziarna, gdy gracz się zbliża.",
-      "bajty": 95509,
-      "sha256": "1187fba908cad85960f999875f4dc6faa815475ab317e9cde86d56b7714c0ae1"
+      "bajty": 100981,
+      "sha256": "8648d91d82044d273ffe9402f866e23f49edc50629616fdd78ff3d554ae6f5c2"
     },
     {
       "plik": "inside.js",
@@ -724,8 +751,26 @@
     {
       "plik": "life.js",
       "opis": "Życie w bajce: potrzeby, plecak, monety, przyjaźnie, ogródek, gotowanie, praca, dom i skarby.",
-      "bajty": 88213,
-      "sha256": "c33b4cecc7d9229e03b0f5fbdbb447ea00bf066e0d77ffeb325084493c906650"
+      "bajty": 88314,
+      "sha256": "7eb75fea54b4ed1792fe9b474172935c89b2beae3dde0b4d6fb196fcdb13d787"
+    },
+    {
+      "plik": "umiejetnosci.js",
+      "opis": "Umiejętności, które naprawdę czuć: przyczepność, siły do biegu, skok, wspinanie, pływanie i nurkowanie.",
+      "bajty": 17392,
+      "sha256": "17f46f7d0f68401066842dfaa022493f75497fdb9f49acccc5c7adf1299d4f19"
+    },
+    {
+      "plik": "zatoka.js",
+      "opis": "Zatoka Kolorów pod wodą: rafa, wrak, wodorosty, ławice ryb, żółwie i skarby do wyłowienia.",
+      "bajty": 14914,
+      "sha256": "49bf708bf2c7d5cb0a920d19a0134dda91caabd956a4da9570dafe0e249ed38b"
+    },
+    {
+      "plik": "pociag.js",
+      "opis": "Kolej: tor dookoła świata, sześć stacji, przejazdy ze szlabanami i dwa pociągi.",
+      "bajty": 46822,
+      "sha256": "a3bff1b98b6607299b6c99765fdfb13d500d3e01a191ba799b93f188f92eab60"
     },
     {
       "plik": "meble.js",
@@ -748,8 +793,8 @@
     {
       "plik": "city.js",
       "opis": "Dorosłe życie miasta: telefon, praca w terenie, budowa, domy, auta, ubrania i policja.",
-      "bajty": 78549,
-      "sha256": "2eaae0cf4fae45503af00c112254eecf2f0fdf4f7ac47bb60cca5dc8cfe137b0"
+      "bajty": 80203,
+      "sha256": "b8b9a946690f31b081037264571aaf442bf7d42660cbddf189c7ab9fc164b6ff"
     },
     {
       "plik": "zajecia.js",
@@ -760,26 +805,80 @@
     {
       "plik": "mapa.js",
       "opis": "Mapa świata: ulice, budynki, przesuwanie i przybliżanie, znacznik celu oraz trasa po drogach.",
-      "bajty": 17519,
-      "sha256": "f4aab27eb2e5a8cefe65cc21b515b50d9ddc6f9559de6bf791d26780c1d3e30b"
+      "bajty": 17542,
+      "sha256": "50578cf803469d30555b59ec62da0f1597d5b980abf52d9912b42ac4a9c3ef66"
     },
     {
       "plik": "story.js",
       "opis": "Misje fabularne, rajdy i pierścienie w powietrzu. Każda misja to lista prostych kroków.",
-      "bajty": 24082,
-      "sha256": "339d96381cdf8ae311e7402d8e2847ced60850c03bca89d0c25da41a4c4bd692"
+      "bajty": 24648,
+      "sha256": "a381e48c2d136521315bcebb19c65db00d91a8d4648c814cc0d7892383ed80ca"
     },
     {
       "plik": "misje.js",
       "opis": "Drugi rozdział fabuły: Festiwal Kolorów. Osiem misji, nowe rodzaje kroków, scena w parku i osoby, które naprawdę czekają przy znaku misji.",
-      "bajty": 35791,
-      "sha256": "cfe0e7be2c4bd82a17f718be3c283c5f37748e065390db6c1f4639934209d8c8"
+      "bajty": 36031,
+      "sha256": "549155d32041614afee21f5bd4e3ff387660a30918d16733b183f8eeb476c41c"
+    },
+    {
+      "plik": "trasy.js",
+      "opis": "Trasy: jeden wspólny mechanizm bramek na lądzie, na wodzie, w powietrzu i pod wodą.",
+      "bajty": 9455,
+      "sha256": "f2688ec3a296df2e0cded57119abb79dbb7a29eff65bc8a654f72a3ab5ce63bc"
+    },
+    {
+      "plik": "szkoly.js",
+      "opis": "Pięć szkół z medalami: auto, motocykl i quad, latanie, łódź, pływanie. W każdej cztery lekcje.",
+      "bajty": 16358,
+      "sha256": "d31e95fa1b5683cd393b60dc2315ad9fe56b04b6c951b202f9b728a8d00142a7"
+    },
+    {
+      "plik": "kroki5.js",
+      "opis": "Nowe rodzaje kroków misji z wersji 5.0: zagadka, noszenie, pogoń pieszo, odprowadzanie, pociąg, własny pojazd w podanym miejscu, rzecz na wysokości i wybór.",
+      "bajty": 17828,
+      "sha256": "ab4b95ab7a931348aeaf945ebaf0df8ff24981800a0ffd6a55aade70b93ebb40"
+    },
+    {
+      "plik": "krainy.js",
+      "opis": "Dwadzieścia pięć krain. W każdej mieszka gospodarz z dwiema misjami. Gdy pomożesz mu dwa razy, kraina jest twoja:",
+      "bajty": 43608,
+      "sha256": "8020d235af1ca3c29f62eee2e75f678290539786efac825dcbe7a72217308ee4"
+    },
+    {
+      "plik": "watki.js",
+      "opis": "Cztery historie, które dzieją się w tym samym czasie: detektyw, kapitanka, pilotka i maszynista.",
+      "bajty": 44978,
+      "sha256": "12b7f4e001ee850c25ea4d2a3c989090a27a8e012eeacf84a2f57a373469edf7"
+    },
+    {
+      "plik": "ekipa.js",
+      "opis": "Ekipa: zaprzyjaźniony mieszkaniec idzie z tobą, wsiada do auta, pomaga w misjach i ma swój talent.",
+      "bajty": 29274,
+      "sha256": "2ae0739e85d1b2e9e705ed46054dbf8d917f4390f7419c35a9cd9179711c97a4"
+    },
+    {
+      "plik": "rozrywka.js",
+      "opis": "Rozrywka z wersji 5.0: koszykówka, taniec w rytm, bilard, wyścigi uliczne i fryzjer.",
+      "bajty": 61175,
+      "sha256": "14ad0c98f3cc8b45056f8114e4b1cc11f79d649cd0c328eff9f44457fb0a11e2"
+    },
+    {
+      "plik": "dzielnice.js",
+      "opis": "Osiem dzielnic do odzyskania od Szarej Ekipy. W każdej są trzy szare ściany do pomalowania, cztery sterty śmieci",
+      "bajty": 39104,
+      "sha256": "20f562fb92a2899316eff20a2c437ffeb8c887349bdbbbfa145ff1fa8107ff93"
+    },
+    {
+      "plik": "sekrety.js",
+      "opis": "Sekrety świata: 60 złotych kredek, 12 lunet z widokiem i skoki ze skoczni w 22 krainach.",
+      "bajty": 15529,
+      "sha256": "e1530e3a1b6cd0317a90deb3291bd95f23253f1647b30e96553db608baefbed3"
     },
     {
       "plik": "street.js",
       "opis": "Życie ulicy: potrącenia, karetka i szpital, mandaty, patrole przy drogach, fotoradary oraz rozum przechodniów.",
-      "bajty": 52652,
-      "sha256": "abb00bce551e4f869ff5811c9f3c71f988a4f96221a1412e65728e3b1c3cfff8"
+      "bajty": 52669,
+      "sha256": "07b07de6e13ad3201af3073b5351af0d1a22645f18dcb18bd094f5ec3868c13f"
     },
     {
       "plik": "warsztat.js",
@@ -844,14 +943,14 @@
     {
       "plik": "game.js",
       "opis": "---------- zapis w przeglądarce ----------",
-      "bajty": 200205,
-      "sha256": "4e52f5f34b435ed1a33026395e7da97556f1d3b556d2ce10b5ef8a0570e46be0"
+      "bajty": 204695,
+      "sha256": "ac801cbf9e89ee2bb347385ff47b88ab8dcdc27178660660b4f71f730a57b111"
     },
     {
       "plik": "akcja/akcja.js",
       "opis": "Tryb 18+: połączenie wszystkich części z grą. Gra woła tylko to, co jest tutaj.",
-      "bajty": 8681,
-      "sha256": "4072a760a7928d18efd6292870950fb144f518ba35321699247ca1ceda2a6c15"
+      "bajty": 8706,
+      "sha256": "0c6b941a2afd4838ecc84ca891a5267777fdb783f2ad1c4ce14edb06f32d0930"
     },
     {
       "plik": "akcja/bron.js",
@@ -862,8 +961,8 @@
     {
       "plik": "akcja/chaos.js",
       "opis": "Tryb 18+, część 4: miasto pełne akcji. Co chwilę coś się dzieje: napad na sklep z autem do ucieczki, strzelanina gangów,",
-      "bajty": 29662,
-      "sha256": "a8f2a2a2d08b4b8c34a3ebc251b3fd8b89980c0f9748f7f87cd60b4ad9c137b0"
+      "bajty": 27141,
+      "sha256": "b112dece03a12bc68e0b67e6b4d546faca31304533a6037bd221d26b18779591"
     },
     {
       "plik": "akcja/glosy/spis.js",
@@ -892,8 +991,8 @@
     {
       "plik": "akcja/spis.js",
       "opis": "Tryb 18+: pliki wczytywane po podaniu PIN-u, w tej kolejności. Bez tego folderu gra działa jako zwykła gra dla dzieci.",
-      "bajty": 274,
-      "sha256": "76bb2759445bdb18c2a261f479bd5e36e200ab8c124a36a13b2e1457bba37114"
+      "bajty": 286,
+      "sha256": "ae4729f609f64a7379ab16eafa99ce7f7defe9c6e3db257c99f677f48b1cbf0f"
     },
     {
       "plik": "akcja/styl.js",
@@ -902,22 +1001,28 @@
       "sha256": "974362395cc0475765315b9b02046bf215bf1d2e127751089b76070c5681ca2e"
     },
     {
+      "plik": "akcja/teren.js",
+      "opis": "Tryb 18+: wojny o teren. Dwanaście miejsc należy do dwóch gangów. Atak to trzy fale, w ostatniej przychodzi szef.",
+      "bajty": 17159,
+      "sha256": "71b62787d137a43d3db1d4674b4216cc3b8aca44d759ae3df9fa6cd39f75e3ee"
+    },
+    {
       "plik": "akcja/walka.js",
       "opis": "Tryb 18+, część 2: walka. Lot pocisków i odłamków, trafienia w ludzi, auta i mury, krew, ogień, wybuchy,",
-      "bajty": 58131,
-      "sha256": "55f301af2a6fc3c61e3da210207e498cafab12bce706303d86e8092e59c31ea9"
+      "bajty": 58256,
+      "sha256": "7ed8d59b13b67991ab43267ee1d46119c3596d396e83dcb53a290982992f67ff"
     },
     {
       "plik": "akcja/zlecenia.js",
       "opis": "Tryb 18+, część 6: zlecenia i auta gangów. Kryjówka, konwój, odbite auto, obrona sklepu, ucieczka, szef gangu i strzelnica.",
-      "bajty": 21605,
-      "sha256": "36125e8870e0f03a640c2a6953b72808545c74c67786d0e6ae7c908e136b3766"
+      "bajty": 21647,
+      "sha256": "ac0c215be41531870c8084540d2591e01edb7b9610fface06df6af5d87b17969"
     },
     {
       "plik": "android/app/build.gradle",
       "opis": "klucz do podpisu trzymaj poza repozytorium: android/klucz.properties (plik, haslo, alias)",
       "bajty": 2106,
-      "sha256": "5fa11b7d3d2d894b4aa1872ef52ff443cab77bc15649748f0c028fdd5e14f9cf"
+      "sha256": "fa3564bb202d7131c21fd010e98636d964a789b75e2e862d54b1c1f73345e49f"
     },
     {
       "plik": "pc/main.js",

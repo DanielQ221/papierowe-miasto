@@ -1,6 +1,6 @@
 # Projekt gry
 
-Opis zasad i mechanik wersji 4.2. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
+Opis zasad i mechanik wersji 5.0. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
 
 ## Rozgrywka w kilku zdaniach
 
@@ -91,6 +91,17 @@ Ponad osiemdziesiąt mebli, tapety, powiększanie, ogródek. Każda lampa świec
 - Rozdział drugi ma nowe rodzaje zadań: przewieź tort bez wstrząsów, oswój zwierzaki, rozstaw lampiony, zbierz gości z przystanków, ułóż worki przed burzą, prowadź paradę, odpal fajerwerki, zatańcz. Scena w parku pojawia się i rośnie z postępem fabuły (`misje.js`, funkcja `park`).
 - Kilkanaście losowych sytuacji: stłuczka, drzewo na drodze, zgubiony pies, portfel, pożar, pęknięta rura.
 - Zasady z kartki: zdania typu „Przejdź 3 razy przez pasy” zamieniają się w zadania.
+
+### Historie, krainy i ekipa (od 5.0)
+- Cztery historie czekają jednocześnie na mapie: detektyw, kapitanka, pilotka i maszynista. Gracz sam decyduje, do kogo iść. Wybór w misji zmienia zakończenie.
+- Każda kraina ma gospodarza i dwie misje. Ukończone krainy odblokowują domy, pojazdy, zniżki i tytuły. Mapa jest otwarta od początku.
+- Ekipa: do dwóch zaprzyjaźnionych osób. Każda ma talent, na przykład mechanik albo zwiadowca.
+- Dzielnica jest odzyskana, gdy ma trzy murale, cztery posprzątane miejsca i wygrany pojedynek. Płaci codziennie, ale Szara Ekipa może zamalować mural.
+
+### Umiejętności, szkoły i sekrety (od 5.0)
+- Umiejętność rośnie od używania. Jazda daje przyczepność, kondycja dłuższy bieg i wyższy skok, pływanie więcej powietrza.
+- Szkoły dają medale za dokładność i czas. Medale odblokowują nagrody.
+- 60 kredek, 12 lunet i 22 skoki. Nagrody są przy 15, 30, 45 i 60 kredkach.
 
 ## Rysunki
 Zdjęcie kartki albo rysunek na ekranie staje się rzeczą: auto jeździ, rower ma pedały, dom ma drzwi, zwierzę chodzi. Rodzaj wybiera się przy dodawaniu, a wielkość jest rozsądna.

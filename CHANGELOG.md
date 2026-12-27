@@ -2,6 +2,45 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 5.0 (27 grudnia 2026)
+
+**Kolory świata**
+- Trawa jest soczyście zielona, z białymi, żółtymi i różowymi kwiatami. Chodniki mają ciepłe, kolorowe płyty, piasek i pustynia są złote, niebo i woda głębsze, a zachód słońca mocniejszy.
+- W nocy lampy nie prześwietlają jasnych chodników i peronów.
+
+**Świat krok po kroku**
+- 25 gospodarzy krain i 50 nowych misji. Za postęp dostaje się domy, pojazdy, zniżki i tytuły. Cała mapa jest otwarta od początku.
+- Menu pokazuje procent ukończenia gry i to, czego jeszcze brakuje.
+
+**Dłuższa fabuła z wyborem**
+- Cztery historie naraz: detektyw, kapitanka, pilotka i maszynista. Razem 18 misji, w kilku z nich wybiera się zakończenie. Są pościgi, śledzenie, ucieczki oraz zadania w powietrzu i na wodzie.
+
+**Nowe pojazdy i szkoły**
+- Łódź motorowa, skuter wodny, samolot i quad. Można je kupić i zamówić z garażu.
+- Kolej dookoła świata: sześć stacji, parowóz i szynobus, przejazdy ze szlabanami. Można jechać jako pasażer albo poprowadzić pociąg.
+- Szkoły jazdy, motocykli, latania, łodzi i pływania z brązowymi, srebrnymi i złotymi medalami.
+- Duża zatoka z otwartą wodą i dnem.
+
+**Umiejętności**
+- Jazda, motocykl, latanie, łódź, pływanie, kondycja i siła rosną od używania i naprawdę coś zmieniają: przyczepność, długość biegu, wysokość skoku, zapas powietrza.
+- Wspinanie na mury i płoty, nurkowanie, skarby na dnie.
+
+**Ekipa**
+- Zaprzyjaźnieni mieszkańcy, najwyżej dwoje naraz, idą z graczem, wsiadają do auta, łodzi i pociągu, mają swoje talenty i pomagają w misjach.
+
+**Dzielnice**
+- Osiem dzielnic do odzyskania od Szarej Ekipy: malowanie murali, także własnym rysunkiem, sprzątanie i pojedynki. Odzyskana dzielnica przynosi monety.
+- W trybie 18+ dwanaście terenów gangów: natarcie, szef, obrona, umacnianie i dochód.
+
+**Rozrywka i sekrety**
+- Koszykówka, taniec w rytm, bilard z trzema przeciwnikami, cztery wyścigi uliczne, fryzjer i klub.
+- 60 złotych kredek, 12 lunet z widokiem i 22 skoki do zaliczenia, z nagrodami.
+
+**Poprawki**
+- Miękkie lądowanie samolotu zawsze się liczy. Po przerwanej misji wraca pogoda sprzed misji.
+- Schody świątyni w dżungli są twarde. Skocznie stoją w stałych miejscach i nie na pasach startowych.
+- Z oczu postaci i przez lunetę widać wszystkie drzewa.
+
 ## 4.2 (27 grudnia 2026)
 
 **Grafika**

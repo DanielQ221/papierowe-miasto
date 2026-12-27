@@ -12,8 +12,8 @@ android {
         applicationId 'app.wonderdoodle.game'   // po wydaniu w Sklepie Play nie wolno tego zmieniać
         minSdk 26
         targetSdk 36
-        versionCode 15                            // przy każdej nowej wersji o 1 więcej
-        versionName '4.2'
+        versionCode 16                            // przy każdej nowej wersji o 1 więcej
+        versionName '5.0'
     }
     signingConfigs {
         wydanie {

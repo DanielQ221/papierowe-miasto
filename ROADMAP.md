@@ -1,9 +1,9 @@
 # Plan rozwoju
 
-Stan: wersja 4.2. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
+Stan: wersja 5.0. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
 
 ## P0: błędy krytyczne
-Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gier 4.0, 4.1 i 4.2 jeszcze nikt nie sprawdził.
+Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gier od 4.0 do 5.0 jeszcze nikt nie sprawdził.
 
 1. Uruchomić instalator na prawdziwym Windows 10 lub 11: start, dźwięk, pełny ekran, zapis po ponownym włączeniu.
 2. Sprawdzić płynność na słabym telefonie w trybie „Sama dobiera”. Pomoże licznik klatek w ustawieniach zaawansowanych.
@@ -19,7 +19,7 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 1. Więcej zawodów z całym dniem pracy: lekarz, rolnik.
 2. Zmiana przypisania klawiszy i przycisków pada.
 3. Zwierzęta hodowlane i opieka nad nimi.
-4. Trzeci rozdział fabuły po Festiwalu Kolorów.
+4. Dalsze historie: nowi zleceniodawcy i zakończenia w `watki.js`.
 5. Przenoszenie zapisu między urządzeniami bez pliku.
 
 ## P3: grafika, realizm, dźwięk, płynność
@@ -35,9 +35,9 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 5. Nowe zrzuty ekranu do Sklepu Play (te w `sklep/` pokazują wersję 2.x).
 
 ## Gdzie skończono pracę
-Wersja 4.2 to nowa biblioteka 3D, wzory ze zdjęć, nowy ruch i wzrost postaci, efekty na mocnym sprzęcie, kroki, wnętrza sklepów i drugi rozdział fabuły. Wszystko jest w gałęzi `main`.
+Wersja 5.0 to żywsze kolory, postęp krain, cztery historie, nowe pojazdy, kolej, szkoły, umiejętności, ekipa, dzielnice, rozrywka i sekrety. Wszystko jest w gałęzi `main`.
 
 ## Od czego zacząć następną sesję
 1. Przeczytać `CONTINUE_PROJECT.md`.
-2. Zapytać właściciela o wrażenia z 4.2 na telefonie i komputerze.
+2. Zapytać właściciela o wrażenia z 5.0 na telefonie i komputerze.
 3. Naprawić to, co zgłosi, potem punkty P1.
