@@ -63,8 +63,14 @@ const Bron = (() => {
   const klucze = (B, k, t) => { for (const i in k) { const L = k[i]; B[i].rotation.set(kl(L, t, 1), kl(L, t, 2), kl(L, t, 3)); } };
   function noga(u, a) { // nogi liczy Chod: przysiad, postawa bojowa i krok w bok (w następnej klatce)
     const kk = a.kk, nk = a.nk || 0, on = kk > .02 || nk > .05; u.kuc = kk; u.boj = nk * Math.max(0, 1 - kk) * (a.cios || a.w && a.w.typ === 'biala' ? 1.5 : 1); u.bdy = a.dy || 0; u.bio = a.cios ? Styl.biodra(a) : 0; if (on) { u.lx = a.lx; u.lz = a.lz; } else u.lx = undefined; }
+  // przejścia bez szarpnięć: gdy zaczyna się albo kończy cios, blok czy celowanie, ciało płynnie przechodzi z poprzedniej pozy do nowej
+  const MIX = .1; function poza(n, dt, v = 0) {
+    const a = n.u.ak; if (!a || n.u.kind !== 'human') return; const c = a.cios, zn = c ? c : a.prw ? 2 : a.blok ? 3 : a.cel ? 4 : 5; pozaR(n, dt, v); const B = n.u.bones, P = a.op ||= new Float32Array(33); if (n.down || n.tum || n.u.sat) { a.zn = zn; a.mix = 0; a.opOk = 0; return; }
+    if (a.zn !== zn && a.opOk && zn !== 2) a.mix = MIX; a.zn = zn; if (a.mix > 0) { a.mix -= dt; const q = Math.max(0, a.mix) / MIX, w = 1 - q * q; for (let i = 1; i < 11; i++) { const r = B[i].rotation, j = i * 3; r.set(P[j] + (r.x - P[j]) * w, P[j + 1] + (r.y - P[j + 1]) * w, P[j + 2] + (r.z - P[j + 2]) * w); } }
+    for (let i = 1; i < 11; i++) { const r = B[i].rotation, j = i * 3; P[j] = r.x; P[j + 1] = r.y; P[j + 2] = r.z; } a.opOk = 1;
+  }
   // wywoływane po zwykłej pozie: poprawia ręce, tułów i nogi. v prędkość chodu
-  function poza(n, dt, v = 0) {
+  function pozaR(n, dt, v = 0) {
     const u = n.u, a = u.ak, B = u.bones; if (!a || u.kind !== 'human') return; const w = a.w, m = a.m, prt = a.prz > 0, k = r => Math.min(1, dt * r);
     if (u.sat || n.down || n.tum) { if (m) m.visible = !u.sat; return; } if (m) m.visible = true;
     a.ck += ((a.cel && !prt ? 1 : prt ? .35 : 0) - a.ck) * k(a.cel ? 13 : 8); a.kk += ((+a.kuca || 0) - a.kk) * k(a.osl ? 13 : 9); a.ow = (a.ow || 0) + ((a.osl ? 1 : 0) - (a.ow || 0)) * k(12); a.wyj = Math.min(1, a.wyj + dt * 3.6); a.kick *= Math.exp(-dt * 13); a.traf = Math.max(0, (a.traf || 0) - dt * 3.4); a.pk = (a.pk || 0) + ((a.cel ? a.pitch : 0) - (a.pk || 0)) * k(16);
