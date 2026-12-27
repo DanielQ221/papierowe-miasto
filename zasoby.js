@@ -16,9 +16,11 @@ const Zas = (() => {
     return S[n] = { p, n: N, sn, K, M, i: new Uint16Array(B.buffer.slice(o4 + o4 % 2, o4 + o4 % 2 + nt * 6)), c: nv, ext: E.slice(), mid: A.map((a, k) => a + E[k] / 2) };
   }
   // o: s skala, r obrót, b kość, kol lakier, mt zamiast materiałów z modelu, ton [r, g, b] mnożnik barwy, bk: numery kości punktów
+  // modele, w których autor dał tylko barwy z palety: materiał wynika z tego, czym jest rzecz (dach, ściana, tkanina, drewno); szyby kamienic ustawia kolorowe.js
+  const BEZ = [[/building/, (G, i) => G.n[i * 3 + 1] > .55 ? 'beton' : 'tynk'], [/couch|armchair|bed_|rug_/, () => 'plotno'], [/cabinet/, () => 'drewno'], [/dumpster/, () => 'metal']];
   Kit.prototype.mod = function (n, x = 0, y = 0, z = 0, o = {}) {
-    const G = siatka(n); if (!G) return this; const at = this.p.length / 3; this.add(G, '#ffffff', x, y, z, { ...o, mt: 'mat' }); const { K, M } = G, C = this.c, T = this.tn, kol = o.kol ? rgb(o.kol) : null, t = o.ton;
-    for (let i = 0; i < G.c; i++) { const a = (at + i) * 3, m = M[i]; if (m === 20 && kol) for (let k = 0; k < 3; k++) C[a + k] = Math.min(1, K[i * 3 + k] / .62 * kol[k]); else for (let k = 0; k < 3; k++) C[a + k] = K[i * 3 + k] * (t ? t[k] : 1); T[(at + i) * 4 + 3] = Tex.id(o.mt || (m === 20 ? 'lakier' : MT[m])) || (PLUSZ ? 110 : 0); } return this;
+    const G = siatka(n); if (!G) return this; const bez = BEZ.find(q => q[0].test(n))?.[1], at = this.p.length / 3; this.add(G, '#ffffff', x, y, z, { ...o, mt: 'mat' }); const { K, M } = G, C = this.c, T = this.tn, kol = o.kol ? rgb(o.kol) : null, t = o.ton;
+    for (let i = 0; i < G.c; i++) { const a = (at + i) * 3, m = M[i]; if (m === 20 && kol) for (let k = 0; k < 3; k++) C[a + k] = Math.min(1, K[i * 3 + k] / .62 * kol[k]); else for (let k = 0; k < 3; k++) C[a + k] = K[i * 3 + k] * (t ? t[k] : 1); T[(at + i) * 4 + 3] = Tex.id(o.mt || (m === 20 ? 'lakier' : MT[m] || (bez ? bez(G, i) : ''))) || (PLUSZ ? 110 : 0); } return this;
   };
   const jest = !!D.hydrant, wym = n => D[n] ? D[n].slice(5, 8) : [1, 1, 1];
 

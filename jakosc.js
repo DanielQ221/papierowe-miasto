@@ -5,12 +5,12 @@ const Jakosc = (() => {
   // ostrosc: najwyżej tyle punktów obrazu na punkt ekranu; pkt: najwyżej tyle milionów punktów w sumie
   // cienie: 0 brak, 1 miękkie plamy, 2 zwykłe, 3 ładne, 4 bardzo ładne; zasieg: jak daleko widać; ruch: ile aut i ludzi
   const TRYBY = {
-    minimalny: { ostrosc: .8, pkt: .42, cienie: 0, zasieg: .5, rosliny: .15, ruch: .4, tekstury: 256, efekty: .35, fps: 30, aa: false, dyn: true },
-    slaby: { ostrosc: 1, pkt: .72, cienie: 1, zasieg: .65, rosliny: .35, ruch: .6, tekstury: 256, efekty: .5, fps: 30, aa: false, dyn: true },
-    telefon: { ostrosc: 1.35, pkt: 1.25, cienie: 2, zasieg: .85, rosliny: .7, ruch: .8, tekstury: 512, efekty: .8, fps: 60, aa: true, dyn: true },
-    mocny: { ostrosc: 1.8, pkt: 2.6, cienie: 3, zasieg: 1, rosliny: 1, ruch: 1, tekstury: 1024, efekty: 1, fps: 60, aa: true, dyn: true },
-    pc: { ostrosc: 1.25, pkt: 2.4, cienie: 3, zasieg: 1.1, rosliny: 1, ruch: 1, tekstury: 1024, efekty: 1, fps: 0, aa: true, dyn: true },
-    mocnypc: { ostrosc: 2, pkt: 8.4, cienie: 4, zasieg: 1.4, rosliny: 1.5, ruch: 1, tekstury: 1024, efekty: 1, fps: 0, aa: true, dyn: false },
+    minimalny: { ostrosc: .8, pkt: .42, cienie: 0, zasieg: .5, rosliny: .15, ruch: .4, tekstury: 256, efekty: .35, post: 0, fps: 30, aa: false, dyn: true },
+    slaby: { ostrosc: 1, pkt: .72, cienie: 1, zasieg: .65, rosliny: .35, ruch: .6, tekstury: 256, efekty: .5, post: 0, fps: 30, aa: false, dyn: true },
+    telefon: { ostrosc: 1.35, pkt: 1.25, cienie: 2, zasieg: .85, rosliny: .7, ruch: .8, tekstury: 512, efekty: .8, post: 0, fps: 60, aa: true, dyn: true },
+    mocny: { ostrosc: 1.8, pkt: 2.6, cienie: 3, zasieg: 1, rosliny: 1, ruch: 1, tekstury: 1024, efekty: 1, post: 1, fps: 60, aa: true, dyn: true },
+    pc: { ostrosc: 1.25, pkt: 2.4, cienie: 3, zasieg: 1.1, rosliny: 1, ruch: 1, tekstury: 1024, efekty: 1, post: 3, fps: 0, aa: true, dyn: true },
+    mocnypc: { ostrosc: 2, pkt: 8.4, cienie: 4, zasieg: 1.4, rosliny: 1.5, ruch: 1, tekstury: 1024, efekty: 1, post: 3, fps: 0, aa: true, dyn: false },
   }, DRABINA = ['minimalny', 'slaby', 'telefon', 'mocny', 'mocnypc'];
   const NAZWY = [['auto', 'Sama dobiera'], ['minimalny', 'Bardzo niska'], ['slaby', 'Niska'], ['telefon', 'Średnia'], ['mocny', 'Wysoka'], ['pc', 'Wysoka na komputer'], ['mocnypc', 'Realistyczna'], ['wlasne', 'Własne']];
   const POLA = {
@@ -20,6 +20,7 @@ const Jakosc = (() => {
     zasieg: ['Jak daleko widać', [[.5, 'Blisko'], [.65, 'Średnio'], [.85, 'Dalej'], [1, 'Daleko'], [1.4, 'Bardzo daleko']]],
     rosliny: ['Trawa i rośliny', [[.15, 'Mało'], [.35, 'Trochę'], [.7, 'Średnio'], [1, 'Dużo'], [1.5, 'Bardzo dużo']]],
     ruch: ['Auta, ludzie i zwierzęta', [[.4, 'Mało'], [.6, 'Trochę'], [.8, 'Średnio'], [1, 'Dużo']], 'Zmiana działa po ponownym uruchomieniu gry.', 1],
+    post: ['Poświata, cienie w zakamarkach i odbicia', [[0, 'Brak'], [1, 'Poświata lamp'], [2, 'Poświata i cienie'], [3, 'Wszystko']], 'Dla mocnych telefonów i komputerów. Odbicia widać w mokrym asfalcie, kałużach i wodzie.'],
     efekty: ['Dym, iskry i deszcz', [[.35, 'Mało'], [.7, 'Średnio'], [1, 'Dużo']]],
     tekstury: ['Tekstury', [[256, 'Lekkie'], [512, 'Zwykłe'], [1024, 'Ostre']], 'Lekkie zajmują dużo mniej pamięci. Zmiana działa po ponownym uruchomieniu gry.', 1],
     aa: ['Gładkie krawędzie', [[true, 'Tak'], [false, 'Nie']], 'Zmiana działa po ponownym uruchomieniu gry.', 1],
