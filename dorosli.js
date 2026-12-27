@@ -79,3 +79,5 @@ const PLUSZ = REAL && Dorosli.ustaw().styl === 'plusz';
 // Wygląd ludzi jest osobno od grafiki świata. Od wersji 6.0 domyślnie są realistyczni, a bajkowych wybiera się w ustawieniach grafiki.
 // post: 'sa' (realistyczni) albo 'bajka'; v60: gracz grał już w 6.0, więc jego wybór się liczy. W stylu pluszowym ludzie są pluszowi.
 const LU = PLUSZ || REAL && (q => !q.v60 || q.post === 'sa')(Dorosli.ustaw());
+// świat w naturalnych barwach: trawa i liście bez neonu, spokojniejszy piasek i asfalt (razem z realistycznymi postaciami)
+const NAT = LU && !PLUSZ;
