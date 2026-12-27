@@ -26,6 +26,10 @@ Uruchamia się je w folderze `testy`, na przykład `node niezm.js`. Kilka naraz:
 | `sc.js 0 sa plik.js nazwa` | puszcza krótką scenę w wybranym trybie (0 lub 18) i stylu (`sa`, `real`, `rys`, `plusz`); sceny poniżej |
 | `runp.sh "0 sa 60,60"`, `runn.sh "18 real 60,60"` | czy bohater, ludzie i zwierzęta nie wchodzą w ściany, płoty i siebie |
 | `sc.js … pomiarw.js+wne.js` ze zmienną `ARG=dom:1,SZPITAL` | to samo we wnętrzach; `meb.js` sprawdza dojście do mebli |
+| `sc.js … misje.js` ze zmienną `ARG="13,14"` | przechodzi podane misje od początku do końca; kierowca jedzie prosto, więc w mieście potrafi stanąć na domu |
+| `sc.js … wsz.js` i `uzy.js` ze zmienną `ARG=SKLEP` | wnętrza: nakładanie się mebli, dojście do nich i użycie każdego |
+| `sc.js … law.js`, `per2.js` | siadanie na ławkach; czas rysowania z podziałem na materiały |
+| `webgl.js` | komunikat na urządzeniu bez WebGL 2 |
 | `rece.js`, `z3.js`, `desz.js` | czy rzeczy leżą w dłoniach, patrol z radarem, służby bez parasoli |
 | `hud4.js`, `wsp.js` | przyciski w aucie 18+, wspólne ustawienia i wygląd w obu trybach |
 

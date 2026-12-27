@@ -1,6 +1,6 @@
 # Projekt gry
 
-Opis zasad i mechanik wersji 4.1. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
+Opis zasad i mechanik wersji 4.2. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
 
 ## Rozgrywka w kilku zdaniach
 
@@ -87,7 +87,8 @@ Ponad trzydzieści gatunków i odmian w prawdziwych rozmiarach. Mają własny ch
 Ponad osiemdziesiąt mebli, tapety, powiększanie, ogródek. Każda lampa świeci osobno, lodówka i szafa się otwierają. Postać siada i kładzie się dokładnie na meblu, bo wysokość siedziska jest odczytywana z jego modelu.
 
 ## Misje i zdarzenia
-- 13 misji o zaginionych kolorach i Szarym Baronie, rajdy na trzech trasach, pierścienie w powietrzu.
+- 21 misji w dwóch rozdziałach: zaginione kolory i Szary Baron (13), potem Festiwal Kolorów (8). Do tego rajdy na trzech trasach i pierścienie w powietrzu.
+- Rozdział drugi ma nowe rodzaje zadań: przewieź tort bez wstrząsów, oswój zwierzaki, rozstaw lampiony, zbierz gości z przystanków, ułóż worki przed burzą, prowadź paradę, odpal fajerwerki, zatańcz. Scena w parku pojawia się i rośnie z postępem fabuły (`misje.js`, funkcja `park`).
 - Kilkanaście losowych sytuacji: stłuczka, drzewo na drodze, zgubiony pies, portfel, pożar, pęknięta rura.
 - Zasady z kartki: zdania typu „Przejdź 3 razy przez pasy” zamieniają się w zadania.
 

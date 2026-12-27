@@ -5,7 +5,7 @@ Jak zbudowana jest gra i gdzie czego szukać. Opis silnika z przykładami dodawa
 ## Zasady
 
 - **Zwykłe pliki, bez budowania.** `index.html` wczytuje po kolei skrypty klasyczne (nie moduły). Każdy plik tworzy jedną stałą globalną, na przykład `Policja` albo `Dzwiek`. Kolejność w `index.html` ma znaczenie.
-- **Jedna biblioteka 3D:** Three.js r128 z `lib/three.min.js`. Gra razem poza artefaktem używa `lib/peerjs.min.js`. Nic nie pobiera się z sieci.
+- **Jedna biblioteka 3D:** Three.js r188 z `lib/three.min.js` (WebGL 2). To własna paczka tylko z potrzebnymi częściami, składa ją `narzedzia-tworcy/three.mjs`. Gdy kod użyje nowej klasy `THREE`, trzeba ją dopisać na liście w tym pliku i zbudować paczkę ponownie. Kolory i siłę świateł do nowej biblioteki dopasowuje `trzy.js`. Gra razem poza artefaktem używa `lib/peerjs.min.js`. Nic nie pobiera się z sieci.
 - **Wszystkie modele powstają w kodzie**, a dźwięki poza głosami tworzy WebAudio.
 - **Jeden kod na wszystkie platformy.** Aplikacja i program na komputer wczytują te same pliki co strona.
 - Nazwy w kodzie są po polsku. Kod jest gęsty: długie linie z krótkimi zmiennymi lokalnymi i komentarzem na początku pliku.
@@ -52,6 +52,10 @@ Moduły dostają wspólny obiekt `api` z `game.js` (w testach `window.gra.api`):
 | Plik | Zadanie |
 | --- | --- |
 | `grafika.js`, `tex.js`, `tex/` | światło, niebo, materiały, tekstury |
+| `obraz.js` | efekty obrazu na mocnym sprzęcie: poświata, odbicia, cienie w zakamarkach. Poziom z `Jakosc.q.post` |
+| `chod.js`, `kroki.js` | ruch ludzi z krokiem dopasowanym do prędkości, stawy skokowe, odgłosy kroków |
+| `wnetrza.js` | meble i towary sklepów, plany pomieszczeń |
+| `misje.js` | drugi rozdział fabuły i dekoracje festiwalu w parku |
 | `models.js` | klasa `Kit` (budowanie siatek), materiały `Mat`, `human`, `rigged`, ruch postaci, pamięć modeli `memo` |
 | `real.js`, `siadanie.js`, `stroj.js` | sylwetki ludzi, siadanie i leżenie, ubrania do pracy |
 | `fauna.js` | zwierzęta: wymiary, chód, zachowanie |

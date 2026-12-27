@@ -1,0 +1,7 @@
+// czas rysowania po kolei: całość, bez cieni, bez wysyłania do ekranu; małe okno, żeby osobno zobaczyć wierzchołki i piksele
+HUD(0);Pogoda.odRazu('slonce');gra.set.day='auto';const Y=gra.you,gl=gra.ren.getContext(),px=new Uint8Array(4),w={};Life.d.t=12*60;gra.api.skyNow&&gra.api.skyNow();Y.x=8;Y.z=33;for(let i=0;i<60;i++){gra.tick(1/20);World.update(1/20,Y,gra.cam,30);Life.d.t=720}
+const mier=(n,f=()=>{},g=()=>{})=>{const L=[];for(let i=0;i<9;i++){f();const b=performance.now();gra.ren.render(gra.S,gra.cam);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(i>1)L.push(performance.now()-b)}g();L.sort((a,b)=>a-b);w[n]=+L[3].toFixed(0)+' ('+gra.ren.info.render.calls+', '+(gra.ren.info.render.triangles/1000|0)+'k)'};
+mier('bez odśw. cieni');mier('z cieniami',()=>gra.ren.shadowMap.needsUpdate=true);const s=gra.ren.getSize(new THREE.Vector2),pr=gra.ren.getPixelRatio();gra.ren.setSize(s.x/8,s.y/8,false);mier('1/64 pikseli');gra.ren.setSize(s.x,s.y,false);
+const M=new Map;gra.S.traverseVisible(o=>{if(o.isMesh){const m=Array.isArray(o.material)?o.material[0]:o.material;const k=m.type+(m.map?'+m':'')+'|'+(m.customProgramCacheKey?m.customProgramCacheKey().slice(0,24):'');const a=M.get(k)||[];a.push(o);M.set(k,a)}});
+for(const [k,a] of [...M].sort((a,b)=>b[1].length-a[1].length).slice(0,14))mier('bez '+k+' ×'+a.length,()=>a.forEach(o=>o.visible=false),()=>a.forEach(o=>o.visible=true));
+return s.x+'x'+s.y+' '+pr+'\n'+Object.entries(w).map(([a,b])=>a+': '+b).join('\n')

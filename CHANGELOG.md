@@ -2,6 +2,29 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 4.2 (27 grudnia 2026)
+
+**Grafika**
+- Gra działa na nowej bibliotece Three.js (r188 zamiast r128). Kolory, zapisy i mapa zostały takie same. Potrzebne jest urządzenie z WebGL 2. Gdy go brakuje, gra mówi, co zaktualizować.
+- Asfalt, spękania jezdni, chodniki, beton, drewno, farba i skóra mają wzory ze zdjęć. Z bliska widać drobne ziarno. Na mocnym sprzęcie ziemia jest wypukła.
+- Na mocnym sprzęcie: odbicia w mokrym asfalcie i wodzie, poświata lamp i okien, miękkie cienie w zakamarkach.
+- Prędkość rysowania na zwykłym telefonie jest taka sama jak w 4.1 (pomiar na komputerze testowym).
+
+**Postacie**
+- Te same osoby, ale lepiej dopasowany wzrost: do drzwi, aut, rowerów, mebli i siebie nawzajem. Dzieci są niższe od dorosłych.
+- Nowy ruch dla wszystkich: chód, trucht, bieg, ruszanie, hamowanie, skręcanie, skok i lądowanie. Stopy mają staw skokowy, trzymają się ziemi i nie ślizgają się.
+- Ludzie naprawdę siadają na ławkach w parku. Wcześniej tylko do nich podchodzili.
+
+**Dźwięk**
+- Kroki zależą od nawierzchni i obuwia: trawa, piasek, śnieg, błoto, kałuża, asfalt, kostka, drewno, płytki, dywan, metal i inne, razem 17 rodzajów.
+
+**Treść**
+- Nowy rozdział fabuły „Festiwal Kolorów”: osiem misji po historii Szarego Barona. Scena w parku rośnie razem z fabułą, a na końcu są lampiony, fajerwerki i taniec.
+- Nowe wnętrza czternastu rodzajów miejsc: regały z towarem, chłodziarki, stragan z owocami, piekarnia z piecem, przymierzalnie z lustrem, salon z prawdziwymi autami, szyldy i klienci.
+
+**Drobne poprawki**
+- Zniknęły dziwne kreski z trawy na piasku i ścieżkach. Przed domem gracza leżą normalne płyty.
+
 ## 4.1 (26 grudnia 2026)
 
 **Światło, dzień i noc**

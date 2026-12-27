@@ -1,6 +1,6 @@
 # Wonderdoodle
 
-Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 4.1.
+Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 4.2.
 
 | Dokument | Co w nim jest |
 | --- | --- |
@@ -19,7 +19,7 @@ Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodaj�
 - Własny dom: ponad 100 mebli do kupienia, przestawiania i malowania, tapety, powiększanie i ogródek. Lampy naprawdę świecą, każdą można włączyć i wyłączyć osobno. W szafie wiszą kupione ubrania, a lodówka się otwiera i ma w środku jedzenie. Postać je kanapkę, płatki łyżką i pije z butelki albo kubka.
 - Do prawie każdego budynku można wejść: sklep, szkoła, szpital, poczta, straż, biblioteka, zamek i domki w muchomorach.
 - Życie postaci: potrzeby (można je wyłączyć), pora dnia, przyjaciele, prośby, gotowanie, wędkowanie, skarby, zwierzak i praca w krótkich grach za monety.
-- Misje: 13 zadań o zaginionych kolorach i Szarym Baronie, a potem rajdy na trzech trasach.
+- Misje: 21 zadań w dwóch rozdziałach (zaginione kolory i Szary Baron, potem Festiwal Kolorów w parku) oraz rajdy na trzech trasach.
 - Praca: kurier, taksówkarz, kierowca autobusu, pomoc drogowa, transport, targ, mechanik, zarządca domów, operator dźwigu, strażak i policjant. Do tego kurs jazdy, próby na czas, wycieczki, zdjęcia, pływanie i ryby. Zajęcie można przerwać i dokończyć później.
 - Ustawienia rozgrywki: siedem trybów gry, trzy trudności i 123 opcje na trzech poziomach albo z dokładną liczbą. Lista: [USTAWIENIA.md](USTAWIENIA.md).
 - Świadkowie i zgłoszenia: policja wie tylko to, co ktoś zobaczył i jej przekazał.
@@ -144,7 +144,10 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `life.js` | dom, potrzeby, przyjaciele, praca i ogródek |
 | `tex.js`, `tex/` | tekstury |
 | `city.js` | prace, budowa, nieruchomości, sklepy i policja |
-| `story.js` | misje i rajdy |
+| `story.js`, `misje.js` | misje i rajdy, drugi rozdział fabuły z festiwalem w parku |
+| `chod.js`, `kroki.js` | chód, bieg i skok wszystkich ludzi, odgłosy kroków zależne od nawierzchni |
+| `wnetrza.js` | towary, regały, lady i plany sklepów oraz urzędów |
+| `trzy.js` | dopasowanie nowej biblioteki Three.js do kolorów gry |
 | `street.js` | wypadki, karetka, szpital, mandaty, patrole i przechodnie |
 | `warsztat.js` | paliwo, naprawy, ubezpieczenie, pomoc drogowa |
 | `zdarzenia.js` | losowe zdarzenia |

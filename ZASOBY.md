@@ -18,4 +18,18 @@ Modele zostały uproszczone, pomalowane barwami na wierzchołkach i zapisane w `
 | `zasoby-dom.js` | nowe meble |
 | `kolorowe.js` | Kolorowe Osiedle, scena, rzeczy w krainach, narzędzia w dłoniach |
 
+## Tekstury ze zdjęć (Poly Haven, CC0)
+
+| Plik w `tex/` | Zdjęcie | Gdzie |
+| --- | --- | --- |
+| `z-asfalt` | asphalt_02 | jezdnie |
+| `z-spekania` | stary asfalt | spękania i łaty jezdni |
+| `z-plac` | rectangular_paving | chodniki i place |
+| `k-beton` | concrete_wall_007 | beton, drobne ziarno tynku |
+| `k-drewno` | oak_veneer_01 | meble i lady |
+| `k-farba` | brushed_concrete | pomalowane rzeczy |
+| `k-skoraz` | fabric_leather_02 | obicia ze skóry |
+
+Pozostałe tekstury opisuje `README.md`. Zmniejsza je i dopasowuje `narzedzia-tworcy/tekstury/foto.py`.
+
 Strony itch.io i kenney.nl nie pozwalają na automatyczne pobieranie, dlatego modele Kenneya i KayKit pochodzą z oficjalnych repozytoriów autorów na GitHubie.

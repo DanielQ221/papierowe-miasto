@@ -1,9 +1,9 @@
 # Plan rozwoju
 
-Stan: wersja 4.1. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
+Stan: wersja 4.2. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
 
 ## P0: błędy krytyczne
-Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gry 4.0 i 4.1 jeszcze nikt nie sprawdził.
+Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gier 4.0, 4.1 i 4.2 jeszcze nikt nie sprawdził.
 
 1. Uruchomić instalator na prawdziwym Windows 10 lub 11: start, dźwięk, pełny ekran, zapis po ponownym włączeniu.
 2. Sprawdzić płynność na słabym telefonie w trybie „Sama dobiera”. Pomoże licznik klatek w ustawieniach zaawansowanych.
@@ -19,15 +19,13 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 1. Więcej zawodów z całym dniem pracy: lekarz, rolnik.
 2. Zmiana przypisania klawiszy i przycisków pada.
 3. Zwierzęta hodowlane i opieka nad nimi.
-4. Dalsze misje po historii Szarego Barona.
+4. Trzeci rozdział fabuły po Festiwalu Kolorów.
 5. Przenoszenie zapisu między urządzeniami bez pliku.
 
 ## P3: grafika, realizm, dźwięk, płynność
 1. Więcej fryzur i krojów ubrań w stylu realistycznym.
-2. Wnętrza sklepów i szpitala na poziomie domu gracza.
-3. Osobne odgłosy kroków dla każdej nawierzchni i obuwia.
-4. Dodatkowe efekty obrazu na mocnym komputerze: poświata, głębia ostrości, cieniowanie zakamarków, odbicia w mokrym asfalcie.
-5. Mniejsze pliki głosów: teraz zajmują 32 z 62 MB gry.
+2. Rozmycie tła (głębia ostrości) na mocnym komputerze.
+3. Mniejsze pliki głosów: teraz zajmują 32 z 62 MB gry.
 
 ## P4: na przyszłość
 1. Wydanie w Sklepie Play (konto dewelopera, formularze, test zamknięty).
@@ -37,9 +35,9 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 5. Nowe zrzuty ekranu do Sklepu Play (te w `sklep/` pokazują wersję 2.x).
 
 ## Gdzie skończono pracę
-Ostatnie zadania to brakujące ustawienia (widok z oczu, głośności, napisy, temperatura), trzydzieści testów odbiorowych i wydanie 4.0. Wszystko jest w gałęzi `main`.
+Wersja 4.2 to nowa biblioteka 3D, wzory ze zdjęć, nowy ruch i wzrost postaci, efekty na mocnym sprzęcie, kroki, wnętrza sklepów i drugi rozdział fabuły. Wszystko jest w gałęzi `main`.
 
 ## Od czego zacząć następną sesję
 1. Przeczytać `CONTINUE_PROJECT.md`.
-2. Zapytać właściciela o wrażenia z 4.1 na telefonie i komputerze.
+2. Zapytać właściciela o wrażenia z 4.2 na telefonie i komputerze.
 3. Naprawić to, co zgłosi, potem punkty P1.

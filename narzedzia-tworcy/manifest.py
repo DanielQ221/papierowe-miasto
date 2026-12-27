@@ -12,12 +12,12 @@ kod = [f for f in re.findall(r'<script src="([^"]+)"', open('index.html').read()
 M = {
   'nazwa': 'Wonderdoodle', 'wersja': re.search(r"versionName '([^']+)'", g).group(1), 'data': '2026-12-26',
   'repozytorium': 'https://github.com/DanielQ221/papierowe-miasto', 'galaz': 'main',
-  'poprzednia_stabilna': {'wersja': '4.0', 'commit': '8d73a4e'},
+  'poprzednia_stabilna': {'wersja': '4.1', 'commit': '44b754f'},
   'platformy': {
     'przegladarka': 'WebGL 2, Chrome, Edge, Firefox, Safari', 
     'android': {'id': 'app.wonderdoodle.game', 'versionCode': int(re.search(r'versionCode (\d+)', g).group(1)), 'minSdk': 26, 'targetSdk': 36},
     'windows': {'wersja': pc['version'], 'electron': el, 'instalator': 'NSIS', 'system': 'Windows 10 lub nowszy, 64 bity'}},
-  'zaleznosci': {'w_grze': {'three.js': 'r128 (lib/three.min.js)', 'peerjs': 'lib/peerjs.min.js, tylko gra razem'}, 'do_budowania': {'android': 'JDK 17+, Android SDK 36, Gradle 8.14', 'windows': 'Node.js 20+, Python 3 z Pillow, makensis, ' + ', '.join(f'{k} {v}' for k, v in pc['devDependencies'].items())}, 'do_testow': 'Node.js, Playwright z Chromium'},
+  'zaleznosci': {'w_grze': {'three.js': 'r188 (lib/three.min.js, własna paczka z narzedzia-tworcy/three.mjs)', 'peerjs': 'lib/peerjs.min.js, tylko gra razem'}, 'do_budowania': {'android': 'JDK 17+, Android SDK 36, Gradle 8.14', 'windows': 'Node.js 20+, Python 3 z Pillow, makensis, ' + ', '.join(f'{k} {v}' for k, v in pc['devDependencies'].items())}, 'do_testow': 'Node.js, Playwright z Chromium'},
   'poza_repozytorium': ['klucz podpisu aplikacji i hasło (wonderdoodle-klucz-tajny.zip)', 'gotowe pliki APK, AAB i instalator'],
   'dokumenty': [f for f in pliki if f.endswith('.md') and '/' not in f],
   'foldery': grupy, 'razem': {'pliki': len(pliki), 'bajty': sum(d['bajty'] for d in grupy.values())},

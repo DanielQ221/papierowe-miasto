@@ -1,0 +1,7 @@
+// używanie nowych mebli i rozmowa z klientem: czy każde kliknięcie działa
+HUD(0);const W=[];let k=0;const D0=[...World.tiles.values()].flatMap(t=>t.doors)[0];
+for(const kd of ARG.split(',')){const d={...D0,kind:kd,nm:kd,s:.37};Life.enter(d);for(let i=0;i<60&&!Life.inside;i++){await new Promise(r=>setTimeout(r,40));K(1)}await new Promise(r=>setTimeout(r,650));K(6);
+const seen=new Set;for(const o of Inn.its){if(!o.f.use||seen.has(o.k))continue;seen.add(o.k);if(o.f.use[4]&&['sleep','tv'].includes(o.f.use[4].fn))continue;const [x,z]=Inn.spot(o),p=Inn.push(x,z,.5);gra.you.x=p[0];gra.you.z=p[1];K(2);const b=gra.context?gra.context():null;const lab=document.querySelector('#bUzyj,#bAkcja,.uzyj')?.textContent;const przed=[...document.querySelectorAll('dialog[open],.okno:not([hidden]),.pop:not([hidden])')].length;Life.begin(o);K(10);const po=[...document.querySelectorAll('dialog[open],.okno:not([hidden]),.pop:not([hidden])')].length;W.push(kd+' '+o.k+' act='+(Life.act?Life.act.how:'-')+' okna '+przed+'>'+po);if(o.k==='ekspres'||o.k==='hantle'||o.k==='stolikO'){K(30);R();await S(k++)}document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(Life.act){for(let i=0;i<400&&Life.act;i++)K(1)}}
+for(const n of Inn.folk)W.push('  osoba '+n.name+' menu '+n.menu+' '+n.x.toFixed(1)+','+n.z.toFixed(1)+' skala '+(n.g||n.m||{scale:{y:0}}).scale.y.toFixed(2));
+Life.exit(true);K(4);await new Promise(r=>setTimeout(r,220))}
+return W.join('\n')
