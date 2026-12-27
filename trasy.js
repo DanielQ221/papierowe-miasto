@@ -27,7 +27,7 @@ const Trasy = (() => {
     start(r, s) {
       const q = s.tor, t = r.tr = { typ: q.typ || 'lad', w: q.w || SZ[q.typ || 'lad'], k: 0, t: 0, kary: 0, licz: q.licz === 0 ? 0 : 3.2, b: [], z: [], px: you.x, pz: you.z }; slisko = q.slisko || 1; r.wyn = null;
       if (q.P) { const L = q.P.map(p => [...p]); L.forEach((p, i) => { const a = L[i - 1] || [q.od ? q.od[0] : you.x, q.od ? q.od[1] : you.z], b = L[i + 1] || p, h = Math.atan2(b[0] - a[0], b[1] - a[1]); t.b.push({ x: p[0], z: p[1], h: p[3] ?? h, y: t.typ === 'lad' || t.typ === 'woda' ? 0 : (p[2] ?? H0[t.typ]) + (t.typ === 'lot' ? Math.max(0, World.y(p[0], p[1])) : 0) }); }); pokaz(t); }
-      if (q.zbierz) for (const p of q.zbierz) { const m = perla(); m.position.set(p[0], p[2] ?? World.y(p[0], p[1]), p[1]); S.add(m); t.z.push({ m, x: p[0], z: p[1], y: p[2] ?? World.y(p[0], p[1]) }); } t.n = q.P ? t.b.length : t.z.length;
+      if (q.zbierz) for (const p of q.zbierz) { const m = q.kit ? Kroki5.model(q.kit) : perla(), y = p[2] ?? (World.zat(p[0], p[1]) > 0 ? World.dno(p[0], p[1]) : World.y(p[0], p[1])); m.position.set(p[0], y, p[1]); S.add(m); t.z.push({ m, x: p[0], z: p[1], y }); } t.n = q.P ? t.b.length : t.z.length;
       if (q.pole || q.ladowanie) { const p = q.pole || q.ladowanie; t.pm = pole(p.a, p.b, q.pole ? '#4fe06a' : '#ffd23f'); t.pm.position.set(p.x, Math.max(p.y ?? 0, World.y(p.x, p.z)) + (p.woda ? .06 : 0), p.z); t.pm.rotation.y = p.h || 0; S.add(t.pm); t.lad0 = Flota.lad.t; } r.text = q.text || 'Przygotuj się';
     },
     tick(r, s, dt) {

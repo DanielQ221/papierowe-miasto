@@ -92,7 +92,7 @@ const Krainy = (() => {
     [15, 'Bohaterskie serce', 'Złota terenówka w twoim garażu.', () => City.daruj('jeep', '#ffc93c')],
     [20, 'Mistrzostwo krain', 'Tysiąc monet i zniżka 20% w salonie aut.', () => K.pay(1000)],
     [25, 'Legenda Wonderdoodle', 'Złota wyścigówka i korona dla ciebie.', () => { City.daruj('sport', '#ffd23f'); Life.d.own.crown = 1; }]];
-  const ranga = () => RANGI.filter(r => r[0] <= ile()).pop(), garaz = () => ile() >= 3 ? 16 : 8, rabat = () => ile() >= 20 ? .8 : ile() >= 6 ? .9 : 1, bilet = () => ile() < 10, rabatDom = k => gotowa(k) ? .8 : 1;
+  const ranga = () => RANGI.filter(r => r[0] <= ile()).pop(), garaz = () => ile() >= 3 ? 16 : 8, rabat = () => ile() >= 20 ? .8 : ile() >= 6 ? .9 : 1, bilet = () => ile() < 10 && !Watki.bilet(), rabatDom = k => gotowa(k) ? .8 : 1;
 
   function poz(k) { return KR[k].xz || [KR[k].X + KR[k].h[0], KR[k].Z + KR[k].h[1]]; }
   function okno(k) {

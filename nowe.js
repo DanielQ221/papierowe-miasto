@@ -1,5 +1,6 @@
 // Wspólna baza modułów z wersji 5.0. Moduł to obiekt z dowolnymi z tych funkcji:
 // init(api), tick(dt), nearby() → [[odległość, napis, funkcja, dodatkowy], …], pins() → [[x, z, kolor, litera], …],
+// wAucie() → dodatkowe przyciski w pojeździe: [[kolejność, napis, funkcja], …],
 // buduj(B) dokłada rzeczy do kwadratu świata, naMapie(c, X, Z) rysuje na mapie, npc(n, dt) przejmuje postać, licz() → [zrobione, wszystkie].
 // Błąd w jednym module nie zatrzymuje gry: moduł zgłasza go raz w konsoli i gra działa dalej.
 const Nowe = (() => {
@@ -18,7 +19,7 @@ const Nowe = (() => {
     init(api) { g = api; wsz('init', api); },
     tick(dt) { wsz('tick', dt); },
     buduj(B) { wsz('buduj', B); }, naMapie(c, X, Z) { wsz('naMapie', c, X, Z); },
-    nearby: () => g ? zbierz('nearby') : [], pins: () => g ? zbierz('pins') : [], cel() { for (const m of M) if (m.cel) try { const q = m.cel(); if (q) return q; } catch (e) { blad(m, 'cel', e); } return null; },
+    nearby: () => g ? zbierz('nearby') : [], wAucie: () => g ? zbierz('wAucie') : [], pins: () => g ? zbierz('pins') : [], cel() { for (const m of M) if (m.cel) try { const q = m.cel(); if (q) return q; } catch (e) { blad(m, 'cel', e); } return null; },
     tekst() { for (const m of M) if (m.tekst) try { const q = m.tekst(); if (q) return q; } catch (e) { blad(m, 'tekst', e); } return ''; },
     npc(n, dt) { for (const m of M) if (m.npc) try { if (m.npc(n, dt)) return true; } catch (e) { blad(m, 'npc', e); } return false; },
     zajety: () => M.some(m => m.zajety && m.zajety()),
