@@ -521,8 +521,8 @@ func usluga(co: String, typ: Array, im: String) -> void:
 		"teatr": W.call(im, "Brakuje nam tancerza! Trafiaj w rytm, a publiczność zapłaci.", [["Tańczę", gierka.bind("taniec")]])
 		"radio": W.call(im, "Co ma grać w całym mieście? Radio działa też w każdym aucie.", [["Palma FM", stacja.bind(0)], ["Fala 88", stacja.bind(1)], ["Radio Mewa", stacja.bind(2)], ["Cisza", stacja.bind(-1)]])
 		"szpital": var ile: float = gra.energia; gra.energia = kond; gra.powiedz("%s: %s" % [im, "Badanie skończone, siły wróciły." if ile < kond - 5 else "Zdrowie na medal! Pij dużo wody."])
-		"komenda": W.call(im, "Sprawdzimy, jak znasz przepisy? Za każdą dobrą odpowiedź są 4 zł.", [["Zaczynamy", gierka.bind("quiz")]])
-		"szkola": W.call(im, "Dziś w szkole przepisy drogowe. Za każdą dobrą odpowiedź są 4 zł.", [["Zaczynamy", gierka.bind("quiz")]])
+		"komenda": gra.pol.biuro(im)
+		"szkola": W.call(im, "Dziś w szkole przepisy drogowe. Za każdą dobrą odpowiedź są 4 zł.", ([] if gra.pol.prawko else [["Egzamin na prawo jazdy", gra.pol.egzamin]]) + [["Zaczynamy", gierka.bind("quiz")]])
 		"poczta": W.call(im, "Pięć paczek czeka na kuriera. Za każdą płacimy 22 zł.", [["Biorę paczki", func(): gra.graj(); kurier(gra.srodek())]])
 	if co == "bank" and int(dni.get("bank", 0)) == dzien: gra.powiedz("%s: Następne kieszonkowe jutro. Masz na koncie %d zł." % [im, kasa])
 
@@ -533,7 +533,9 @@ func lodowka() -> void:
 	if raz_dziennie("lodowka"): zjedz(["jablko", "mleko", "kanapka", "banan"][randi() % 4]); gra.zapisz()
 	else: gra.powiedz("Lodówka pusta. Rano znowu będzie coś dobrego.")
 func gierka(t: String) -> void: gra.menu.gra_typ = t; gra.menu.otworz("gierka")
+var po_quizie := Callable()
 func wynik(t: String, n: int) -> void:
+	if t == "quiz" and po_quizie.is_valid(): var f := po_quizie; po_quizie = Callable(); f.call.call_deferred(n); return
 	match t:
 		"trening": var o := kond; kond = minf(200, kond + n * 1.5); gra.energia = kond; gra.powiedz("Dobry trening! Siły: %d (było %d)." % [int(kond), int(o)])
 		"cel": gra.powiedz("Trafienia: %d z 8. Dobra zabawa!" % n)
@@ -615,9 +617,10 @@ func znaki() -> Array:   # punkty na mapce: [miejsce, ikona, kolor]
 	for a in spec: if a != gra.auto: L.append([a.global_position, "auto", Color("8fd0ff")])
 	L.append([lodzie[0].global_position, "lodz", Color("8fd0ff")]); L.append([gra.wn.drzwi[-2][1], "drzwi", Color("5fe08a")])
 	if lornetka: for m in mus: if not m.ok and m.p.distance_squared_to(gra.srodek()) < 6400: L.append([m.p, "muszla", Color("ff9ac0")])
-	return L
+	return L + gra.pol.znaki()
 
 func opis() -> String:   # pasek zadania na ekranie
+	var sl: String = gra.pol.opis(); if sl != "": return sl
 	if praca.is_empty(): return cel_n if cel != null else ""
 	var t := cel_n; match praca.typ:
 		"wyscig": return "%s   %s" % [_mmss(maxf(0, praca.t)), t]

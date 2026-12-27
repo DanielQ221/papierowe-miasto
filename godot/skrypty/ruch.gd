@@ -46,7 +46,7 @@ func liczba(n: int, m: int) -> void:
 func _nowe() -> void:
 	if auta.size() < ile:
 		var a := Auto.new(TYPY[auta.size() % TYPY.size()], Color(Auto.KOLORY[R.randi() % Auto.KOLORY.size()])); if a.rodz in ["taxi", "policja", "karetka", "bus"]: a.kolor = {taxi = Color("f2b21c"), policja = Color("dde2e7"), karetka = Color("f4f2ec"), bus = Color("2f8f7c")}[a.rodz]
-		add_child(a); a.freeze = true; auta.append(a); a.tor = {}; _postaw(a, auta.size() > 3); var id := _ktos(); var p := Postac.new(id); p.reczne = true; a.posadz(p); p.ap.advance(.4); a.set_meta("kier", id)
+		add_child(a); a.freeze = true; auta.append(a); a.tor = {}; _postaw(a, auta.size() > 3); var id: String = _ktos() if not a.rodz in ["policja", "karetka"] else (Policja.LICZBY[R.randi() % 4] if a.rodz == "policja" else Policja.MED[R.randi() % 2]); var p := Postac.new(id); p.reczne = true; a.posadz(p); p.ap.advance(.4); a.set_meta("kier", id)
 	elif stojace.size() < ile_st:
 		var a := Auto.new(["auto", "miejski", "sedan", "suv", "sport", "kombi", "retro", "pickup", "van"][R.randi() % 9], Color(Auto.KOLORY[R.randi() % Auto.KOLORY.size()])); add_child(a); a.freeze = true; a.zaparkowane = true; stojace.append(a); _parkuj(a)
 
@@ -57,6 +57,7 @@ func _daleko(p: Vector3, mn: float, mx: float) -> bool:
 	if d < 90 and gra.widzi(p): return false
 	for a in auta: if a.global_position.distance_squared_to(p) < 130: return false
 	for a in stojace: if a.global_position.distance_squared_to(p) < 60: return false
+	for a: Auto in gra.pol.wozy: if a.global_position.distance_squared_to(p) < 130: return false
 	return not (gra.auto and gra.auto.global_position.distance_squared_to(p) < 150)
 
 func _postaw(a: Auto, daleko := true) -> bool:
@@ -83,7 +84,9 @@ func _dalej(a: Auto) -> void:   # wybór następnej ulicy
 		if a.rodz == "bus" and seg[q[0]].hw < 5: continue
 		W.append(q); if pr > .7: W.append(q)
 	if W.is_empty(): W = L
-	var c: Array = W[R.randi() % W.size()]; var n2: Vector3 = pkt(c[0], c[1], 0, 0)[1]; var bok2 := kon.cross(Vector3.UP).dot(n2); var pas := 0; if seg[c[0]].pasy == 2: pas = 1 if bok2 > .5 else (0 if bok2 < -.5 else (t.p if s.pasy == 2 else R.randi() % 2))
+	var c: Array = W[R.randi() % W.size()]
+	if t.get("tr", []).size(): c = t.tr.pop_front()
+	var n2: Vector3 = pkt(c[0], c[1], 0, 0)[1]; var bok2 := kon.cross(Vector3.UP).dot(n2); var pas := 0; if seg[c[0]].pasy == 2: pas = 1 if bok2 > .5 else (0 if bok2 < -.5 else (t.p if s.pasy == 2 else R.randi() % 2))
 	t.cel = [c[0], c[1], pas]; t.w = w; t.bok = bok2; t.erase("droga")
 
 func _physics_process(dt: float) -> void:
@@ -135,11 +138,17 @@ func _jedz(a: Auto, dt: float, mysl: bool) -> void:
 			
 		if t.bt >= 1.0: t.s = t.cel[0]; t.k = t.cel[1]; t.p = t.cel[2]; t.d = (t.bt - 1.0) * t.b[4]; t.b = null; _dalej(a); q = pkt(t.s, t.k, t.p, t.d)
 		else: var A: Vector3 = t.b[0]; var B: Vector3 = t.b[1]; var C: Vector3 = t.b[2]; var E: Vector3 = t.b[3]; var u: float = t.bt; q = [A.bezier_interpolate(B, C, E, u), A.bezier_derivative(B, C, E, u).normalized()]
-	var kr: Vector3 = q[1]; var st := a.global_basis.z; var sk := st.signed_angle_to(kr, Vector3.UP); a._sk = lerpf(a._sk, clampf(sk * 5.0, -.55, .55), dt * 8); var n := st.slerp(kr, minf(1.0, dt * 9)) if st.dot(kr) > -.9 else kr
+	var u0: float = t.get("uk", 0.0); t.uk = move_toward(u0, t.get("uc", 0.0), dt * (minf(2.3, t.v * .42) if t.has("wym") else minf(1.1, t.v * .22))); var kr: Vector3 = q[1]
+	if t.uk != 0.0 or u0 != 0.0: var pr: Vector3 = kr.cross(Vector3.UP).normalized(); q[0] += pr * t.uk; kr = (kr + pr * (t.uk - u0) / maxf(dt * t.v, .02)).normalized()
+	var st := a.global_basis.z; var sk := st.signed_angle_to(kr, Vector3.UP); a._sk = lerpf(a._sk, clampf(sk * 5.0, -.55, .55), dt * 8); var n := st.slerp(kr, minf(1.0, dt * 9)) if st.dot(kr) > -.9 else kr
 	a.global_transform = Transform3D(Basis.looking_at(-n, Vector3.UP), q[0] + Vector3(0, .02, 0))
 
 func _limit(a: Auto, t: Dictionary, s: Dictionary) -> float:
 	var lim: float = s.v; var p := a.global_position; var f := a.global_basis.z; var r := f.cross(Vector3.UP); var do_k: float = s.dl - t.d; var dl: float = a.opis.mx[2]
+	if t.get("syr", false): return _na_sygnale(a, t, s)
+	t.uc = 0.0; t.erase("wym"); if gra.mokro() > .5: lim *= .88
+	for w: Auto in gra.pol.sygnaly():   # ktoś jedzie na sygnale: zjazd na prawo i wolniej
+		var d: Vector3 = w.global_position - p; var z := d.dot(f); if absf(d.dot(r)) < 9.0 and z > -46.0 and z < 40.0 and absf(d.y) < 5 and w.v > 2.0: t.uc = .8; lim = minf(lim, 4.0 if z < 0 or w.global_basis.z.dot(f) < 0 else lim)
 	if t.b == null:
 		if absf(t.get("bok", 0.0)) > .5: lim = minf(lim, 5.0 + maxf(0, do_k - 3) * .32)
 		var stop: float = do_k - 7.2 - dl
@@ -164,10 +173,21 @@ func _limit(a: Auto, t: Dictionary, s: Dictionary) -> float:
 				if Vector2(bl.x - q.x, bl.z - q.z).length() < 2.15: lim = minf(lim, maxf(0.0, b.v * b.global_basis.z.dot(f)) + (sqrt(maxf(0, m - dl - 1.9) * 5.0) if m - dl > 2.0 else 0.0))
 	for o: Array in gra.przeszkody(a):   # [miejsce, pół długości, prędkość wzdłuż, pół szerokości, auto]
 		if o[4] != null and _razem(a, o[4]): continue
-		var d: Vector3 = o[0] - p; var z := d.dot(f); if z < 0 or z > 26: continue
+		var d: Vector3 = o[0] - p; var z := d.dot(f)
+		if o[4] != null and t.b == null and s.hw > 5 and z < 26 and z > -dl - o[1] - 2.0 and _stoi(o[4]) and absf(d.dot(r) + t.get("uk", 0.0)) < o[3] + 1.25 and absf(d.y) < 3 and do_k > z + o[1] + dl + 13:   # zepsute albo zatrzymane auto: objazd, gdy z przeciwka pusto
+			if t.get("uk", 0.0) < -1.2 or _pusto_obok(a, p, f, r, z + o[1]): t.uc = minf(-2.9, d.dot(r) + t.get("uk", 0.0) - o[3] - 1.45); t.wym = true; lim = minf(lim, 6.5); continue
+			var ow: float = z - dl - o[1] - 6.5; lim = minf(lim, sqrt(maxf(0, ow) * 6.5) if ow > .2 else 0.0); continue
+		if z < 0 or z > 26: continue
 		var x := absf(d.dot(r)); if x > o[3] + 1.1 or absf(d.y) > 3: continue
 		var od: float = z - dl - o[1] - 1.9; lim = minf(lim, maxf(0.0, o[2]) + sqrt(maxf(0, od) * 6.5) if od > .2 else 0.0)
 	return lim
+
+func _stoi(b: Auto) -> bool: return not b.freeze and not b in auta and b.linear_velocity.length_squared() < .16
+func _pusto_obok(a: Auto, p: Vector3, f: Vector3, r: Vector3, dal: float) -> bool:   # czy lewy pas jest wolny na czas omijania
+	for o: Array in gra.przeszkody(a):
+		var d: Vector3 = o[0] - p; var z := d.dot(f); var x := d.dot(r); if x > -1.4 - (0.0 if o[4] else -.6) or x < -7.0 or absf(d.y) > 3: continue
+		var v: float = o[4].v * o[4].global_basis.z.dot(f) if o[4] else 0.0; if z > -8.0 and z < dal + (34.0 if v < -.5 else 8.0) or v > 2.0 and z < 0 and z > -22.0: return false
+	return true
 
 # punkty toru przez skrzyżowanie: 5 m przed, łuk, 8 m za
 func _tor(t: Dictionary) -> PackedVector3Array:
@@ -189,7 +209,7 @@ func _przetnie(a: Auto, t: Dictionary, stop: float) -> bool:
 		else:
 			var sb: float = seg[z.s].dl - z.d - 7.2 - b.opis.mx[2]; if z.v < 1.0 or sb > 8.0: continue
 			if sb > 0.0 and (sb > stop or (sb == stop and a.get_instance_id() < b.get_instance_id())): continue
-			if sb > 0.0 and sygn.has(t.w): var fb := b.global_basis.z; if sw.stan(sygn[t.w], 0 if absf(fb.z) > absf(fb.x) else 1) != 2: continue
+			if sb > 0.0 and sygn.has(t.w) and not z.get("syr", false): var fb := b.global_basis.z; if sw.stan(sygn[t.w], 0 if absf(fb.z) > absf(fb.x) else 1) != 2: continue
 		var Z := _tor(z); var pr := 3.6 if a.opis.mx[2] > 3.6 or b.opis.mx[2] > 3.6 else 3.0; pr *= pr
 		for i in range(od, Z.size()): for q in L: if q.distance_squared_to(Z[i]) < pr: return true
 	return false
@@ -202,3 +222,46 @@ func _naprzeciw(a: Auto, f: Vector3) -> bool:
 		if b == a or b.tor == null or b.tor.is_empty() or b.tor.get("w", -1) != a.tor.w: continue
 		if b.global_basis.z.dot(f) < -.8 and b.v > 1.5 and (b.tor.b != null or seg[b.tor.s].dl - b.tor.d < 26): return true
 	return false
+
+# ── auta na sygnale ──
+# jazda środkiem między pasami, ostrożnie przez skrzyżowania; staje przy celu
+func _na_sygnale(a: Auto, t: Dictionary, s: Dictionary) -> float:
+	var lim: float = 16.5; var p := a.global_position; var f := a.global_basis.z; var r := f.cross(Vector3.UP); var dl: float = a.opis.mx[2]; t.uc = -2.2 if s.hw > 5 else -1.0; t.stoi = 0.0
+	if t.b != null: lim = 6.5 if absf(t.bok) > .5 else 11.0
+	else:
+		var do_k: float = s.dl - t.d; lim = minf(lim, 9.0 + maxf(0, do_k - 9) * .3 if absf(t.get("bok", 0.0)) <= .5 else 5.5 + maxf(0, do_k - 3) * .32)
+		if t.has("kon") and t.tr.is_empty() and t.s == t.kon[0]:
+			var od: float = t.kon[1] - t.d; if od < 34: t.uc = .5
+			if od < 45: lim = minf(lim, sqrt(maxf(0, od) * 6.0))
+			if od < .7: t.przy = true; return 0.0
+	for o: Array in gra.przeszkody(a):
+		var d: Vector3 = o[0] - p; var z := d.dot(f); if z < 0 or z > 24: continue
+		if absf(d.dot(r)) > o[3] + 1.0 or absf(d.y) > 3: continue
+		var od: float = z - dl - o[1] - 1.4; lim = minf(lim, maxf(0.0, o[2]) + (sqrt(maxf(0, od) * 6.5) if od > .2 else 0.0))
+	return lim
+
+# droga po sieci ulic do wskazanego miejsca
+func wyslij(a: Auto, cel: Vector3, odstep := 9.0) -> bool:
+	var t: Dictionary = a.tor; if t == null or t.is_empty(): return false
+	var c: Array = gra.zaj.rzut(cel); var ks: int = c[0]; var k0: Array = [t.s, t.k] if t.b == null else [t.cel[0], t.cel[1]]; var K := {}; var skad := {}; var Q := [[0.0, k0]]; K[k0] = 0.0; var mety := []
+	if t.b == null and t.s == ks: var u: float = c[1] if t.k > 0 else seg[ks].dl - c[1]; if u - odstep > t.d + 6: t.tr = []; t.kon = [ks, u - odstep]; t.erase("przy"); return true
+	while Q.size():
+		var im := 0; for i in Q.size(): if Q[i][0] < Q[im][0]: im = i
+		var q: Array = Q.pop_at(im); var e: Array = q[1]; if q[0] > K[e]: continue
+		if e[0] == ks and e != k0: mety.append(e); break
+		var w: int = seg[e[0]].b if e[1] > 0 else seg[e[0]].a
+		for n: Array in wyj[w]:
+			if n[0] == e[0]: continue
+			var kl: float = q[0] + seg[n[0]].dl + 20.0; var kn := [n[0], n[1]]
+			if not K.has(kn) or kl < K[kn]: K[kn] = kl; skad[kn] = e; Q.append([kl, kn])
+	if mety.is_empty(): return false
+	var L := []; var e: Array = mety[0]
+	while e != k0: L.push_front(e); e = skad[e]
+	var kie: int = mety[0][1]; var u2: float = c[1] if kie > 0 else seg[ks].dl - c[1]; t.erase("przy"); t.tr = L; t.kon = [ks, clampf(u2 - odstep, 3.0, seg[ks].dl - 1.0)]; if t.b == null: _dalej(a)
+	return true
+
+# auto z własnej jazdy wraca do ruchu na najbliższy pas
+func przyjmij(a: Auto) -> void:
+	var c: Array = gra.zaj.rzut(a.global_position); var s: Dictionary = seg[c[0]]; var kier := 1 if pkt(c[0], 1, 0, c[1])[1].dot(a.global_basis.z) >= 0 else -1; a.prowadzi = false; a.gaz = 0; a.skret = 0; a.reczny = true; a.linear_velocity = Vector3.ZERO; a.angular_velocity = Vector3.ZERO
+	a.tor = {s = c[0], k = kier, p = int(s.pasy) - 1, d = minf((c[1] if kier > 0 else s.dl - c[1]) + 8.0, s.dl), v = 0.0, cel = [], b = null, bt = 0.0, stoi = 0.0, pow = [a.global_transform, 0.0]}; a.freeze = true; a.zaparkowane = false; if not a in auta: auta.append(a)
+	_dalej(a)

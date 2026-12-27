@@ -91,7 +91,7 @@ func _ustawienia(m: MarginContainer) -> void:
 	var gf := [["Auto", -1], ["Niska", 0], ["Średnia", 1], ["Wysoka", 2]]; if not OS.has_feature("mobile"): gf.append(["Najwyższa", 3])
 	_wiersz(w, "Grafika", gf, "grafika"); _wiersz(w, "Auta i ludzie", [["Mało", .55], ["Średnio", 1.0], ["Dużo", 1.5]], "ruch"); _wiersz(w, "Upływ czasu", [["Stoi", 0.0], ["Wolno", .5], ["Zwykły", 1.0], ["Szybko", 4.0]], "czas")
 	_wiersz(w, "Otoczenie i morze", [["Cicho", 0.0], ["Średnio", .5], ["Głośno", 1.0]], "g_oto"); _wiersz(w, "Auta i kroki", [["Cicho", 0.0], ["Średnio", .5], ["Głośno", 1.0]], "g_efe"); _wiersz(w, "Głosy ludzi", [["Wyłącz", 0.0], ["Średnio", .5], ["Głośno", 1.0]], "g_glo")
-	_wiersz(w, "Muzyka i radio", [["Wyłącz", 0.0], ["Średnio", .5], ["Głośno", 1.0]], "g_muz"); _wiersz(w, "Czułość kamery", [["Mała", .6], ["Zwykła", 1.0], ["Duża", 1.6]], "czul"); _wiersz(w, "Podpowiedzi o przepisach", [["Tak", true], ["Nie", false]], "przepisy"); _wiersz(w, "Strony przycisków", [["Zwykłe", false], ["Zamienione", true]], "strony"); if OS.has_feature("mobile"): _wiersz(w, "Drgania", [["Tak", true], ["Nie", false]], "drgania")
+	_wiersz(w, "Muzyka i radio", [["Wyłącz", 0.0], ["Średnio", .5], ["Głośno", 1.0]], "g_muz"); _wiersz(w, "Czułość kamery", [["Mała", .6], ["Zwykła", 1.0], ["Duża", 1.6]], "czul"); _wiersz(w, "Przepisy drogowe", [["Tak", true], ["Nie", false]], "przepisy"); _wiersz(w, "Kontrole policji", [["Tak", true], ["Nie", false]], "policja"); _wiersz(w, "Zmienna pogoda", [["Tak", true], ["Nie", false]], "pogoda"); _wiersz(w, "Strony przycisków", [["Zwykłe", false], ["Zamienione", true]], "strony"); if OS.has_feature("mobile"): _wiersz(w, "Drgania", [["Tak", true], ["Nie", false]], "drgania")
 	_wiersz(w, "Kierowanie na ekranie", [["Strzałki", false], ["Gałka", true]], "galka_a"); _wiersz(w, "Kamera sama za plecy", [["Tak", true], ["Nie", false]], "za_plecy")
 	_wiersz(w, "Licznik klatek", [["Nie", false], ["Tak", true]], "fps")
 
@@ -137,6 +137,8 @@ func _wstecz() -> void:
 		"": otworz("pauza")
 		"start": pass
 		"pauza": gra.graj()
+		"mandat": gra.pol.przyjmuje()
+		"gierka": gra.graj(); if gra.zaj.po_quizie.is_valid(): gra.zaj.wynik("quiz", 0)
 		"moda", "szafa", "wlosy", "warsztat": _cofnij_podglad(); gra.zapisz(); wroc()
 		_: gra.zapisz(); wroc()
 
@@ -182,6 +184,16 @@ func _wybor(_m: MarginContainer) -> void:
 			, pi, 560); v.add_child(b); if pi: b.grab_focus.call_deferred()
 		pi = false
 	v.add_child(guzik("Dziękuję, nic więcej" if _wy[2].size() else "Dziękuję", gra.graj, false, 560))
+
+var _man := {}
+func mandat(d: Dictionary) -> void: _man = d; otworz("mandat")
+func _mandat(_m: MarginContainer) -> void:   # bloczek mandatowy
+	_tlo(.42); var c := CenterContainer.new(); c.set_anchors_preset(PRESET_FULL_RECT); c.mouse_filter = MOUSE_FILTER_IGNORE; box.add_child(c); var p := PanelContainer.new(); var st := sb(Color("fdf6e6"), 14, 3, Color("2b4a8f")); st.content_margin_left = 30; st.content_margin_right = 30; st.content_margin_top = 18; st.content_margin_bottom = 22; p.add_theme_stylebox_override("panel", st); c.add_child(p); var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 9); p.add_child(v); var sz := 660.0 if not pion else 610.0
+	var N := func(t: String, r: int, k := Color("22304f"), f: Font = null) -> Label: var l := napis(t, r, k, f); l.add_theme_constant_override("outline_size", 0); return l
+	var gl := HBoxContainer.new(); gl.custom_minimum_size.x = sz; v.add_child(gl); var ty: Label = N.call("Mandat", 52, Color("2b4a8f"), fb); ty.size_flags_horizontal = SIZE_EXPAND_FILL; gl.add_child(ty); var kt: Label = N.call(_man.kto, 24); gl.add_child(kt); v.add_child(HSeparator.new())
+	for q: Array in _man.L: var h := HBoxContainer.new(); v.add_child(h); var a: Label = N.call(q[0], 25); a.size_flags_horizontal = SIZE_EXPAND_FILL; a.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; a.custom_minimum_size.x = sz - 250; h.add_child(a); var b: Label = N.call("%d zł, %d pkt" % [q[1], q[2]], 25, Color("b0322a")); b.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; b.custom_minimum_size.x = 230; h.add_child(b)
+	v.add_child(HSeparator.new()); var o: Label = N.call("Tyle kosztuje to na prawdziwej drodze. W grze płacisz jedną dziesiątą%s: %d zł. Punkty karne po tym mandacie: %d z 24." % [", a za pomoc połowę tego" if _man.pomoc else "", _man.gra, mini(24, gra.pol.suma() + _man.pk)], 22); o.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; o.custom_minimum_size.x = sz; v.add_child(o)
+	var bx := BoxContainer.new(); bx.vertical = pion; bx.add_theme_constant_override("separation", 12); v.add_child(bx); var g := guzik("Przyjmuję, %d zł" % _man.gra, gra.pol.przyjmuje, true, sz if pion else sz * .46); bx.add_child(g); g.grab_focus.call_deferred(); bx.add_child(guzik("Odpowiem na pytania z przepisów", gra.pol.tlumaczy, false, sz if pion else sz * .54 - 12))
 
 func _gierka(_m: MarginContainer) -> void:
 	var g := Gierki.new(); box.add_child(g); g.set_anchors_and_offsets_preset(PRESET_FULL_RECT); g.start(gra_typ, gra); g.koniec.connect(func(n: int): gra.zaj.wynik(gra_typ, n); gra.graj()); var b := guzik("Koniec", _wstecz, false, 150); b.position = Vector2(26 + gra.hud.ml, 24 + gra.hud.mt); b.focus_mode = FOCUS_NONE; box.add_child(b)

@@ -27,7 +27,7 @@ var _rn := -1        # co ma grać poza autem
 func _ready() -> void:
 	for n in ["silnik", "silnik_v8", "morze", "miasto", "ptaki", "swierszcze", "klakson", "pisk", "wiatr"]:
 		var a: AudioStreamWAV = load("res://dzwieki/%s.wav" % n); a.loop_mode = AudioStreamWAV.LOOP_FORWARD; a.loop_begin = 0; a.loop_end = int(a.get_length() * a.mix_rate); S[n] = a
-	for n in ["mewa1", "mewa2", "stuk", "stuk_maly", "drzwi", "plusk", "odkrycie", "klik", "rozrusznik", "krok_b0", "krok_b1", "krok_b2", "krok_p0", "krok_p1", "krok_p2", "krok_d0", "krok_d1", "krok_d2", "moneta", "wygrana", "pudlo", "ton", "zbierz", "dzwonek", "hau", "hau2", "miau", "muu", "bee", "ihaha", "kwa", "ko", "gru", "chrum", "skrzydla", "kup", "gwizdek", "tik"]: S[n] = load("res://dzwieki/%s.wav" % n)
+	for n in ["mewa1", "mewa2", "stuk", "stuk_maly", "drzwi", "plusk", "odkrycie", "klik", "rozrusznik", "krok_b0", "krok_b1", "krok_b2", "krok_p0", "krok_p1", "krok_p2", "krok_d0", "krok_d1", "krok_d2", "moneta", "wygrana", "pudlo", "ton", "zbierz", "dzwonek", "hau", "hau2", "miau", "muu", "bee", "ihaha", "kwa", "ko", "gru", "chrum", "skrzydla", "kup", "gwizdek", "tik", "krotkofalowka", "aparat", "klakson1", "grzmot"]: S[n] = load("res://dzwieki/%s.wav" % n)
 	for n in ["Otoczenie", "Efekty", "Glosy", "Muzyka"]: AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, n)
 	for n in ["morze", "miasto", "ptaki", "swierszcze", "wiatr"]: var a := AudioStreamPlayer.new(); a.stream = S[n]; a.volume_db = -80; a.bus = "Otoczenie"; add_child(a); a.play(randf() * 3); tla[n] = a
 	for a: AudioStreamPlayer in [sil, opony, klak]: a.bus = "Efekty"; a.volume_db = -80; add_child(a)
@@ -90,4 +90,4 @@ func _process(dt: float) -> void:
 	if _n % 12 == 0:   # silniki najbliższych aut
 		var L: Array = gra.ruch.auta.filter(func(a): return a.global_position.distance_squared_to(p) < 4900.0); L.sort_custom(func(a, b): return a.global_position.distance_squared_to(p) < b.global_position.distance_squared_to(p))
 		for i in obce.size(): var a := obce[i]; a.set_meta("au", L[i] if i < L.size() else false); a.stream_paused = i >= L.size(); if i < L.size() and not a.playing: a.play(randf())
-	for a in obce: var o = a.get_meta("au"); if o is Auto and is_instance_valid(o): a.global_position = o.global_position + Vector3(0, .6, 0); a.pitch_scale = lerpf(a.pitch_scale, .6 + fposmod(o.v, 8.0) * .07 + o.v * .02, dt * 4)
+	for a in obce: var o = a.get_meta("au"); if typeof(o) == TYPE_OBJECT and is_instance_valid(o): a.global_position = o.global_position + Vector3(0, .6, 0); a.pitch_scale = lerpf(a.pitch_scale, .6 + fposmod(o.v, 8.0) * .07 + o.v * .02, dt * 4)

@@ -65,6 +65,15 @@ func idz(v: float) -> void:
 	elif v < 4.9: graj("trucht", v / 3.4)
 	else: graj("biegnie", v / 6.4)
 
+# dłoń do podanego miejsca (układ szkieletu): bok 0 lewa, 1 prawa. Wołać po przeliczeniu animacji.
+func siegnij(bok: int, cel: Vector3, lok := .35) -> void:
+	var a := 3 + bok * 2; var b := a + 1; var P := sk.get_bone_global_pose(sk.get_bone_parent(a)); var S := P * sk.get_bone_pose_position(a); var l1 := sk.get_bone_pose_position(b).length(); var l2 := .5; var d := cel - S; var dl := clampf(d.length(), .25, l1 + l2 - .01); var n := d.normalized()
+	var u := (l1 * l1 + dl * dl - l2 * l2) / (2.0 * dl); var hh := sqrt(maxf(0.0, l1 * l1 - u * u)); var w := Vector3((1.0 if bok == 0 else -1.0) * lok, -1, -.15); w = (w - n * w.dot(n)).normalized(); var E := S + n * u + w * hh
+	var q1 := Quaternion(Vector3.DOWN, (E - S).normalized()); var q2 := Quaternion(Vector3.DOWN, (S + n * dl - E).normalized()); sk.set_bone_pose_rotation(a, P.basis.get_rotation_quaternion().inverse() * q1); sk.set_bone_pose_rotation(b, q1.inverse() * q2)
+
+# przedmiot w dłoni; miejsce podaje się przy każdym siegnij przez .position
+func trzymaj(r: Node3D) -> void: sk.add_child(r)
+
 func mrugaj(dt: float) -> void:
 	_mr -= dt; if _mr < -.14: _mr = randf_range(1.6, 5)
 	if sk.get_bone_count() > 11: sk.set_bone_pose_scale(11, Vector3(1, .12 if _mr < 0 else 1.0, 1))

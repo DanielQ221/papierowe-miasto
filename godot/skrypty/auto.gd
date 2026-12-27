@@ -30,6 +30,7 @@ var poslizg := 0.0
 var v := 0.0             # prędkość do przodu
 var kto: Node3D = null    # kierowca na fotelu
 var gracz := false
+var prowadzi := false     # radiowóz w pościgu: prowadzi go kierowca z gry
 var tor = null           # stan auta w ruchu ulicznym
 var luzem := 0.0
 var zaparkowane := false
@@ -64,6 +65,7 @@ func przejmij(on: bool) -> void:   # auto gracza ma osobne drzwi i kierownicę
 	if on: tor = null; zaparkowane = false; freeze = false; sleeping = false; contact_monitor = true; max_contacts_reported = 6
 	else: gaz = 0; skret = 0; reczny = true; contact_monitor = false
 
+func osobne(on: bool) -> void: cale.visible = not on; for o in osobno: o.visible = on
 func fotel() -> Vector3: var s: Array = opis.seat; return Vector3(s[0], s[1], s[2])
 func wejscie(bok := 1.0) -> Vector3: return global_transform * Vector3((float(opis.mx[0]) + .55) * bok, .1, fotel().z + .1)
 
@@ -73,9 +75,9 @@ func uwolnij() -> void:   # zderzenie wyrywa auto z toru
 func _physics_process(dt: float) -> void:
 	if freeze:
 		_kola_na_torze(dt); return
-	if not gracz and linear_velocity.length_squared() < .02 and angular_velocity.length_squared() < .02 and na_ziemi >= 3:
+	if not gracz and not prowadzi and linear_velocity.length_squared() < .02 and angular_velocity.length_squared() < .02 and na_ziemi >= 3:
 		if luzem <= 0 and tor == null: freeze = true
-	luzem = maxf(0, luzem - dt); if not gracz: gaz = 0; reczny = true
+	luzem = maxf(0, luzem - dt); if not gracz and not prowadzi: gaz = 0; reczny = true
 	var B := global_basis; var up := B.y; var sp := get_world_3d().direct_space_state; var com := global_transform * center_of_mass; v = linear_velocity.dot(B.z); var av := absf(v)
 	var mk: float = D[3] / (1.0 + av * .052); _sk = move_toward(_sk, skret * mk, dt * (2.6 if absf(skret) > .05 else 4.0)); na_ziemi = 0; poslizg = 0; var N0 := mass * 9.8 * .25; var ks := N0 / .1; var cs := .62 * sqrt(ks * mass * .25); var skok := .2
 	for i in 4:
@@ -90,7 +92,7 @@ func _physics_process(dt: float) -> void:
 		var nap: bool = tyl == (D[6] == 1)
 		if gaz > 0: 
 			if v < -.6: Ff = D[5] * mass * .25 * gaz
-			elif nap: Ff = D[1] * mass * .5 * gaz * clampf(1.15 - pow(maxf(0, v) / D[2], 2.0), 0, 1)
+			elif nap: Ff = D[1] * (1.35 if prowadzi else 1.0) * mass * .5 * gaz * clampf(1.15 - pow(maxf(0, v) / D[2], 2.0), 0, 1)
 		elif gaz < 0:
 			if v > .6: Ff = D[5] * mass * .25 * gaz
 			elif nap: Ff = D[1] * .55 * mass * .5 * gaz * clampf(1.0 - av / 9.0, 0, 1)
@@ -110,11 +112,14 @@ func _naw(hit: Dictionary) -> float:
 	return .8 if Engine.get_main_loop().root.get_meta("mokro", 0.0) > .5 else 1.0
 
 var _pv := Vector3.ZERO
+var przed := Vector3.ZERO   # prędkość tuż przed uderzeniem
 func _zderzenia() -> void:
-	var dv := (_pv - linear_velocity).length(); _pv = linear_velocity; _uderz -= .016
+	var dv := (_pv - linear_velocity).length(); przed = _pv; _pv = linear_velocity; _uderz -= .016
+	var w: Node = null
 	for b in get_colliding_bodies():
+		if b is Auto: w = b
 		if b is Auto and b.freeze: b.uwolnij(); b.apply_central_impulse((b.global_position - global_position).normalized() * mass * clampf(_pv.length(), 1, 14) * .35)
-	if dv > 2.2 and _uderz < 0: _uderz = .25; uderzenie.emit(dv, null)
+	if dv > 2.2 and _uderz < 0: _uderz = .25; uderzenie.emit(dv, w)
 
 func _kola(dt: float) -> void:
 	obr += v * dt / rk

@@ -40,7 +40,7 @@ static func grube() -> Font: return load("res://czcionki/Grandstander-Gruby.ttf"
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE; dotyk = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile"); podp = 0.0 if dotyk else 26.0
-	for n in ["bieg", "skok", "wsiadz", "wysiadz", "gaz", "hamulec", "reczny", "klakson", "kamera", "lewo", "prawo", "pauza", "mapa", "postaw", "gwiazda", "auto", "strzalka", "drzwi", "reka", "rower", "lodz", "moneta", "paczka", "lapa", "radio", "cel", "kosz", "medal", "muszla", "krzeslo", "pomoc", "plecak", "cofnij"]: ik[n] = load("res://ikony/%s.svg" % n)
+	for n in ["bieg", "skok", "wsiadz", "wysiadz", "gaz", "hamulec", "reczny", "klakson", "kamera", "lewo", "prawo", "pauza", "mapa", "postaw", "gwiazda", "auto", "strzalka", "drzwi", "reka", "rower", "lodz", "moneta", "paczka", "lapa", "radio", "cel", "kosz", "medal", "muszla", "krzeslo", "pomoc", "plecak", "cofnij", "radar", "kogut", "gada"]: ik[n] = load("res://ikony/%s.svg" % n)
 	mm.shader = load("res://shadery/mapka.gdshader"); mm.set_shader_parameter("mapa", load("res://swiat/mapa.png")); mapka.material = mm; mapka.show_behind_parent = true; mapka.mouse_filter = MOUSE_FILTER_IGNORE; mapka.size = Vector2(176, 176); add_child(mapka)
 	get_viewport().size_changed.connect(uklad); uklad.call_deferred()
 
@@ -176,7 +176,9 @@ func _draw() -> void:
 	if gra.auto == null and gra.energia < gra.zaj.kond - 1:
 		var bx := Rect2(c.x - 60, c.y + 194, 120, 9); draw_rect(bx, Color(GR, .7)); draw_rect(Rect2(bx.position + Vector2(1.5, 1.5), Vector2(117 * gra.energia / gra.zaj.kond, 6)), KO if gra.energia < 25 else Color("7fd6a0"))
 	if gra.auto:
-		var v := int(absf(gra.auto.v) * 3.6 + .5); var k := Color.WHITE if v <= 52 or not gra.w_miescie(gra.srodek()) else ZL; var sx := W * .5; var sy := H - (400.0 if pion and dotyk else 34.0); tekst(Vector2(sx + 6, sy), str(v), fb, 72, k, 2); tekst(Vector2(sx + 14, sy - 2), "km/h", fb, 26, Color(1, 1, 1, .85))
+		var v := int(absf(gra.auto.v) * 3.6 + .5); var li: int = gra.pol.rd.get("lim", 999); var k := Color.WHITE if v <= li + 3 else (ZL if v <= li + 10 else Color("ff8a70")); var sx := W * .5; var sy := H - (400.0 if pion and dotyk else 34.0); tekst(Vector2(sx + 6, sy), str(v), fb, 72, k, 2); tekst(Vector2(sx + 14, sy - 2), "km/h", fb, 26, Color(1, 1, 1, .85))
+		var lm: int = gra.pol.rd.get("lim", 0); if lm > 0 and gra.ust.przepisy: var zc := Vector2(sx + 108, sy - 28); draw_circle(zc, 31, Color.WHITE, true, -1, true); draw_arc(zc, 26.5, 0, TAU, 48, Color("d8261c"), 8, true); var zs := fb.get_string_size(str(lm), HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x; draw_string(fb, zc + Vector2(-zs * .5, 11.5), str(lm), HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color("15171d"))
+		var rn: String = gra.pol.radar_napis(); if rn != "": tekst(Vector2(sx, sy - 82), rn, fb, 34, gra.pol.rad_k, 1)
 	if _wt > 0: tekst(Vector2(W * .5, H * .4), wielki, fb, 130, Color(1, .86, .45, clampf(_wt * 3, 0, 1)), 1)
 	_guziki(W, H)
 

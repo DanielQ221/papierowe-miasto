@@ -68,7 +68,7 @@ func _physics_process(dt: float) -> void:
 	var g: Vector3 = gra.srodek(); var gp: Vector3 = gra.gracz.global_position; var pieszo: bool = gra.auto == null
 	for i in os_.size():
 		var o := os_[i]; var w: Postac = o.w; var p: Vector3 = o.p; var d2 := Vector2(p.x - g.x, p.z - g.z).length_squared()
-		if d2 > 118.0 * 118.0: if (_n + i) % 20 == 0: _postaw(o)
+		if d2 > 118.0 * 118.0: if (_n + i) % 20 == 0: o.erase("ranny"); w.pochyl = 0.0; _postaw(o)
 		if d2 > 118.0 * 118.0: continue
 		var kr := 1 if d2 < 900 else (2 if d2 < 3600 else 4); o.cz -= dt; o.hej = maxf(0, o.hej - dt)
 		match o.st:
@@ -91,7 +91,11 @@ func _physics_process(dt: float) -> void:
 				if o.cz <= 0: o.st = "idzie"; mow(o, OJ, "uwaga")
 			"leci":
 				w.pochyl = move_toward(w.pochyl, 1.0, dt * 2.6); o.p += o.vy * dt; o.vy.y -= 14 * dt; if o.p.y <= 2.05: o.p.y = 2.05; o.vy *= pow(.02, dt); o.vy.y = 0; if o.cz < 1.6 and w.teraz != "lezy": w.graj("lezy", 1, .25)
+				if o.cz <= 0 and o.get("ranny", false): o.st = "czeka"; o.p.y = 2.05; continue
 				if o.cz <= 0: o.st = "wstaje"; o.cz = 1.25; w.graj("wstaje", 1, .2)
+			"czeka":   # leży i czeka na ratowników
+				w.pochyl = move_toward(w.pochyl, 1.0, dt * 2.6); if o.p.y > 2.06: o.p.y = maxf(2.05, o.p.y - dt * 4)
+				if w.teraz != "lezy" and o.cz < 0: w.graj("lezy", 1, .25)
 			"wstaje":
 				w.pochyl = move_toward(w.pochyl, 0.0, dt * 1.9); if o.cz <= 0: w.pochyl = 0.0; o.st = "idzie"; o.hej = 0.0; mow(o, OJ, "wstaje")
 		w.position = o.p; w.rotation.y = o.h
@@ -123,5 +127,7 @@ func _auta(o: Dictionary, p: Vector3) -> void:
 		var d: Vector3 = p - a.global_position; if d.length_squared() > 160 or absf(d.y) > 2.5: continue
 		var f: Vector3 = a.global_basis.z; var v: Vector3 = f * a.v if a.freeze else a.linear_velocity; var sp := v.length(); if sp < 2.2: continue
 		var n := v / sp; var z := d.dot(n); var r := n.cross(Vector3.UP); var x := d.dot(r); var pl: float = a.opis.mx[2]
-		if z > -pl and z < pl + .35 and absf(x) < 1.22: o.st = "leci"; o.cz = 2.6; o.vy = n * minf(sp * .55, 7) + r * signf(x) * 1.5 + Vector3.UP * minf(2.0 + sp * .16, 4.5); o.w.graj("spada", 1.2, .08); gra.stuk(p, .5); o.hej = 0.0; mow(o, OJ, "ala"); return
-		if z > 0 and z < 3.0 + sp * .55 and absf(x) < 1.9 and (a == gra.auto or not a.freeze): o.st = "skok"; o.cz = .55; o.vy = r * (1.0 if x >= 0 else -1.0) * 4.6 + Vector3.UP * 2.6; o.w.graj("skacze", 1.0, .06); o.h = atan2(o.vy.x, o.vy.z); return
+		if z > -pl and z < pl + .35 and absf(x) < 1.22: o.st = "leci"; o.cz = 2.6; o.vy = n * minf(sp * .55, 7) + r * signf(x) * 1.5 + Vector3.UP * minf(2.0 + sp * .16, 4.5); o.w.graj("spada", 1.2, .08); gra.stuk(p, .5); o.hej = 0.0; mow(o, OJ, "ala"); if a == gra.auto: gra.pol.potracony(o, sp)
+		if o.st == "leci": return
+		if z > 0 and z < 3.0 + sp * .55 and absf(x) < 1.9 and (a == gra.auto or not a.freeze): o.st = "skok"; o.cz = .55; o.vy = r * (1.0 if x >= 0 else -1.0) * 4.6 + Vector3.UP * 2.6; o.w.graj("skacze", 1.0, .06); o.h = atan2(o.vy.x, o.vy.z); if a == gra.auto and o.os >= 0: gra.pol.zlam("pieszy")
+		if o.st == "skok": return

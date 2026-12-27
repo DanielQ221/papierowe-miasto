@@ -6,7 +6,7 @@ const START := Vector3(-22.5, 2.2, 10.6)
 const ZATOKA := Vector3(-30.5, 2.14, 8.85)   # miejsce postojowe przy promenadzie, skosem do jezdni, żeby auto wyjechało na samym gazie
 const ZATOKA_H := 2.18
 const PLIK := "user://zapis.json"
-var ust := {grafika = -1, ruch = 1.0, czas = 1.0, g_oto = .5, g_efe = .5, g_glo = .5, czul = 1.0, przepisy = true, strony = false, drgania = true, fps = false, odl_p = 1.0, odl_a = 1.0, galka_a = false, za_plecy = true, g_muz = .5, radio = 0}
+var ust := {grafika = -1, ruch = 1.0, czas = 1.0, g_oto = .5, g_efe = .5, g_glo = .5, czul = 1.0, przepisy = true, strony = false, drgania = true, fps = false, odl_p = 1.0, odl_a = 1.0, galka_a = false, za_plecy = true, g_muz = .5, radio = 0, policja = true, pogoda = true}
 var sw := Swiat.new()
 var ruch := Ruch.new()
 var ludzie := Ludzie.new()
@@ -14,6 +14,7 @@ var stali := Stali.new()
 var zw := Zwierzeta.new()
 var zaj := Zajecia.new()
 var wn := Wnetrza.new()
+var pol := Policja.new()
 var akcja := {}              # co można zrobić w tym miejscu: {t, op, ik, d, f}
 var siedze := {}             # {typ, wr: skąd usiadł}
 var zasl := ColorRect.new()
@@ -67,10 +68,11 @@ var kto := "h1"
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS; _wczytaj(); get_tree().auto_accept_quit = true; get_tree().quit_on_go_back = false
-	add_child(sw); ruch.name = "Ruch"; add_child(ruch); ludzie.name = "Ludzie"; add_child(ludzie); ludzie.add_child(stali); add_child(zw); add_child(zaj); add_child(wn); gracz = Gracz.new(kto); gracz.position = START; gracz.h = -PI * .45; add_child(gracz); kam.far = 6000; kam.near = .12; kam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(kam); kam.make_current(); dz.gra = self; add_child(dz)
+	add_child(sw); ruch.name = "Ruch"; add_child(ruch); ludzie.name = "Ludzie"; add_child(ludzie); ludzie.add_child(stali); add_child(zw); add_child(zaj); add_child(wn); add_child(pol); gracz = Gracz.new(kto); gracz.position = START; gracz.h = -PI * .45; add_child(gracz); kam.far = 6000; kam.near = .12; kam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(kam); kam.make_current(); dz.gra = self; add_child(dz)
 	var w := CanvasLayer.new(); add_child(w); hud.gra = self; w.add_child(hud); zasl.set_anchors_preset(Control.PRESET_FULL_RECT); zasl.color = Color(.03, .04, .08, 0); zasl.mouse_filter = Control.MOUSE_FILTER_IGNORE; zasl.visible = false; w.add_child(zasl); menu.gra = self; w.add_child(menu); fpsl.position = Vector2(26, 690); w.add_child(fpsl)
 	gracz.gra = self; gracz.krok.connect(dz.krok); gracz.plusk.connect(func(): dz.graj("plusk")); await get_tree().physics_frame; await get_tree().physics_frame
-	zaj.z_zapisu(_czk.get("z", {}) if _czk.get("z", {}) is Dictionary else {}); moje = Auto.new(zaj.auto_r, Color(zaj.auto_k)); add_child(moje); _zatoka(); _moje_na_start(); ruch.start(sw, self); ludzie.start(sw, self); wn.start(self); zaj.start(self); stali.start(self); zw.start(self); gracz.ubierz(zaj.postac()); energia = zaj.kond; _miejsca(); zastosuj(); menu.otworz("start")
+	zaj.z_zapisu(_czk.get("z", {}) if _czk.get("z", {}) is Dictionary else {}); if _czk.get("pol") is Dictionary: pol.z_zapisu(_czk.pol)
+	pol.gra = self; moje = Auto.new(zaj.auto_r, Color(zaj.auto_k)); add_child(moje); _zatoka(); _moje_na_start(); ruch.start(sw, self); ludzie.start(sw, self); wn.start(self); zaj.start(self); stali.start(self); zw.start(self); pol.start(self); gracz.ubierz(zaj.postac()); energia = zaj.kond; _miejsca(); zastosuj(); menu.otworz("start")
 
 func _moje_na_start() -> void:
 	moje.kto = null; moje.freeze = true; moje.zaparkowane = true; moje.v = 0; moje.global_transform = Transform3D(Basis(Vector3.UP, ZATOKA_H), ZATOKA + Vector3(0, .02, 0)); moje.reset_physics_interpolation()
@@ -106,7 +108,7 @@ func _wczytaj() -> void:
 
 func zapisz() -> void:
 	if miejsca.is_empty(): return
-	_czk = {wersja = 2, kto = kto, ust = ust, z = zaj.do_zapisu(), miejsca = miejsca.filter(func(m): return m.ok).map(func(m): return m.n)}; var f := FileAccess.open(PLIK, FileAccess.WRITE); if f: f.store_string(JSON.stringify(_czk))
+	_czk = {wersja = 2, kto = kto, ust = ust, z = zaj.do_zapisu(), pol = pol.do_zapisu(), miejsca = miejsca.filter(func(m): return m.ok).map(func(m): return m.n)}; var f := FileAccess.open(PLIK, FileAccess.WRITE); if f: f.store_string(JSON.stringify(_czk))
 
 func zastosuj() -> void:
 	var mob := OS.has_feature("mobile"); poziom = int(ust.grafika) if int(ust.grafika) >= 0 else (1 if mob else 2); var p := poziom; var v := get_viewport()
@@ -140,9 +142,9 @@ func stan_menu(s: String) -> void:
 
 const LUSTRO := ["postac", "moda", "szafa", "wlosy"]     # ekrany, na których widać bohatera z przodu
 func tryby() -> void:   # w środku budynku ulica stoi, żeby telefon miał lżej
-	var w := wn.srodek and zaj.film_.is_empty(); for n: Node in [sw, ruch, ludzie, zw, gracz, dz, zaj, wn]: n.process_mode = PROCESS_MODE_PAUSABLE
+	var w := wn.srodek and zaj.film_.is_empty(); for n: Node in [sw, ruch, ludzie, zw, gracz, dz, zaj, wn, pol]: n.process_mode = PROCESS_MODE_PAUSABLE
 	if not stan in ["pauza", "ustawienia", "mapa"]: dz.process_mode = PROCESS_MODE_ALWAYS
-	if w: for n: Node in [ruch, ludzie, zw]: n.process_mode = PROCESS_MODE_DISABLED
+	if w: for n: Node in [ruch, ludzie, zw, pol]: n.process_mode = PROCESS_MODE_DISABLED
 
 func zaslon(on: bool) -> void:
 	zasl.visible = true; var t := create_tween(); t.tween_property(zasl, "color:a", 1.0 if on else 0.0, .22); await t.finished; if not on: zasl.visible = false
@@ -168,6 +170,7 @@ func srodek() -> Vector3:
 func kierunek() -> float: var b := auto.global_basis.z if auto else Vector3(sin(gracz.h), 0, cos(gracz.h)); return atan2(-b.x, -b.z)
 func widzi(p: Vector3) -> bool: return kam.global_position.distance_to(p) < 190 and kam.is_position_in_frustum(p + Vector3(0, 1, 0))
 func w_miescie(p: Vector3) -> bool: return Teren.miasto(p.x, p.z) > .6
+func mokro() -> float: return sw.mokro
 func woda(p: Vector3) -> float: var j: Array = sw.dane.jezioro; return j[1] if Vector2(p.x - j[0], p.z - j[2]).length() < j[3] else 0.0
 func od_drogi(p: Vector3) -> float:
 	var d := 1e9; for s: Dictionary in ruch.seg: if s.P.size() > 2: for q: Vector3 in s.P: d = minf(d, Vector2(q.x - p.x, q.z - p.z).length_squared())
@@ -183,10 +186,12 @@ func przeszkody(a: Auto) -> Array:   # inne auta i ludzie na jezdni widziani prz
 		for b: Auto in ruch.stojace + zaj.spec: if not b.zaparkowane: _pr.append([b.global_position, b.opis.mx[2], b.opis.mx[0], b.global_basis.z, b.linear_velocity, b])
 		if moje and not moje.zaparkowane or auto == moje and moje: _pr.append([moje.global_position, moje.opis.mx[2], moje.opis.mx[0], moje.global_basis.z, moje.linear_velocity, moje])
 		for o: Dictionary in ludzie.os_:
-			if o.p.y < -5 or o.os < 0 and o.st != "leci" and o.st != "skok": continue
+			if o.p.y < -5 or o.os < 0 and not o.st in ["leci", "skok", "czeka", "wstaje"]: continue
 			var k2: Vector3 = ludzie.dokad(o)   # przed idącym po pasach kierowca zwalnia wcześniej
 			if k2 == Vector3.ZERO: _pr.append([o.p, .5, .75, Vector3.BACK, Vector3.ZERO, null])
 			else: _pr.append([o.p + k2 * 1.7, 2.3, .6, k2, Vector3.ZERO, null])
+		for b in pol.wozy: if not b.zaparkowane: _pr.append([b.global_position, b.opis.mx[2], b.opis.mx[0], b.global_basis.z, b.linear_velocity, b])
+		for w in pol.piesi: if is_instance_valid(w): _pr.append([w.global_position, .5, .75, Vector3.BACK, Vector3.ZERO, null])
 		if auto == null: _pr.append([gracz.global_position, .6, .8, Vector3.BACK, Vector3.ZERO, null])
 	var f := a.global_basis.z; var r := f.cross(Vector3.UP); var W := []
 	for q: Array in _pr:
@@ -282,7 +287,7 @@ func _licz_akcje() -> void:
 	elif gracz.st != "norm": return
 	elif wn.srodek: akcja = wn.akcja()
 	else:
-		var nd := 99.0; var L := [zaj.akcja()]; if gracz.row == null and not gracz.plynie: L.append(wn.akcja_miasto()); L.append(zw.akcja())
+		var nd := 99.0; var L := [zaj.akcja(), pol.akcja()]; if gracz.row == null and not gracz.plynie: L.append(wn.akcja_miasto()); L.append(zw.akcja())
 		for q: Dictionary in L: if q.size() and q.d < nd: nd = q.d; akcja = q
 
 func wykonaj() -> void: _licz_akcje(); if akcja.size(): var f: Callable = akcja.f; akcja = {}; f.call()
@@ -315,6 +320,7 @@ func _drzwi(a: Auto, bok: float, otw: bool) -> void:
 
 func wsiadz() -> void:
 	if blisko == null or zajety: return
+	if not pol.prawko: menu.wybor("Prawo jazdy zatrzymane", "Masz 24 punkty karne. Żeby znowu prowadzić, zdaj egzamin: cztery dobre odpowiedzi z pięciu.", [["Zdaję egzamin", pol.egzamin]]); return
 	var a := blisko; zajety = true; blisko = null; gracz.st = "zajety"; gracz.velocity = Vector3.ZERO; gracz.collision_layer = 0; gracz.collision_mask = 0; a.przejmij(true); a.reczny = true; a.gaz = 0
 	var l := a.global_transform.affine_inverse() * gracz.global_position; var bok := 1.0 if l.x >= -.3 else -1.0; if not _wolne(a.wejscie(bok), a): bok = -bok
 	var c := a.wejscie(bok); c.y = grunt(c + Vector3(0, 1.5, 0)); var pr := [gracz.global_position]; if signf(l.x) != bok or absf(l.z) > a.opis.mx[2] - .2: var rog := Vector3(bok * (a.opis.mx[0] + .6), 0, signf(l.z) * (a.opis.mx[2] + .5)); if signf(l.x) != bok: pr.append(a.global_transform * Vector3(signf(l.x) * (a.opis.mx[0] + .6), 0, rog.z)); 
@@ -352,7 +358,9 @@ func _wysiadl(natychmiast: bool) -> void:
 	a.przejmij(false); if a != moje and not a in ruch.stojace and not a in zaj.spec: ruch.stojace.append(a)
 	zajety = false
 
-func _uderzyl(s: float, _w: Node) -> void: stuk(auto.global_position if auto else srodek(), clampf(s / 9.0, .15, 1.0)); if ust.drgania and hud.dotyk and s > 4: Input.vibrate_handheld(40)
+func _uderzyl(s: float, w: Node) -> void:
+	pol.stluczka(w, s)
+	stuk(auto.global_position if auto else srodek(), clampf(s / 9.0, .15, 1.0)); if ust.drgania and hud.dotyk and s > 4: Input.vibrate_handheld(40)
 
 func _na_droge() -> void:   # ratunek, gdyby auto wypadło poza świat
 	var naj := 1e9; var q: Array = []
@@ -375,7 +383,6 @@ func _physics_process(dt: float) -> void:
 		else: _woda = 0
 		if _woda > .9: _utopil()
 		elif not auto is Lodz and auto.global_position.y < grunt(auto.global_position + Vector3(0, 60, 0), 2) - 4: _na_droge()
-		if auto and ust.przepisy and not auto is Lodz: _przepisy()
 	elif wn.srodek: lezy_auto = false
 	else: lezy_auto = false; _granice(); if gracz.st == "norm" and gramy: _potracenie()
 	var pr := auto == null and gracz.bieg and gracz.velocity.length() > 4.5; energia = clampf(energia - dt * (3.6 if gracz.row else 5.5) if pr else energia + dt * (9.0 if gracz.velocity.length() < 2.5 else 5.0), 0, zaj.kond)
@@ -413,17 +420,6 @@ func _potracenie() -> void:
 		var l := a.global_transform.affine_inverse() * p; if absf(l.x) < a.opis.mx[0] + .3 and absf(l.z) < a.opis.mx[2] + .4 and absf(l.y) < 1.6:
 			var v: Vector3 = a.global_basis.z * a.v if a.freeze else a.linear_velocity; if v.length() < 2: continue
 			gracz.przewroc(v.normalized() * minf(v.length() * .7, 7) + a.global_basis.x * signf(l.x) * 1.6 + Vector3(0, 3.0, 0)); stuk(p, .5); powiedz("Uważaj na auta! Przechodź na zielonym."); return
-
-var _cz := {}
-func _przepisy() -> void:   # krótka podpowiedź po wjeździe na czerwonym
-	var p := auto.global_position; var f := auto.global_basis.z; if auto.v < 2 or not w_miescie(p): return
-	for s: Dictionary in sw.syg:
-		var w: Array = sw.dane.wezly[s.w]; var dx: float = p.x - w[0]; var dz_: float = p.z - w[2]; var os := 0 if absf(f.z) > absf(f.x) else 1; var od: float = absf(dz_) - w[4] if os == 0 else absf(dx) - w[3]; var bok: float = absf(dx) - w[3] if os == 0 else absf(dz_) - w[4]
-		var klucz: int = s.w; var przed: bool = bok < 0 and od > 0 and od < 14 and (dz_ * f.z if os == 0 else dx * f.x) < 0
-		if przed: _cz[klucz] = os
-		elif bok < 0 and od < -.5 and _cz.has(klucz):
-			if sw.stan(s, _cz[klucz]) == 0: powiedz("Czerwone światło! Na czerwonym stajemy przed linią.")
-			_cz.erase(klucz)
 
 func _process(dt: float) -> void:
 	for o in _gw: if o.visible: o.rotation.y += dt * 1.6
