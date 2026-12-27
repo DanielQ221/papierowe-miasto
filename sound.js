@@ -1,6 +1,6 @@
 // Wszystkie dźwięki gry powstają w kodzie (WebAudio), bez plików.
 const Snd = (() => {
-  let A, out, fx, mus, amb, noise, on = true, vol = { fx: .8, mus: .35, wsz: 1 }, eng, syr = [], near = [], loops = {}, chirpT = 2, evT = 6, stepD = 0, barT = 0, bar = 0, cofT = 0, kierT = 0, kierN = false, trabT = 3, kamT = 5, tloV = 1, mn = 1, kSil, kSyr, kPog, kSilA;
+  let A, out, fx, mus, amb, noise, on = true, vol = { fx: .8, mus: .35, wsz: 1 }, eng, syr = [], near = [], loops = {}, chirpT = 2, evT = 6, barT = 0, bar = 0, cofT = 0, kierT = 0, kierN = false, trabT = 3, kamT = 5, tloV = 1, mn = 1, kSil, kSyr, kPog, kSilA;
   const now = () => A.currentTime, gain = (v, to) => { const g = A.createGain(); g.gain.value = v; g.connect(to); return g; }, glide = (p, v, t = .08) => p.setTargetAtTime(v, now(), t);
   const osc = (type, f, to) => { const o = A.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(); return o; };
   const filt = (type, f, q, to) => { const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
@@ -125,7 +125,7 @@ const Snd = (() => {
     // wnętrza: tylko muzyka, kroki i przytłumiona ulica
     // pętle silników liczą się przy wczytywaniu, po jednej na wywołanie
     grzej() { for (const n in SIL) if (!fale[n]) { fala(n); return true; } return false; },
-    room(dt, v) { if (!A || !on || A.state !== 'running') return; this.quiet(); if (v > .5) { stepD += v * dt; if (stepD > 1.6) { stepD = 0; const k = Poz.w.ggra; burst(.06, 420 * (.9 + Math.random() * .2), { vol: .18 * k, ft: 'lowpass' }); note(150, .04, { type: 'sine', vol: .1 * k }); } } music(); },
+    room(dt, v) { if (!A || !on || A.state !== 'running') return; this.quiet(); music(); },
     // co klatkę: s = {car, v, gas, steer, off, foot, surf, urban, water, night, rain, wind, birds, cars:[{d,p,v,k}], siren:{d,p}, step}
     tick(dt, s) {
       if (!A || !on || A.state !== 'running') return; const v = Math.abs(s.v || 0), g = s.car && ENG[s.car];
@@ -140,7 +140,6 @@ const Snd = (() => {
       near.forEach((e, i) => { const c = s.cars[i], k = c ? Math.max(0, 1 - c.d / 48) ** 2 : 0, q = c && ENG[c.k] || (c && c.k === 'rower' ? null : ENG.auto); if (!c || !q) { glide(e.g, 0, .12); return; } const u = Math.abs(c.v), K = q.k; let b = 0; while (b < K.length - 1 && u > K[b]) b++; const k0 = b ? K[b - 1] * .45 : 0, r = (u - k0) / (K[b] - k0), obr = q.id + (q.mx - q.id) * Math.min(.9, .75 * r), vr = e.kto === c.kto ? Math.max(-30, Math.min(30, (e.d - c.d) / Math.max(dt, .001))) : 0; e.kto = c.kto; e.d = c.d; e.vr = (e.vr || 0) + (vr - (e.vr || 0)) * Math.min(1, dt * 5); e.gra(q, obr, u > 1 ? .45 : .05, k * .8, e.vr / 260); if (e.p) glide(e.p, c.p); });
       const L = loops, w = now(); glide(L.wind.g, s.wind * (.05 + .03 * Math.sin(w * .37)) + (g ? Math.min(.09, v * .003) : 0), .5); glide(L.wind.f, 380 + 170 * Math.sin(w * .23) + v * 12, .5); glide(L.city.g, s.urban * .3, 1); glide(L.water.g, s.water * (.09 + .035 * Math.sin(w * .8)), .3); glide(L.rain.g, s.rain * .09, .5); glide(L.cricket.g, s.night * .008 * (1 - s.urban * .6), 1);
       syr.forEach((e, i) => { const c = (s.syreny || [])[i]; if (!c) return e.glos(0, 0, 0); const T3 = TRYB[c.k] || TRYB.pol; e.graj(SYR[c.m] ? c.m : w % 11 < 6.5 ? T3[0] : T3[1]); const vr = e.kto === c.kto ? Math.max(-40, Math.min(40, (e.d - c.d) / Math.max(dt, .001))) : 0; e.kto = c.kto; e.d = c.d; e.dv += (vr - e.dv) * Math.min(1, dt * 4); e.glos(Math.max(0, 1 - c.d / 110) ** 1.8 * (i ? .1 : .15), c.p || 0, e.dv * 6); if (c.k === 'str' && c.d < 60 && (trabT -= dt) < 0) { trabT = 5 + Math.random() * 4; this.horn('straz', .9 * (1 - c.d / 70), c.p || 0); } });
-      if (s.foot) { stepD += v * dt; if (stepD > 1.75) { stepD = 0; let [f, vv] = { road: [900, .1], grass: [2100, .07], snow: [1300, .13], water: [1100, .17], sand: [2600, .09], dirt: [1500, .1], ice: [3200, .05] }[s.surf] || [900, .1]; vv *= Poz.w.ggra; burst(s.surf === 'water' ? .18 : .07, f * (.9 + Math.random() * .25), { vol: vv }); } }
       if ((chirpT -= dt) < 0) { chirpT = 1.5 + Math.random() * 6; if (s.birds && !s.night && !s.rain) this.przez(amb, () => VOICE.bird(.35 + Math.random() * .5, Math.random() * 1.6 - .8)); } if ((evT -= dt) < 0) { evT = 14 + Math.random() * 26; this.przez(amb, () => { if (s.urban > .5 && !s.night) Math.random() < .55 ? this.horn(['auto', 'taxi', 'bus', 'van'][Math.random() * 4 | 0], .1, Math.random() * 1.6 - .8) : this.bell(.4); else if (s.night && Math.random() < .5) VOICE.owl(.5, Math.random() * 1.6 - .8); }); } music();
     },
   };

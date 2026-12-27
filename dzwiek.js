@@ -121,7 +121,7 @@ const Dzwiek = (() => {
 
   // ---------- co klatkę ----------
   let napT = 0; function tick(dt) {
-    T = g.T; A = Snd.A || null; ray = 0; for (let i = GRA.length - 1; i >= 0; i--) if (GRA[i].do_ < T - .05) GRA.splice(i, 1); for (const [n, e] of EV) if (T >= e.gotowe) { EV.delete(n); rozlicz(e); } if (!A) return;
+    T = g.T; A = Snd.A || null; ray = 0; for (let i = GRA.length - 1; i >= 0; i--) if (GRA[i].do_ < T - .05) GRA.splice(i, 1); for (const [n, e] of EV) if (T >= e.gotowe) { EV.delete(n); rozlicz(e); } if (!A) return; Kroki.grzej();
     for (const e of [...AKT]) { if (e.do_ < T) { koniec(e); continue; } if (!e.wlasny && e.n.g && e.n.g.parent === null) { koniec(e); continue; } ustaw(e); }
     if ((miejsceT -= dt) < 0) { miejsceT = .8; let k = 0; if (!Life.inside) for (const s of g.lists(you.x, you.z).solid || []) if (s.h > 3 && Math.abs(s.x - you.x) < s.a + 13 && Math.abs(s.z - you.z) < s.b + 13) k++; pogA = Math.min(.17, k * .045); if (pog) poglos(); for (const q in KAN) kanal(q); }
     // ważna wypowiedź lekko przycisza tło, ale nigdy go nie wyłącza

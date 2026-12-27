@@ -260,7 +260,7 @@ const FOLK = { M: [], W: [], B: [], G: [] }, BOYS = 'Kuba Olek Staś Bartek Fran
     p.short = (kid ? i % 3 === 0 : i % 5 === 2) ? 1 : 0; p.coat = !p.dress && i % 6 === 2 ? a(TP, 11) : 0; p.scarf = i % 9 === 5 ? a(TP, 13) : 0; p.sun = !kid && i % 8 === 3 ? 1 : 0; p.glasses = !p.sun && i % (old ? 2 : 6) === 0 ? a(['#38333a', '#a5532f', '#e5483a', '#2f4a7d'], 1) : 0; p.cane = old && i % 2 ? 1 : 0; FOLK[t].push(p); }
   for (const t in FOLK) FOLK[t].at = 0;
 })();
-const kindOf = n => !n ? 0 : /^(Pani|Babcia|Pielęg|Królowa|Policjantka)/.test(n) ? 'W' : /^(Pan |Pan$|Dziadek|Majster|Doktor|Kierowca|Pasażer)/.test(n) ? 'M' : new RegExp('\\b' + n + '\\b').test(BOYS) ? 'B' : new RegExp('\\b' + n + '\\b').test(GIRLS) ? 'G' : 0;
+const kindOf = n => !n ? 0 : /^(Pani|Babcia|Pielęg|Królowa|Policjantka|Gospodyni|Komendantka|Krawcowa|Aspirant Zuza)/.test(n) ? 'W' : /^(Pan |Pan$|Dziadek|Majster|Doktor|Kierowca|Pasażer|Cukiernik|Listonosz|Malarz|Piekarz|Rusznikarz|Rycerz|Sierżant|Trener)/.test(n) ? 'M' : new RegExp('\\b' + n + '\\b').test(BOYS) ? 'B' : new RegExp('\\b' + n + '\\b').test(GIRLS) ? 'G' : 0;
 const someone = (r, name) => { let q = 0; for (let i = 0; i < 8; i++) q = r(); let t = kindOf(name) || 'MWBGMW'[q * 6 | 0]; if (TRYB18) t = { B: 'M', G: 'W' }[t] || t; const L = FOLK[t]; L.at = (L.at + 1) % L.length; return { ...L[L.at] }; };
 // ręka (3 lewa, 5 prawa) albo noga (7, 9) sięga dokładnie do punktu podanego w układzie postaci
 const iq = TH && new TH.Quaternion(), iq2 = TH && new TH.Quaternion(), iv = TH && new TH.Vector3(), iw = TH && new TH.Vector3(), ix = TH && new TH.Vector3(1, 0, 0);
