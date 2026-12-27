@@ -2,7 +2,7 @@
 extends Node3D
 
 const BOH := ["h0", "h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8", "h9", "h10"]
-const START := Vector3(-34, 2.2, 9.6)
+const START := Vector3(-22.5, 2.2, 10.6)
 const PLIK := "user://zapis.json"
 var ust := {grafika = -1, ruch = 1.0, czas = 1.0, g_oto = .5, g_efe = .5, g_glo = .5, czul = 1.0, przepisy = true, strony = false, drgania = true, fps = false}
 var sw := Swiat.new()
@@ -106,7 +106,7 @@ func _kierowca() -> Postac:
 func stan_menu(s: String) -> void:
 	stan = s; gramy = s == ""; var st := s in ["pauza", "ustawienia", "mapa"] or (s == "postac" and menu.skad == "pauza"); get_tree().paused = st and menu.skad != "start"
 	for n: Node in [sw, ruch, ludzie, gracz, dz]: n.process_mode = PROCESS_MODE_PAUSABLE
-	if gramy: if not hud.dotyk: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if gramy and not hud.dotyk: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	else: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if not gramy: hud.wcis.clear(); hud.palce.clear(); hud.gal = Vector2.ZERO; trabi = false
 	if s == "postac" and gracz.st == "norm" and auto == null: get_tree().paused = false; gracz.process_mode = PROCESS_MODE_ALWAYS
@@ -262,7 +262,7 @@ func _physics_process(dt: float) -> void:
 		else: _woda = 0
 		if _woda > .9: _utopil()
 		elif auto.global_position.y < grunt(auto.global_position + Vector3(0, 60, 0), 2) - 4: _na_droge()
-		if ust.przepisy: _przepisy()
+		if auto and ust.przepisy: _przepisy()
 	else: lezy_auto = false; _granice(); if gracz.st == "norm" and gramy: _potracenie()
 	_t += dt; if _t < .12: return
 	_t = 0; _szukaj(); var p := srodek(); if not gramy: return
@@ -282,7 +282,8 @@ func _granice() -> void:
 
 func _utopil() -> void:
 	var a := auto; _woda = 0; powiedz("Auto wpadło do wody! Płyń do brzegu."); dz.graj("plusk"); if a.kto: a.kto.queue_free(); a.kto = null
-	auto = null; gracz.global_position = a.global_position + Vector3(0, 1.5, 0); gracz.visible = true; gracz.collision_layer = 8; gracz.st = "norm"; gracz.velocity = Vector3.ZERO; gracz.reset_physics_interpolation(); a.przejmij(false); await get_tree().create_timer(6.0).timeout
+	auto = null; gracz.add_collision_exception_with(a); var bk := a.global_basis.x; bk.y = 0; gracz.global_position = a.global_position + bk.normalized() * (a.opis.mx[0] + .7); gracz.global_position.y = maxf(woda(a.global_position) - 1.0, grunt(gracz.global_position + Vector3(0, 3, 0)) + .05); gracz.visible = true; gracz.collision_layer = 8; gracz.st = "norm"; gracz.velocity = Vector3.ZERO; gracz.reset_physics_interpolation(); a.przejmij(false); await get_tree().create_timer(6.0).timeout
+	gracz.remove_collision_exception_with(a)
 	if a == moje: _moje_na_start(); powiedz("Laweta odstawiła twoje auto na promenadę.")
 	else: a.freeze = true; ruch._parkuj(a)
 

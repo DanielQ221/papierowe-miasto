@@ -52,7 +52,11 @@ func _postaw(o: Dictionary, daleko := true) -> void:
 		o.a = a; o.b = q[0]; o.t = t; o.v = R.randf_range(1.25, 1.8) * (1.0 if not o.dz else R.randf_range(1, 1.7)); o.bok = R.randf_range(-.1, 1.0); o.st = "idzie"; o.os = -1; o.p = Vector3(p.x, 2.14, p.y); o.w.visible = true; o.w.position = o.p; o.w.reset_physics_interpolation(); return
 	o.w.visible = false; o.p = Vector3(0, -50, 900)
 
-func mow(o: Dictionary, L: Array) -> void: if o.hej <= 0: o.hej = 14.0; gra.powiedz(L[R.randi() % L.size()])
+func mow(o: Dictionary, L: Array, kat := "") -> void:   # nagrany głos z tym samym napisem, a gdy głosu brak, sam napis
+	if o.hej > 0: return
+	o.hej = 14.0; if kat == "czesc": kat = "noc" if sw.noc > .7 and R.randf() < .4 else ["czesc", "czesc", "gadka"][R.randi() % 3]
+	var t: String = gra.dz.mow(o.w.id, kat, o.p) if kat != "" else ""; gra.powiedz(t if t != "" else L[R.randi() % L.size()])
+
 
 func _physics_process(dt: float) -> void:
 	_t -= dt; _n += 1; if _t < 0 and os_.size() < ile: _t = .1; _nowy()
@@ -67,7 +71,7 @@ func _physics_process(dt: float) -> void:
 				var A := W[o.a]; var B := W[o.b]; var dl := A.distance_to(B); var kie := (B - A) / dl; var sr := Vector2(-kie.y, kie.x); var cel_v: float = o.v
 				if o.os >= 0: cel_v = maxf(1.75, cel_v)
 				if o.os >= 0 and o.t * dl < 1.2 and not _wolno(o): cel_v = 0.0
-				o.vt = move_toward(o.get("vt", o.v), cel_v, dt * 4); if pieszo and Vector2(gp.x - p.x, gp.z - p.z).length() < 2.6 and gra.gracz.velocity.length() < .6 and o.hej <= 0: o.st = "macha"; o.cz = 2.2; mow(o, HEJ); w.graj("macha"); continue
+				o.vt = move_toward(o.get("vt", o.v), cel_v, dt * 4); if pieszo and Vector2(gp.x - p.x, gp.z - p.z).length() < 2.6 and gra.gracz.velocity.length() < .6 and o.hej <= 0: o.st = "macha"; o.cz = 2.2; mow(o, HEJ, "czesc"); w.graj("macha"); continue
 				o.t += o.vt * dt / dl; if o.t >= 1.0: _dalej(o)
 				var c := W[o.a].lerp(W[o.b], clampf(o.t, 0, 1)); var srb := _srodek_bloku(o); var wo: Vector2 = (srb - c).normalized() * o.bok if o.os < 0 else sr * (o.bok - .4) * 1.5; var np := Vector3(c.x + wo.x, 2.14 if o.os < 0 else 2.0, c.y + wo.y); var ru := np - p; ru.y = 0; var l := ru.length(); var mx: float = (o.vt + .6) * dt if o.vt > .05 else 0.0; if l > mx: np = p + ru / maxf(l, .001) * mx; np.y = lerpf(p.y, 2.14 if o.os < 0 else 2.0, .2)
 				o.p = np; if ru.length() > .004: o.h = lerp_angle(o.h, atan2(ru.x, ru.z), dt * 7)
@@ -79,11 +83,11 @@ func _physics_process(dt: float) -> void:
 				o.h = lerp_angle(o.h, atan2(gp.x - p.x, gp.z - p.z), dt * 6); if o.cz <= 0: o.st = "idzie"
 			"skok":
 				o.p += o.vy * dt; o.vy.y -= 12 * dt; if o.p.y < 2.0: o.p.y = 2.14; o.vy = Vector3.ZERO
-				if o.cz <= 0: o.st = "idzie"; mow(o, OJ)
+				if o.cz <= 0: o.st = "idzie"; mow(o, OJ, "uwaga")
 			"leci":
 				o.p += o.vy * dt; o.vy.y -= 14 * dt; if o.p.y <= 2.05: o.p.y = 2.05; o.vy *= pow(.02, dt); o.vy.y = 0; if o.cz < 1.6 and w.teraz != "lezy": w.graj("lezy", 1, .25)
 				if o.cz <= 0: o.st = "wstaje"; o.cz = 1.25; w.graj("wstaje", 1, .2)
-			"wstaje": if o.cz <= 0: o.st = "idzie"; mow(o, OJ)
+			"wstaje": if o.cz <= 0: o.st = "idzie"; o.hej = 0.0; mow(o, OJ, "wstaje")
 		w.position = o.p; w.rotation.y = o.h
 		if (_n + i) % kr == 0: w.ap.advance(dt * kr); if d2 < 300: w.mrugaj(dt * kr)
 
@@ -107,5 +111,5 @@ func _auta(o: Dictionary, p: Vector3) -> void:
 		var d: Vector3 = p - a.global_position; if d.length_squared() > 160 or absf(d.y) > 2.5: continue
 		var f: Vector3 = a.global_basis.z; var v: Vector3 = f * a.v if a.freeze else a.linear_velocity; var sp := v.length(); if sp < 2.2: continue
 		var n := v / sp; var z := d.dot(n); var r := n.cross(Vector3.UP); var x := d.dot(r); var pl: float = a.opis.mx[2]
-		if z > -pl and z < pl + .35 and absf(x) < 1.22: o.st = "leci"; o.cz = 2.6; o.vy = n * minf(sp * .55, 7) + r * signf(x) * 1.5 + Vector3.UP * minf(2.0 + sp * .16, 4.5); o.w.graj("spada", 1.2, .08); gra.stuk(p, .5); mow(o, OJ); return
+		if z > -pl and z < pl + .35 and absf(x) < 1.22: o.st = "leci"; o.cz = 2.6; o.vy = n * minf(sp * .55, 7) + r * signf(x) * 1.5 + Vector3.UP * minf(2.0 + sp * .16, 4.5); o.w.graj("spada", 1.2, .08); gra.stuk(p, .5); o.hej = 0.0; mow(o, OJ, "ala"); return
 		if z > 0 and z < 3.0 + sp * .55 and absf(x) < 1.9 and (a == gra.auto or not a.freeze): o.st = "skok"; o.cz = .55; o.vy = r * (1.0 if x >= 0 else -1.0) * 4.6 + Vector3.UP * 2.6; o.w.graj("skacze", 1.0, .06); o.h = atan2(o.vy.x, o.vy.z); return

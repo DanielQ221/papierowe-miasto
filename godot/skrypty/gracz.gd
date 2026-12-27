@@ -67,7 +67,8 @@ func _physics_process(dt: float) -> void:
 	if hv.length() > .2: h = lerp_angle(h, atan2(hv.x, hv.z), minf(1.0, dt * 11)); p.rotation.y = h
 	var v := Vector2(get_real_velocity().x, get_real_velocity().z).length()
 	if plynie: p.graj("plynie" if v > .4 else "wodaStoi", clampf(v / 1.6, .7, 1.5) if v > .4 else 1.0, .3)
-	elif _pow > .0 and not na: if _pow > .55 and p.teraz != "spada" and velocity.y < -4: p.graj("spada", 1, .25)
+	elif _pow > .0 and not na:
+		if _pow > .55 and p.teraz != "spada" and velocity.y < -4: p.graj("spada", 1, .25)
 	elif _lad <= 0: p.idz(v if v > .15 else 0.0)
 	if na and v > .5 and not plynie:
 		_krok += v * dt / (.74 + v * .11); if _krok > 1: _krok -= 1; _podloze(); krok.emit(naw, clampf(v / 6.0, .3, 1.0))

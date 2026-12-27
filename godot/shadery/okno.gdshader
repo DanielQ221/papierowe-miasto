@@ -28,7 +28,9 @@ void fragment() {
 		if (t == ty) wn = d.y > 0. ? vec3(.55, .53, .5) + .9 * step(.8, sin(q.z * 4.5)) : vec3(.3, .19, .11) * (.85 + .15 * step(.5, fract(q.x * 3.)));
 		else {
 			float u = t == tz ? q.x : q.z; float pk = q.y / .62, k = floor(pk), fy = fract(pk), ku = floor(u / .27 + k * 3.), los = fract(sin(ku * 12.9 + k * 78.2 + r1 * 40.) * 437.5); wn = sc * (.7 + .1 * sin(q.y * 9.));
-			if (q.y < vs.y * .74 && fract(u / 2.2 + r2) < .8) { wn *= .5; if (fy < .09) wn = vec3(.42, .27, .15); else if (fy < .32 + .5 * los && abs(fract(u / .27 + k * 3.) - .5) < .4) wn = mix(vec3(.75, .68, .55), .5 + .4 * cos(6.28 * (vec3(.0, .28, .55) + los * 1.7)), .5) * .8; }
+			if (r2 < .42) { if (q.y < vs.y * .74 && fract(u / 2.2 + r2) < .8) { wn *= .5; if (fy < .09) wn = vec3(.42, .27, .15); else if (fy < .32 + .5 * los && abs(fract(u / .27 + k * 3.) - .5) < .4) wn = mix(vec3(.6, .5, .4), .5 + .4 * cos(6.28 * (vec3(.0, .28, .55) + los * 1.7)), .35) * .75; } }
+			else if (r2 < .72) { vec2 z = vec2(fract(u / 1.3 + r1) - .5, (q.y - vs.y * .5) / 1.1); float l2 = fract(sin(floor(u / 1.3 + r1) * 17.3 + r1 * 90.) * 97.1); if (abs(z.x) < .33 && abs(z.y) < .5) wn = abs(z.x) < .28 && abs(z.y) < .43 ? mix(sc, .45 + .4 * cos(6.28 * (vec3(.05, .3, .5) + l2 + z.y * .4)), .6) * .85 : vec3(.16, .11, .08); if (q.y < .8) wn = vec3(.34, .2, .12); }
+			else { wn *= .75; if (q.y < .95) wn = vec3(.3, .17, .1) * (.8 + .3 * step(.5, fract(u / .5))); vec2 z = vec2((fract(u / 1.1) - .5) * 1.1, q.y - vs.y * .72); wn += vec3(1.5, 1.05, .55) * (step(length(z), .15) + .25 * exp(-dot(z, z) * 7.)); }
 		}
 		wn *= mix(1., .5, gl) * .34;
 	}

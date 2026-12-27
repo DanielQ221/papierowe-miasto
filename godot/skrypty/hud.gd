@@ -69,7 +69,9 @@ func _input(e: InputEvent) -> void:
 			if not gra.gramy: return
 			var id := trafiony(e.position)
 			if mapka.get_rect().grow(4).has_point(e.position): gra.menu.otworz("mapa"); return
-			if id != "": palce[e.index] = {co = id}; wcis[id] = true; gra.przycisk(id); if id in ["gaz", "hamulec", "skok", "wsiadz", "wysiadz"] and gra.ust.drgania: Input.vibrate_handheld(12)
+			if id != "":
+				palce[e.index] = {co = id}; wcis[id] = true; gra.przycisk(id)
+				if id in ["gaz", "hamulec", "skok", "wsiadz", "wysiadz"] and gra.ust.drgania: Input.vibrate_handheld(12)
 			elif gra.auto == null and strefa_galki(e.position) and not palce.values().any(func(q): return q.co == "galka"): palce[e.index] = {co = "galka"}; gal_s = Vector2(clampf(e.position.x, 120, size.x - 120), clampf(e.position.y, 120, size.y - 112)); _galka(e.position)
 			else: palce[e.index] = {co = "kamera", p = e.position}
 		elif palce.has(e.index):

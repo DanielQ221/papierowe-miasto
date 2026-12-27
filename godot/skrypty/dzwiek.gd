@@ -46,11 +46,12 @@ func mow(kto: String, kat: String, gdzie: Vector3) -> String:
 		if L.is_empty(): return ""
 		_g[kto] = L[absi(kto.hash()) % L.size()]
 	var g: Dictionary = _g[kto]; if not g.k.has(kat): return ""
-	var k: Array = g.k[kat][randi() % g.k[kat].size()]
+	var W: Array = g.k[kat].filter(func(q): return not ("łaś" in q[2] or "łeś" in q[2] or "zimno" in q[2] or "padać" in q[2])); if W.is_empty(): return ""
+	var k: Array = W[randi() % W.size()]
 	for a in glosy:
 		if a.playing: continue
 		var f := "res://glosy/%d.mp3" % int(g.f); if not S.has(f): S[f] = load(f)
-		a.stream = S[f]; a.global_position = gdzie + Vector3(0, 1.5, 0); a.play(maxf(0, k[0] - .03)); get_tree().create_timer(k[1] + .1).timeout.connect(a.stop); return k[2]
+		a.stream = S[f]; a.global_position = gdzie + Vector3(0, 1.5, 0); a.play(maxf(0, k[0] - .03)); get_tree().create_timer(k[1] + .1, false).timeout.connect(a.stop); return k[2]
 	return ""
 
 func db(a: AudioStreamPlayer, cel: float, dt: float) -> void: a.volume_db = linear_to_db(move_toward(db_to_linear(a.volume_db), cel, dt * .8) + .00001)

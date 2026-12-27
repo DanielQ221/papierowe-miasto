@@ -3,8 +3,8 @@ class_name Swiat
 extends Node3D
 
 const PORY := [   # godzina, zenit, horyzont przy słońcu, horyzont po drugiej stronie, słońce, moc słońca, blask, chmury jasne, chmury ciemne, światło otoczenia, mgła, kolor mgły
-	[0.0, "060a1c", "10183a", "0c1330", "8fa8ff", .34, "000000", "1c2444", "0a0e20", 2.6, .0011, "0d1430"],
-	[4.8, "0a1230", "2a2c55", "141c42", "8fa8ff", .3, "221030", "2c3158", "11162e", 2.2, .0012, "1a2044"],
+	[0.0, "060a1c", "10183a", "0c1330", "93abff", .62, "000000", "222b50", "0c1024", 5.2, .0011, "0d1430"],
+	[4.8, "0a1230", "2a2c55", "141c42", "93abff", .55, "221030", "2c3158", "11162e", 4.2, .0012, "1a2044"],
 	[6.0, "2f4f8c", "ff9f6a", "a88fb0", "ff9a5c", .75, "ff8a4a", "ffc3a0", "77688c", .75, .0013, "d99a86"],
 	[7.5, "2f6fc0", "ffd9a8", "a9c4de", "ffd3a0", 1.75, "ffb878", "fff1df", "93a3bd", .85, .0009, "d9cfc4"],
 	[11.0, "1c5fc4", "b9dcf2", "9ecbee", "fff1dc", 2.35, "fff0d0", "ffffff", "a9b8cc", .95, .00055, "bcd6ea"],
@@ -12,9 +12,9 @@ const PORY := [   # godzina, zenit, horyzont przy słońcu, horyzont po drugiej 
 	[17.5, "2c69b8", "ffe3b0", "a6c4d8", "ffd292", 2.3, "ffc070", "fff3da", "9c9fb0", .8, .0006, "ecd8b8"],
 	[19.0, "35629e", "ffc06a", "b7a9a4", "ffb062", 1.95, "ff9f40", "ffe0ac", "8a7c86", .7, .0008, "e8b680"],
 	[20.0, "2b4480", "ff8638", "8f7480", "ff8038", 1.1, "ff7024", "ffac6a", "5f5068", .62, .001, "c97f68"],
-	[20.9, "16204c", "c4553e", "3c3a62", "8c86d8", .3, "b04030", "8c5668", "2a2747", 1.5, .0013, "5c4660"],
-	[22.0, "080d24", "1a2148", "0e1536", "8fa8ff", .34, "100818", "232a50", "0c1024", 2.4, .0011, "121a3a"],
-	[24.0, "060a1c", "10183a", "0c1330", "8fa8ff", .34, "000000", "1c2444", "0a0e20", 2.6, .0011, "0d1430"]]
+	[20.9, "182554", "b8604e", "3c4270", "9a96d8", .45, "a05048", "87607a", "2c2c4e", 2.0, .0012, "4f4a68"],
+	[22.0, "080d24", "1a2148", "0e1536", "93abff", .62, "100818", "262e56", "0e1228", 4.8, .0011, "121a3a"],
+	[24.0, "060a1c", "10183a", "0c1330", "93abff", .62, "000000", "222b50", "0c1024", 5.2, .0011, "0d1430"]]
 var godz := 17.8
 var tempo := 1.0 / 60.0        # godzin gry na sekundę: doba trwa 24 minuty
 var mokro := 0.0
@@ -28,6 +28,7 @@ var kolo: Node3D
 var gondole: Array[MeshInstance3D] = []
 var lampy: Array[OmniLight3D] = []
 var plamy: MultiMeshInstance3D
+var smugi: MultiMeshInstance3D
 var _t := 0.0
 var _ost := -1.0
 var _lt := 0.0
@@ -53,7 +54,7 @@ func _ready() -> void:
 	var wo := ShaderMaterial.new(); wo.shader = load("res://shadery/woda.gdshader"); wo.set_shader_parameter("dno", load("res://swiat/dno.res")); wo.set_shader_parameter("fale", load("res://tex/fale.png")); wo.set_shader_parameter("szum", load("res://tex/szum.png")); wo.set_shader_parameter("pias", load("res://tex/piasek_k.webp"))
 	morze = MeshInstance3D.new(); var pl := PlaneMesh.new(); pl.size = Vector2(9000, 9000); pl.subdivide_width = 24; pl.subdivide_depth = 24; morze.mesh = pl; morze.material_override = wo; morze.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(morze)
 	var je: Array = dane.jezioro; jezioro_y = je[1]; var jm := MeshInstance3D.new(); var jp := PlaneMesh.new(); jp.size = Vector2(je[3] * 2, je[3] * 2); jm.mesh = jp; var jw: ShaderMaterial = wo.duplicate(); jw.set_shader_parameter("poziom", je[1]); jm.material_override = jw; jm.position = Vector3(je[0], je[1], je[2]); jm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(jm)
-	_plamy(); _sygnaly()
+	_plamy(); _smugi(); _sygnaly()
 	for i in 8: var l := OmniLight3D.new(); l.omni_range = 13; l.omni_attenuation = 1.1; l.light_energy = 0; l.light_color = Color("ffcf94"); l.shadow_enabled = false; l.light_specular = 1.4; add_child(l); lampy.append(l)
 	ustaw(godz, true)
 
@@ -62,6 +63,15 @@ func _plamy() -> void:
 	for p: Array in dane.plamy: mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(p[3], 1, p[3])), Vector3(p[0], p[1] + .03, p[2]))); mm.set_instance_color(i, Color(1, .74, .42)); i += 1
 	for p: Array in dane.neony: mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(6, 1, 6)), Vector3(p[0], 2.2, p[2]))); mm.set_instance_color(i, Color(p[3], p[4], p[5]) * .9 if p[1] < 14.0 else Color.BLACK); i += 1
 	plamy = MultiMeshInstance3D.new(); plamy.multimesh = mm; var m := ShaderMaterial.new(); m.shader = load("res://shadery/plama.gdshader"); m.render_priority = 1; plamy.material_override = m; plamy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(plamy)
+
+# odbicia lamp i neonów na mokrej jezdni: pas światła w miejscu, w którym widać lustrzane odbicie
+func _smugi() -> void:
+	var q := PlaneMesh.new(); q.size = Vector2(2, 2); var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; mm.mesh = q; var L := []
+	for p: Array in dane.latarnie: L.append([p[0], p[1], p[2], 1.0, .74, .42, .8])
+	for p: Array in dane.neony: if p[1] < 14.0: L.append([p[0], p[1], p[2], p[3], p[4], p[5], 1.6])
+	mm.instance_count = L.size()
+	for i in L.size(): var p: Array = L[i]; mm.set_instance_transform(i, Transform3D()); mm.set_instance_custom_data(i, Color(p[0], p[1], p[2], p[6])); mm.set_instance_color(i, Color(p[3], p[4], p[5]))
+	mm.custom_aabb = AABB(Vector3(-1000, -10, -1000), Vector3(2000, 200, 2000)); smugi = MultiMeshInstance3D.new(); smugi.multimesh = mm; var m := ShaderMaterial.new(); m.shader = load("res://shadery/smuga.gdshader"); m.render_priority = 2; smugi.material_override = m; smugi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(smugi)
 
 func _sygnaly() -> void:
 	var kol := [Color(1, .1, .06), Color(1, .62, .05), Color(.1, 1, .35)]; var ku := SphereMesh.new(); ku.radius = .13; ku.height = .26; ku.radial_segments = 8; ku.rings = 4
@@ -92,8 +102,8 @@ func ustaw(h: float, teraz := false) -> void:
 	niebo.set_shader_parameter("zenit", km(a[1], b[1], t).linear_to_srgb()); niebo.set_shader_parameter("hor", km(a[2], b[2], t).linear_to_srgb()); niebo.set_shader_parameter("hor2", km(a[3], b[3], t).linear_to_srgb()); niebo.set_shader_parameter("blask", km(a[6], b[6], t).linear_to_srgb()); niebo.set_shader_parameter("sl", d); niebo.set_shader_parameter("moc", 1.0 if dz else .25); niebo.set_shader_parameter("ksiezyc", 0.0 if dz else 1.0)
 	noc = 1.0 - smoothstep(4.8, 6.4, godz) if godz < 12 else smoothstep(18.4, 20.9, godz); niebo.set_shader_parameter("gw", smoothstep(.75, 1.0, noc))
 	chm.set_shader_parameter("jasne", km(a[7], b[7], t).linear_to_srgb()); chm.set_shader_parameter("ciemne", km(a[8], b[8], t).linear_to_srgb()); chm.set_shader_parameter("blask", (km(a[6], b[6], t) * (1.0 if dz else .1)).linear_to_srgb()); chm.set_shader_parameter("sl", d)
-	env.ambient_light_energy = L.call(9); env.fog_density = L.call(10); env.fog_light_color = km(a[11], b[11], t).linear_to_srgb(); env.fog_light_energy = 1.0; env.ambient_light_sky_contribution = 1.0; env.tonemap_exposure = lerpf(1.0, 1.25, noc)
-	RenderingServer.global_shader_parameter_set("noc", noc); RenderingServer.global_shader_parameter_set("slonce", d); RenderingServer.global_shader_parameter_set("mokro", mokro)
+	env.ambient_light_energy = L.call(9); env.fog_density = L.call(10); env.fog_light_color = km(a[11], b[11], t).linear_to_srgb(); env.fog_light_energy = 1.0; env.ambient_light_color = Color("38447a"); env.ambient_light_sky_contribution = lerpf(1.0, .3, noc); env.tonemap_exposure = lerpf(1.0, 1.25, noc)
+	RenderingServer.global_shader_parameter_set("noc", noc); RenderingServer.global_shader_parameter_set("slonce", d); RenderingServer.global_shader_parameter_set("mokro", mokro); if smugi: smugi.visible = noc > .2 and mokro > .1; plamy.visible = noc > .05
 
 func _process(dt: float) -> void:
 	czas += dt; _t += dt; godz = fposmod(godz + dt * tempo, 24.0)
