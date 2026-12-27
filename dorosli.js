@@ -76,6 +76,6 @@ const Dorosli = (() => {
 const REAL = (() => { try { const q = Dorosli.ustaw(); return q.v30 ? q.styl === 'sa' || q.styl === 'plusz' : q.styl !== 'rys'; } catch { return true; } })();
 // Styl pluszowy: ta sama budowa ciała co w realistycznym, ale grube, miękkie sylwetki, guziki zamiast oczu i filc na wszystkim.
 const PLUSZ = REAL && Dorosli.ustaw().styl === 'plusz';
-// Wygląd ludzi jest osobno od grafiki świata: domyślnie bajkowe postacie także przy realistycznym mieście i autach.
-// post: 'bajka' albo 'sa' (realistyczne sylwetki, do wyboru w ustawieniach grafiki); w stylu pluszowym ludzie są pluszowi.
-const LU = PLUSZ || REAL && Dorosli.ustaw().post === 'sa';
+// Wygląd ludzi jest osobno od grafiki świata. Od wersji 6.0 domyślnie są realistyczni, a bajkowych wybiera się w ustawieniach grafiki.
+// post: 'sa' (realistyczni) albo 'bajka'; v60: gracz grał już w 6.0, więc jego wybór się liczy. W stylu pluszowym ludzie są pluszowi.
+const LU = PLUSZ || REAL && (q => !q.v60 || q.post === 'sa')(Dorosli.ustaw());
