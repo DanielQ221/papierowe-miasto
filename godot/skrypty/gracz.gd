@@ -50,7 +50,7 @@ func _physics_process(dt: float) -> void:
 	if st == "wstaje": velocity = Vector3(0, -2, 0); move_and_slide(); if cz <= 0: st = "norm"
 	if st == "wstaje": return
 	var m := minf(chce.length(), 1.0); var cel := 0.0
-	if m > .08: cel = lerpf(.9, 2.0, m / .6) if m < .6 and not bieg else (6.6 if bieg else 4.0)
+	if m > .08: cel = lerpf(.8, 2.0, m / .55) if m < .55 and not bieg else (7.2 if bieg else 4.3)
 	if plynie: cel = minf(cel, 2.6 if bieg else 1.8)
 	var w := chce.normalized() * cel if m > .08 else Vector3.ZERO; hv = hv.move_toward(w, dt * ((16.0 if m > .08 else 20.0) if na or plynie else 5.0)); velocity.x = hv.x; velocity.z = hv.z
 	if plynie:

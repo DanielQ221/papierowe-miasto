@@ -6,7 +6,7 @@ const START := Vector3(-22.5, 2.2, 10.6)
 const ZATOKA := Vector3(-30.5, 2.14, 8.85)   # miejsce postojowe przy promenadzie, skosem do jezdni, żeby auto wyjechało na samym gazie
 const ZATOKA_H := 2.18
 const PLIK := "user://zapis.json"
-var ust := {grafika = -1, ruch = 1.0, czas = 1.0, g_oto = .5, g_efe = .5, g_glo = .5, czul = 1.0, przepisy = true, strony = false, drgania = true, fps = false}
+var ust := {grafika = -1, ruch = 1.0, czas = 1.0, g_oto = .5, g_efe = .5, g_glo = .5, czul = 1.0, przepisy = true, strony = false, drgania = true, fps = false, odl_p = 1.0, odl_a = 1.0, galka_a = false, za_plecy = true}
 var sw := Swiat.new()
 var ruch := Ruch.new()
 var ludzie := Ludzie.new()
@@ -24,7 +24,16 @@ var gramy := false
 var stan := "start"
 var kam_yaw := 1.85
 var kam_pit := -.14
-var kam_odl := 1.0
+# odległość kamery: osobna pieszo i w aucie, zapamiętana w ustawieniach
+const ODL := [["blisko", .68], ["zwykła", 1.0], ["daleka", 1.5], ["bardzo daleka", 2.3]]
+var kam_odl: float:
+	get: return ust.odl_a if auto else ust.odl_p
+	set(v):
+		if auto: ust.odl_a = v
+		else: ust.odl_p = v
+var _odl := 1.0
+var pion := false            # telefon trzymany pionowo
+var energia := 100.0         # siły na sprint, wracają same, szybciej po jedzeniu
 var _wol := 0.0             # sekundy od ręcznego obrotu kamery
 var _kp := Vector3.ZERO
 var _kd := 4.2
@@ -165,15 +174,18 @@ func przycisk(id: String) -> void:
 		"skok": gracz.skocz = true
 		"wsiadz": wsiadz()
 		"wysiadz": wysiadz()
-		"kamera": kam_odl = 1.45 if kam_odl == 1.0 else (.7 if kam_odl > 1.0 else 1.0)
+		"kamera":
+			var n := 0
+			for i in ODL.size(): if ODL[i][1] > kam_odl + .06: n = i; break
+			kam_odl = ODL[n][1]; _wol = 9; hud.powiedz("Kamera: %s" % ODL[n][0])
 		"postaw": _postaw_auto()
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not gramy: return
 	if e is InputEventMouseMotion and e.device != InputEvent.DEVICE_ID_EMULATION and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED: hud.kam += e.relative * .8
 	elif e is InputEventMouseButton and e.pressed and e.device != InputEvent.DEVICE_ID_EMULATION:
-		if e.button_index == MOUSE_BUTTON_WHEEL_UP: kam_odl = maxf(.6, kam_odl - .1)
-		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN: kam_odl = minf(2.2, kam_odl + .1)
+		if e.button_index == MOUSE_BUTTON_WHEEL_UP: kam_odl = maxf(.55, kam_odl * .92)
+		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN: kam_odl = minf(2.8, kam_odl * 1.08)
 		elif not hud.dotyk: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
@@ -195,14 +207,18 @@ func k(a: int, b := 0) -> float: return 1.0 if Input.is_physical_key_pressed(a) 
 func _steruj() -> void:
 	var W: Dictionary = hud.wcis; var js := Vector2(Input.get_joy_axis(0, JOY_AXIS_LEFT_X), Input.get_joy_axis(0, JOY_AXIS_LEFT_Y)); if js.length() < .2: js = Vector2.ZERO
 	if auto:
-		auto.skret = clampf(k(KEY_A, KEY_LEFT) - k(KEY_D, KEY_RIGHT) + (1.0 if W.has("lewo") else 0.0) - (1.0 if W.has("prawo") else 0.0) - js.x, -1, 1)
+		auto.skret = clampf(k(KEY_A, KEY_LEFT) - k(KEY_D, KEY_RIGHT) + (1.0 if W.has("lewo") else 0.0) - (1.0 if W.has("prawo") else 0.0) - js.x - hud.gal.x, -1, 1)
 		auto.gaz = clampf(k(KEY_W, KEY_UP) - k(KEY_S, KEY_DOWN) + (1.0 if W.has("gaz") else 0.0) - (1.0 if W.has("hamulec") else 0.0) + Input.get_joy_axis(0, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(0, JOY_AXIS_TRIGGER_LEFT), -1, 1)
 		auto.reczny = Input.is_physical_key_pressed(KEY_SPACE) or W.has("reczny") or Input.is_joy_button_pressed(0, JOY_BUTTON_B); trabi = Input.is_physical_key_pressed(KEY_H) or W.has("klakson")
 	else:
-		var v: Vector2 = hud.gal + js + Vector2(k(KEY_D, KEY_RIGHT) - k(KEY_A, KEY_LEFT), k(KEY_S, KEY_DOWN) - k(KEY_W, KEY_UP)); v = v.limit_length(1.0); gracz.chce = Vector3(v.x, 0, v.y).rotated(Vector3.UP, kam_yaw); gracz.bieg = Input.is_physical_key_pressed(KEY_SHIFT) or W.has("bieg") or Input.is_joy_button_pressed(0, JOY_BUTTON_X); trabi = false
+		var v: Vector2 = hud.gal + js + Vector2(k(KEY_D, KEY_RIGHT) - k(KEY_A, KEY_LEFT), k(KEY_S, KEY_DOWN) - k(KEY_W, KEY_UP)); v = v.limit_length(1.0); gracz.chce = Vector3(v.x, 0, v.y).rotated(Vector3.UP, kam_yaw); var sp: bool = Input.is_physical_key_pressed(KEY_SHIFT) or W.has("bieg") or Input.is_joy_button_pressed(0, JOY_BUTTON_X); trabi = false
+		if energia <= 0: _zad = true
+		elif energia > 22 or not sp: _zad = false
+		gracz.bieg = sp and not _zad
 		if W.has("bieg") and v.length() < .1: gracz.chce = Vector3(sin(gracz.h), 0, cos(gracz.h))
 
 # ── wsiadanie i wysiadanie ──
+var _zad := false
 func _odl_auta(a: Auto) -> float: var l := a.global_transform.affine_inverse() * gracz.global_position; var m: Array = a.opis.mx; return Vector2(maxf(0, absf(l.x) - m[0]), maxf(0, absf(l.z) - m[2])).length()
 
 func _szukaj() -> void:
@@ -279,6 +295,7 @@ func _physics_process(dt: float) -> void:
 		elif auto.global_position.y < grunt(auto.global_position + Vector3(0, 60, 0), 2) - 4: _na_droge()
 		if auto and ust.przepisy: _przepisy()
 	else: lezy_auto = false; _granice(); if gracz.st == "norm" and gramy: _potracenie()
+	var pr := auto == null and gracz.bieg and gracz.velocity.length() > 4.5; energia = clampf(energia - dt * 5.5 if pr else energia + dt * (9.0 if gracz.velocity.length() < 2.5 else 5.0), 0, 100)
 	_t += dt; if _t < .12: return
 	_t = 0; _szukaj(); var p := srodek(); if not gramy: return
 	for i in miejsca.size():
@@ -336,15 +353,22 @@ func _kamera(dt: float) -> void:
 		var g := gracz.global_position; var p := g + Vector3(0, 1.15, 0); var od := Vector3(sin(gracz.h), 0, cos(gracz.h)).rotated(Vector3.UP, .35); c.fov = 42; c.global_position = c.global_position.lerp(p + od * 3.6 + Vector3(0, .25, 0), 1.0 if _kp == Vector3.ZERO else minf(1, dt * 5)); _kp = c.global_position; c.look_at(p - od.cross(Vector3.UP) * -1.0); return
 	var r := hud.kam * .0042 * float(ust.czul); hud.kam = Vector2.ZERO; var jr := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)); if jr.length() > .2: r += jr * dt * 2.6
 	if gramy and r.length() > .0005: kam_yaw -= r.x; kam_pit = clampf(kam_pit - r.y, -1.2, .5); _wol = 0
-	if hud.szczypta != 0: kam_odl = clampf(kam_odl - hud.szczypta * .004, .6, 2.2); hud.szczypta = 0
-	var cel: Vector3; var odl: float; var fov := 60.0
+	if hud.szczypta != 0: kam_odl = clampf(kam_odl * exp(-hud.szczypta * .0036), .55, 2.8); hud.szczypta = 0; _wol = minf(_wol, 0)
+	_odl = lerpf(_odl, kam_odl, minf(1, dt * 7)); pion = get_viewport().get_visible_rect().size.y > get_viewport().get_visible_rect().size.x; var spok := -.1 if pion else -.15
+	var cel: Vector3; var odl: float; var fov := 74.0 if pion else 63.0
 	if auto:
-		cel = auto.get_global_transform_interpolated().origin + Vector3(0, auto.opis.mx[1] * .5 + .75, 0); odl = (4.4 + float(auto.opis.mx[2]) * 1.15) * kam_odl; var v := auto.linear_velocity; v.y = 0; var f := auto.global_basis.z; var kr := f if v.length() < 3 or auto.v < 0 else v.normalized().slerp(f, .35) if v.normalized().dot(f) > -.5 else f
-		if _wol > 1.4: var u := clampf((_wol - 1.4) * .7, 0, 1); kam_yaw = lerp_angle(kam_yaw, atan2(-kr.x, -kr.z), minf(1, dt * lerpf(1.6, 3.4, clampf(v.length() / 18, 0, 1)) * u)); kam_pit = lerpf(kam_pit, -.17, dt * 1.6 * u)
-		fov = lerpf(60, 76, clampf(v.length() / 48, 0, 1))
-	else: cel = gracz.get_global_transform_interpolated().origin + Vector3(0, .75 if gracz.st == "leci" else (1.25 if gracz.plynie else 1.5), 0); odl = 3.9 * kam_odl
+		cel = auto.get_global_transform_interpolated().origin + Vector3(0, auto.opis.mx[1] * .5 + .85, 0); odl = (4.9 + float(auto.opis.mx[2]) * 1.25) * _odl * (1.22 if pion else 1.0); var v := auto.linear_velocity; v.y = 0; var f := auto.global_basis.z; var kr := f if v.length() < 3 or auto.v < 0 else v.normalized().slerp(f, .35) if v.normalized().dot(f) > -.5 else f
+		if _wol > 1.2: var u := clampf((_wol - 1.2) * .8, 0, 1); kam_yaw = lerp_angle(kam_yaw, atan2(-kr.x, -kr.z), minf(1, dt * lerpf(1.7, 3.8, clampf(v.length() / 18, 0, 1)) * u)); kam_pit = lerpf(kam_pit, spok - .04 - .05 * clampf(_odl - 1.0, 0, 1.5) + asin(clampf(f.y, -.5, .5)) * .6, minf(1, dt * 1.8 * u))
+		fov = lerpf(fov, fov + 15, clampf(v.length() / 48, 0, 1))
+	else:
+		cel = gracz.get_global_transform_interpolated().origin + Vector3(0, .9 if gracz.st == "leci" else (1.25 if gracz.plynie else (1.8 if pion else 1.62)), 0); odl = (6.1 if pion else 5.0) * _odl
+		# kamera sama płynie za plecy idącego; gdy bohater biegnie w stronę kamery, zostaje na miejscu
+		var gv := Vector2(gracz.velocity.x, gracz.velocity.z).length()
+		if ust.za_plecy and _wol > .7 and gv > .8 and gracz.st == "norm" and gramy:
+			var u := clampf((_wol - .7) * 1.2, 0, 1); var da := wrapf(gracz.h + PI - kam_yaw, -PI, PI); kam_yaw += sin(da) * dt * u * lerpf(.9, 2.3, clampf(gv / 6.5, 0, 1)); kam_pit = lerpf(kam_pit, spok - .05 * clampf(_odl - 1.0, 0, 1.5), minf(1, dt * .9 * u))
+		if gracz.bieg and gv > 5: fov += 5
 	if _kp == Vector3.ZERO: _kp = cel; _kd = odl
 	_kp.x = cel.x; _kp.z = cel.z; _kp.y = lerpf(_kp.y, cel.y, minf(1, dt * 14)); if absf(_kp.y - cel.y) > 2: _kp.y = cel.y
-	var b := Basis.from_euler(Vector3(kam_pit, kam_yaw, 0)); var kier := b.z; var bok := b.x * (.35 if auto == null else 0.0); var A := _kp + bok; var q := PhysicsShapeQueryParameters3D.new(); var ku := SphereShape3D.new(); ku.radius = .22; q.shape = ku; q.transform.origin = A; q.motion = kier * odl; q.collision_mask = 1 | 2; var m := get_world_3d().direct_space_state.cast_motion(q); var dd := maxf(.5, odl * m[0]); _kd = dd if dd < _kd else lerpf(_kd, dd, minf(1, dt * 4)); var poz := A + kier * _kd
+	var b := Basis.from_euler(Vector3(kam_pit, kam_yaw, 0)); var kier := b.z; var bok := b.x * (.3 if auto == null and _odl < 1.3 and not pion else 0.0); var A := _kp + bok; var q := PhysicsShapeQueryParameters3D.new(); var ku := SphereShape3D.new(); ku.radius = .22; q.shape = ku; q.transform.origin = A; q.motion = kier * odl; q.collision_mask = 1 | 2; var m := get_world_3d().direct_space_state.cast_motion(q); var dd := maxf(.5, odl * m[0]); _kd = dd if dd < _kd else lerpf(_kd, dd, minf(1, dt * 4)); var poz := A + kier * _kd
 	var wo := woda(poz); if poz.y < wo + .25: poz.y = wo + .25
 	c.fov = lerpf(c.fov, fov, minf(1, dt * 3)); c.global_transform = Transform3D(b, poz); gracz.p.visible = _kd > .9 or auto != null

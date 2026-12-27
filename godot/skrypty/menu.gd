@@ -79,6 +79,7 @@ func _ustawienia(m: MarginContainer) -> void:
 	_wiersz(w, "Grafika", gf, "grafika"); _wiersz(w, "Auta i ludzie", [["Mało", .55], ["Średnio", 1.0], ["Dużo", 1.5]], "ruch"); _wiersz(w, "Upływ czasu", [["Stoi", 0.0], ["Wolno", .5], ["Zwykły", 1.0], ["Szybko", 4.0]], "czas")
 	_wiersz(w, "Otoczenie i morze", [["Cicho", 0.0], ["Średnio", .5], ["Głośno", 1.0]], "g_oto"); _wiersz(w, "Auta i kroki", [["Cicho", 0.0], ["Średnio", .5], ["Głośno", 1.0]], "g_efe"); _wiersz(w, "Głosy ludzi", [["Wyłącz", 0.0], ["Średnio", .5], ["Głośno", 1.0]], "g_glo")
 	_wiersz(w, "Czułość kamery", [["Mała", .6], ["Zwykła", 1.0], ["Duża", 1.6]], "czul"); _wiersz(w, "Podpowiedzi o przepisach", [["Tak", true], ["Nie", false]], "przepisy"); _wiersz(w, "Strony przycisków", [["Zwykłe", false], ["Zamienione", true]], "strony"); if OS.has_feature("mobile"): _wiersz(w, "Drgania", [["Tak", true], ["Nie", false]], "drgania")
+	_wiersz(w, "Kierowanie na ekranie", [["Strzałki", false], ["Gałka", true]], "galka_a"); _wiersz(w, "Kamera sama za plecy", [["Tak", true], ["Nie", false]], "za_plecy")
 	_wiersz(w, "Licznik klatek", [["Nie", false], ["Tak", true]], "fps")
 
 func _mapa(m: MarginContainer) -> void:
