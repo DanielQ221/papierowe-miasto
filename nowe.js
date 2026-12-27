@@ -10,8 +10,10 @@ const Nowe = (() => {
   // zapis: osobna szuflada dla każdego modułu, z wartościami początkowymi; stare zapisy dostają brakujące pola
   const d = (k, start) => { const D = Life.d.n5 ||= {}, q = D[k] ||= {}; if (start) for (const n in start) if (q[n] === undefined) q[n] = typeof start[n] === 'object' && start[n] ? JSON.parse(JSON.stringify(start[n])) : start[n]; return q; };
   const save = () => Life.kit && Life.kit.save();
+  // osoba stoi na swoim miejscu, patrzy na gracza, gdy jest blisko, i rozmawia
+  function stoj(n, dt, klip, hh = n.hh || 0) { const y = g.you, d = Math.hypot(n.x - y.x, n.z - y.z); n.g.visible = d < 115; if (d > 85) { n.g.position.set(n.x, g.floor(n.x, n.z), n.z); return d; } const c = d < 6 ? Math.atan2(y.x - n.x, y.z - n.z) : hh + Math.sin(g.T * .3 + n.x) * .25; n.h += Math.atan2(Math.sin(c - n.h), Math.cos(c - n.h)) * Math.min(1, dt * 4); if (n.howT > 0) n.howT -= dt; g.pose(n, 0, n.yy ?? g.floor(n.x, n.z), dt, n.howT > 0 ? n.how : n.talk > g.T ? 'talk' : klip || (d < 14 && d > 5 && g.T % 9 < 1.6 ? 'wave' : null)); return d; }
   return {
-    podWoda: 0, M, d, save, wsz,
+    stoj, podWoda: 0, M, d, save, wsz,
     dodaj(id, m) { m.id = id; M.push(m); return m; },
     init(api) { g = api; wsz('init', api); },
     tick(dt) { wsz('tick', dt); },

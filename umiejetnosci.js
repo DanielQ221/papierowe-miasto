@@ -15,7 +15,7 @@ const Um = (() => {
   klip('siegaDno', { len: 1.1, wejscie: .15, k: { 0: [[0, 1.5], [.5, 1.75], [1.1, 1.45]], 2: [[0, -.5]], 3: [[0, -1.6, 0, .1], [.5, -1.9, 0, .05], [1.1, -.6, 0, .2]], 5: [[0, -1.6, 0, -.1], [.5, -1.9, 0, -.05], [1.1, -.6, 0, -.2]], 4: [[0, -.3], [.5, -.05], [1.1, -1.2]], 6: [[0, -.3], [.5, -.05], [1.1, -1.2]], 7: [[0, .15], [.5, .3], [1.1, .1]], 9: [[0, -.05], [.5, .1], [1.1, .1]], 8: [[0, .4], [1.1, .3]], 10: [[0, .3], [1.1, .3]] } });
 
   // ---------- jazda ----------
-  const dwa = r => !!r.g.userData.two, chwyt = r => 1 + .017 * (L(dwa(r) ? 'motocykl' : 'jazda') - 1), skokMoc = () => 1 + .017 * (L('kondycja') - 1);
+  const dwa = r => !!r.g.userData.two, chwyt = r => (1 + .017 * (L(dwa(r) ? 'motocykl' : 'jazda') - 1)) * Trasy.chwyt, skokMoc = () => 1 + .017 * (L('kondycja') - 1);
 
   // ---------- siły do biegu ----------
   // bieg męczy: na początku starcza na pół minuty, z treningiem na dwie; po zmęczeniu postać biegnie wolniej, dopóki nie złapie oddechu
@@ -50,7 +50,7 @@ const Um = (() => {
   }
 
   // ---------- woda ----------
-  const glab = (x, z) => World.zat(x, z) > 0 ? -World.dno(x, z) : 0, moznaNur = () => you.wet && glab(you.x, you.z) > 1.9, plywaM = () => .62 + .045 * (L('plywanie') - 1), powietrze = () => (24 + 6 * (L('plywanie') - 1)) * (Um.nurek ? 1.5 : 1);
+  const glab = (x, z) => World.zat(x, z) > 0 ? -World.dno(x, z) : 0, moznaNur = () => you.wet && glab(you.x, you.z) > 1.9, plywaM = () => .62 + .045 * (L('plywanie') - 1), powietrze = () => (24 + 6 * (L('plywanie') - 1)) * (Um.nurek ? 1.5 : 1) * (Life.d.n5 && Life.d.n5.szk && Life.d.n5.szk.nag && Life.d.n5.szk.nag.plyw ? 1.5 : 1);
   function plynie(dt, mx, mz, mag) {
     const H = g.hero; if (you.sky || you.down || you.car || you.y > .12 || (you.sy || 0) > .6 || !World.wet(you.x, you.z) || g.deck(you.x, you.z) && !(you.nur > 1.2)) { if (you.nur) wynurz(); return false; }
     const gb = glab(you.x, you.z), kr = 5.3 * plywaM() * mag * Zdrowie.tempo(), px = you.x, pz = you.z; if (!you.wet) { you.wet = true; Snd.splash(); g.splash(you.x, you.z, 14); } if (you.ku) you.ku = you.kk = 0;

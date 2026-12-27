@@ -98,6 +98,9 @@ const Flota = (() => {
     const v = Math.abs(r.v); for (const [x, z] of [[nx, oz], [ox, nz]]) if (wolno(x, z, r.h) && !inne(x, z)) { r.v *= .95; return [x, z]; } r.h = h0; if (v > 3) { Snd.crash(v * .6); g.trzes(Math.min(.3, v * .025)); g.splash(nx, nz, 10); } r.v *= -.3; return [ox, oz];
   }
 
+  // miejsce na własną łódź albo samolot: najbliższa wolna przystań lub stanowisko na lotnisku
+  function postoj(k, id) { const J = World.LAKE.jezioro[0], Q = World.LAKE.plaza[0], w = (i, j, [x, z, r], a) => [i * TILE + x + Math.sin(a) * (r - 3.4), j * TILE + z + Math.cos(a) * (r - 3.4), a + PI / 2], L = k === 'awionetka' ? [[-92, -494, PI], [-60, -500, PI / 2], [-40, -506, PI / 2]] : [[508.4, 535.9, 0], [508.4, 556, 0], w(0, 1, J, -1.9), w(1, 2, Q, -1.9)]; const W = L.filter(q => !g.rides.some(r => r.own !== id && Math.hypot(r.x - q[0], r.z - q[1]) < 4.5)), q = (W.length ? W : L).sort((a, b) => Math.hypot(a[0] - you.x, a[1] - you.z) - Math.hypot(b[0] - you.x, b[1] - you.z))[0]; return { x: q[0], z: q[1], h: q[2] }; }
+
   // schodzenie z łodzi: na pomost, a jak go nie ma, do wody
   function zejdz(r) { for (let R = 2; R < 5; R += .5) for (let i = 0; i < 16; i++) { const a = r.h + PI / 2 + i * .39, x = r.x + Math.sin(a) * R, z = r.z + Math.cos(a) * R; if (g.deck(x, z) && g.free(x, z, .45, r)) return [x, z]; } for (let R = 2.4; R < 5.5; R += .5) for (let i = 0; i < 16; i++) { const a = r.h + PI / 2 + i * .39, x = r.x + Math.sin(a) * R, z = r.z + Math.cos(a) * R; if (!World.wet(x, z) && g.free(x, z, .5, r)) return [x, z]; } return null; }
   function trzymaj(id, k) { const b = g.$(id), w = () => trz[k] = 0; b.addEventListener('pointerdown', () => { const r = you.car; if (r && r.g.userData.plat && (k === 'g' || r.alt > .5)) trz[k] = 1; }); for (const e of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(e, w); addEventListener('blur', w); }
@@ -113,7 +116,7 @@ const Flota = (() => {
     if (/^(farma|gory|pustynia|dzungla|wies)$/.test(kd)) for (let i = 0; i < 40; i++) { const s = B.pick([-1, 1]), x = s * 12.5, z = B.rn(20, 80) * B.pick([-1, 1]); if (!B.ok(x, z, 2.4) || Math.abs(World.y(t.x + x, t.z + z) - World.y(t.x + x + 2, t.z + z)) > .5) continue; B.ride('quad', P[(t.i + t.j + 9) % 5], x, z, 0, ''); break; }
   }
   return Nowe.dodaj('flota', {
-    KIND, model, quad, sit, lec, uloz, fala, brzeg, zejdz, buduj, trz, init(api) { g = api; you = g.you; K = Life.kit; trzymaj('jump', 'g'); trzymaj('act', 'd'); }, get lad() { return lad; },
+    KIND, model, quad, sit, lec, uloz, fala, brzeg, zejdz, postoj, buduj, trz, init(api) { g = api; you = g.you; K = Life.kit; trzymaj('jump', 'g'); trzymaj('act', 'd'); }, get lad() { return lad; },
     tick(dt) { for (const r of g.rides) { const u = r.g.userData; if (u.lodz && u.sterowa && r !== you.car && u.nad && Math.abs(r.x - you.x) < 90 && Math.abs(r.z - you.z) < 90) { r.v = (r.v || 0) * Math.exp(-dt); fala(r, dt, 0); } } },
   });
 })();
