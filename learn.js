@@ -15,6 +15,7 @@ const SIGNS = {
   'A-17': ['Dzieci', 'Uwaga, w pobliżu są dzieci, na przykład przy szkole.', g => tri(g, g => { man(g, 57, 82, .62, INK); man(g, 83, 86, .5, INK); })],
   'A-30': ['Inne niebezpieczeństwo', 'Uważaj, przed tobą może być coś niebezpiecznego.', g => tri(g, g => { line(g, INK, 11, 'M70 52 V82'); dot(g, 70, 98, 7); })],
   'A-9': ['Przejazd kolejowy z zaporami', 'Przed tobą tory. Nie wjeżdżaj, gdy zapory się opuszczają lub są opuszczone.', g => tri(g, g => line(g, INK, 6, 'M44 66 H96 M44 86 H96 M50 56 V102 M70 56 V102 M90 56 V102'))],
+  'G-3': ['Krzyż św. Andrzeja', 'Stoi tuż przed torami. Tu zatrzymujesz się, gdy jedzie pociąg albo migają czerwone światła.', g => { for (const s of [1, -1]) { g.save(); g.translate(70, 68); g.rotate(s * .55); box(g, -64, -13, 128, 26, '#fff'); box(g, -30, -13, 60, 26, '#fff'); for (const e of [-1, 1]) { g.fillStyle = '#d8232a'; g.fillRect(e * 45 - 17, -11, 34, 22); } g.restore(); } }],
   'B-1': ['Zakaz ruchu w obu kierunkach', 'Pojazdy nie mogą tu wjeżdżać z żadnej strony.', g => ring(g)],
   'B-2': ['Zakaz wjazdu', 'Z tej strony nie wolno wjeżdżać.', g => { ell(g, 70, 68, 60, 60, '#d8232a'); box(g, 28, 56, 84, 24, '#fff'); }],
   'B-9': ['Zakaz wjazdu rowerów', 'Nie wolno tu jeździć rowerem.', g => ring(g, g => bike(g, 78, INK))],

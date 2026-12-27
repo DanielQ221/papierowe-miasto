@@ -43,5 +43,5 @@ const Kier = (() => {
   function grzej() { const k = REAL && DO_GRZANIA.shift(); if (!k) return false; car(k, k === 'taxi' ? '#f2b632' : '#b9bec6', '', 1); return true; }
   // w wolnej chwili: jedna osoba z kolejki, sadzana na próbę w osobnym aucie
   const czeka = [], wzor = {}; function dorob() { const c = czeka.shift(); if (!c) return false; const g = wzor[c[0]] ??= car(c[0], '#b9bec6', '', 0); model(g, c[0], c[1], osoby(c[0])[c[1]]); return true; }
-  return { grzej, dorob, ma, daj, odleglosc, osoby, model };
+  return { wypiecz, grzej, dorob, ma, daj, odleglosc, osoby, model };
 })();
