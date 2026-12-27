@@ -62,7 +62,7 @@ const World = (() => {
     const h = (x, z) => t.core ? 0 : y(X + x, Z + z), big = { drzewo: 1, sosna: 1, brzoza: 1, wisnia: 1, jablon: 1, palma: 1, zimowa: 1, kaktus: 1, akacja: 1 };
     const puste = []; // miejsca bez drzew: podjazd i szyld stacji muszą być widoczne
     const B = {
-      k, r, t, rn: (a, b) => a + r() * (b - a), pick: a => a[r() * a.length | 0], h,
+      X, Z, k, r, t, rn: (a, b) => a + r() * (b - a), pick: a => a[r() * a.length | 0], h,
       tree(n, x, z, s = 1) { const ile0 = t.round.length; if (n === 'krzak') t.krzaki.push([X + x, Z + z, s]); if (REAL && /^(sosna|zimowa)$/.test(n)) t.krzaki.push([X + x, Z + z, 2.5 * s]); if (n.startsWith('klon')) t.round.push({ x: X + x, z: Z + z, r: .75 * s, tall: s }); if (/muchomor|lizak|laska|babeczka|lody|krysztal|kwiatuch|magiczne/.test(n)) t.round.push({ x: X + x, z: Z + z, r: { muchomor: 1.1, babeczka: 1.5, lody: .7, krysztal: 1 }[n] * s || .5 * s, tall: n === 'magiczne' ? s : 0 }); (veg[n] || (veg[n] = [])).push([x, z, s, h(x, z) - .05]); if (big[n]) t.round.push({ x: X + x, z: Z + z, r: .75 * s, tall: /palma|kaktus|akacja/.test(n) ? 0 : s }); if (n === 'glaz') t.round.push({ x: X + x, z: Z + z, r: 1.1 * s }); for (let i = ile0; i < t.round.length; i++) t.round[i].ros = 1; },
       ok(x, z, pad = 2, mimo) { return Math.min(Math.abs(x), Math.abs(z)) > 9 + pad && (!t.core || Road.at(x, z).d > 7.6 + Math.min(pad, 1)) && Math.abs(x) < 110 && Math.abs(z) < 110 && !(odToru(X + x, Z + z) < 4 + pad) && !(odToru(X + x, Z + z) < 20 && odStacji(X + x, Z + z) < pad) && !wet(X + x, Z + z, pad) && !lakeAt(X + x, Z + z, pad) && !t.solid.some(s => Math.abs(X + x - s.x) < s.a + pad && Math.abs(Z + z - s.z) < s.b + pad) && !t.round.some(c => Math.hypot(X + x - c.x, Z + z - c.z) < c.r + pad) && !(t.core && Math.hypot(x + 30, z + 87) < 5 + pad) && (mimo || !puste.some(q => Math.hypot(x - q[0], z - q[1]) < q[2] + pad)); },
       scatter(...a) { for (const q of B.siej(...a)); },
@@ -241,7 +241,7 @@ const World = (() => {
   }
   // cały kwadrat powstaje krok po kroku: między krokami gra rysuje kolejne klatki
   function* stawiaj(t, B, i, j, kd) {
-    if (kd === 'ventura') { yield* Ventura.kafel(t, B); yield* B.done(); Ventura.poKaflu(t); t.gotowe = 1; return; }
+    if (kd === 'ventura') { yield* Ventura.kafel(t, B); yield* Miasto.kafel(t, B); yield* B.done(); Ventura.poKaflu(t); t.gotowe = 1; return; }
     if (!t.core) yield* ground(t); yield; if (!j) bridge(B, 106); yield* Fauna.zapas(kd, String(BUILD[kd])); yield* BUILD[kd](B); yield; Zajecia.tablice(B); if (!j) for (const q of [TOR.x0, TOR.x1]) if (Math.abs(q - t.x) < 113) (t.deck = t.deck || []).push([q, river(q), 2.2, 7, .18]); yield; Nowe.buduj(B); Fauna.dodatki(kd, B, hash(i, j, 91)); yield* meble(B); yield; yield* Kolorowe.dodatki(B); if (!t.core && Math.max(Math.abs(i), Math.abs(j)) > 1) wonder(B); if (!j) riverMesh(t);
     if (!t.core) { const u = LANDS[kd][3]; if (u !== undefined && u) for (const [q, x, z, r, di, dj] of [[0, 7.6, 104, 0, 0, 1], [0, -7.6, -104, PI, 0, -1], [1, -104, 7.6, -PI / 2, -1, 0], [1, 104, -7.6, PI / 2, 1, 0]]) if (!LANDS[kind(i + di, j + dj)][3] && !(j === 0 && dj === 1)) { B.sign('D-42', x, z, r); B.sign('D-43', q ? x : -x, q ? -z : z, r + PI); } if (!u && !/^(zima|lotnisko|plaza)$/.test(kd)) yield* B.polna(); }
     yield; yield* B.done(); t.gotowe = 1;

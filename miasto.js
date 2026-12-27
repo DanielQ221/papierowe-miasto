@@ -1,0 +1,119 @@
+// Życie San Ventury: auta na pasach, światła, przechodnie na chodnikach i pasach, ludzie na plaży i ławkach,
+// auta przy krawężnikach oraz wejścia do budynków. Mapę ulic i chodników podaje ventura/dane.js.
+const Miasto = (() => {
+  const TH = window.THREE, V = VENTURA, OX = Ventura.OX, OZ = Ventura.OZ, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), los = a => a[Math.random() * a.length | 0], kat = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+  let g = null, you = null, S = null;
+
+  // ---------- pasy ruchu ----------
+  const seg = V.odcinki.map(o => { const L = [0]; for (let k = 1; k < o.p.length; k++) L.push(L[k - 1] + Math.hypot(o.p[k][0] - o.p[k - 1][0], o.p[k][2] - o.p[k - 1][2])); return { a: o.a, b: o.b, P: o.p, L, dl: L[L.length - 1], hw: o.hw, n: o.n }; }), wyj = V.wezly.map(() => []);
+  seg.forEach((s, i) => { wyj[s.a].push([i, 1]); wyj[s.b].push([i, -1]); });
+  // punkt na pasie: d metrów od wjazdu na odcinek, jedziemy prawą stroną
+  function pkt(i, kie, pas, d) {
+    const s = seg[i], t = cl(kie > 0 ? d : s.dl - d, 0, s.dl), L = s.L, P = s.P; let a = 0, b = L.length - 1; while (b - a > 1) { const m = a + b >> 1; if (L[m] <= t) a = m; else b = m; }
+    const w = (t - L[a]) / Math.max(1e-3, L[b] - L[a]), k0 = Math.max(0, a - 1), k1 = Math.min(P.length - 1, b + 1); let dx = (P[b][0] - P[k0][0]) * (1 - w) + (P[k1][0] - P[a][0]) * w, dz = (P[b][2] - P[k0][2]) * (1 - w) + (P[k1][2] - P[a][2]) * w; const l = Math.hypot(dx, dz) || 1; dx *= kie / l; dz *= kie / l;
+    const of = s.hw < 5 ? 2.05 : s.n === 1 ? 2 : pas ? 5.1 : 1.95; return [P[a][0] + (P[b][0] - P[a][0]) * w - dz * of + OX, P[a][2] + (P[b][2] - P[a][2]) * w + dx * of + OZ, dx, dz];
+  }
+  // dopisuje autu dalszą drogę: resztę odcinka, łuk na skrzyżowaniu i wjazd w następną ulicę
+  function plan(t) {
+    const q = t.vt, s = seg[q.s], kr = s.P.length > 2 ? 5 : 9; for (let d = q.d + kr; d < s.dl - 2; d += kr) { const p = pkt(q.s, q.k, q.p, d); t.p.push([p[0], p[1]]); }
+    const A = pkt(q.s, q.k, q.p, s.dl), w = q.k > 0 ? s.b : s.a, L = wyj[w].filter(e => e[0] !== q.s), prosto = L.filter(e => { const b = pkt(e[0], e[1], 0, 0); return b[2] * A[2] + b[3] * A[3] > .7; }); let n = prosto.length && Math.random() < .45 ? los(prosto) : los(L.length ? L : wyj[w]);
+    if (t.cel6 && L.length) { let bd = 1e9; for (const e of L) { const s2 = seg[e[0]], k = V.wezly[e[1] > 0 ? s2.b : s2.a], d = Math.hypot(k[0] + OX - t.cel6[0], k[2] + OZ - t.cel6[1]); if (d < bd) { bd = d; n = e; } } }
+    const b0 = pkt(n[0], n[1], 0, 0), krz = A[2] * b0[3] - A[3] * b0[2], typ = Math.abs(krz) < .5 ? 'P' : krz > 0 ? 'R' : 'L', p2 = seg[n[0]].n < 2 ? 0 : typ === 'R' ? 1 : typ === 'L' ? 0 : q.p, B = pkt(n[0], n[1], p2, 0);
+    // punkt, w którym przecinają się oba pasy, prowadzi łuk
+    let M; if (typ === 'P') M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; else { const u = ((B[0] - A[0]) * B[3] - (B[1] - A[1]) * B[2]) / (A[2] * B[3] - A[3] * B[2]); M = [A[0] + A[2] * u, A[1] + A[3] * u]; }
+    for (let k = 0; k <= 8; k++) { const v = k / 8, r = 1 - v; t.p.push([r * r * A[0] + 2 * r * v * M[0] + v * v * B[0], r * r * A[1] + 2 * r * v * M[1] + v * v * B[1]]); }
+    (q.kol = q.kol || []).push([w, typ]); if (q.kol.length > 5) q.kol.shift(); q.s = n[0]; q.k = n[1]; q.p = p2; q.d = 0;
+  }
+  // nowe auto rusza tam, gdzie gracz tego nie widzi
+  function start(mn = 60, mx = 215) {
+    for (let i = 0; i < 26; i++) { const s = Math.random() * seg.length | 0, k = Math.random() < .5 ? 1 : -1, p = Math.random() * seg[s].n | 0, d = rnd(3, Math.max(4, seg[s].dl - 16)), q = pkt(s, k, p, d), e = Math.hypot(q[0] - you.x, q[1] - you.z); if (e < mn || e > mx || e < 120 && !g.kryte(q[0], q[1])) continue; if (g.traffic.some(t => Math.hypot(t.x - q[0], t.z - q[1]) < 15) || g.rides.some(t => Math.hypot(t.x - q[0], t.z - q[1]) < 7)) continue; return { x: q[0], z: q[1], h: Math.atan2(q[2], q[3]), vt: { s, k, p, d } }; } return null;
+  }
+  // droga za graczem albo przed nim, używana przez pościgi i zlecenia
+  function blisko(x, z, od, do_) { let b = null, bd = 1e9; for (let s = 0; s < seg.length; s++) for (let d = 2; d < seg[s].dl; d += 12) { const k = Math.random() < .5 ? 1 : -1, q = pkt(s, k, 0, d), e = Math.hypot(q[0] - x, q[1] - z), w = e < od ? od - e + 40 : e > do_ ? e - do_ : Math.random() * 20; if (w < bd) { bd = w; b = { x: q[0], z: q[1], h: Math.atan2(q[2], q[3]), vt: { s, k, p: 0, d } }; } } return b; }
+  const ileAut = () => Math.round((Jakosc.q.zasieg >= 1 ? 15 : Jakosc.q.zasieg >= .8 ? 12 : 8) * cl(Swiat.ruch(), .25, 1.35));
+
+  // co jest przed autem: światła, pasy z pieszym, skrzyżowanie. Zwraca { gap, wez, skret }
+  const ODP = { gap: 99, wez: 99, skret: '', sw: false };
+  function przed(t, fx, fz, L) {
+    const o = ODP; o.gap = 99; o.wez = 99; o.skret = ''; o.sw = false; const X = t.x - OX, Z = t.z - OZ, os = Math.abs(fx) > Math.abs(fz); if (Math.max(Math.abs(fx), Math.abs(fz)) < .75) return o; let n = null, a = 0;
+    for (const w of V.wezly) { const dx = w[0] - X, dz = w[2] - Z, q = dx * fx + dz * fz; if (q < 1 || q > 52 || Math.abs(dx * fz - dz * fx) > 7) continue; if (!n || q < a) { n = w; a = q; } } if (!n) return o;
+    const hd = os ? n[3] : n[4], stop = a - hd - 10.4 - L; o.wez = a; const kol = t.vt && t.vt.kol; if (kol) for (let i = 0; i < kol.length; i++) if (kol[i][0] === n.nr) { o.skret = kol[i][1]; break; } o.sw = n.sw;
+    if (n.sw) { const c = Light.car(os ? 1 : 0); if (c !== 'g' && stop > -.8 && (c !== 'y' || t.v * t.v / 9 < stop + 1)) o.gap = Math.max(0, stop); }
+    else if (stop > -.6 && a < 40) { for (const r of g.traffic) if (r !== t && Math.abs(r.x - OX - n[0]) < n[3] + 1.5 && Math.abs(r.z - OZ - n[2]) < n[4] + 1.5 && Math.abs(Math.cos(r.h - t.h)) < .8) { o.gap = Math.max(0, stop); break; } }
+    // w lewo skręcamy dopiero wtedy, gdy z naprzeciwka nic nie jedzie
+    if (o.skret === 'L' && a < hd + 7 && a > 2 && t.v < 7) for (const r of g.traffic) { if (r === t || r.v < 1.5 || Math.cos(r.h - t.h) > -.7) continue; const q = (r.x - t.x) * fx + (r.z - t.z) * fz, l = Math.abs((r.x - t.x) * fz - (r.z - t.z) * fx); if (q > 4 && q < 30 && l < 9 && !(r.vt && r.vt.kol && r.vt.kol.some(k => k[0] === n.nr && k[1] === 'L'))) { o.gap = Math.min(o.gap, Math.max(0, a - 3.2 - L)); break; } }
+    // pieszy przy pasach bez świateł ma pierwszeństwo
+    if (!n.sw) for (const p of piesi) if (p.want && !p.down) { const q = (p.want[0] - t.x) * fx + (p.want[1] - t.z) * fz; if (q > 2.5 && q < 30 && Math.abs((p.want[0] - t.x) * fz - (p.want[1] - t.z) * fx) < 7 && t.v * t.v / 14 < q - 3 - L) o.gap = Math.min(o.gap, Math.max(0, q - 3.4 - L)); }
+    return o;
+  }
+  // auto leży na jezdni także na wzniesieniu: przód i tył mają własną wysokość
+  function poloz(o, x, z, h, L = 1.6) { const s = Math.sin(h), c = Math.cos(h), a = World.y(x + s * L, z + c * L), b = World.y(x - s * L, z - c * L); o.position.set(x, (a + b) / 2, z); o.rotation.order = 'YXZ'; o.rotation.set(-Math.atan2(a - b, L * 2), h, 0); }
+
+  // ---------- sygnalizatory ----------
+  let lampy = null, stan = ''; const KOL = [[.95, .07, .04], [1, .55, .03], [.06, .95, .3]], ZGAS = [[.12, .02, .02], [.12, .08, .01], [.01, .09, .03]];
+  function sygnaly() {
+    if (!Ventura.gotowe) return; if (!lampy) { const ile = V.swiatla.reduce((a, s) => a + s.g.length * 3, 0); lampy = new TH.InstancedMesh(new TH.SphereGeometry(.13, 8, 6), new TH.MeshBasicMaterial({ color: 0xffffff }), ile); const m = new TH.Matrix4(); let i = 0; for (const s of V.swiatla) for (const q of s.g) for (let k = 0; k < 3; k++) lampy.setMatrixAt(i++, m.makeTranslation(q[0] + OX, q[1] + .98 - k * .38, q[2] + OZ)); lampy.frustumCulled = false; lampy.name = 'sygnaly'; S.add(lampy); stan = ''; }
+    lampy.visible = Ventura.wlaczone; if (!lampy.visible) return; const a = Light.car(0), b = Light.car(1); if (a + b === stan) return; stan = a + b; const c = new TH.Color(); let i = 0; for (const s of V.swiatla) for (const q of s.g) { const w = q[4] ? b : a; for (let k = 0; k < 3; k++) lampy.setColorAt(i++, c.setRGB(...((k === 0 ? w[0] === 'r' : k === 1 ? w === 'y' || w === 'ry' : w === 'g') ? KOL : ZGAS)[k])); } lampy.instanceColor.needsUpdate = true;
+  }
+
+  // ---------- chodniki ----------
+  const W = [], SA = []; // punkty chodnika i ich sąsiedzi: [punkt, oś ulicy do przejścia albo -1, skrzyżowanie]
+  { V.chodniki.forEach(b => b.forEach(p => W.push([p[0] + OX, p[1] + OZ]))); const ln = (a, b, o, w) => { (SA[a] = SA[a] || []).push([b, o, w]); (SA[b] = SA[b] || []).push([a, o, w]); };
+    for (let i = 0; i < 24; i++) for (let k = 0; k < 8; k++) ln(i * 8 + k, i * 8 + (k + 1) % 8, -1, -1);
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) { const b = (j * 6 + i) * 8; if (i < 5) { ln(b + 2, b + 15, 0, j * 7 + i + 1); ln(b + 3, b + 14, 0, (j + 1) * 7 + i + 1); } if (j < 3) { ln(b + 4, b + 49, 1, (j + 1) * 7 + i + 1); ln(b + 5, b + 48, 1, (j + 1) * 7 + i); } }
+    let pop = -1; for (let i = 0; i < 6; i++) for (const k of [5, 4]) { const b = (18 + i) * 8; W.push([W[b + k][0], 10.6 + OZ]); const n = W.length - 1; ln(b + k, n, 1, 28 + i + (k === 4 ? 1 : 0)); if (pop >= 0) ln(pop, n, -1, -1); pop = n; } }
+  const srodek = V.kwartaly.map(q => [(q[0] + q[2]) / 2 + OX, (q[1] + q[3]) / 2 + OZ]);
+  const piesi = []; let pt = 0, nr = 0;
+  const MOWA = ['Ładny dziś dzień, prawda?', 'Idę na promenadę popatrzeć na morze.', 'Lody na promenadzie są najlepsze.', 'Z wieży zegarowej słychać dzwon co godzinę.', 'Wieczorem na molo świeci diabelski młyn.', 'Śpieszę się do pracy!', 'W parku pachnie kwiatami.', 'Uważaj na auta!', 'Lubię to miasto.', 'Na wzgórzach jest jezioro. Byłeś tam?'], IMIONA = ['Pani Ola', 'Pan Staś', 'Ania', 'Franek', 'Maciek', 'Julka', 'Pan Wojtek', 'Kacper', 'Pani Zofia', 'Tosia', 'Pan Edek', 'Nela', 'Babcia Hela', 'Antek', 'Pani Kasia', 'Pan Leszek', 'Maja', 'Dziadek Henio', 'Pani Gosia', 'Tymek', 'Pola', 'Pan Rysiek'];
+  const D = (x, z) => Math.hypot(x - you.x, z - you.z);
+  // odsunięcie od linii chodnika w stronę domów (przy promenadzie w stronę morza)
+  function bok(m) { if (m.os >= 0) { const a = W[m.a], b = W[m.b], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l * (m.bok - .4) * 1.5, (b[0] - a[0]) / l * (m.bok - .4) * 1.5]; } const c = W[m.a][0] + (W[m.b][0] - W[m.a][0]) * m.t, e = W[m.a][1] + (W[m.b][1] - W[m.a][1]) * m.t; if (m.a >= 192) return [0, 1 + m.bok * .3]; const s = srodek[m.a >> 3], dx = s[0] - c, dz = s[1] - e, l = Math.hypot(dx, dz) || 1; return [dx / l * m.bok, dz / l * m.bok]; }
+  const miejsce = m => { const a = W[m.a], b = W[m.b], o = bok(m); return [a[0] + (b[0] - a[0]) * m.t + o[0], a[1] + (b[1] - a[1]) * m.t + o[1]]; };
+  function nowyTor(blisko) { for (let i = 0; i < 30; i++) { const a = Math.random() * W.length | 0, q = los(SA[a]); if (q[1] >= 0) continue; const m = { a, b: q[0], os: -1, sk: -1, t: Math.random(), bok: rnd(0, 1), st: 'idzie' }, p = miejsce(m), d = D(p[0], p[1]); if (d < (blisko ? 7 : 16) || d > (i < 18 ? 74 : 112) || !blisko && d < 95 && !g.kryte(p[0], p[1])) continue; if (piesi.some(n => Math.hypot(n.x - p[0], n.z - p[1]) < 2.5)) continue; m.p = p; return m; } return null; }
+  function nowyPieszy(blisko) { const m = nowyTor(blisko); if (!m) return; const nm = IMIONA[nr++ % IMIONA.length], n = g.person(someone(Math.random, nm), m.p[0], m.p[1], nm, [los(MOWA), los(MOWA)]); n.mia = m; n.sp = rnd(1.35, 1.95); n.h = rnd(0, 6); g.npcs.push(n); piesi.push(n); return n; }
+  function zabierz(n) { S.remove(n.g); piesi.splice(piesi.indexOf(n), 1); const i = g.npcs.indexOf(n); if (i >= 0) g.npcs.splice(i, 1); }
+  function dalej(n, m) { const pop = m.a; m.a = m.b; m.t = 0; const L = SA[m.a].filter(q => q[0] !== pop), q = los(L.length ? L : SA[m.a]); m.b = q[0]; m.os = q[1]; m.sk = q[2]; }
+  function wolno(n, m) { const w = V.wezly[m.sk]; if (w && w.sw) return Light.walk(m.os) === 'g'; const c = n.want; return !g.traffic.concat(you.car ? [you.car] : []).some(o => { const v = Math.abs(o.v || 0); if (v < 1.2) return false; const dx = c[0] - o.x, dz = c[1] - o.z, a = dx * Math.sin(o.h) + dz * Math.cos(o.h), e = Math.abs(dx * Math.cos(o.h) - dz * Math.sin(o.h)); return a > -2 && a < 4 + v * 2.2 && e < 7.5; }); }
+  // jeden przechodzień; zwraca true, gdy sam się nim zajął
+  function krok(n, dt) {
+    const m = n.mia, near = D(n.x, n.z); let v = 0, how = null; n.g.visible = near < 125; if (n.u) n.u.talk = 0; if (m.st === 'usiadl') { n.on = n.want = null; if (near < 95) { n.x = m.x; n.z = m.z; n.h = n.rh = m.h; g.pose(n, 0, m.y, dt, m.how || 'sit'); if (near < 3 && (m.mt || 0) < g.T && !you.car) { m.mt = g.T + 40; Glosy.mow(n, 'czesc'); } } return true; }
+    if (m.st === 'wchodzi' || m.st === 'wychodzi') { if (Drzwi.przejdz(n, m.o, dt, m.st === 'wchodzi')) { if (m.st === 'wchodzi') { m.st = 'srodek'; m.cz = rnd(9, 28); n.g.visible = false; } else { m.st = 'idzie'; } } return true; }
+    if (m.st === 'srodek') { n.g.visible = false; if ((m.cz -= dt) < 0) { m.st = 'wychodzi'; n.g.visible = true; } return true; }
+    if (n.talk > g.T) { n.h = Math.atan2(you.x - n.x, you.z - n.z); how = 'wave'; }
+    else if (n.gawk > 0) { n.gawk -= dt; }
+    else if (m.st === 'gada') { const o = m.o; n.h = Math.atan2(o.x - n.x, o.z - n.z); if (n.u) n.u.talk = (g.T + (m.ja ? 0 : 1.6)) % 3.2 < 1.6; how = n.u && n.u.talk && g.T % 5 < 1.1 ? 'wave' : null; if ((m.cz -= dt) < 0 || o.down) { m.st = 'idzie'; m.no = g.T + 30; } }
+    else if (m.st === 'do') { const dx = m.o.x - n.x, dz = m.o.z - n.z, q = Math.hypot(dx, dz); v = n.sp; if (q < .5) m.st = 'wchodzi'; else { n.h = Math.atan2(dx, dz); const k = Math.min(q, v * dt); n.x += dx / q * k; n.z += dz / q * k; } if ((m.cz -= dt) < 0) m.st = 'idzie'; }
+    else {
+      const A = W[m.a], B = W[m.b], dl = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, wej = m.os >= 0 && m.t * dl < 1.1; n.on = m.os >= 0 && m.t * dl > 1.2 && (1 - m.t) * dl > 1; n.want = m.os >= 0 && !n.on && wej ? [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, m.os] : null; const stoi = wej && !wolno(n, m); m.v = (m.v ?? n.sp) + cl((stoi ? 0 : n.sp * (m.os >= 0 ? 1.25 : 1) * (Pogoda.s.opad > .3 ? 1.35 : 1)) - (m.v ?? n.sp), -5 * dt, 4 * dt); v = m.v;
+      if (stoi) { n.h += kat(Math.atan2(B[0] - A[0], B[1] - A[1]) + Math.sin(g.T * 1.1 + n.sp * 9) * .6, n.h) * Math.min(1, dt * 4); }
+      if (v > .05) { m.t += v * dt / dl; if (m.t >= 1) dalej(n, m); const [x, z] = miejsce(m); let dx = x - n.x, dz = z - n.z; const q = Math.hypot(dx, dz), k = Math.min(q, (v + .7) * dt); if (q > .02) { n.h += kat(Math.atan2(dx, dz), n.h) * Math.min(1, dt * 8); n.x += dx / q * k; n.z += dz / q * k; } if (q > 3.5) m.t = Math.max(0, m.t - v * dt / dl); }
+      // nie wchodzi na gracza ani na innych ludzi
+      if (near < .8 && !you.car && Math.abs(you.y) < 1.4) { const q = near || .01; n.x = you.x + (n.x - you.x) / q * .8; n.z = you.z + (n.z - you.z) / q * .8; }
+      if (near < 70 && m.os < 0) for (const o of piesi) { if (o === n || Math.abs(o.x - n.x) > .75 || Math.abs(o.z - n.z) > .75 || !o.g.visible) continue; const e = Math.hypot(o.x - n.x, o.z - n.z) || .01; if (e < .72) { n.x += (n.x - o.x) / e * (.72 - e) * .5; n.z += (n.z - o.z) / e * (.72 - e) * .5; m.bok = cl(m.bok + (m.bok >= (o.mia.bok ?? .5) ? .4 : -.4) * dt, 0, 1.05); } }
+      if (m.os < 0 && near < 60 && (m.no || 0) < g.T && Math.random() < dt * .3) { const o = piesi.find(o => o !== n && !o.down && o.mia.st === 'idzie' && o.mia.os < 0 && !(o.mia.no > g.T) && Math.hypot(o.x - n.x, o.z - n.z) < 2.6 && Math.hypot(o.x - n.x, o.z - n.z) > .9); if (o) { const cz = rnd(4, 9); Object.assign(m, { st: 'gada', o, ja: 1, cz }); Object.assign(o.mia, { st: 'gada', o: n, ja: 0, cz }); if (near < 22) Glosy.mow(n, 'czesc'); } }
+      // czasem ktoś wchodzi do sklepu, obok którego przechodzi
+      if (m.os < 0 && near < 90 && (m.dr || 0) < g.T) { m.dr = g.T + 1.2; if (Math.random() < .16) { const T = World.tile(n.x, n.z), o = T && T.doors.find(o => o.mia && Math.hypot(o.x - n.x, o.z - n.z) < 5.5); if (o && Math.abs(Math.sin(o.h) * (n.x - o.x) + Math.cos(o.h) * (n.z - o.z)) > .4) { m.st = 'do'; m.o = o; m.cz = 7; } } }
+    }
+    if (n.g.visible) g.pose(n, how ? 0 : v, World.y(n.x, n.z), dt, how); return true;
+  }
+
+  // ---------- rzeczy na kawałku świata: wejścia, auta przy krawężnikach, ludzie na plaży i ławkach ----------
+  const WN = { KOMENDA: 'KOMENDA', SZPITAL: 'SZPITAL', POCZTA: 'POCZTA', 'SZKOŁA': 'SZKOŁA', 'SALON AUT': 'SALON AUT', 'SIŁOWNIA': 'SIŁOWNIA', FRYZJER: 'FRYZJER', PIEKARNIA: 'PIEKARNIA', MODA: 'ODZIEŻ', WARSZTAT: 'LAKIERNIA', 'KSIĄŻKI': 'BIBLIOTEKA', CUKIERNIA: 'cukiernia', SKLEP: 'SKLEP', WARZYWA: 'SKLEP', APTEKA: 'SKLEP', KWIATY: 'SKLEP', ZABAWKI: 'SKLEP', MUZYKA: 'SKLEP', 'PŁYTY': 'SKLEP', ZEGARKI: 'SKLEP', OPTYK: 'SKLEP', ROWERY: 'SKLEP', HERBATA: 'cukiernia', KAWA: 'cukiernia', 'KAWIARNIA MEWA': 'cukiernia', LODY: 'cukiernia', 'WATA CUKROWA': 'cukiernia', SOKI: 'cukiernia', PIZZA: 'PIEKARNIA', BURGERY: 'PIEKARNIA', TACOS: 'PIEKARNIA', PASTA: 'PIEKARNIA', 'RYBY I FRYTKI': 'PIEKARNIA', ARKADA: 'KLUB', 'BAR SURFER': 'KLUB', TEATR: 'KLUB', 'KINO MEWA': 'KLUB', 'RADIO MEWA': 'POCZTA', MUZEUM: 'BIBLIOTEKA', GALERIA: 'BIBLIOTEKA', RATUSZ: 'NIERUCHOMOŚCI', 'BANK VENTURA': 'NIERUCHOMOŚCI', 'HOTEL PALMA': 'NIERUCHOMOŚCI' };
+  const nazwa = s => { const m = s.toLowerCase(); return m[0].toUpperCase() + m.slice(1).replace(/ (mewa|ventura|palma|surfer)/g, (_, q) => ' ' + q[0].toUpperCase() + q.slice(1)); };
+  const PLAZA = ['Woda jest dzisiaj cieplutka!', 'Nie zapomnij o kremie z filtrem.', 'Zbudujemy zamek z piasku?', 'Ratownik pilnuje, więc jest bezpiecznie.', 'Kąpiemy się tylko tam, gdzie jest ratownik.'];
+  function* kafel(t, B) {
+    const X = t.x - OX, Z = t.z - OZ, moje = (x, z) => x >= X - 112 && x < X + 112 && z >= Z - 112 && z < Z + 112, r = seeded(t.i * 7919 + t.j * 104729 + 11);
+    for (const [n, x, y, z, h] of V.drzwi) if (moje(x, z)) { B.door(WN[n] || 'SKLEP', x - X, z - Z, h, nazwa(n)); t.doors[t.doors.length - 1].mia = 1; } for (const [x, y, z, h] of V.domy) if (moje(x, z)) { B.door('dom', x - X, z - Z, h); t.doors[t.doors.length - 1].mia = 1; } yield;
+    const ile = Jakosc.q.zasieg >= 1 ? .42 : .26; for (const [x, y, z, h] of V.parking) if (moje(x, z) && r() < ile) { const [k, c] = Auta.losowe(); B.ride(k, c, x - X, z - Z, h); yield; }
+    const sl = Jakosc.q.zasieg >= 1 ? 1 : .55; let n = 0; for (const [x, y, z, h] of V.lawki) if (moje(x, z) && r() < .34 * sl && n < 5) { n++; siedzi(B, x + Math.cos(h) * (r() < .5 ? .42 : -.42), z - Math.sin(h) * .42 * (r() < .5 ? 1 : -1), y, h, r); yield; }
+    let p = 0; for (const [x, y, z] of V.lezaki) if (moje(x, z) && r() < .06 * sl && p < 6) { p++; B.person(x - X + 1.6 + r(), z - Z + .8 + r(), [PLAZA[r() * PLAZA.length | 0], PLAZA[r() * PLAZA.length | 0]]); yield; }
+  }
+  function siedzi(B, x, z, y, h, r) { const n = B.person(x + OX - B.X, z + OZ - B.Z, [MOWA[r() * MOWA.length | 0], MOWA[r() * MOWA.length | 0]]); n.mia = { st: 'usiadl', x: x + OX, z: z + OZ, y: World.y(x + OX, z + OZ) - .12, h }; }
+
+  // ---------- co klatkę ----------
+  function tick(dt) {
+    if (!g) return; sygnaly(); if (!Ventura.wlaczone) { if (piesi.length) for (const n of [...piesi]) zabierz(n); return; } if ((pt -= dt) > 0 || Life.inside) return; pt = .35;
+    const want = Math.round((Jakosc.q.zasieg >= 1 ? 17 : Jakosc.q.zasieg >= .8 ? 13 : 8) * cl(Swiat.piesi(), .2, 1.3)); for (const n of [...piesi]) if (!n.down && !(n.talk > g.T) && !n.sw && !n.buddy && D(n.x, n.z) > 122) { const m = nowyTor(); if (!m || piesi.length > want) { zabierz(n); continue; } n.mia = m; n.x = m.p[0]; n.z = m.p[1]; n.hx = n.x; n.hz = n.z; } if (piesi.length < want) nowyPieszy(piesi.length < 3);
+  }
+  return { init(api) { g = api; you = g.you; S = g.S; }, plan, start, blisko, ileAut, przed, poloz, krok, tick, kafel, piesi, pkt, seg, W, SA, get stan() { return stan; } };
+})();

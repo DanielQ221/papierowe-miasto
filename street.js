@@ -197,6 +197,7 @@ const Street = (() => {
     if (n.down) { if (n.down.off) { n.g.visible = false; if (g.T > n.gone && (n.zb || g.kryte(n.hx, n.hz))) { n.down = null; Drzwi.przerwij(n); stand(n); if (n.trip) n.trip = { st: 'think', t: 1 }; if (!n.zb) { n.x = n.hx; n.z = n.hz; } n.g.visible = true; } } return true; }
     if (n.leap > 0) { n.leap -= dt; const p = g.push(n.x + n.lx * dt, n.z + n.lz * dt, .45); n.x = p[0]; n.z = p[1]; n.h = Math.atan2(n.lx, n.lz); g.pose(n, 0, World.y(n.x, n.z) + Math.max(0, Math.sin((.62 - n.leap) / .62 * PI)) * .9, dt, 'jump'); if (n.leap <= 0 && n.u) { n.u.wow = 0; n.gawk = 0; if (n.zb) n.s = clamp(n.zb[2] ? n.z - n.zb[1] : n.x - n.zb[0], -7.4, 7.4); } return true; }
     if (n.rea && Reakcje.krok(n, dt)) return true;
+    if (n.mia) return Miasto.krok(n, dt);
     if (n.trip) { brain(n, dt); return true; }
     if (n.gawk > 0 && V && V.st !== 'gone') { n.gawk -= dt; const q = Math.hypot(V.x - n.x, V.z - n.z), v = q > 6.5 && Road.at(n.x, n.z).d > 5.4 ? 2.6 : 0; n.h = Math.atan2(V.x - n.x, V.z - n.z); if (v) { const p = g.push(n.x + Math.sin(n.h) * v * dt, n.z + Math.cos(n.h) * v * dt, .5); if (Road.at(p[0], p[1]).d > 5.4) { n.x = p[0]; n.z = p[1]; } } g.pose(n, v, World.y(n.x, n.z), dt, n.gawk % 3 < 1 ? 'wave' : null); return true; }
     return false;
