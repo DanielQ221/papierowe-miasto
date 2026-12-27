@@ -72,7 +72,7 @@ const Street = (() => {
 
   // ---------- szpital ----------
   function hospital(why) {
-    City.jumpTo(61, -42, PI); choice = 1; const b = K.win('Szpital'), n = Kasa.bank.zdr ? 0 : Math.min(15, d().coin); b.append(el('p', '', why === 'sily' ? 'Zabrakło ci sił. Lekarz chce zrobić badania i dać ci porządny obiad.' : 'Masz stłuczone kolano i guza na głowie. Lekarz chce cię dokładnie zbadać.'), el('p', '', 'Leczenie w szpitalu jest bezpłatne. Możesz zostać i zobaczyć, jak pracują lekarze, albo wypisać się na własne życzenie.'));
+    City.jumpTo(...(Miasto.przyDrzwiach('SZPITAL') || [61, -42, PI])); choice = 1; const b = K.win('Szpital'), n = Kasa.bank.zdr ? 0 : Math.min(15, d().coin); b.append(el('p', '', why === 'sily' ? 'Zabrakło ci sił. Lekarz chce zrobić badania i dać ci porządny obiad.' : 'Masz stłuczone kolano i guza na głowie. Lekarz chce cię dokładnie zbadać.'), el('p', '', 'Leczenie w szpitalu jest bezpłatne. Możesz zostać i zobaczyć, jak pracują lekarze, albo wypisać się na własne życzenie.'));
     const r = el('div', 'row'); r.append(btn('Zostaję na leczenie', () => { choice = 0; g.hide(); room(); }, 'go'), btn(n ? `Wypisuję się: ${money(n)}` : 'Wypisuję się', () => { choice = 0; g.hide(); out(n); })); b.append(r); d().need.e = Math.max(d().need.e, 45); d().need.j = Math.max(d().need.j, 45); { const z = Zdrowie.stan; for (const k in z.cz) z.cz[k] = Math.max(z.cz[k], 60); } K.hud(); K.save(true);
   }
   function out(n) { d().coin = Math.max(0, d().coin - n); K.hud(); Snd.coin(); care = null; c().sore = d().day; g.say('Wypis na własne życzenie. Uważaj na siebie, kolano jeszcze trochę boli.', 5500); K.save(true); }

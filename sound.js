@@ -73,7 +73,7 @@ const Snd = (() => {
   }; let song = SONG.miasto, talkT = 0;
   function music() { if (vol.mus < .01 || !on) { barT = now() + .1; return; } if (barT < now() - 1) barT = now() + .1; while (barT < now() + .4) { const g = song, t = Math.max(0, barT - now()), ch = g.ch[(bar >> 1) % 4], n = g.w ? 6 : 8, b = g.b / n; note(ch[0] / 2, g.b * .45, { type: 'sine', vol: .22, bus: mus, at: t, a: .01 }); if (g.pizz) note(ch[1] / 2, .2, { vol: .16, bus: mus, at: t + g.b / 2 }); ch.forEach((f, i) => { note(f, g.pizz ? .16 : .55, { vol: .06, bus: mus, at: t + b * (i + 1) * (g.w ? 1 : 1.5) }); if (g.w) note(f, .5, { vol: .045, bus: mus, at: t + b * (i + 3) }); }); for (let i = 0; i < n; i++) if ((bar * 7 + i * 5 + (bar >> 3)) % 11 < g.d) { const f = g.p[(bar * 3 + i * 2 + (bar >> 2)) % 6]; note(f, g.bell ? .8 : .34, { type: 'sine', vol: .11, bus: mus, at: t + i * b }); if (g.bell) note(f * 3, .3, { type: 'sine', vol: .018, bus: mus, at: t + i * b }); } if (g.sh && bar % 4 === 3) for (let i = 0; i < 9; i++) note(1175 * 1.122 ** (i * 1.4), .5, { type: 'sine', vol: .018, bus: mus, at: t + i * .07 }); barT += g.b; bar++; } }
   const wyn = {
-    biegi: k => (ENG[k] || ENG.auto).k, init, note, burst, get A() { return A; }, get fx() { return fx; },
+    biegi: k => (ENG[k] || ENG.auto).k, ustawBiegi: (k, K) => { if (ENG[k]) ENG[k] = { ...ENG[k], k: K }; }, init, note, burst, get A() { return A; }, get fx() { return fx; },
     // wszystko, co zagra funkcja f, trafia do podanego węzła, na przykład w konkretne miejsce świata
     przez(w, f) { if (!A || !on) return; const b = fx; fx = w; try { f(); } finally { fx = b; } },
     // głośność tła: wiatr, miasto, ptaki, świerszcze
