@@ -441,7 +441,8 @@ func _odslon() -> void:   # kto stanie tuż przed obiektywem, nie zasłania wido
 		var z := d.dot(ce); return pol and z > 0 and z < zas and absf(d.dot(ce.orthogonal())) < .42
 	for w in _skryte.duplicate():
 		if not is_instance_valid(w): _skryte.erase(w)
-		elif not bl.call(w): w.visible = true; _skryte.erase(w)
+		elif not bl.call(w):
+			w.visible = w.global_position.y > -5; _skryte.erase(w)
 	if wn.srodek or not zaj.film_.is_empty(): return
 	for o: Dictionary in ludzie.os_: if o.w.visible and bl.call(o.w): o.w.visible = false; _skryte.append(o.w)
 	for o: Dictionary in stali.M: if o.w and o.w.visible and bl.call(o.w): o.w.visible = false; _skryte.append(o.w)
