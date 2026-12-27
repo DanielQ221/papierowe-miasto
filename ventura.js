@@ -8,7 +8,9 @@ const Ventura = (() => {
   let S = null, G = null, gotowe = false, H = null, wlaczone = false, T = 0;
 
   // ---------- czytanie plików ----------
-  async function plik(n) { const r = await fetch('ventura/' + n); if (!r.ok) throw Error(n + ' ' + r.status); const b = await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); return new Uint8Array(b); }
+  const jeszcze = async (f, n) => { for (let i = 0; ; i++) try { return await f(n); } catch (e) { if (i > 1) throw e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } }; // przy słabym internecie próbujemy trzy razy
+  const plik = n => jeszcze(plik1, n), obraz = n => jeszcze(obraz1, n);
+  async function plik1(n) { const r = await fetch('ventura/' + n); if (!r.ok) throw Error(n + ' ' + r.status); const b = await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); return new Uint8Array(b); }
   // liczby zapisane są jako różnice; k mówi, ile bajtów ma każda
   function ciag(B, p, n, k, out, st = 1, o = 0) { let v = 0; if (k === 1) for (let i = 0; i < n; i++) { v = v + B[p + i] & 255; out[o + i * st] = v; } else { const n2 = n * 2; for (let i = 0; i < n; i++) { const z = B[p + i] | B[p + n + i] << 8 | (k > 2 ? B[p + n2 + i] << 16 : 0); v += z >>> 1 ^ -(z & 1); out[o + i * st] = v; } } return p + n * k; }
 
@@ -48,7 +50,7 @@ const Ventura = (() => {
   // numer materiału z pliku -> warstwa obrazka
   const NA = V.warstwy.map(n => WAR.indexOf(n === 'dachpl' ? 'beton' : n));
   const u = { uVK: { value: null }, uVN: { value: null }, uVF: { value: null }, uVS: { value: null }, uVL: { value: null }, uVP: { value: null }, uVD: { value: null }, uT: { value: 0 }, uWi: { value: .5 }, uMokV: null, uNoc: null };
-  async function obraz(n) { const r = await fetch('ventura/' + n + '.webp'), i = new Image(), a = URL.createObjectURL(await r.blob()); i.src = a; await i.decode(); URL.revokeObjectURL(a); return i; }
+  async function obraz1(n) { const r = await fetch('ventura/' + n + '.webp'), i = new Image(), a = URL.createObjectURL(await r.blob()); i.src = a; await i.decode(); URL.revokeObjectURL(a); return i; }
   function plotno(i, s) { const c = document.createElement('canvas'); c.width = s; c.height = s; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0, s, s); return g.getImageData(0, 0, s, s).data; }
   function tekst(i, o = {}) { const t = new TH.Texture(i); t.wrapS = t.wrapT = o.raz ? TH.ClampToEdgeWrapping : TH.RepeatWrapping; t.flipY = false; t.anisotropy = o.an || 4; t.minFilter = TH.LinearMipmapLinearFilter; t.needsUpdate = true; return t; }
   async function obrazki() {
@@ -223,11 +225,11 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
   let pla = null;
 
   // ---------- wczytanie ----------
-  let prace = null; const zegar = {};
+  let prace = null, brak = false; const zegar = {};
   function wczytaj(scena, postep) {
-    if (prace) return prace; S = scena; return prace = (async () => {
+    if (prace) return prace; S = scena || S; brak = false; return prace = (async () => {
       const t0 = performance.now(); G = new TH.Group(); G.position.set(OX, 0, OZ); G.visible = false; G.name = 'San Ventura'; S.add(G); const [B, W] = await Promise.all([plik('miasto.bin'), plik('wysokosci.bin'), obrazki()]); zegar.pliki = performance.now() - t0; postep && postep(.4); wysokosci(W); glebia(); materialy(); await siatki(B); zegar.siatki = performance.now() - t0; postep && postep(.9); rosliny(B); woda(); pla = plamy(); gotowe = true; zegar.koniec = performance.now() - t0; postep && postep(1);
-    })();
+    })().catch(e => { brak = true; prace = null; if (G) S.remove(G); throw e; }); // można spróbować jeszcze raz
   }
   const zakr = { near: 95, far: 235 };
   function tick(dt, you, cam) {
@@ -252,5 +254,5 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
   }
   // jak daleko sięga wzrok w mieście
   const mgla = q => { zakr.near = 160 * q; zakr.far = q < .6 ? 420 : q < .9 ? 900 : q < 1.05 ? 1500 : 2200; return zakr; };
-  return { miasto, przyWodzie, kafel, poKaflu, OX, OZ, KX, KZ, V, tu, wys, dno, mokro, poziom, droga, wezel, zebra, nawierzchnia, kwartal, wczytaj, tick, mgla, XS, ZS, zegar, kaw, rosl, M, u, swiatlo, get G() { return G; }, get gotowe() { return gotowe; }, get wlaczone() { return wlaczone; }, get T() { return T; }, lok: (x, z) => [x - OX, z - OZ], get morze() { return morze; } };
+  return { miasto, przyWodzie, kafel, poKaflu, OX, OZ, KX, KZ, V, tu, wys, dno, mokro, poziom, droga, wezel, zebra, nawierzchnia, kwartal, wczytaj, tick, mgla, XS, ZS, zegar, kaw, rosl, M, u, swiatlo, get G() { return G; }, get gotowe() { return gotowe; }, get wlaczone() { return wlaczone; }, get brak() { return brak; }, get T() { return T; }, lok: (x, z) => [x - OX, z - OZ], get morze() { return morze; } };
 })();

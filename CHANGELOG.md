@@ -33,6 +33,7 @@ Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane
 **Poprawki**
 - Łódź, samolot i inne pojazdy gracza nie robią się przezroczyste przy bliskiej kamerze. W pociągu kamera stoi dalej.
 - Daleko od gracza auta rysują się szybciej, bo mają jedną wspólną siatkę szyb.
+- Gra czeka ze startem, aż San Ventura się wczyta. Przy słabym internecie próbuje trzy razy, a bez miasta rusza w Starym Mieście i mówi, co się stało.
 
 ## 5.0 (27 grudnia 2026)
 

@@ -132,12 +132,16 @@ const Miasto = (() => {
   function jedz(gdzie, napis) { g.hide(); Snd.door && Snd.door(); Life.kit.fade(() => { przenies(...gdzie); if (Ventura.tu(you.x, you.z)) Stats.land('ventura'); Life.song(); }, 1100, napis); }
   // nowa gra zaczyna się na promenadzie
   function naStart() { const [x, z, h] = START; Object.assign(you, { x, z, h, yaw: h, y: 0, vy: 0, by: undefined, sy: undefined }); by6 = true; }
-  const doVentury = () => jedz([PRZYST[0][0] - 2.4, PRZYST[0][1] - 1, PI], 'Jedziemy do San Ventura…'), doStarego = () => jedz([44.8, 58.6, -PI / 2], 'Jedziemy do Starego Miasta…'), doDomu = () => { const q = dom(); jedz(q, 'Wracamy do domu…'); };
+  // gdy plików miasta nie da się pobrać (na przykład brak internetu), gramy w Starym Mieście, a przy podróży próbujemy jeszcze raz
+  function bezMiasta(powiedz) { przenies(44.8, 58.6, -PI / 2); if (powiedz) g.say(BRAK, 9000); }
+  const BRAK = 'San Ventura nie wczytała się. Sprawdź internet i spróbuj jeszcze raz autobusem. Na razie grasz w Starym Mieście.';
+  let czeka6 = false; const gdyGotowe = f => () => { if (Ventura.gotowe) return f(); if (czeka6) return; czeka6 = true; g.hide(); g.say('Wczytuję San Ventura…', 4000); Ventura.wczytaj().then(f, () => g.say(BRAK, 9000)).finally(() => czeka6 = false); };
+  const doVentury = gdyGotowe(() => jedz([PRZYST[0][0] - 2.4, PRZYST[0][1] - 1, PI], 'Jedziemy do San Ventura…')), doStarego = () => jedz([44.8, 58.6, -PI / 2], 'Jedziemy do Starego Miasta…'), doDomu = gdyGotowe(() => { const q = dom(); jedz(q, 'Wracamy do domu…'); });
   function blisko2() { const L = []; for (const [i, p] of PRZYST.entries()) { const q = D(p[0], p[1]); if (q < 3.4 && !you.car) L.push([q * .8, i ? 'Do San Ventura' : 'Do Starego Miasta', i ? doVentury : doStarego]); } return L; }
   let by6 = null, grT = -99; function zmiana() { Pory.odswiez(); if (Ventura.wlaczone !== by6 || by6) { if (by6 && Pogoda.rodzaj === 'snieg') Pogoda.ustaw('slonce', 20); } }
   // koniec krainy: góry i pełne morze zatrzymują, a z obcej krainy wjeżdża się prosto na drogę nadmorską
   function granica() {
-    const tu = Ventura.tu(you.x, you.z); if (by6 === null) by6 = tu; if (tu && !by6) { by6 = tu; const q = pkt(seg.findIndex(s => s.P.length > 2 && s.b === 14 || s.P.length > 2 && s.a === 14), 1, 0, 40); Life.kit.fade(() => { przenies(q[0], q[1], Math.atan2(q[2], q[3]), 1); Stats.land('ventura'); }, 900, 'San Ventura'); return; } if (tu !== by6) { by6 = tu; zmiana(); } if (!tu) return;
+    const tu = Ventura.tu(you.x, you.z); if (tu && Ventura.brak) return bezMiasta(true); if (by6 === null) by6 = tu; if (tu && !by6) { by6 = tu; const q = pkt(seg.findIndex(s => s.P.length > 2 && s.b === 14 || s.P.length > 2 && s.a === 14), 1, 0, 40); Life.kit.fade(() => { przenies(q[0], q[1], Math.atan2(q[2], q[3]), 1); Stats.land('ventura'); }, 900, 'San Ventura'); return; } if (tu !== by6) { by6 = tu; zmiana(); } if (!tu) return;
     const X = you.x - OX, Z = you.z - OZ, nx = cl(X, -862, 872), nz = cl(Z, -872, 470); if (nx === X && nz === Z) return; const c = you.car; if (c) { c.x += nx - X; c.z += nz - Z; c.v *= .6; } you.x += nx - X; you.z += nz - Z; if (g.T - grT > 14) { grT = g.T; g.say(nz < Z ? 'Dalej jest już tylko otwarte morze. Wracaj na plażę!' : 'Dalej są wysokie góry. Do innych krain zabierze cię autobus z promenady albo balon.', 5000); }
   }
 
@@ -146,5 +150,5 @@ const Miasto = (() => {
     if (!g) return; granica(); sygnaly(); if (!Ventura.wlaczone) { if (piesi.length) for (const n of [...piesi]) zabierz(n); return; } if ((pt -= dt) > 0 || Life.inside) return; pt = .35;
     const want = Math.round((Jakosc.q.zasieg >= 1 ? 17 : Jakosc.q.zasieg >= .8 ? 13 : 8) * cl(Swiat.piesi(), .2, 1.3)); for (const n of [...piesi]) if (!n.down && !(n.talk > g.T) && !n.sw && !n.buddy && D(n.x, n.z) > 122) { const m = nowyTor(); if (!m || piesi.length > want) { zabierz(n); continue; } n.mia = m; n.x = m.p[0]; n.z = m.p[1]; n.hx = n.x; n.hz = n.z; } if (piesi.length < want) nowyPieszy(piesi.length < 3);
   }
-  return { init(api) { g = api; you = g.you; S = g.S; }, plan, start, ileAut, przed, poloz, krok, tick, kafel, piesi, pkt, seg, W, SA, naMapie, zaczep, obok, luki, miejsca, przyDrzwiach, dom, START, PRZYST, naStart, przenies, doVentury, doStarego, doDomu, blisko: blisko, wPoblizu: blisko2, innyKraj: (x, z) => Ventura.tu(x, z) !== Ventura.tu(you.x, you.z), cel: () => Ventura.tu(you.x, you.z) ? PRZYST[0] : PRZYST[1], get stan() { return stan; } };
+  return { init(api) { g = api; you = g.you; S = g.S; }, plan, start, ileAut, przed, poloz, krok, tick, kafel, piesi, pkt, seg, W, SA, naMapie, zaczep, obok, luki, miejsca, przyDrzwiach, dom, START, PRZYST, naStart, przenies, doVentury, doStarego, doDomu, bezMiasta, blisko: blisko, wPoblizu: blisko2, innyKraj: (x, z) => Ventura.tu(x, z) !== Ventura.tu(you.x, you.z), cel: () => Ventura.tu(you.x, you.z) ? PRZYST[0] : PRZYST[1], get stan() { return stan; } };
 })();

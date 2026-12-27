@@ -56,13 +56,9 @@
     "ZASOBY.md"
   ],
   "foldery": {
-    "narzedzia-tworcy": {
-      "pliki": 619,
-      "bajty": 1075325
-    },
     "(główny)": {
       "pliki": 122,
-      "bajty": 6726435
+      "bajty": 6728292
     },
     "akcja": {
       "pliki": 48,
@@ -83,6 +79,10 @@
     "lib": {
       "pliki": 9,
       "bajty": 829921
+    },
+    "narzedzia-tworcy": {
+      "pliki": 619,
+      "bajty": 1075325
     },
     "pc": {
       "pliki": 6,
@@ -107,7 +107,7 @@
   },
   "razem": {
     "pliki": 1141,
-    "bajty": 75506045
+    "bajty": 75507902
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -760,14 +760,14 @@
     {
       "plik": "ventura.js",
       "opis": "San Ventura: słoneczne miasto nad morzem. Gotowe siatki domów, ulic, plaży i wzgórz wczytują się z folderu ventura/,",
-      "bajty": 46153,
-      "sha256": "bfffb963056d6b62998f7c269bedcd90abaca7f93c10c8141d60406b42893cd8"
+      "bajty": 46620,
+      "sha256": "806e9c44d8422ea90810d34ddc4399a6c7c7709421a574912cb5410810592383"
     },
     {
       "plik": "miasto.js",
       "opis": "Życie San Ventury: auta na pasach, światła, przechodnie na chodnikach i pasach, ludzie na plaży i ławkach,",
-      "bajty": 27259,
-      "sha256": "e36b0036fe0c038734cafd288f2db4347a699bebff08e3b63f35a5398c44eaca"
+      "bajty": 27969,
+      "sha256": "f53a68e839bc5c7d9dadff6ee16d10dc598c3127f4be5705ce041fad0cc99458"
     },
     {
       "plik": "world.js",
@@ -982,8 +982,8 @@
     {
       "plik": "game.js",
       "opis": "---------- zapis w przeglądarce ----------",
-      "bajty": 208199,
-      "sha256": "40e8f3c7245d9f5ae6a589d45dca29e16c8fe0ae7226c3a18e14078837566f63"
+      "bajty": 208720,
+      "sha256": "ff8747c8cd1b6b37d2d682bd33aff929f82c5765c746e98a54dfb2bdf542976e"
     },
     {
       "plik": "akcja/akcja.js",
