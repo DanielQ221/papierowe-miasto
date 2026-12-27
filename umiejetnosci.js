@@ -15,11 +15,11 @@ const Um = (() => {
   klip('siegaDno', { len: 1.1, wejscie: .15, k: { 0: [[0, 1.5], [.5, 1.75], [1.1, 1.45]], 2: [[0, -.5]], 3: [[0, -1.6, 0, .1], [.5, -1.9, 0, .05], [1.1, -.6, 0, .2]], 5: [[0, -1.6, 0, -.1], [.5, -1.9, 0, -.05], [1.1, -.6, 0, -.2]], 4: [[0, -.3], [.5, -.05], [1.1, -1.2]], 6: [[0, -.3], [.5, -.05], [1.1, -1.2]], 7: [[0, .15], [.5, .3], [1.1, .1]], 9: [[0, -.05], [.5, .1], [1.1, .1]], 8: [[0, .4], [1.1, .3]], 10: [[0, .3], [1.1, .3]] } });
 
   // ---------- jazda ----------
-  const dwa = r => !!r.g.userData.two, chwyt = r => (1 + .017 * (L(dwa(r) ? 'motocykl' : 'jazda') - 1)) * Trasy.chwyt, skokMoc = () => 1 + .017 * (L('kondycja') - 1);
+  const dwa = r => !!r.g.userData.two, chwyt = r => (1 + .017 * (L(dwa(r) ? 'motocykl' : 'jazda') - 1)) * Trasy.chwyt * Ekipa.m('pilot', 1.06), skokMoc = () => 1 + .017 * (L('kondycja') - 1);
 
   // ---------- siły do biegu ----------
   // bieg męczy: na początku starcza na pół minuty, z treningiem na dwie; po zmęczeniu postać biegnie wolniej, dopóki nie złapie oddechu
-  const zapas = () => 30 + 10 * (L('kondycja') - 1);
+  const zapas = () => (30 + 10 * (L('kondycja') - 1)) * Ekipa.m('biegacz', 1.6);
   function tempo() { if (!Poz.w.zadysz) return 1; return zmecz ? .7 : 1; }
   function sily(dt, bieg) { if (!Poz.w.zadysz) { zm = 0; zmecz = 0; return; } zm = cl(zm + (bieg && !zmecz ? dt / zapas() : -dt / (you.v > .3 || bieg ? 13 : 7)), 0, 1); if (zm >= 1 && !zmecz) { zmecz = 1; if (Snd.sapie) Snd.sapie(); } if (zmecz && zm < .62) zmecz = 0; }
 
@@ -31,7 +31,7 @@ const Um = (() => {
     if (Bud.B.length) for (const s of Bud.bryly(x, z, 0)) if (Br.wsrod(s, q, .03)) y = Math.max(y, s.y1); for (const c of g.ruchome()) { if (c === you.car) continue; const s = Br.z(c); if (!s.r && !s.dwa && Math.abs(c.v || 0) < 1 && Br.wsrod(s, q, .02)) y = Math.max(y, s.y1); }
     const d = g.deck(x, z); return d ? Math.max(y, d) : y;
   }
-  const maks = () => 2.45 + .12 * (L('sila') - 1);
+  const maks = () => 2.45 + .12 * (L('sila') - 1) + 1.2 * (Ekipa.m('silacz', 1.3) - 1);
   function cel() {
     if (you.car || Life.inside || g.hero.u.kind !== 'human') return null; const y0 = (you.sy || 0) + you.y, s = Math.sin(you.h), c = Math.cos(you.h); let a = 0, top = -99; for (let d = .3; d <= (you.wet ? 1.7 : 1.25); d += .08) { const q = wierzch(you.x + s * d, you.z + c * d); if (q > y0 + .5) { a = d; top = q; break; } } if (!a || top - y0 > maks() || top > 90) return null;
     // jak głęboka jest przeszkoda: przez wąską się przeskakuje, na szerokiej się staje
@@ -50,7 +50,7 @@ const Um = (() => {
   }
 
   // ---------- woda ----------
-  const glab = (x, z) => World.zat(x, z) > 0 ? -World.dno(x, z) : 0, moznaNur = () => you.wet && glab(you.x, you.z) > 1.9, plywaM = () => .62 + .045 * (L('plywanie') - 1), powietrze = () => (24 + 6 * (L('plywanie') - 1)) * (Um.nurek ? 1.5 : 1) * (Life.d.n5 && Life.d.n5.szk && Life.d.n5.szk.nag && Life.d.n5.szk.nag.plyw ? 1.5 : 1);
+  const glab = (x, z) => World.zat(x, z) > 0 ? -World.dno(x, z) : 0, moznaNur = () => you.wet && glab(you.x, you.z) > 1.9, plywaM = () => .62 + .045 * (L('plywanie') - 1), powietrze = () => (24 + 6 * (L('plywanie') - 1)) * (Um.nurek ? 1.5 : 1) * Ekipa.m('nurek', 1.4) * (Life.d.n5 && Life.d.n5.szk && Life.d.n5.szk.nag && Life.d.n5.szk.nag.plyw ? 1.5 : 1);
   function plynie(dt, mx, mz, mag) {
     const H = g.hero; if (you.sky || you.down || you.car || you.y > .12 || (you.sy || 0) > .6 || !World.wet(you.x, you.z) || g.deck(you.x, you.z) && !(you.nur > 1.2)) { if (you.nur) wynurz(); return false; }
     const gb = glab(you.x, you.z), kr = 5.3 * plywaM() * mag * Zdrowie.tempo(), px = you.x, pz = you.z; if (!you.wet) { you.wet = true; Snd.splash(); g.splash(you.x, you.z, 14); } if (you.ku) you.ku = you.kk = 0;
