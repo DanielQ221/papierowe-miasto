@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, depth_draw_opaque, specular_disabled;   // połysk dawał na telefonowym silniku czarne liście
+#include "res://shadery/kolor.gdshaderinc"
 // Liście palm, drzew, krzewów i trawy. COLOR.rgb: odcień, COLOR.a: jak mocno porusza wiatr
 uniform sampler2D tk : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float prog = .42;
@@ -17,4 +18,5 @@ void fragment() {
 	NORMAL = normalize(NORMAL + (VIEW_MATRIX * vec4(slonce, 0.)).xyz * .45); { float nv = dot(NORMAL, VIEW); if (nv < .15) NORMAL = normalize(NORMAL + VIEW * (.15 - nv)); }
 	ALBEDO = min(t.rgb * vk * vec3(1.6, 1.5, 1.2), vec3(.95)); ALPHA = t.a; ALPHA_SCISSOR_THRESHOLD = prog;
 	ROUGHNESS = .8; SPECULAR = 0.;
+	ALBEDO = na_srgb(ALBEDO, OUTPUT_IS_SRGB);
 }

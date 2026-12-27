@@ -27,7 +27,7 @@ var mr := 0.0
 var podp := 0.0
 var _uk := ""
 
-static func grube() -> FontVariation: var f := FontVariation.new(); f.base_font = load("res://czcionki/Grandstander.ttf"); f.variation_opentype = {"wght": 640}; return f
+static func grube() -> Font: return load("res://czcionki/Grandstander-Gruby.ttf")
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_IGNORE; dotyk = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile"); podp = 0.0 if dotyk else 26.0

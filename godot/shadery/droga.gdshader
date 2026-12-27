@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://shadery/kolor.gdshaderinc"
 // Jezdnia: linie, przejścia i kałuże liczone w metrach. UV: w bok od osi, wzdłuż; UV2: odległość od początku i końca odcinka; COLOR: pół szerokości / 20, rodzaj, pasy na początku, pasy na końcu
 uniform sampler2D tk : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D tn : filter_linear_mipmap, repeat_enable;
@@ -10,7 +11,7 @@ varying vec3 vp;
 void vertex() { vc = COLOR; vp = (MODEL_MATRIX * vec4(VERTEX, 1.)).xyz; TANGENT = vec3(1., 0., 0.); BINORMAL = vec3(0., 0., -1.); }
 float ln(float x, float g, float w) { return 1. - smoothstep(g - w, g + w, abs(x)); }
 void fragment() {
-	vec2 u = vp.xz * .21; vec3 t = texture(tk, u).rgb, n = texture(tn, u).rgb, sz = texture(szum, vp.xz * .013).rgb, s2 = texture(szum, vp.xz * .11).rgb;
+	vec2 u = vp.xz * .21; vec3 t = na_lin(texture(tk, u).rgb, OUTPUT_IS_SRGB), n = texture(tn, u).rgb, sz = texture(szum, vp.xz * .013).rgb, s2 = texture(szum, vp.xz * .11).rgb;
 	vec3 a = mix(vec3(.115, .115, .12), t * .9, .55) * (.78 + .5 * sz.r);
 	float x = UV.x, ax = abs(x), H = vc.r * 20., w = fwidth(UV.x) * .7 + .003, wy = fwidth(UV.y) * .7 + .003, B = min(UV2.x, UV2.y);
 	if (vc.g > .1) {
@@ -28,4 +29,5 @@ void fragment() {
 	ALBEDO = a * (1. - .42 * mokro);
 	NORMAL_MAP = vec3(mix(n.xy, vec2(.5), kal), 1.); NORMAL_MAP_DEPTH = .7;
 	ROUGHNESS = mix(mix(.86, .42, mokro), .07, kal); SPECULAR = mix(.35, .6, mokro);
+	ALBEDO = na_srgb(ALBEDO, OUTPUT_IS_SRGB);
 }

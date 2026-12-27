@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://shadery/kolor.gdshaderinc"
 // Okno albo witryna. UV: metry od lewego dolnego rogu, UV2: wymiary, COLOR: los, rodzaj (0 okno, .5 witryna, 1 drzwi), szansa na światło, jasność ramy
 global uniform float noc;
 varying flat vec4 vc;
@@ -44,4 +45,5 @@ void fragment() {
 	vec3 em = cie * (wit ? 1.15 : .7 + .5 * r1) * mix(1., .5, zas) * (.55 + .6 * p.y / vs.y);
 	if (wit) em = mix(vec3(1.), cie, .55) * wn * 5.2;
 	EMISSION = em * sw * szk * .62;
+	ALBEDO = na_srgb(ALBEDO, OUTPUT_IS_SRGB); EMISSION = na_srgb(EMISSION, OUTPUT_IS_SRGB);
 }

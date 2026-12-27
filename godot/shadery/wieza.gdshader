@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://shadery/kolor.gdshaderinc"
 // Ściana wieżowca z siatką okien. UV: metry, UV2: szerokość i wysokość pola, COLOR.rgb: kolor muru, COLOR.a: ile szkła
 global uniform float noc;
 global uniform vec3 kol_slonca;
@@ -20,4 +21,5 @@ void fragment() {
 	float bi = step(.62, h2(vec2(c.y, floor(c.x / 5.)))), sw = step(1. - .52 * smoothstep(.05, 1., noc), r2 * .7 + bi * .3);
 	vec3 cie = mix(vec3(1., .72, .38), vec3(.82, .9, 1.), step(.66, h2(vec2(c.y, 3.))));
 	EMISSION = cie * mix(sw, .3 * noc, da) * m * (.45 + .6 * r) * 1.1 * step(.02, noc);
+	ALBEDO = na_srgb(ALBEDO, OUTPUT_IS_SRGB); EMISSION = na_srgb(EMISSION, OUTPUT_IS_SRGB);
 }
