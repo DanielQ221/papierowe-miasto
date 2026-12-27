@@ -127,7 +127,7 @@ function drawGround(size) {
     R(44, 44, 26, 26, '#b9e58f'); for (const [x, z] of [[62, 66], [48, 66], [66, 48]]) blob(x, z, 3.2, '#c8ee9f'); g.fillStyle = '#d9b48a'; g.beginPath(); g.roundRect ? g.roundRect(45.4, 44.7, 8.2, 9.8, 1) : g.rect(45.4, 44.7, 8.2, 9.8); g.fill(); g.strokeStyle = '#f2dcae'; g.lineWidth = 3; path(g, 'M44 57 H56'); g.strokeStyle = '#fff6dd'; g.lineWidth = .5; for (let x = 45; x < 56; x += 1.8) path(g, `M${x} 56 q.7 1 0 2`);
     R(44, 8, 26, 32, '#c5dd84');
     // trawka
-    g.strokeStyle = '#8db95c'; g.lineWidth = .22; g.beginPath(); let sd = 7; const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 1300; i++) { const x = rn() * 224 - 112, z = rn() * 194 - 112; g.moveTo(x, z); g.lineTo(x - .3, z - .9); g.moveTo(x, z); g.lineTo(x + .5, z - .8); } g.stroke();
+    
     // ulice
     const seg = (w, c, dash) => { g.lineWidth = w; g.strokeStyle = c; g.setLineDash(dash || []); g.lineCap = dash ? 'butt' : 'round'; for (const r of ROADS) { g.beginPath(); g.moveTo(r[0], r[1]); g.lineTo(r[2], r[3]); g.stroke(); } };
     seg(14.4, '#a9a498'); seg(14.1, '#e6ddd0'); seg(10.6, '#bcb8b0'); seg(10, '#55525c'); seg(.32, '#f8fbff', [2.2, 1.8]); g.setLineDash([]);

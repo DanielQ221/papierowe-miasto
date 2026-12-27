@@ -597,7 +597,7 @@ const perf = { dpr: 1 };
 function applyQ(same) {
   const q = Jakosc.q, s = View.s; perf.dpr = s * Jakosc.gestosc(View.w * s, View.h * s); ren.setPixelRatio(perf.dpr); if (same) return; loop.w = 0;
   const m = [0, 0, 1024, 2048, 4096][q.cienie], sh = sun.shadow; sun.castShadow = q.cienie > 1; if (m && sh.mapSize.x !== m) { sh.mapSize.set(m, m); if (sh.map) { sh.map.dispose(); sh.map = null; } }
-  World.lawn = Math.min(1600, Math.round(1000 * q.rosliny)); puff.ile = q.efekty; Tex.wyp.value = q.tekstury > 256 ? 1 : 0;
+  World.lawn = Math.min(1600, Math.round(1000 * q.rosliny)); puff.ile = q.efekty; Tex.wyp.value = q.tekstury <= 512 ? 0 : q.post >= 3 ? 1 : .55; /* wypukłość ziemi: zwykły telefon wcale, mocny z bliska, komputer dalej */
 }
 // gdy telefon nie nadąża, obraz robi się lżejszy, a gdy jest zapas, znów ładniejszy
 Jakosc.zmiana = co => { if (co === 'ostrosc') loop.w = 0; else applyQ(); };
