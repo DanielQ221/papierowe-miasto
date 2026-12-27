@@ -10,7 +10,7 @@ var te: Teren
 var mat := {}
 var kor := Node3D.new()
 var R := RandomNumberGenerator.new()
-var dane := {odcinki = [], wezly = [], latarnie = [], neony = [], parking = [], chodniki = [], przejscia = [], plamy = [], lodzie = [], swiatla = [], drogi_mapa = [], bloki_mapa = []}
+var dane := {odcinki = [], wezly = [], latarnie = [], neony = [], parking = [], chodniki = [], przejscia = [], plamy = [], lodzie = [], swiatla = [], drzwi = [], budki = [], lawki = [], lezaki = [], domy = [], drogi_mapa = [], bloki_mapa = []}
 var rosl: Array = []
 var kol: Array = []
 var kol_siatki: Array[PackedVector3Array] = []
@@ -242,8 +242,10 @@ func drogi_poza() -> void:
 	dane.drogi_poza = D
 
 # ---------- kwartały ----------
-var NAZWY := [["KAWIARNIA MEWA", "pac"], ["LODY", "mon"], ["PIZZA", "beb"], ["MODA", "beb"], ["KSIĄŻKI", "beb"], ["SZKOŁA SURFINGU", "beb"], ["PIEKARNIA", "pac"], ["KWIATY", "pac"], ["BURGERY", "beb"], ["ROWERY", "beb"], ["APTEKA", "beb"], ["MUZYKA", "mon"], ["RYBY I FRYTKI", "beb"], ["ZABAWKI", "gra"], ["GALERIA", "beb"], ["KAWA", "pac"], ["FRYZJER", "beb"], ["SKLEP", "beb"], ["TACOS", "gra"], ["ARKADA", "mon"], ["SOKI", "pac"], ["OPTYK", "beb"], ["CUKIERNIA", "pac"], ["PŁYTY", "mon"], ["PASTA", "pac"], ["ZEGARKI", "beb"], ["WARZYWA", "gra"], ["HERBATA", "pac"]]
+var NAZWY := [["KAWIARNIA MEWA", "pac"], ["LODY", "mon"], ["PIZZA", "beb"], ["MODA", "beb"], ["KSIĄŻKI", "beb"], ["SIŁOWNIA", "beb"], ["WARSZTAT", "beb"], ["SALON AUT", "beb"], ["PIEKARNIA", "pac"], ["KWIATY", "pac"], ["BURGERY", "beb"], ["ROWERY", "beb"], ["APTEKA", "beb"], ["MUZYKA", "mon"], ["RYBY I FRYTKI", "beb"], ["ZABAWKI", "gra"], ["GALERIA", "beb"], ["KAWA", "pac"], ["FRYZJER", "beb"], ["SKLEP", "beb"], ["TACOS", "gra"], ["ARKADA", "mon"], ["SOKI", "pac"], ["OPTYK", "beb"], ["CUKIERNIA", "pac"], ["PŁYTY", "mon"], ["PASTA", "pac"], ["ZEGARKI", "beb"], ["WARZYWA", "gra"], ["HERBATA", "pac"]]
 var nn := 0
+var un_ := 0
+const URZEDY := ["RATUSZ", "KINO MEWA", "SZPITAL", "POCZTA", "BANK VENTURA", "MUZEUM", "SZKOŁA", "RADIO MEWA", "KOMENDA", "TEATR"]
 const NEO := [Color("ff4fa0"), Color("2fd6ff"), Color("ffb02e"), Color("ff5a3c"), Color("7dff8a"), Color("b48cff"), Color("fff0c0")]
 var PAST := [Color("f7d9c4"), Color("f6c1a6"), Color("a9dcd3"), Color("f3e3a8"), Color("f2b5b8"), Color("c4d8ee"), Color("f6efe0"), Color("e6a07a"), Color("d8e6c0")]
 var KREM := [Color("f1e6cf"), Color("ece0c8"), Color("e7d3b1"), Color("f5efe2"), Color("dcc7a2"), Color("e9d9c2")]
@@ -263,10 +265,13 @@ func pierzeja(B: Domy, o: Vector3, r: Vector3, dl: float, gl: float, sty: String
 		var Z := Transform3D(Basis(Vector3.UP, atan2(n.x, n.z)), o + r * (x + w * .5) - n * gl * .5); B.ust(Z); var ko := x < .1 or x + w > dl - .1
 		B.dom(w - .04, gl, st, ["przod", "okna" if ko else "pusta", "okna", "okna" if ko else "pusta"])
 		if R.randf() < .85:
-			var q: Array = NAZWY[nn % NAZWY.size()]; nn += 1; var h := .8; if q[0].length() * .5 > w - 2: h = (w - 2.5) / q[0].length() * 1.7
-			var ciem := R.randf() < .5; B.szyld(q[0], q[1], h, Vector3(0, st.ph + .42, gl * .5 + (.34 if ciem else .2)), NEO[R.randi() % NEO.size()], 0, "neon", Color("2a2426") if ciem else null)
+			var q: Array = NAZWY[nn % NAZWY.size()]; nn += 1; var h := .66; if q[0].length() * .42 > w - 2: h = (w - 2.5) / q[0].length() * 1.7
+			_wejscie(B, q[0]); var ciem := R.randf() < .5; B.szyld(q[0], q[1], h, Vector3(0, st.ph + .17 + h * .75, gl * .5 + (.4 if ciem else .31)), NEO[R.randi() % NEO.size()], 0, "neon", Color("2a2426") if ciem else null)
 			if R.randf() < .4: var c: Color = NEO[R.randi() % NEO.size()]; var yb: float = st.ph + 1.2; B.W.box("gladki", Vector3(w * .5 - .8, yb, gl * .5 + .75), Vector3(.22, 3.2, 1.1), Color("2a2426"), 0, true); for s in 6: B.W.box("neon", Vector3(w * .5 - .8, yb + .25 + s * .48, gl * .5 + .75), Vector3(.26, .3, .8), c if s % 2 else Color("fff0c0"), 0, true)
 		x += w
+
+func _wejscie(B: Domy, n: String) -> void:   # drzwi, przez które gracz wchodzi do środka
+	var d: Array = B.drz[-1]; var p: Vector3 = d[0]; var k: Vector3 = d[1]; dane.drzwi.append([n, snappedf(p.x, .01), snappedf(p.y, .01), snappedf(p.z, .01), snappedf(atan2(k.x, k.z), .001)])
 
 func pierzeja_mix(_s: Dictionary) -> void: pass
 func _mix(pi: int) -> Dictionary:
@@ -290,7 +295,7 @@ func bloki() -> void:
 					var dz := DZ - 2 * g - 1.0; if dz > 12: pierzeja(B, Vector3(X1, y, Z1 - g - .5), Vector3.FORWARD, dz, g, typ, mi, ma); pierzeja(B, Vector3(X0, y, Z0 + g + .5), Vector3.BACK, dz, g, typ, mi, ma)
 					for q in 5: B.ust(Transform3D(Basis(), Vector3(lerpf(X0 + 22, X1 - 22, q / 4.0), y, (Z0 + Z1) * .5))); B.ro("drzewo", Vector3.ZERO, R.randf_range(.8, 1.1))
 				"hotel":
-					B.ust(Transform3D(Basis(), Vector3(X0 + 26, y, Z1 - 24))); B.dom(44, 17, B.styl({kol = Color("f9ece0"), pi = 6, balkony = 2, szklane = true, gzyms = 1, bw = 3.6, ow = 2.4, oh = 2.0, ph = 5.0, mar = Color("2f9c95"), opaski = false, trim = Color("ffffff")})); B.szyld("HOTEL PALMA", "mon", 2.6, Vector3(0, 27.2, 7.6), Color("ff5fa8")); for q in 8: B.W.box("metal", Vector3(-9 + q * 2.6, 24.6, 7.4), Vector3(.12, 1.8, .12), Color("555"))
+					B.ust(Transform3D(Basis(), Vector3(X0 + 26, y, Z1 - 24))); B.dom(44, 17, B.styl({kol = Color("f9ece0"), pi = 6, balkony = 2, szklane = true, gzyms = 1, bw = 3.6, ow = 2.4, oh = 2.0, ph = 5.0, mar = Color("2f9c95"), opaski = false, trim = Color("ffffff")})); _wejscie(B, "HOTEL PALMA"); B.szyld("HOTEL PALMA", "mon", 2.6, Vector3(0, 27.2, 7.6), Color("ff5fa8")); for q in 8: B.W.box("metal", Vector3(-9 + q * 2.6, 24.6, 7.4), Vector3(.12, 1.8, .12), Color("555"))
 					for q in 7: B.ro("palma", Vector3(-24 + q * 8, 0, 13.5), R.randf_range(.75, .95))
 					for q in 26: B.ro("kwiat" if q % 3 else "krzew", Vector3(-21 + q * 1.7, .35, 10.6), .7, Color(1, .7, .8) if q % 2 else Color(1, .9, .6))
 					B.ust(Transform3D(Basis(), Vector3(0, 0, 0))); pierzeja(B, Vector3(X1 - 30, y, Z1), Vector3.RIGHT, 30, 14, "pastel", 1, 3); pierzeja(B, Vector3(X1, y, Z0), Vector3.LEFT, DX, 12, "pastel", 1, 2)
@@ -306,18 +311,18 @@ func bloki() -> void:
 					pierzeja(B, Vector3(X1, y, Z0), Vector3.LEFT, DX, 13, "pastel", 1, 2); B.ust(Transform3D(Basis(), Vector3.ZERO)); plac(S, "beton", X0, Z0 + 14, X1, Z1, y + .015, Color("8d8a88"))
 					for q in 12:
 						for s in 2: var px := X0 + 5 + q * 7.0; var pz := Z0 + 21 + s * 26.0; if px < X1 - 3: S.box("gladki", Vector3(px - 3.4, y + .02, pz), Vector3(.12, .012, 5.4), Color("e8e6e0")); if R.randf() < .55: dane.parking.append([px, y + .02, pz, 0.0 if s == 0 else PI])
-					B.ust(Transform3D(Basis(), Vector3(X1 - 16, y, Z1 - 9))); B.dom(18, 10, B.styl({kol = Color("f6efe0"), pi = 0, ph = 4.6, att = 1.4, mar = Color("e8604c")})); B.szyld("BAR SURFER", "pac", 1.5, Vector3(0, 6.6, 4.4), Color("ff5a3c")); S.box("metal", Vector3(-12, 0, 2), Vector3(.4, 9, .4), Color("555")); S.box("gladki", Vector3(-12, 8.4, 2), Vector3(6.4, 2.6, .5), Color("20344a"), 0, true); B.szyld("SAN VENTURA", "beb", 1.2, Vector3(-12, 9.7, 2.3), Color("ffd24a")); B.szyld("SAN VENTURA", "beb", 1.2, Vector3(-12, 9.7, 1.7), Color("ffd24a"), PI)
+					B.ust(Transform3D(Basis(), Vector3(X1 - 16, y, Z1 - 9))); B.dom(18, 10, B.styl({kol = Color("f6efe0"), pi = 0, ph = 4.6, att = 1.4, mar = Color("e8604c")})); _wejscie(B, "BAR SURFER"); B.szyld("BAR SURFER", "pac", 1.5, Vector3(0, 6.6, 4.4), Color("ff5a3c")); S.box("metal", Vector3(-12, 0, 2), Vector3(.4, 9, .4), Color("555")); S.box("gladki", Vector3(-12, 8.4, 2), Vector3(6.4, 2.6, .5), Color("20344a"), 0, true); B.szyld("SAN VENTURA", "beb", 1.2, Vector3(-12, 9.7, 2.3), Color("ffd24a")); B.szyld("SAN VENTURA", "beb", 1.2, Vector3(-12, 9.7, 1.7), Color("ffd24a"), PI)
 				"wille":
 					for s in 2:
 						var kx := 24.6; var ile := int(DX / kx); for q in ile: var wx := X0 + (DX - ile * kx) * .5 + (q + .5) * kx; B.ust(Transform3D(Basis(Vector3.UP, 0.0 if s == 0 else PI), Vector3(wx, y, Z1 - 15.4 if s == 0 else Z0 + 15.4))); B.willa([Color("f4ede0"), Color("efe0c8"), Color("f7f3ea"), Color("ead2b8"), Color("e9e4da")][R.randi() % 5], [Color("a5583a"), Color("8c4a34"), Color("b56a45")][R.randi() % 3], 1.0 if R.randf() < .5 else -1.0)
 				"domki":
 					for s in 2:
-						var kx := 18.4; var ile := int(DX / kx); for q in ile: var wx := X0 + (DX - ile * kx) * .5 + (q + .5) * kx; B.ust(Transform3D(Basis(Vector3.UP, 0.0 if s == 0 else PI), Vector3(wx, y, Z1 - 13.4 if s == 0 else Z0 + 13.4))); B.domek([Color("e9dcc0"), Color("b9cfd6"), Color("f0e8d8"), Color("d9b79a"), Color("c5d3b0"), Color("e8c9b0")][R.randi() % 6], [Color("8c4a34"), Color("6a5a52"), Color("a5583a")][R.randi() % 3])
+						var kx := 18.4; var ile := int(DX / kx); for q in ile: var wx := X0 + (DX - ile * kx) * .5 + (q + .5) * kx; B.ust(Transform3D(Basis(Vector3.UP, 0.0 if s == 0 else PI), Vector3(wx, y, Z1 - 13.4 if s == 0 else Z0 + 13.4))); B.domek([Color("e9dcc0"), Color("b9cfd6"), Color("f0e8d8"), Color("d9b79a"), Color("c5d3b0"), Color("e8c9b0")][R.randi() % 6], [Color("8c4a34"), Color("6a5a52"), Color("a5583a")][R.randi() % 3]); var dd: Array = B.drz[-1]; dane.domy.append([snappedf(dd[0].x, .01), snappedf(dd[0].y, .01), snappedf(dd[0].z, .01), snappedf(atan2(dd[1].x, dd[1].z), .001)])
 				"centrum":
 					var kl := (j * 7 + i * 3) % 5; var P := [Vector3(X0 + DX * .27, y, (Z0 + Z1) * .5), Vector3(X0 + DX * .74, y, (Z0 + Z1) * .5)]
 					for q in 2:
-						B.ust(Transform3D(Basis(), P[q])); var s := (kl + q * 2 + rz) % 6; S.box("kamien", Vector3.ZERO, Vector3(36, .5, 40), Color("d8ccb8")); kol.append([B.W.T * Transform3D(Basis(), Vector3(0, .25, 0)), Vector3(36, .5, 40)])
-						B.ust(Transform3D(Basis(), P[q] + Vector3(0, .5, 0))); B.dom(30, 32, B.styl({mat = "kamien", kol = [Color("d8cbb4"), Color("c7b79c"), Color("e4dccc")][s % 3], pi = 1, ph = 5.4, fh = 4.2, bw = 4.0, ow = 2.8, oh = 2.8, markizy = false, opaski = false, gzyms = 1, jasne = false})); B.ust(Transform3D(Basis(), P[q] + Vector3(0, 9.8, 0)))
+						B.ust(Transform3D(Basis(), P[q])); var s := (kl + q * 2 + rz) % 6; S.box("kamien", Vector3.ZERO, Vector3(36, .3, 40), Color("d8ccb8")); kol.append([B.W.T * Transform3D(Basis(), Vector3(0, .15, 0)), Vector3(36, .3, 40)])
+						B.ust(Transform3D(Basis(), P[q] + Vector3(0, .3, 0))); B.dom(30, 32, B.styl({mat = "kamien", kol = [Color("d8cbb4"), Color("c7b79c"), Color("e4dccc")][s % 3], pi = 1, ph = 5.4, fh = 4.2, bw = 4.0, ow = 2.8, oh = 2.8, markizy = false, opaski = false, gzyms = 1, jasne = false})); var un: String = URZEDY[un_ % URZEDY.size()]; un_ += 1; _wejscie(B, un); B.ust(Transform3D(Basis(), P[q] + Vector3(0, 9.6, 0)))
 						match s:
 							0: B.wieza([[25, 26, 0, 96]], Color("ece6d8"), Vector2(2.5, 3.6), .35, 2, 0)
 							1: B.wieza([[25, 26, 0, 62], [20, 21, 62, 92], [14, 15, 92, 112]], Color("d8c9ae"), Vector2(2.6, 3.6), .4, 0, 1)
@@ -325,13 +330,14 @@ func bloki() -> void:
 							3: B.wieza([[24, 24, 0, 70], [21, 21, 70, 104]], Color("8fa6b4"), Vector2(3.1, 3.7), .88, 3, 1)
 							4: B.wieza([[27, 24, 0, 58], [18, 18, 58, 74]], Color("f3eee4"), Vector2(3.3, 3.6), .5, 1, 2)
 							5: B.wieza([[24, 28, 0, 122]], Color("cfd4d6"), Vector2(2.7, 3.7), .6, 2, 1)
-						if R.randf() < .8: B.ust(Transform3D(Basis(), P[q] + Vector3(0, .5, 0))); B.szyld(["BANK VENTURA", "RADIO MEWA", "KINO MEWA", "TEATR", "MUZEUM", "RATUSZ"][(j * 2 + i + q) % 6], "beb", 1.5, Vector3(0, 6.2, 16.4), NEO[(i + q) % 7], 0, "neon", Color("26221f"))
+						B.ust(Transform3D(Basis(), P[q] + Vector3(0, .3, 0))); B.szyld(un, "beb", 1.5, Vector3(0, 6.75, 16.45), NEO[(i + q) % 7], 0, "neon", Color("26221f"))
 					for q in 8: B.ust(Transform3D(Basis(), Vector3(lerpf(X0 + 1.5, X1 - 1.5, q / 7.0), y, Z1 - 1.2))); B.ro("palma" if i % 2 else "drzewo", Vector3.ZERO, R.randf_range(.75, .95))
 					for q in 6: B.ust(Transform3D(Basis(), Vector3((X0 + X1) * .5, y, lerpf(Z0 + 5, Z1 - 5, q / 5.0)))); B.ro("drzewo", Vector3.ZERO, R.randf_range(.7, .95)); if q % 2: _lawka(B.N, Vector3(2.2, 0, 0), PI / 2)
 				"park":
-					B.ust(Transform3D(Basis(), Vector3((X0 + X1) * .5, y, (Z0 + Z1) * .5))); for q in 46: var a := R.randf() * TAU; var r := R.randf_range(.45, .98); B.ro(["drzewo", "drzewo", "kokos", "palma"][q % 4], Vector3(cos(a) * r * DX * .5, 0, sin(a) * r * DZ * .5), R.randf_range(.75, 1.2))
+					B.ust(Transform3D(Basis(), Vector3((X0 + X1) * .5, y, (Z0 + Z1) * .5))); for q in 46: var a := R.randf() * TAU; var r := R.randf_range(.45, .98); var dv := Vector3(cos(a) * r * DX * .5, 0, sin(a) * r * DZ * .5); if not (dv.x > 14 and dv.z > 4): B.ro(["drzewo", "drzewo", "kokos", "palma"][q % 4], dv, R.randf_range(.75, 1.2))
 					S.obrot("kamien", Vector3.ZERO, [[15.5, 0], [15.5, .3], [14.8, .3], [14.8, .05]], 30, Color("cfc0a4")); S.obrot("basen", Vector3(0, .12, 0), [[15, 0], [0, .01]], 30, Color(.08, .42, .46)); kol.append([S.T * Transform3D(Basis(), Vector3(0, .3, 0)), Vector3(21, .6, 21)]); for q in 10: var a := q * TAU / 10; _lawka(B.N, Vector3(cos(a) * 18, 0, sin(a) * 18), -a + PI / 2)
-					for q in 420: var a := R.randf() * TAU; var r := R.randf_range(.38, 1.0); B.ro("trawa", Vector3(cos(a) * r * DX * .5, 0, sin(a) * r * DZ * .5), R.randf_range(.5, .95))
+					for q in 420: var a := R.randf() * TAU; var r := R.randf_range(.38, 1.0); var tv := Vector3(cos(a) * r * DX * .5, 0, sin(a) * r * DZ * .5); if not (tv.x > 19 and tv.z > 7): B.ro("trawa", tv, R.randf_range(.5, .95))
+					_plac_zabaw(B, Vector3(31, 0, 18.5))
 				"boisko":
 					B.ust(Transform3D(Basis(), Vector3((X0 + X1) * .5, y, (Z0 + Z1) * .5)))
 					for s: float in [-1.0, 1.0]:
@@ -349,10 +355,34 @@ func bloki() -> void:
 			# obwód dla pieszych: 8 punktów, po dwa na róg
 			var w := 1.9; var pz := RN + 3.2; dane.chodniki.append([[x0 + pz, z0 + w], [x1 - pz, z0 + w], [x1 - w, z0 + pz], [x1 - w, z1 - pz], [x1 - pz, z1 - w], [x0 + pz, z1 - w], [x0 + w, z1 - pz], [x0 + w, z0 + pz]])
 
+func _plac_zabaw(B: Domy, o: Vector3) -> void:   # huśtawki (siedziska ruszają się w grze), zjeżdżalnia, piaskownica
+	var S := B.W; var N := B.N; var Z := S.T; var X := Z * Transform3D(Basis(), o); B.ust(X); var c1 := Color("e8503c"); var c2 := Color("2f8fd0"); var c3 := Color("f4b93a")
+	S.box("gladki", Vector3(0, .005, 0), Vector3(21, .03, 17), Color("d9955c")); S.box("gladki", Vector3(0, .012, 0), Vector3(20.4, .03, 16.4), Color("e3a56c"))
+	for s: float in [-2.9, 2.9]: for t: float in [-1.0, 1.0]: S.rura("metal", Vector3(-5.5 + s, 0, -4.5 + t * 1.1), Vector3(-5.5 + s, 2.75, -4.5), .06, c2, 7); kol.append([X * Transform3D(Basis(), Vector3(-5.5 + s, 1.3, -4.5 + t * .7)), Vector3(.2, 2.6, .5)])
+	S.rura("metal", Vector3(-8.6, 2.75, -4.5), Vector3(-2.4, 2.75, -4.5), .07, c1, 7); var g := X * Vector3(-5.5, 2.75, -4.5); dane.hustawki = [[g.x - 1.3, g.y, g.z], [g.x + 1.3, g.y, g.z]]
+	# zjeżdżalnia: wieżyczka z daszkiem, schodki z tyłu, ślizg do przodu
+	var w := Vector3(5, 0, -3.5); for a: float in [-.8, .8]: for b: float in [-.8, .8]: S.box("gladki", w + Vector3(a, 0, b), Vector3(.13, 3.1, .13), c3)
+	S.box("deski", w + Vector3(0, 1.5, 0), Vector3(1.8, .12, 1.8), Color("c49a68"), 0, true); B.kopert(w + Vector3(0, 3.1, 0), 1.7, 1.7, .9, c1, .25, "gladki"); kol.append([X * Transform3D(Basis(), w + Vector3(0, 1.55, 0)), Vector3(1.8, .14, 1.8)])
+	for s: float in [-.85, .85]: S.box("gladki", w + Vector3(s, 1.62, 0), Vector3(.06, .8, 1.7), c2, 0, true); kol.append([X * Transform3D(Basis(), w + Vector3(s, 2.0, 0)), Vector3(.08, .8, 1.7)])
+	for i in 6: S.box("deski", w + Vector3(0, .25 * i, -2.55 + i * .3), Vector3(1.0, .26, .32), Color("c49a68"), 0, true); kol.append([X * Transform3D(Basis(), w + Vector3(0, .125 * (i + 1), -2.55 + i * .3)), Vector3(1.0, .25 * (i + 1), .3)])
+	var P := [Vector3(0, 1.62, .9), Vector3(0, 1.3, 1.5), Vector3(0, .5, 2.9), Vector3(0, .3, 3.6), Vector3(0, .28, 4.1)]
+	for i in 4:
+		var a: Vector3 = w + P[i]; var b: Vector3 = w + P[i + 1]; S.q("gladki", b + Vector3(-.42, 0, 0), b + Vector3(.42, 0, 0), a + Vector3(.42, 0, 0), a + Vector3(-.42, 0, 0), c2); S.q("gladki", a + Vector3(-.42, -.05, 0), a + Vector3(.42, -.05, 0), b + Vector3(.42, -.05, 0), b + Vector3(-.42, -.05, 0), c2.darkened(.3))
+		for s: float in [-.45, .45]: S.rura("gladki", a + Vector3(s, .12, 0), b + Vector3(s, .12, 0), .06, c3, 6)
+	var sl := X * w; dane.zjezdzalnia = [sl.x, sl.y, sl.z]
+	kol.append([X * Transform3D(Basis(Vector3.RIGHT, .52), w + Vector3(0, .8, 2.2)), Vector3(.95, .1, 2.9)])
+	# piaskownica i bujak na sprężynie
+	for q in [[0, -1.9, 4.0, .3], [0, 1.9, 4.0, .3], [-1.9, 0, .3, 4.0], [1.9, 0, .3, 4.0]]: S.box("deski", Vector3(-5 + q[0], 0, 4 + q[1]), Vector3(q[2], .32, q[3]), Color("c49a68")); kol.append([X * Transform3D(Basis(), Vector3(-5 + q[0], .16, 4 + q[1])), Vector3(q[2], .32, q[3])])
+	S.box("gladki", Vector3(-5, .03, 4), Vector3(3.6, .13, 3.6), Color("ecd9a4")); S.obrot("gladki", Vector3(-5.6, .15, 4.3), [[.55, 0], [.4, .25], [.12, .42], [0, .45]], 12, Color("e6cf94")); S.obrot("gladki", Vector3(-4.2, .16, 3.4), [[.12, 0], [.16, .26], [.13, .26], [.11, .05]], 10, c1)
+	S.obrot("metal", Vector3(4.5, 0, 4.5), [[.16, 0], [.16, .4]], 8, Color("555a5e")); S.box("gladki", Vector3(4.5, .4, 4.5), Vector3(.34, .45, 1.2), c3, 0, true); S.box("gladki", Vector3(4.5, .8, 5.05), Vector3(.3, .42, .34), c1, 0, true); kol.append([X * Transform3D(Basis(), Vector3(4.5, .5, 4.5)), Vector3(.4, 1.0, 1.4)])
+	for q: Array in [[0.0, 7.2, PI], [-9.0, 0.0, PI / 2], [9.3, 1.0, -PI / 2]]: _lawka(N, Vector3(q[0], 0, q[1]), q[2] + PI if false else q[2])
+	B.ust(Z)
+
 func _lawka(S: Siatka, p: Vector3, ry: float) -> void:
 	var Z := S.T; S.T = Z * Transform3D(Basis(Vector3.UP, ry), p); for i in 3: S.box("deski", Vector3(0, .44, -.16 + i * .17), Vector3(1.9, .05, .14), Color("b98a58"), 0, true)
 	for i in 2: S.box("deski", Vector3(0, .62 + i * .2, .26 + i * .05), Vector3(1.9, .14, .05), Color("b98a58"), 0, true)
 	for s: float in [-.75, .75]: S.box("metal", Vector3(s, 0, 0), Vector3(.08, .44, .5), Color("33383a")); S.box("metal", Vector3(s, .44, .28), Vector3(.07, .5, .06), Color("33383a"))
+	var lp := S.T.origin; var lk := S.T.basis * Vector3.FORWARD; dane.lawki.append([snappedf(lp.x, .01), snappedf(lp.y, .01), snappedf(lp.z, .01), snappedf(atan2(lk.x, lk.z), .001)])
 	kol.append([S.T * Transform3D(Basis(), Vector3(0, .35, .05)), Vector3(1.9, .7, .6)]); S.T = Z
 
 func _chodnik_rzeczy(B: Domy, x0: float, z0: float, x1: float, z1: float, rz: int, i: int, typ: String) -> void:
@@ -423,7 +453,7 @@ func nabrzeze() -> void:
 		var bz := Teren.brzeg(px); var pzz := R.randf_range(17, bz - 9); var h := te.h(px, pzz); var c: Color = [Color("e8503c"), Color("f4b93a"), Color("2fa6a0"), Color("f6f2e8"), Color("3f7fc8"), Color("f08fb0")][R.randi() % 6]; var o := Vector3(px, h, pzz); var ob := R.randf() * TAU
 		S.rura("gladki", o, o + Vector3(.12, 2.15, 0), .03, Color("eee8dc"), 5); var s := S.pw("gladki"); 
 		for w in 8: var f := w * TAU / 8 + ob; var g := (w + 1) * TAU / 8 + ob; var top := o + Vector3(.13, 2.5, 0); var p1 := o + Vector3(.13 + cos(f) * 1.35, 2.0, sin(f) * 1.35); var p2 := o + Vector3(.13 + cos(g) * 1.35, 2.0, sin(g) * 1.35); var cc := c if w % 2 else Color("faf6ec"); S.troj("gladki", p2, p1, top, cc); S.troj("gladki", p1, p2, top - Vector3(0, .03, 0), cc.darkened(.3))
-		if R.randf() < .8: for w in 2: var l := o + Vector3(cos(ob) * 1.1 * (w * 2 - 1), .02, .5); B.N.box("gladki", l + Vector3(0, .22, 0), Vector3(.62, .07, 1.5), c.lightened(.3), .1, true); B.N.box("gladki", l + Vector3(0, .24, -.95), Vector3(.62, .5, .08), c.lightened(.3), .1, true); B.N.box("deski", l, Vector3(.55, .22, 1.3), Color("b08a5c"), .1)
+		if R.randf() < .8: for w in 2: var l := o + Vector3(cos(ob) * 1.1 * (w * 2 - 1), .02, .5); dane.lezaki.append([snappedf(l.x, .01), snappedf(l.y, .01), snappedf(l.z, .01)]); B.N.box("gladki", l + Vector3(0, .22, 0), Vector3(.62, .07, 1.5), c.lightened(.3), .1, true); B.N.box("gladki", l + Vector3(0, .24, -.95), Vector3(.62, .5, .08), c.lightened(.3), .1, true); B.N.box("deski", l, Vector3(.55, .22, 1.3), Color("b08a5c"), .1)
 	for px in [-255.0, -60.0, 40.0, 262.0]:
 		var bz := Teren.brzeg(px); var o := Vector3(px, te.h(px, bz - 11) - .1, bz - 11); for a: float in [-1.1, 1.1]: for b: float in [-1.1, 1.1]: S.box("gladki", o + Vector3(a, 0, b), Vector3(.14, 2.6, .14), Color("f4f0e6"))
 		S.box("deski", o + Vector3(0, 2.4, 0), Vector3(3.2, .14, 3.2), Color("c7a27a"), 0, true); S.box("gladki", o + Vector3(0, 2.54, -.3), Vector3(2.1, 2.0, 2.0), Color("e8503c")); S.box("okno", o + Vector3(0, 3.3, -.3), Vector3(2.14, .9, 2.04), Color(.2, .5, 0, 1)); B.kopert(o + Vector3(0, 4.7, -.3), 2.4, 2.4, .8, Color("faf6ec"), .3, "gladki"); kol.append([Transform3D(Basis(), o + Vector3(0, 2.2, 0)), Vector3(3.0, 4.6, 3.0)])
@@ -435,7 +465,7 @@ func nabrzeze() -> void:
 
 func _lada(B: Domy, o: Vector3) -> void:   # budka z lodami
 	B.ust(Transform3D(Basis(), o)); var S := B.W; var c: Color = [Color("f2b5b8"), Color("a9dcd3"), Color("f3e3a8")][R.randi() % 3]; S.box("gladki", Vector3.ZERO, Vector3(3.0, 1.1, 2.2), c); S.box("gladki", Vector3(0, 1.1, .1), Vector3(3.3, .08, 2.6), Color("faf6ec"), 0, true); for a: float in [-1.4, 1.4]: for b: float in [-1.0, 1.0]: S.box("gladki", Vector3(a, 1.1, b), Vector3(.1, 1.5, .1), Color("faf6ec"))
-	B.kopert(Vector3(0, 2.65, 0), 3.2, 2.4, .7, c, .4, "gladki"); B.szyld(["LODY", "SOKI", "GOFRY"][R.randi() % 3], "pac", .55, Vector3(0, 2.62, -1.75), NEO[R.randi() % 4], PI); B.bryla(Vector3.ZERO, Vector3(3.0, 2.6, 2.2)); B.ust(Transform3D())
+	B.kopert(Vector3(0, 2.65, 0), 3.2, 2.4, .7, c, .4, "gladki"); var bn: String = ["LODY", "SOKI", "GOFRY"][dane.budki.size() % 3]; dane.budki.append([bn, o.x, o.y, o.z]); B.szyld(bn, "pac", .55, Vector3(0, 2.62, -1.75), NEO[R.randi() % 4], PI); B.bryla(Vector3.ZERO, Vector3(3.0, 2.6, 2.2)); B.ust(Transform3D())
 
 func _glaz(S: Siatka, o: Vector3, r: float) -> void:
 	var Z := S.T; S.T = Transform3D(Basis.from_euler(Vector3(R.randf_range(-.3, .3), R.randf() * TAU, R.randf_range(-.3, .3))).scaled(Vector3(R.randf_range(.8, 1.3), R.randf_range(.6, .9), R.randf_range(.8, 1.2))), o); var p := []; for i in 5: var f := PI * i / 4; p.append([sin(f) * r * R.randf_range(.88, 1.08), -cos(f) * r]); S.obrot("kamien", Vector3.ZERO, p, 6, Color("8f7f6c").lerp(Color("a99a84"), R.randf())); S.T = Z
@@ -453,7 +483,7 @@ func poklad(B: Domy, x0: float, z0: float, x1: float, z1: float, y: float, por :
 		kol.append([Transform3D(Basis(Vector3.UP, ry), (a + b) * .5 + wn + Vector3(0, .6, 0)), Vector3(l, 1.2, .16)])
 
 func _przystan(B: Domy) -> void:   # przystań w kształcie litery U z łodziami
-	var y := 1.75; poklad(B, 138, 12.9, 145, 92, y, [0, 1, 0, 1]); poklad(B, 84, 92, 200, 98, y, [1, 1, 0, 1]); poklad(B, 84, 66, 89, 92, y, [0, 1, 1, 1]); poklad(B, 195, 60, 200, 92, y, [0, 1, 1, 1]); poklad(B, 104, 74, 106.4, 92, .9, [0, 0, 0, 0]); poklad(B, 121, 74, 123.4, 92, .9, [0, 0, 0, 0]); poklad(B, 159, 74, 161.4, 92, .9, [0, 0, 0, 0]); poklad(B, 177, 74, 179.4, 92, .9, [0, 0, 0, 0])
+	var y := 1.75; poklad(B, 138, 12.9, 145, 92, y, [0, 1, 0, 1]); poklad(B, 84, 92, 139, 98, y, [1, 0, 0, 1]); poklad(B, 139, 92, 143.4, 98, y, [0, 0, 0, 0]); poklad(B, 143.4, 92, 200, 98, y, [1, 1, 0, 0]); poklad(B, 140, 98, 142.4, 113, 1.42, [0, 0, 0, 0]); poklad(B, 84, 66, 89, 92, y, [0, 1, 1, 1]); poklad(B, 195, 60, 200, 92, y, [0, 1, 1, 1]); poklad(B, 104, 74, 106.4, 92, .9, [0, 0, 0, 0]); poklad(B, 121, 74, 123.4, 92, .9, [0, 0, 0, 0]); poklad(B, 159, 74, 161.4, 92, .9, [0, 0, 0, 0]); poklad(B, 177, 74, 179.4, 92, .9, [0, 0, 0, 0])
 	B.W.T = Transform3D(); for q in [[100.6, 82, 0, 1], [109.8, 83, PI, 2], [117.6, 81, 0, 2], [127, 82, PI, 1], [155.4, 82, 0, 2], [165, 83, PI, 1], [173.6, 82, 0, 1], [183, 81, PI, 2], [92.5, 78, 0, 1], [191.2, 76, 0, 2]]: B.lodz(Vector3(q[0], .1, q[1]), q[2], q[3]); kol.append([Transform3D(Basis(), Vector3(q[0], .6, q[1])), Vector3(2.4, 2.4, 8.4)])
 	for q in 8: latarnia(B.W, Vector3(139 if q % 2 else 144, y, 18 + q * 10), Vector3.ZERO, 1)
 	for q in 5: latarnia(B.W, Vector3(90 + q * 26, y, 97), Vector3.ZERO, 1)
@@ -461,8 +491,8 @@ func _przystan(B: Domy) -> void:   # przystań w kształcie litery U z łodziami
 
 func _molo(B: Domy) -> void:   # molo z diabelskim młynem
 	var y := 2.3; poklad(B, -156, 12.9, -144, 90, y, [0, 1, 0, 1]); poklad(B, -178, 90, -122, 132, y, [1, 1, 0, 1]); var S := B.W
-	B.ust(Transform3D(Basis(Vector3.UP, PI), Vector3(-134, y, 100))); B.dom(14, 8, B.styl({kol = Color("f2b5b8"), pi = 0, ph = 4.2, att = 1.0, mar = Color("e8604c")})); B.szyld("ARKADA", "mon", 1.5, Vector3(0, 5.9, 3.6), Color("2fd6ff"))
-	B.ust(Transform3D(Basis(Vector3.UP, PI), Vector3(-134, y, 122))); B.dom(12, 7, B.styl({kol = Color("a9dcd3"), pi = 0, ph = 4.0, att = 1.0, mar = Color("3f7fc0")})); B.szyld("WATA CUKROWA", "pac", 1.0, Vector3(0, 5.5, 3.1), Color("ff4fa0")); B.ust(Transform3D())
+	B.ust(Transform3D(Basis(Vector3.UP, PI), Vector3(-134, y, 100))); B.dom(14, 8, B.styl({kol = Color("f2b5b8"), pi = 0, ph = 4.2, att = 1.0, mar = Color("e8604c")})); _wejscie(B, "ARKADA"); B.szyld("ARKADA", "mon", 1.5, Vector3(0, 5.9, 3.6), Color("2fd6ff"))
+	B.ust(Transform3D(Basis(Vector3.UP, PI), Vector3(-134, y, 122))); B.dom(12, 7, B.styl({kol = Color("a9dcd3"), pi = 0, ph = 4.0, att = 1.0, mar = Color("3f7fc0")})); _wejscie(B, "WATA CUKROWA"); B.szyld("WATA CUKROWA", "pac", 1.0, Vector3(0, 5.5, 3.1), Color("ff4fa0")); B.ust(Transform3D())
 	for q in 7: latarnia(S, Vector3(-155 if q % 2 else -145, y, 20 + q * 10), Vector3.ZERO, 1)
 	for q in [[-177, 91], [-123, 91], [-177, 131], [-123, 131], [-150, 131]]: latarnia(S, Vector3(q[0], y, q[1]), Vector3.ZERO, 1)
 	S.box("deski", Vector3(-150, y, 14.2), Vector3(.4, 5.4, .4), Color("8a6544")); S.T = Transform3D(); for s: float in [-6.4, 6.4]: S.box("gladki", Vector3(-150 + s, Y, 13.6), Vector3(.6, 6.6, .6), Color("f4f0e6")); kol.append([Transform3D(Basis(), Vector3(-150 + s, Y + 2, 13.6)), Vector3(.6, 4, .6)])
@@ -482,12 +512,13 @@ func _molo(B: Domy) -> void:   # molo z diabelskim młynem
 func okolice() -> void:
 	var B := Domy.new(); B.czc = czc; B.R.seed = 9; R.seed = 10; var S := B.W
 	var wol := func(x, z, m): return te.droga(x, z)[0] > m and Vector2(x - Teren.JEZ.x, z - Teren.JEZ.z).length() > Teren.JR * 1.12
-	var pl := []
+	var pl := []; domy_o = pl; var wf := _plaski(-250, 300, -720, -390, 24, 40, 21.0); wolne.append([wf, 27.0]); var wk := _plaski(-150, 130, -700, -430, 14, 34, 11.0) if false else _kemp_miejsce(); wolne.append([wk, 13.0])
 	var n := 0; var pr := 0
 	while n < 16 and pr < 4000:   # wille na zachodzie i na cyplu, gospodarstwa na północy
 		pr += 1; var st := n % 3; var x := R.randf_range(-600, -385) if st == 0 else (R.randf_range(400, 660) if st == 1 else R.randf_range(-260, 290)); var z := R.randf_range(-230, -10) if st < 2 else R.randf_range(-720, -400); var r := te.droga(x, z)
 		if r[0] < 21 or r[0] > 34 or Teren.miasto(x, z) > .5 or Teren.brzeg(x) - z < 40 or not wol.call(x, z, 20): continue
 		var zle := false; for q: Vector3 in pl: if Vector2(q.x - x, q.z - z).length() < 38: zle = true
+		for q: Array in wolne: if Vector2(q[0].x - x, q[0].z - z).length() < q[1] + 14: zle = true
 		if zle: continue
 		var naj := Vector3.ZERO; var o := 1e9; for q: Array in te.drogi.get(Vector2i(floori(x / 16.0), floori(z / 16.0)), []): var dd := Vector2(q[0].x - x, q[0].z - z).length(); if dd < o: o = dd; naj = q[0]
 		var ry := atan2(naj.x - x, naj.z - z); var h := -1e9; for a: int in [-9, 0, 9]: for b: int in [-8, 0, 8]: h = maxf(h, te.h(x + a, z + b))
@@ -500,6 +531,7 @@ func okolice() -> void:
 	var dom_bl := func(x, z):
 		for q: Vector3 in pl:
 			if absf(q.x - x) < 14 and absf(q.z - z) < 14: return true
+		for q: Array in wolne: if Vector2(q[0].x - x, q[0].z - z).length() < q[1]: return true
 		return false
 	var las := FastNoiseLite.new(); las.seed = 21; las.frequency = .011; var ile := 0
 	for i in 9000:
@@ -519,8 +551,76 @@ func okolice() -> void:
 	var nap := "SAN VENTURA"; for i in nap.length():
 		if nap[i] == " ": continue
 		var x := -70.0 + i * 13.0; var z := -452.0 + absf(i - 5) * 1.5; var h := te.h(x, z); B.ust(Transform3D(Basis(), Vector3(x, h + 1.0, z))); B.szyld(nap[i], "beb", 11.0, Vector3(0, 7, 0), Color("fbf8f0"), 0, "gladki"); for s: float in [-2.0, 2.0]: S.box("metal", Vector3(s, -3, -.8), Vector3(.25, 9, .25), Color("777"))
-	B.ust(Transform3D()); _pomost_jezioro(B)
+	B.ust(Transform3D()); _pomost_jezioro(B); _farma(B); _kemping(B)
 	rosl.append_array(B.rosl); kol.append_array(B.kol); var K := Node3D.new(); K.name = "Okolice"; kor.add_child(K); K.owner = kor; wezel(B.W.mesh(mat), "stale", K); wezel(B.N.mesh(mat), "blisko", K); 
+
+func _plaski(x0: float, x1: float, z0: float, z1: float, od: float, do_: float, r: float) -> Vector3:   # najrówniejsze miejsce w podanej odległości od drogi
+	var naj := 1e9; var o := Vector3.ZERO; var x := x0
+	while x < x1:
+		var z := z0
+		while z < z1:
+			var d: float = te.droga(x, z)[0]
+			if d > od and d < do_ and Vector2(x - Teren.JEZ.x, z - Teren.JEZ.z).length() > Teren.JR * 1.5 + r:
+				var a := 1e9; var b := -1e9; for i in 9: for q: float in [.5, 1.0]: var h := te.h(x + cos(i * .7) * r * q, z + sin(i * .7) * r * q); a = minf(a, h); b = maxf(b, h)
+				var zle := false; for q: Vector3 in domy_o: if Vector2(q.x - x, q.z - z).length() < r + 16: zle = true
+				if not zle and b - a < naj: naj = b - a; o = Vector3(x, te.h(x, z), z)
+			z += 6.0
+		x += 6.0
+	print("równe miejsce ", o, " różnica ", naj); return o
+
+func _kemp_miejsce() -> Vector3:   # nad jeziorem, na równej trawie
+	var naj := 1e9; var o := Vector3.ZERO
+	for i in 120:
+		for r: float in [1.3, 1.4, 1.5, 1.6, 1.7]:
+			var f := i * TAU / 120; var x := Teren.JEZ.x + cos(f) * Teren.JR * r; var z := Teren.JEZ.z + sin(f) * Teren.JR * r; if te.droga(x, z)[0] < 15: continue
+			var a := 1e9; var b := -1e9; for k in 8: for q: float in [5.0, 10.0]: var h := te.h(x + cos(k * .785) * q, z + sin(k * .785) * q); a = minf(a, h); b = maxf(b, h)
+			if a > te.jy + .5 and b - a < naj: naj = b - a; o = Vector3(x, te.h(x, z), z)
+	print("kemping ", o, " różnica ", naj); return o
+
+var domy_o: Array = []
+var wolne: Array = []      # koła bez drzew: farma i kemping
+func _farma(B: Domy) -> void:
+	var S := B.W; var o: Vector3 = wolne[0][0]; var pd := Vector3.ZERO; var naj := 1e9
+	for q: Array in te.drogi.get(Vector2i(floori(o.x / 16.0), floori(o.z / 16.0)), []) + te.drogi.get(Vector2i(floori(o.x / 16.0) + 1, floori(o.z / 16.0)), []) + te.drogi.get(Vector2i(floori(o.x / 16.0) - 1, floori(o.z / 16.0)), []) + te.drogi.get(Vector2i(floori(o.x / 16.0), floori(o.z / 16.0) + 1), []) + te.drogi.get(Vector2i(floori(o.x / 16.0), floori(o.z / 16.0) - 1), []): var d := Vector2(q[0].x - o.x, q[0].z - o.z).length(); if d < naj: naj = d; pd = q[0]
+	var ry := atan2(pd.x - o.x, pd.z - o.z); var X := Transform3D(Basis(Vector3.UP, ry), o); var na := func(x: float, z: float) -> Vector3: var p := X * Vector3(x, 0, z); return Vector3(p.x, te.h(p.x, p.z), p.z)
+	# stodoła: czerwone deski, białe obramowania, dwuspadowy dach, wrota
+	var s: Vector3 = na.call(-11.0, -9.0); var y := s.y; for a: float in [-6, 0, 6]: for b: float in [-4.5, 0, 4.5]: y = maxf(y, na.call(-11.0 + a, -9.0 + b).y)
+	B.ust(Transform3D(Basis(Vector3.UP, ry), Vector3(s.x, y + .1, s.z))); S.box("kamien", Vector3(0, -3, 0), Vector3(12.6, 3.0, 9.6), Color("a89a86")); var cz := Color("b8402f"); var bi := Color("f6f1e6"); S.box("deski", Vector3.ZERO, Vector3(12, 4.2, 9), cz.lightened(.25)); B.dwusp(Vector3(0, 4.2, 0), 12, 9, 3.4, Color("8a5a44"), "deski", cz.lightened(.25), .7); B.bryla(Vector3(0, -3, 0), Vector3(12.6, 3.0, 9.6)); B.bryla(Vector3.ZERO, Vector3(12, 5.4, 9))
+	for q: float in [-5.95, 5.95]: for t: float in [-4.45, 4.45]: S.box("gladki", Vector3(q, 0, t), Vector3(.3, 4.2, .3), bi)
+	S.box("gladki", Vector3(0, 0, 4.52), Vector3(4.2, 3.5, .1), bi); for t: float in [-1.0, 1.0]: S.box("deski", Vector3(t, .05, 4.56), Vector3(1.9, 3.3, .1), cz.lightened(.1)); for k: float in [-1.0, 1.0]: var a := Vector3(t - k * .85, .2, 4.63); S.rura("gladki", a, a + Vector3(k * 1.7, 2.95, 0), .06, bi, 4)
+	S.box("gladki", Vector3(0, 5.1, 4.55), Vector3(1.5, 1.4, .1), bi); S.box("gladki", Vector3(0, 5.2, 4.6), Vector3(1.25, 1.2, .1), Color("4a3a30")); var wp := B.W.T * Vector3(0, 0, 4.6); dane.farma = {x = o.x, y = o.y, z = o.z, ry = ry, wrota = [wp.x, wp.y, wp.z], pastwisko = [], kury = []}
+	# silos i beczka
+	B.ust(Transform3D(Basis(), na.call(-20.5, -10.0) - Vector3(0, .6, 0))); S.obrot("metal", Vector3.ZERO, [[1.9, 0], [1.9, 8.2], [1.6, 9.2], [.8, 9.9], [0, 10.1]], 16, Color("c9ced0")); for i in 5: S.obrot("metal", Vector3(0, 1.4 + i * 1.5, 0), [[1.95, 0], [1.98, .08], [1.95, .16]], 16, Color("9aa1a4")); kol.append([B.W.T * Transform3D(Basis(), Vector3(0, 4, 0)), Vector3(3.6, 9, 3.6)])
+	# pastwisko z białym płotem, za płotem krowy, owce i konie
+	B.ust(Transform3D()); var R0 := [[2.0, -17.0], [24.0, -17.0], [24.0, 4.0], [2.0, 4.0]]
+	for e in 4:
+		var a: Array = R0[e]; var b: Array = R0[(e + 1) % 4]; var L := Vector2(b[0] - a[0], b[1] - a[1]).length(); var il := roundi(L / 2.6); var pop: Vector3 = na.call(a[0], a[1])
+		for i in range(1, il + 1): var t := float(i) / il; var p: Vector3 = na.call(lerpf(a[0], b[0], t), lerpf(a[1], b[1], t)); S.box("gladki", p - Vector3(0, .3, 0), Vector3(.14, 1.55, .14), bi, ry); for h: float in [.45, .95]: S.rura("gladki", pop + Vector3(0, h, 0), p + Vector3(0, h, 0), .055, bi, 5); 
+		pop = na.call(a[0], a[1]); for i in range(1, il + 1): var t := float(i) / il; var p: Vector3 = na.call(lerpf(a[0], b[0], t), lerpf(a[1], b[1], t)); kol.append([Transform3D(Basis.looking_at(p - pop, Vector3.UP), (p + pop) * .5 + Vector3(0, .7, 0)), Vector3(.16, 1.9, p.distance_to(pop) + .1)]); pop = p
+		var g: Vector3 = na.call(a[0] + (2.0 if a[0] < 10 else -2.0), a[1] + (2.0 if a[1] < -5 else -2.0)); dane.farma.pastwisko.append([g.x, g.z])
+	# koryto, bele siana, grządki, kurnik
+	var k0: Vector3 = na.call(6.0, -1.0); S.box("deski", k0, Vector3(2.6, .55, .8), Color("9a744c"), ry); S.box("basen", k0 + Vector3(0, .42, 0), Vector3(2.4, .06, .6), Color(.15, .5, .6), ry); kol.append([Transform3D(Basis(Vector3.UP, ry), k0 + Vector3(0, .3, 0)), Vector3(2.6, .6, .8)])
+	for q: Array in [[-3.0, -12.0, 0.0], [-3.2, -10.0, 1.2], [-2.6, -11.0, 2.2], [-3.4, 1.5, 0.0]]:
+		var p: Vector3 = na.call(q[0], q[1]); if q[2] == 2.2: p.y += 1.25
+		var Zz := S.T; S.T = Transform3D(Basis(Vector3.UP, ry) * Basis(Vector3.BACK, PI / 2), p + Vector3(0, .65, 0)); S.obrot("gladki", Vector3(0, -.6, 0), [[0, 0], [.65, 0], [.68, .1], [.68, 1.1], [.65, 1.2], [0, 1.2]], 14, Color("dcb65a")); S.T = Zz; kol.append([Transform3D(Basis(Vector3.UP, ry), p + Vector3(0, .6, 0)), Vector3(1.25, 1.2, 1.3)])
+	for i in 5:
+		for j in 9: var p: Vector3 = na.call(-20.0 + i * 1.7, 3.0 + j * 1.1); if j == 4: S.box("gladki", p - Vector3(0, .28, 0), Vector3(1.1, .42, 10.4), Color("5a3f2a"), ry)
+		for j in 9: var p: Vector3 = na.call(-20.0 + i * 1.7, 3.0 + j * 1.1); rosl.append([["krzew", "kwiat"][i % 2], p + Vector3(0, .16, 0), j * 1.3, .36, [Color(.8, 1, .6), Color(1, .75, .45), Color(1, .5, .4)][i % 3]])
+	var ku: Vector3 = na.call(-7.0, 7.5); B.ust(Transform3D(Basis(Vector3.UP, ry), ku)); S.box("deski", Vector3(0, .3, 0), Vector3(2.4, 1.3, 1.8), Color("e0b878")); B.dwusp(Vector3(0, 1.6, 0), 2.4, 1.8, .8, Color("a5583a"), "deski", Color("e0b878"), .3); S.box("gladki", Vector3(.5, .35, .92), Vector3(.5, .6, .06), Color("3a2a20")); for a: float in [-1.0, 1.0]: for b: float in [-.7, .7]: S.box("deski", Vector3(a, -.3, b), Vector3(.14, .6, .14), Color("8a6244"))
+	B.bryla(Vector3.ZERO, Vector3(2.4, 2.0, 1.8)); dane.farma.kury = [ku.x, ku.z]; B.ust(Transform3D()); var tr: Vector3 = na.call(-3.5, 6.0); dane.farma.traktor = [tr.x, tr.y, tr.z, ry]
+	var tb: Vector3 = na.call(-1.0, 13.0); S.box("deski", tb + Vector3(0, -.2, 0), Vector3(.18, 2.6, .18), Color("8a6244"), ry); S.box("deski", tb + Vector3(0, 1.6, 0), Vector3(2.6, .8, .1), Color("c49a68"), ry, true)
+
+func _kemping(B: Domy) -> void:
+	var S := B.W; var o: Vector3 = wolne[1][0]; var na := func(x: float, z: float) -> Vector3: return Vector3(o.x + x, te.h(o.x + x, o.z + z), o.z + z)
+	var K := [Color("e8863c"), Color("2f8fb0"), Color("7ba84a"), Color("d8504a")]; dane.kemping = {x = o.x, y = o.y, z = o.z, ognisko = [], klody = []}
+	for i in 4:
+		var f := .5 + i * 1.35; var p: Vector3 = na.call(cos(f) * 8.5, sin(f) * 8.5); var ry := atan2(-cos(f), -sin(f)); B.ust(Transform3D(Basis(Vector3.UP, ry), p - Vector3(0, .06, 0))); var c: Color = K[i]; var w := 1.35; var h := 1.65; var l := 1.5
+		var A := Vector3(-w, 0, l); var C := Vector3(w, 0, l); var D := Vector3(w, 0, -l); var E := Vector3(-w, 0, -l); var P := Vector3(0, h, l); var Q := Vector3(0, h, -l)
+		S.q("gladki", E, A, P, Q, c); S.q("gladki", C, D, Q, P, c.lightened(.1)); S.q("gladki", A, E, Q, P, c.darkened(.4)); S.q("gladki", D, C, P, Q, c.darkened(.4)); S.troj("gladki", D, E, Q, c.darkened(.15)); S.troj("gladki", Vector3(-w, 0, l - .02), Vector3(-.35, 0, l - .02), P, c.lightened(.25)); S.troj("gladki", Vector3(.35, 0, l - .02), Vector3(w, 0, l - .02), P, c.lightened(.25)); S.box("gladki", Vector3(0, .02, 0), Vector3(w * 1.7, .08, l * 1.9), Color("c9b48a")); S.rura("deski", Vector3(0, 0, l + .03), P + Vector3(0, .12, .03), .035, Color("c49a68")); B.bryla(Vector3(0, 0, -.1), Vector3(2.0, 1.5, 2.7))
+	B.ust(Transform3D()); var g: Vector3 = na.call(0, 0); for i in 9: var f := i * TAU / 9; _glaz(S, na.call(cos(f) * .75, sin(f) * .75), .22)
+	for i in 5: var f := i * TAU / 5; S.rura("deski", g + Vector3(cos(f) * .5, .05, sin(f) * .5), g + Vector3(0, .5, 0), .07, Color("6a4a32"), 6)
+	dane.kemping.ognisko = [g.x, g.y, g.z]
+	for i in 3: var f := 2.2 + i * 1.5; var p: Vector3 = na.call(cos(f) * 2.6, sin(f) * 2.6); var b := Vector3(-sin(f), 0, cos(f)); S.rura("kora", p + Vector3(0, .28, 0) - b * 1.1, p + Vector3(0, .28, 0) + b * 1.1, .24, Color("8a7058"), 9); kol.append([Transform3D(Basis.looking_at(b, Vector3.UP), p + Vector3(0, .25, 0)), Vector3(.46, .5, 2.2)]); dane.kemping.klody.append([p.x, p.y, p.z, atan2(-cos(f), -sin(f))])
 
 func _pomost_jezioro(B: Domy) -> void: var y := te.jy + .7; var o := Teren.JEZ; B.W.T = Transform3D(); B.W.box("deski", Vector3(o.x, y - .2, o.z - 40), Vector3(3, .2, 26), Color("b58a62"), 0, true); kol.append([Transform3D(Basis(), Vector3(o.x, y - .3, o.z - 40)), Vector3(3, .6, 26)]); B.lodz(Vector3(o.x + 3.2, te.jy + .1, o.z - 34), 0, 0)
 

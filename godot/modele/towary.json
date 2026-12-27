@@ -1,0 +1,152 @@
+{
+"jablko": [
+"Jabłko",
+3,
+10
+],
+"banan": [
+"Banan",
+3,
+12
+],
+"marchew": [
+"Marchewka",
+4,
+14
+],
+"pomidor": [
+"Pomidor",
+5,
+14
+],
+"truskawka": [
+"Truskawka",
+6,
+12
+],
+"jajko": [
+"Jajko",
+3,
+6
+],
+"mleko": [
+"Mleko",
+4,
+8
+],
+"ser": [
+"Ser",
+5,
+12
+],
+"bulka": [
+"Drożdżówka",
+5,
+22
+],
+"paczek": [
+"Pączek",
+5,
+20
+],
+"lod": [
+"Lody",
+6,
+14
+],
+"nalesniki": [
+"Naleśniki",
+16,
+46
+],
+"zupa": [
+"Zupa pomidorowa",
+14,
+40
+],
+"salatka": [
+"Sałatka",
+13,
+34
+],
+"pizza": [
+"Pizza",
+22,
+56
+],
+"tort": [
+"Tort truskawkowy",
+30,
+60
+],
+"rybka": [
+"Pieczona ryba",
+22,
+50
+],
+"koktajl": [
+"Koktajl owocowy",
+14,
+26
+],
+"bukiet": [
+"Bukiet kwiatów",
+12,
+0
+],
+"pluszak": [
+"Pluszowy miś",
+18,
+0
+],
+"ksiazka": [
+"Książka z bajkami",
+15,
+0
+],
+"muszla": [
+"Muszla",
+7,
+0
+],
+"woda": [
+"Butelka wody",
+2,
+3
+],
+"sok": [
+"Sok jabłkowy",
+4,
+8
+],
+"lemoniada": [
+"Lemoniada",
+5,
+7
+],
+"kakao": [
+"Kakao",
+5,
+12
+],
+"herbata": [
+"Herbata",
+3,
+5
+],
+"kanapka": [
+"Kanapka z serem",
+6,
+24
+],
+"ciastko": [
+"Ciastko z czekoladą",
+4,
+14
+],
+"spaghetti": [
+"Spaghetti",
+18,
+50
+]
+}

@@ -3,7 +3,7 @@ import sys,json,re
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 G=sys.argv[1]; src=open(G+'/narzedzia/piecz.gd').read()
 L=[tuple(x) for x in re.findall(r'\["([^"]+)", "(pac|mon|beb|gra)"\]',src)]
-L+=[(t,'beb') for t in("BANK VENTURA","RADIO MEWA","KINO MEWA","TEATR","MUZEUM","RATUSZ","SAN VENTURA","MOLO SAN VENTURA")]+[(t,'pac') for t in("LODY","SOKI","GOFRY","BAR SURFER","WATA CUKROWA")]+[("ARKADA","mon"),("HOTEL PALMA","mon")]
+L+=[(t,'beb') for t in("BANK VENTURA","RADIO MEWA","KINO MEWA","TEATR","MUZEUM","RATUSZ","SZPITAL","POCZTA","SZKOŁA","KOMENDA","SAN VENTURA","MOLO SAN VENTURA")]+[(t,'pac') for t in("LODY","SOKI","GOFRY","BAR SURFER","WATA CUKROWA")]+[("ARKADA","mon"),("HOTEL PALMA","mon")]
 L=list(dict.fromkeys(L)); P=dict(beb='BebasNeue-Regular',mon='Monoton-Regular',pac='Pacifico-Regular',gra='Grandstander'); R=118; M=26
 F={}
 for k,n in P.items():

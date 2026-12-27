@@ -10,6 +10,8 @@ var R := RandomNumberGenerator.new()
 var kol: Array = []          # kolizje: [Transform3D, wymiary]
 var neony: Array = []        # [miejsce, kolor]
 var rosl: Array = []         # [rodzaj, miejsce, obrót, skala, odcień]
+var drz: Array = []          # drzwi wejściowe: [miejsce na progu, kierunek na zewnątrz]
+var lawki: Array = []
 var czc := {}
 var tekst_cache := {}
 const BIEL := Color("f3efe6")
@@ -53,6 +55,7 @@ func sciana(a: Vector3, r: Vector3, sz: float, st: Dictionary, rodz: String) -> 
 			if pr > .1: N.q("gladki", q0, q0 + r * ww, q0 + r * ww + u * pr, q0 + u * pr, st.cokol)
 			for z: int in [0, 1]:   # filary i boki wnęki
 				var f0 := a + r * (x0 + z * (bw - pp)); N.q(m, f0, f0 + r * pp, f0 + r * pp + u * oh, f0 + u * oh, cd, Vector2(x0 + z * (bw - pp), 0), Vector2.ZERO, c)
+			if i == dr: _drzwi(q0 + r * ww * .5, r, n, minf(oh, 2.55), st.mar)
 			N.q("gladki", q0 + n * .3, q0, q0 + u * oh, q0 + n * .3 + u * oh, tr); N.q("gladki", q0 + r * ww, q0 + r * ww + n * .3, q0 + r * ww + n * .3 + u * oh, q0 + r * ww + u * oh, tr)
 			if st.markizy and R.randf() < .8:
 				var k1: Color = st.mar; var k2 := Color("f7f2e8"); var ns := maxi(4, roundi(ww / .5)); var y1 := oh + .25; var y0 := oh - .5
@@ -73,6 +76,14 @@ func sciana(a: Vector3, r: Vector3, sz: float, st: Dictionary, rodz: String) -> 
 		var k := maxi(1, roundi(sz / 6.5))
 		for i in k + 1: W.box(m, a + r * clampf(sz * i / k, .3, sz - .3) + n * .08 + u * ph, Vector3(.6, H - ph - .5, .18), tr, rr)
 
+# oszklone drzwi: futryna, skrzydło w kolorze markizy, klamka i próg
+func _drzwi(o: Vector3, r: Vector3, n: Vector3, h: float, c: Color) -> void:
+	var u := Vector3.UP; var ry := atan2(-r.z, r.x); var f := c.darkened(.45); var w := 1.16; drz.append([W.T * (o + n * .3), (W.T.basis * n).normalized()])
+	for s: float in [-1.0, 1.0]:
+		N.box("gladki", o + r * s * (w * .5 + .06) + n * .05, Vector3(.12, h, .12), f, ry); N.box("gladki", o + r * s * (w * .5 - .07) + n * .07 + u * .04, Vector3(.13, h - .14, .06), c, ry)
+	N.box("gladki", o + n * .05 + u * (h - .1), Vector3(w + .24, .1, .12), f, ry, true); N.box("gladki", o + n * .07 + u * .04, Vector3(w - .26, .62, .06), c, ry); N.box("gladki", o + n * .07 + u * (h - .3), Vector3(w - .26, .18, .06), c, ry, true)
+	N.box("metal", o + r * (w * .5 - .16) + n * .14 + u * .85, Vector3(.045, .62, .045), Color("e6c98a"), ry, true); N.box("beton", o + n * .16, Vector3(w + .3, .035, .5), Color("b9b2a6"), ry)
+
 func _pas(a: Vector3, r: Vector3, n: Vector3, sz: float, y: float, h: float, st: Dictionary, parter: bool, rodz: String, nr := 0) -> void:
 	var u := Vector3.UP; var m: String = st.mat; var c: Color = st.kol; var tr: Color = st.trim; var bw: float = st.bw; var ile := maxi(1, roundi(sz / bw)); bw = sz / ile
 	var ow := minf(st.ow, bw - .5); var oh: float = minf(st.oh, h - .9); var y0: float = .85 if oh < 2.0 else .3; var g := .16; var rr := atan2(-r.z, r.x); var c0 := Color(c.r, c.g, c.b, .5 if parter else 1.0)
@@ -81,6 +92,7 @@ func _pas(a: Vector3, r: Vector3, n: Vector3, sz: float, y: float, h: float, st:
 	for i in ile:
 		var x0 := i * bw + (bw - ow) * .5; var p := a + r * x0 + u * y0; var los := R.randf(); var bal: bool = pion and (i % 3 == 1 if st.balkony == 1 else true) and i > 0 - st.balkony and (ile < 3 or st.balkony > 1 or i < ile - 1)
 		var kw := Color(los, 0.0, .5 if not parter else .3, 1.0 if st.jasne else 0.0); var pp := p; var o2 := oh
+		if parter and rodz == "przod" and i == ile / 2: drz.append([W.T * (a + r * (x0 + ow * .5)), (W.T.basis * n).normalized()])
 		if parter and rodz == "przod" and i == ile / 2: kw.g = 1.0; pp = p - u * y0; o2 = oh + y0
 		if bal: pp = p - u * (y0 - .06); o2 = oh + y0 - .06
 		if i == 0: N.q(m, a + u * y0, a + r * x0 + u * y0, a + r * x0 + u * (y0 + oh), a + u * (y0 + oh), c, Vector2(0, y + y0))
