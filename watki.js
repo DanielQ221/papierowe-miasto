@@ -100,7 +100,7 @@ const Watki = (() => {
   // nagrody na koniec historii zależą od decyzji
   function nagroda(k, i) {
     const w = D5().w; if (!skonczony(k)) return ''; if (k === 'lupa') { City.resp(10); return w.cien === 'wybacz' ? ' Cień może teraz dołączyć do twojej ekipy.' : ' Masz odznakę pomocnika policji.'; } if (k === 'fala') { if (w.skarb === 'latarnia') { City.daruj('slizgacz', '#ffc93c'); return ' Złoty ślizgacz czeka w garażu.'; } City.resp(20); return ' Muzeum płaci ci 12 monet każdego dnia.'; }
-    if (k === 'stela') { if (w.samolot === 'moj') { City.daruj('awionetka', '#e5483a'); return ' Czerwony samolot jest twój.'; } K.pay(300); City.resp(30); return ' Do tego 300 monet nagrody miasta i szacunek +30.'; } if (k === 'para') { Life.d.own.czapka = 1; K.pay(100); return ' Bilety na pociąg masz za darmo.'; } return '';
+    if (k === 'stela') { if (w.samolot === 'moj') { City.daruj('awionetka', '#e5483a'); return ' Czerwony samolot jest twój.'; } K.pay(300); City.resp(30); return ' Do tego 300 monet nagrody miasta i szacunek +30.'; } if (k === 'para') { K.pay(100); return ' Bilety na pociąg masz za darmo.'; } return '';
   }
   function final() { const d = D5(); d.fin = 1; K.pay(500); City.resp(25); Snd.fanfare(); g.confetti(); K.save(true); const b = K.win('Wszystkie historie za tobą!'); b.append(K.el('p', 'tale', 'Detektyw, kapitanka, pilotka i maszynista spotkali się na herbacie i cały wieczór opowiadali sobie o tobie. Każde z nich ma inną historię, ale bohater jest ten sam.'), K.el('p', '', `Dostajesz ${K.money(500)} i szacunek +25.`), K.btn('Super!', () => g.hide(), 'go wide')); }
   const mandat = () => wybor('cien') === 'oddaj' && skonczony('lupa') ? .5 : 1, bilet = () => skonczony('para');

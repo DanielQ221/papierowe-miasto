@@ -72,7 +72,7 @@ const Flota = (() => {
   // ---------- lot samolotu: rozbieg, wznoszenie, zakręt z przechyłem, przeciągnięcie i lądowanie ----------
   const VS = 14.5, plynnie = (a, b, k) => a + (b - a) * Math.min(1, k);
   function lec(r, dt, we) {
-    const lvl = K.lvl('latanie'), z0 = Math.max(0, World.y(r.x, r.z)), lata = r.alt > .02, vm = r.g.userData.spec.top / 3.6 * (1 + .012 * (lvl - 1)), k = g.keys, gora = we.idle ? 0 : trz.g || k.has('Space') ? 1 : 0, dol = we.idle ? 0 : trz.d || k.has('KeyC') || k.has('ShiftLeft') ? 1 : 0; if (r.ab === undefined || !lata) r.ab = z0;
+    const lvl = K.lvl('latanie'), z0 = Math.max(0, World.y(r.x, r.z)), lata = r.alt > 1e-4, vm = r.g.userData.spec.top / 3.6 * (1 + .012 * (lvl - 1)), k = g.keys, gora = we.idle ? 0 : trz.g || k.has('Space') ? 1 : 0, dol = we.idle ? 0 : trz.d || k.has('KeyC') || k.has('ShiftLeft') ? 1 : 0; if (r.ab === undefined || !lata) r.ab = z0;
     r.vy ||= 0; const gaz = we.gaz && r.siln, ham = we.ham; r.st += (we.skret - r.st) * Math.min(1, dt * 5);
     if (gaz) r.v += r.v < vm ? (lata ? 4.6 : 7.2) * dt * (1.1 - .7 * r.v / vm) : -dt; else r.v -= (lata ? .9 + r.v * .03 : 1.4 + r.v * .05) * dt; if (ham) r.v -= (lata ? 5 : 9) * dt; r.v = Math.max(lata ? 6 : ham && r.v < .3 ? -2.5 : 0, r.v);
     const nosi = cl((r.v - VS * .82) / (VS * .3), 0, 1), chce = gora ? 8.5 + lvl * .25 : dol ? -8 : gaz ? 0 : -1.6; let vy; if (lata) { vy = chce * nosi - (1 - nosi) * 11; if (r.ab > 105) vy = Math.min(vy, (112 - r.ab) * .8); r.vy = plynnie(r.vy, vy, dt * 1.9); if (gora) r.v -= 1.1 * dt; if (dol) r.v += 1.6 * dt; if (nosi < .35 && r.alt > 5 && g.T - (r.przT || -9) > 4) { r.przT = g.T; g.say('Za wolno! Dodaj gazu i opuść nos.', 2600); } }
