@@ -127,3 +127,4 @@ body.car.joy #padH{left:calc(28px + 118px*var(--gal,1))}html:not(.mouse) body.ca
 .bilard{overflow:hidden!important}.bilc{display:block;margin:0 auto;touch-action:none;cursor:crosshair;border-radius:8px}.bilt{margin:0 0 6px!important;font-weight:700;text-align:center;min-height:1.3em}
 /* 5.0: dzielnice, wybór muralu */
 .wzory{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;margin:10px 0}.wzory button{flex-direction:column;padding:6px;min-height:0;font-size:15px;line-height:1.15}.wzory canvas{width:100%;height:auto;border-radius:8px;border:2px solid #2f2a33;display:block}
+.pasekS{display:block;height:9px;margin-top:6px;border:2px solid #2f2a33;border-radius:6px;background:#efe6d2;overflow:hidden}.pasekS u{display:block;height:100%;background:#ffc93c;text-decoration:none}

@@ -8,7 +8,7 @@ const Plac = (() => {
 
   // ---------- gdzie: płaski, wolny teren przy drodze ----------
   function dobre(x, z, h) {
-    const s = Math.sin(h), k = Math.cos(h), y0 = Y(x, z); for (let i = -W; i <= W; i += 2) for (let j = -D; j <= D; j += 2) { const X = x + i * k + j * s, Z = z - i * s + j * k; if (!World.tile(X, Z)) return null; if (Road.at(X, Z).d < 6.9 || World.wet(X, Z) || Math.abs(Y(X, Z) - y0) > .55 || g.deck(X, Z)) return false; }
+    const s = Math.sin(h), k = Math.cos(h), y0 = Y(x, z); for (let i = -W; i <= W; i += 2) for (let j = -D; j <= D; j += 2) { const X = x + i * k + j * s, Z = z - i * s + j * k; if (!(World.tile(X, Z) || {}).gotowe) return null; if (Road.at(X, Z).d < 6.9 || World.wet(X, Z) || Silnik.place.pas(X, Z) || Math.abs(Y(X, Z) - y0) > .55 || g.deck(X, Z)) return false; }
     const bx = x - 6.5 * k - 4.5 * s, bz = z + 6.5 * s - 4.5 * k, by = Y(bx, bz); for (let i = -4; i <= 4; i += 2) for (let j = -3; j <= 3; j += 1.5) if (Math.abs(Y(bx + i * k + j * s, bz - i * s + j * k) - by) > .24) return false;
     const T = new Set(); for (const i of [-W, 0, W]) for (const j of [-D, 0, D]) T.add(World.tile(x + i * k + j * s, z - i * s + j * k)); const w = (o, a, b) => { const dx = o.x - x, dz = o.z - z; return Math.abs(dx * k - dz * s) < W + a && Math.abs(dx * s + dz * k) < D + b; };
     for (const t of T) { if (t.solid.some(o => w(o, Math.max(o.a, o.b) + .6, Math.max(o.a, o.b) + .6)) || t.round.some(o => !o.ros && w(o, o.r + .3, o.r + .3)) || (t.plots || []).some(o => w(o, 10, 10)) || (t.doors || []).some(o => w(o, 2, 2)) || (t.kr || []).some(o => w(o, .8, .8))) return false; }
