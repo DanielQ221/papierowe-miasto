@@ -165,7 +165,7 @@ const Kolej = (() => {
   // ---------- gracz ----------
   const rola = () => you && you.poc ? you.poc.kier ? 2 : 1 : 0;
   function wsiadz(p, w, kier) {
-    if (!kier && !K.buy(3)) return; const wol = w.ms.map((m, i) => i).filter(i => !w.osoby || !w.osoby.some(o => o[0] === i)); if (!kier && !wol.length) return g.say('W tym wagonie nie ma wolnych miejsc.', 2500); const i = kier ? -1 : wol[Math.random() * wol.length | 0]; you.poc = { p, w, i, kier: kier ? 1 : 0, sk: 0 }; you.y = you.vy = 0; you.ku = 0; if (kier) { p.otw = 1; p.rusza = 0; } Snd.door(); g.layout(); g.hero.u.grip = null;
+    if (!kier && Krainy.bilet() && !K.buy(3)) return; const wol = w.ms.map((m, i) => i).filter(i => !w.osoby || !w.osoby.some(o => o[0] === i)); if (!kier && !wol.length) return g.say('W tym wagonie nie ma wolnych miejsc.', 2500); const i = kier ? -1 : wol[Math.random() * wol.length | 0]; you.poc = { p, w, i, kier: kier ? 1 : 0, sk: 0 }; you.y = you.vy = 0; you.ku = 0; if (kier) { p.otw = 1; p.rusza = 0; } Snd.door(); g.layout(); g.hero.u.grip = null;
     if (kier) g.say(View.touch ? 'Prowadzisz pociąg! Strzałka w górę zamyka drzwi i rusza, w dół hamuje. Zatrzymaj się równo przy peronie, a dostaniesz monety.' : 'Prowadzisz pociąg! W: zamknij drzwi i jedź, S: hamulec, spacja: gwizdek. Zatrzymaj się równo przy peronie, a dostaniesz monety.', 7000); else g.say(`${p.n}. Następna stacja: ${nastepna(p.st).n}.`, 4500);
   }
   const nastepna = q => { const L = [...ST].sort((a, b) => a.s - b.s), i = L.indexOf(q); return L[(i + 1) % L.length]; };

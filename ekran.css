@@ -105,3 +105,7 @@ body.car.joy #padH{left:calc(28px + 118px*var(--gal,1))}html:not(.mouse) body.ca
 .podwoda #hud{--woda:1}
 
 #lim[hidden]{display:none!important}
+
+/* 5.0: flagi krain, paski postępu do dotknięcia, błysk aparatu */
+.flaga{flex:none;width:30px;height:22px;border:3px solid #2f2a33;border-radius:3px 8px 8px 3px;box-shadow:inset 0 0 0 2px #fff6}.bar.klik{cursor:pointer}.bar.klik:hover,.bar.klik:focus-visible{outline:3px solid #ffc93c;outline-offset:3px;border-radius:10px}#proc{margin:0 0 8px}
+.blysk{position:fixed;inset:0;background:#fff;z-index:60;pointer-events:none;animation:blysk .42s ease-out forwards}@keyframes blysk{0%{opacity:.95}100%{opacity:0}}

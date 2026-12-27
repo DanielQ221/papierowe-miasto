@@ -59,6 +59,6 @@ const Woda5 = (() => {
     },
     nearby: () => cel && Nowe.podWoda ? [[-5, 'Weź: ' + NAG[cel.t][0].toLowerCase(), () => wez(cel)]] : [],
     pins: () => you.wet && G ? SK.filter(q => !D().zn.includes(q.i) && Math.hypot(q.x - you.x, q.z - you.z) < 45).map(q => [q.x, q.z, '#ffe27a', '?']) : [],
-    licz: () => [D().zn.length, SKARBY.length], get skarby() { return SK; }, wez,
+    nlicz: 'Skarby z dna zatoki', licz: () => [D().zn.length, SKARBY.length], get skarby() { return SK; }, wez,
   });
 })();
