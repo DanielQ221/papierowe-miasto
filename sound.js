@@ -1,7 +1,7 @@
 // Wszystkie dźwięki gry powstają w kodzie (WebAudio), bez plików.
 const Snd = (() => {
   let A, out, fx, mus, amb, noise, on = true, vol = { fx: .8, mus: .35, wsz: 1 }, eng, syr = [], near = [], loops = {}, chirpT = 2, evT = 6, barT = 0, bar = 0, cofT = 0, kierT = 0, kierN = false, trabT = 3, kamT = 5, tloV = 1, mn = 1, kSil, kSyr, kPog, kSilA;
-  const now = () => A.currentTime, gain = (v, to) => { const g = A.createGain(); g.gain.value = v; g.connect(to); return g; }, glide = (p, v, t = .08) => p.setTargetAtTime(v, now(), t);
+  const now = () => A.currentTime, gain = (v, to) => { const g = A.createGain(); g.gain.value = v; g.connect(to); return g; }, glide = (p, v, t = .08) => v - v === 0 && p.setTargetAtTime(v, now(), t);
   const osc = (type, f, to) => { const o = A.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(); return o; };
   const filt = (type, f, q, to) => { const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
   const hiss = to => { const s = A.createBufferSource(); s.buffer = noise; s.loop = true; s.connect(to); s.start(0, Math.random() * 1.5); return s; };
