@@ -37,8 +37,14 @@ func _graj() -> void:
 			"env": G.sw.env.set(q[1], str_to_var(q[2]))
 			"sl": G.sw.slonce.set(q[1], str_to_var(q[2]))
 			"wez": await wez()
+			"akcja": print("AKCJA ", G.akcja.get("t"), " ", G.akcja.get("op")); G.wykonaj()
+			"w": print("ZMIENNA ", q[1], " = ", _wart(q[1]))
+			"uruchom": var e := Expression.new(); print("  ", q[1], ": ", e.parse(q[1].replace("|", ";").replace("$", ":"), ["G", "Z", "W"])); print("  = ", e.execute([G, G.zaj, G.wn], self))
+			"drzwi": await G.wn.wejdz(G.wn.gdzie(q[1], G.gracz.global_position))
+			"idz": G.gracz.global_position = Vector3(float(q[1].split(",")[0]), float(q[1].split(",")[1]), float(q[1].split(",")[2])); G.gracz.reset_physics_interpolation(); G._kp = Vector3.ZERO
 			"bohater": G.kto = q[1]; G.gracz.postac(q[1])
 			"ust": G.ust[q[1]] = float(q[2]) if q[1] != "grafika" else int(q[2]); G.zastosuj()
 	quit()
+func _wart(q: String): var e := Expression.new(); e.parse(q, ["G", "Z", "W"]); return e.execute([G, G.zaj, G.wn], self)
 func wez() -> void:   # podejdź do własnego auta i wsiądź
 	var a: Node3D = G.moje; var p: Vector3 = a.global_transform * Vector3(2.4, 0, 0); G.gracz.global_position = Vector3(p.x, G.grunt(p + Vector3(0, 2, 0)) + .05, p.z); G.gracz.reset_physics_interpolation(); await czek(.4); print("blisko ", G.blisko != null); G.wsiadz(); await czek(2.5)

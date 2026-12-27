@@ -11,6 +11,9 @@ var sk: Skeleton3D
 var teraz := ""
 var id := ""
 var _mr := randf_range(1, 5)
+var cialo: Node3D
+var pochyl := 0.0:        # 0 stoi, 1 leży na plecach
+	set(v): pochyl = v; if cialo: var a := v * PI * .5; cialo.rotation.x = -a; cialo.position = Vector3(0, sin(a) * .3 * skala() / .66, sin(a) * 1.05 * skala())
 var reczne := false      # czas animacji podaje kierownik tłumu
 
 static func spis() -> Dictionary:
@@ -30,15 +33,27 @@ static func ruchy() -> AnimationLibrary:
 		RUCHY.add_animation(n, a)
 	return RUCHY
 
-func _init(kto := "h1") -> void: id = kto
+const WLOSY := ["8a4b2a", "e0a63c", "2f2320", "3b2a24", "c9c3bd", "6d625c", "5a3b28", "7a4a2c", "1f1715", "a63f22", "3b2a24"]
+var wlosy := Color(0, 0, 0, 0)     # nowy kolor włosów od fryzjera
+
+func _init(kto := "h1", wl := Color(0, 0, 0, 0)) -> void: id = kto; wlosy = wl
+
+func skala() -> float:
+	var k := id.split("_")[0]
+	for q: Dictionary in spis().ludzie: if q.id == k: return q.skala
+	return .65
+
+# posadzenie na krześle, ławce albo sofie: miejsce mebla na podłodze, kąt, wysokość siedziska
+func posadz(m: Vector3, kat: float, wys: float) -> void:
+	var k := skala(); rotation = Vector3(0, kat, 0); position = m + Vector3(0, wys - 1.36 * k, 0) - Vector3(sin(kat), 0, cos(kat)) * (.17 * k - .02); graj("siedzi")
 
 func _ready() -> void:
-	var m: Node3D = (load("res://modele/ludzie/%s.glb" % id) as PackedScene).instantiate(); add_child(m); sk = m.find_children("*", "Skeleton3D", true, false)[0]
+	var m: Node3D = (load("res://modele/%s/%s.glb" % ["stroje" if "_" in id else "ludzie", id]) as PackedScene).instantiate(); add_child(m); cialo = m; sk = m.find_children("*", "Skeleton3D", true, false)[0]
 	if MAT == null: MAT = StandardMaterial3D.new(); MAT.vertex_color_use_as_albedo = true; MAT.roughness = .7; MAT.rim_enabled = true; MAT.rim = .35; MAT.rim_tint = .7; MAT.metallic_specular = .35
-	for o: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false): o.material_override = MAT
+	for o: MeshInstance3D in m.find_children("*", "MeshInstance3D", true, false): o.material_override = MAT; if wlosy.a > .5: o.mesh = Rower.zamien(o.mesh, Color(WLOSY[int(id.substr(1).split("_")[0])]), wlosy, .6)
 	add_child(ap); ap.root_node = ap.get_path_to(sk.get_parent()); sk.name = "Skeleton3D"; ap.add_animation_library("", ruchy()); ap.playback_default_blend_time = .18
 	if reczne: ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	graj("stoi"); ap.seek(randf() * 1.0)
+	graj("stoi"); ap.seek(randf() * 1.0); if pochyl > 0: pochyl = pochyl
 
 func graj(n: String, tempo := 1.0, bl := -1.0) -> void:
 	if n != teraz: teraz = n; ap.play(n, bl)

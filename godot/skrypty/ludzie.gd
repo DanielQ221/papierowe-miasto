@@ -7,6 +7,7 @@ var gra: Node
 var W := PackedVector2Array()      # punkty chodników
 var S := {}                        # punkt -> [[sąsiad, oś ulicy do przejścia albo -1, skrzyżowanie], …]
 var os_: Array[Dictionary] = []
+var zajete := {}                   # ławka albo leżak -> strona, po której ktoś już siedzi
 var ile := 16
 var R := RandomNumberGenerator.new()
 var _t := 0.0
@@ -39,16 +40,20 @@ func start(s: Swiat, g: Node) -> void:
 
 func liczba(n: int) -> void:
 	ile = n
-	while os_.size() > n: var o: Dictionary = os_.pop_back(); o.w.queue_free()
+	while os_.size() > n:
+		var o: Dictionary = os_.pop_back(); if o.has("pies"): gra.zw.usun(o.pies)
+		o.w.queue_free()
 
 func _nowy() -> void:
 	var T := ["M", "W", "B", "G"]; var k := os_.size(); var id: String = T[k % 4] + str((k / 4 * 3 + k) % 7); var p := Postac.new(id); p.reczne = true; add_child(p); var o := {w = p, p = Vector3(0, -50, 900), os = -1, sk = -1, a = 0, b = 0, t = 0.0, v = 1.5, bok = 0.0, st = "idzie", cz = 0.0, h = 0.0, vy = Vector3.ZERO, dz = id[0] in ["B", "G"], hej = 0.0}; os_.append(o); _postaw(o, k > 5)
+	if k % 7 == 4 and gra.zw and gra.zw.gra: gra.zw.pies_dla(o)
 
 func _postaw(o: Dictionary, daleko := true) -> void:
+	if o.has("pies"): o.pies.p.y = -60
 	for pr in 25:
 		var a := R.randi() % W.size(); var q: Array = S[a][R.randi() % S[a].size()]; if q[1] >= 0: continue
-		var t := R.randf(); var p := W[a].lerp(W[q[0]], t); var g: Vector3 = gra.srodek(); var d := p.distance_to(Vector2(g.x, g.z)); if d < (26.0 if daleko else 8.0) or d > 120: continue
-		if daleko and d < 70 and gra.widzi(Vector3(p.x, 2, p.y)): continue
+		var t := R.randf(); var p := W[a].lerp(W[q[0]], t); var g: Vector3 = gra.srodek(); var d := p.distance_to(Vector2(g.x, g.z)); if d < (24.0 if daleko else 8.0) or d > (75.0 if pr < 14 else 110.0): continue
+		if daleko and d < 60 and gra.widzi(Vector3(p.x, 2, p.y)): continue
 		o.a = a; o.b = q[0]; o.t = t; o.v = R.randf_range(1.25, 1.8) * (1.0 if not o.dz else R.randf_range(1, 1.7)); o.bok = R.randf_range(-.1, 1.0); o.st = "idzie"; o.os = -1; o.p = Vector3(p.x, 2.14, p.y); o.w.visible = true; o.w.position = o.p; o.w.reset_physics_interpolation(); return
 	o.w.visible = false; o.p = Vector3(0, -50, 900)
 
@@ -63,8 +68,8 @@ func _physics_process(dt: float) -> void:
 	var g: Vector3 = gra.srodek(); var gp: Vector3 = gra.gracz.global_position; var pieszo: bool = gra.auto == null
 	for i in os_.size():
 		var o := os_[i]; var w: Postac = o.w; var p: Vector3 = o.p; var d2 := Vector2(p.x - g.x, p.z - g.z).length_squared()
-		if d2 > 135.0 * 135.0: if (_n + i) % 20 == 0: _postaw(o)
-		if d2 > 135.0 * 135.0: continue
+		if d2 > 118.0 * 118.0: if (_n + i) % 20 == 0: _postaw(o)
+		if d2 > 118.0 * 118.0: continue
 		var kr := 1 if d2 < 900 else (2 if d2 < 3600 else 4); o.cz -= dt; o.hej = maxf(0, o.hej - dt)
 		match o.st:
 			"idzie":
@@ -73,7 +78,7 @@ func _physics_process(dt: float) -> void:
 				if o.os >= 0 and o.t * dl < 1.2 and not _wolno(o): cel_v = 0.0
 				o.vt = move_toward(o.get("vt", o.v), cel_v, dt * 4); if pieszo and Vector2(gp.x - p.x, gp.z - p.z).length() < 2.6 and gra.gracz.velocity.length() < .6 and o.hej <= 0: o.st = "macha"; o.cz = 2.2; mow(o, HEJ, "czesc"); w.graj("macha"); continue
 				o.t += o.vt * dt / dl; if o.t >= 1.0: _dalej(o)
-				var c := W[o.a].lerp(W[o.b], clampf(o.t, 0, 1)); var srb := _srodek_bloku(o); var wo: Vector2 = (srb - c).normalized() * (maxf(o.bok, .55) if o.a >= 192 else o.bok) if o.os < 0 else sr * (o.bok - .4) * 1.5; var np := Vector3(c.x + wo.x, 2.14 if o.os < 0 else 2.0, c.y + wo.y); var ru := np - p; ru.y = 0; var l := ru.length(); var mx: float = (o.vt + .6) * dt if o.vt > .05 else 0.0; if l > mx: np = p + ru / maxf(l, .001) * mx; np.y = lerpf(p.y, 2.14 if o.os < 0 else 2.0, .2)
+				var c := W[o.a].lerp(W[o.b], clampf(o.t, 0, 1)); var srb := _srodek_bloku(o); var wo: Vector2 = (srb - c).normalized() * (1.0 + clampf(o.bok, 0, 1) * .3 if o.a >= 192 else o.bok) if o.os < 0 else sr * (o.bok - .4) * 1.5; var np := Vector3(c.x + wo.x, 2.14 if o.os < 0 else 2.0, c.y + wo.y); var ru := np - p; ru.y = 0; var l := ru.length(); var mx: float = (o.vt + .6) * dt if o.vt > .05 else 0.0; if l > mx: np = p + ru / maxf(l, .001) * mx; np.y = lerpf(p.y, 2.14 if o.os < 0 else 2.0, .2)
 				o.p = np; if ru.length() > .004: o.h = lerp_angle(o.h, atan2(ru.x, ru.z), dt * 7)
 				w.idz(o.vt)
 				if pieszo:   # nie przenika przez gracza
@@ -85,9 +90,10 @@ func _physics_process(dt: float) -> void:
 				o.p += o.vy * dt; o.vy.y -= 12 * dt; if o.p.y < 2.0: o.p.y = 2.14; o.vy = Vector3.ZERO
 				if o.cz <= 0: o.st = "idzie"; mow(o, OJ, "uwaga")
 			"leci":
-				o.p += o.vy * dt; o.vy.y -= 14 * dt; if o.p.y <= 2.05: o.p.y = 2.05; o.vy *= pow(.02, dt); o.vy.y = 0; if o.cz < 1.6 and w.teraz != "lezy": w.graj("lezy", 1, .25)
+				w.pochyl = move_toward(w.pochyl, 1.0, dt * 2.6); o.p += o.vy * dt; o.vy.y -= 14 * dt; if o.p.y <= 2.05: o.p.y = 2.05; o.vy *= pow(.02, dt); o.vy.y = 0; if o.cz < 1.6 and w.teraz != "lezy": w.graj("lezy", 1, .25)
 				if o.cz <= 0: o.st = "wstaje"; o.cz = 1.25; w.graj("wstaje", 1, .2)
-			"wstaje": if o.cz <= 0: o.st = "idzie"; o.hej = 0.0; mow(o, OJ, "wstaje")
+			"wstaje":
+				w.pochyl = move_toward(w.pochyl, 0.0, dt * 1.9); if o.cz <= 0: w.pochyl = 0.0; o.st = "idzie"; o.hej = 0.0; mow(o, OJ, "wstaje")
 		w.position = o.p; w.rotation.y = o.h
 		if (_n + i) % kr == 0: w.ap.advance(dt * kr); if d2 < 300: w.mrugaj(dt * kr)
 

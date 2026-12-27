@@ -79,7 +79,7 @@ func _physics_process(dt: float) -> void:
 	var B := global_basis; var up := B.y; var sp := get_world_3d().direct_space_state; var com := global_transform * center_of_mass; v = linear_velocity.dot(B.z); var av := absf(v)
 	var mk: float = D[3] / (1.0 + av * .052); _sk = move_toward(_sk, skret * mk, dt * (2.6 if absf(skret) > .05 else 4.0)); na_ziemi = 0; poslizg = 0; var N0 := mass * 9.8 * .25; var ks := N0 / .1; var cs := .62 * sqrt(ks * mass * .25); var skok := .2
 	for i in 4:
-		var h := hub[i]; var a := global_transform * (h + Vector3(0, skok, 0)); var L := skok * 2 + rk; var q := PhysicsRayQueryParameters3D.create(a, a - up * L, 1 | 2, [get_rid()]); var hit := sp.intersect_ray(q); var d := L
+		var h := hub[i]; var a := global_transform * (h + Vector3(0, skok, 0)); var L := skok * 2 + h.y; var q := PhysicsRayQueryParameters3D.create(a, a - up * L, 1 | 2, [get_rid()]); var hit := sp.intersect_ray(q); var d := L
 		if hit: d = a.distance_to(hit.position)
 		var com_ := clampf((L - d) / skok, 0.0, 1.9); var dl := (com_ - sprz[i]) * skok / dt; sprz[i] = com_
 		if not hit: continue
@@ -96,6 +96,7 @@ func _physics_process(dt: float) -> void:
 			elif nap: Ff = D[1] * .55 * mass * .5 * gaz * clampf(1.0 - av / 9.0, 0, 1)
 		else: Ff = -clampf(vf, -1, 1) * mass * .25 * .55
 		if reczny and tyl: Ff = -clampf(vf * 1.5, -1, 1) * mass * .25 * D[5] * .75
+		if gaz == 0 and av < .6: Ff = -signf(vf) * minf(Fmax * minf(absf(vf) / .15, 1.0), absf(vf) * mass * .25 / dt * .5)   # stoi w miejscu także na pochyłości
 		var zos := sqrt(maxf(Fmax * Fmax * .16, Fmax * Fmax - Fl * Fl)); var w := Vector2(Fl, clampf(Ff, -zos, zos)); poslizg = maxf(poslizg, maxf(clampf((sa - .17) * 3.0, 0, 1) * clampf(absf(vl) * .3, 0, 1), .8 if absf(Ff) > Fmax and av > 3 else 0.0))
 		apply_force(s * w.x + f * w.y, hit.position + up * .22 - com + center_of_mass_offset())
 	if na_ziemi > 0: apply_central_force(-linear_velocity * (av * .42 + 8.0) * mass / 1300.0); apply_torque(-up * angular_velocity.dot(up) * mass * .9)
@@ -117,12 +118,16 @@ func _zderzenia() -> void:
 
 func _kola(dt: float) -> void:
 	obr += v * dt / rk
-	for i in 4: var h := hub[i]; kola[i].position = h + Vector3(0, clampf((sprz[i] - 1.0) * .2, -.16, .12), 0); kola[i].basis = Basis(Vector3.UP, _sk if h.z > 0 else 0.0) * Basis(Vector3.RIGHT, obr)
+	for i in 4: var h := hub[i]; kola[i].position = h + Vector3(0, clampf((sprz[i] - 1.0) * .2, -.16, .12), 0); kola[i].basis = Basis(Vector3.UP, _sk if h.z > 0 else 0.0) * Basis(Vector3.RIGHT, obr * rk / hub[i].y)
 
 func _kola_na_torze(dt: float) -> void:
 	if tor == null or absf(v) < .02: return
 	obr += v * dt / rk
-	for i in 4: kola[i].basis = Basis(Vector3.UP, _sk if hub[i].z > 0 else 0.0) * Basis(Vector3.RIGHT, obr)
+	for i in 4: kola[i].basis = Basis(Vector3.UP, _sk if hub[i].z > 0 else 0.0) * Basis(Vector3.RIGHT, obr * rk / hub[i].y)
+
+func pasazer(p: Postac) -> void:   # drugi fotel
+	if p.get_parent(): p.get_parent().remove_child(p)
+	add_child(p); var s := fotel(); p.scale = Vector3.ONE * .82; p.position = Vector3(-s.x, s.y - .74, s.z - .08); p.rotation = Vector3.ZERO; p.graj("siedzi")
 
 func posadz(p: Postac) -> void:
 	kto = p; if p.get_parent(): p.get_parent().remove_child(p)

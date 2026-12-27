@@ -10,6 +10,13 @@ def linie(w):
 def u32(s): return np.frombuffer(base64.b64decode(s),np.uint32)
 def zm(n): 
     t=str.maketrans('ąćęłńóśźżĄĆĘŁŃÓŚŹŻ','acelnoszzACELNOSZZ'); return re.sub('[^a-z0-9]','',n.translate(t).lower())
+SIED=('krzeslo','krzesloRzez','krzesloWys','fotel','fotelBuj','fotelKoc','fotelNowy','fotelfr','sofa','sofaDuza','sofaKoc','sofaSkora','lawkas','lawaDrew','hoker','pufa','lozkoPoj','lozkosz')
+def siedzisko(k,x,z,q):   # wysokość siedziska: najwyższy poziomy trójkąt pod środkiem mebla
+    p=f32(k['p'],3); t=p[u32(k['i']).reshape(-1,3)]; h=q*np.pi/2; naj=[]
+    for wp in(0,.1,.2,-.1):
+        px,pz=x+np.sin(h)*wp,z+np.cos(h)*wp; a,b,c=t[:,0],t[:,1],t[:,2]; d=(b[:,2]-c[:,2])*(a[:,0]-c[:,0])+(c[:,0]-b[:,0])*(a[:,2]-c[:,2]); ok=np.abs(d)>1e-7; d=np.where(ok,d,1); u=((b[:,2]-c[:,2])*(px-c[:,0])+(c[:,0]-b[:,0])*(pz-c[:,2]))/d; v=((c[:,2]-a[:,2])*(px-c[:,0])+(a[:,0]-c[:,0])*(pz-c[:,2]))/d; m=ok&(u>=0)&(v>=0)&(u+v<=1); y=(u*a[:,1]+v*b[:,1]+(1-u-v)*c[:,1])[m]; y=y[y<2.0]
+        if len(y): naj.append(y.max())
+    return round(float(np.median(naj))*S,3) if naj else 0
 def kat(k): os.makedirs(f'{OUT}/modele/{k}',exist_ok=True)
 def prosty(k,nazwa,plik,s=S):
     g=Glb(); g.j['meshes'].append(dict(name=nazwa,primitives=[g.prim(f32(k['p'],3)*s,norm(f32(k['n'],3)),u32(k['i']),f32(k['c'],3),mat=g.mat('gladki',r=.7))])); g.j['nodes'].append(dict(name=nazwa,mesh=0)); g.j['scenes'][0]['nodes']=[0]; g.zapisz(plik)
@@ -17,7 +24,8 @@ if 'wnetrza' in CO:
     kat('wnetrza'); J={}
     for r in list(linie('pokoje_*.txt'))+list(linie('wlasne_*.txt')):
         n=zm(r['n']); prosty(r['k'],n,f'{OUT}/modele/wnetrza/{n}.glb'); r2=lambda x: round(x*S,3)
-        J[n]=dict(w=r2(r['w']),d=r2(r['d']),sciana=r['wall'],lam=r.get('lam'),podloga=r['floor'],okno=r.get('curt') or '#c98a5a',rzeczy=[[i[0],r2(i[1]),r2(i[2]),i[3] if len(i)>3 else 0]+([i[5]] if len(i)>5 else []) for i in r['items']],npc=[[p[0],r2(p[1]),r2(p[2]),p[3] or 0] for p in (r.get('npc') or [])],bryly=[[r2(b[0]),r2(b[1]),r2(b[2]),r2(b[3]),round(b[4],4),r2(b[5])] for b in r['br']],rowery=[[r2(a) for a in q] for q in (r.get('rowery') or [])])
+        J[n]=dict(w=r2(r['w']),d=r2(r['d']),sciana=r['wall'],lam=r.get('lam'),podloga=r['floor'],okno=r.get('curt') or '#c98a5a',rzeczy=[[i[0],r2(i[1]),r2(i[2]),i[3] if len(i)>3 else 0]+([i[5]] if len(i)>5 else ([siedzisko(r['k'],i[1],i[2],i[3] if len(i)>3 else 0)] if i[0] in SIED else [])) for i in r['items']],npc=[[p[0],r2(p[1]),r2(p[2]),p[3] or 0] for p in (r.get('npc') or [])],bryly=[[r2(b[0]),r2(b[1]),r2(b[2]),r2(b[3]),round(b[4],4),r2(b[5])] for b in r['br']],rowery=[[r2(a) for a in q] for q in (r.get('rowery') or [])])
+    for n in('dom','nieruchomosci','budowa','klub','straz'): J.pop(n,None); os.path.exists(f'{OUT}/modele/wnetrza/{n}.glb') and os.remove(f'{OUT}/modele/wnetrza/{n}.glb')
     json.dump(J,open(f'{OUT}/modele/wnetrza.json','w'),ensure_ascii=False,indent=0); print('wnętrza',len(J),list(J))
 if 'towary' in CO:
     kat('towary'); J={}
