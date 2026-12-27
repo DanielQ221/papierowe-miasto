@@ -60,7 +60,7 @@ ${Array.from({ length: NC }, (_, i) => `    if (abs(float(i) - uLC.${'xz'[i]}) <
   return s * uLN.y; }
 `;
   { const L = TH.ShaderLib.lambert, T = TH.ShaderLib.toon;
-    for (const q of [L, T]) q.fragmentShader = q.fragmentShader.replace('void main() {', GLSL + 'void main() {').replace('#include <aomap_fragment>', 'reflectedLight.directDiffuse += diffuseColor.rgb * lampy(-vViewPosition, normal);\n\t#include <aomap_fragment>'); }
+    for (const q of [L, T]) q.fragmentShader = q.fragmentShader.replace('void main() {', GLSL + 'void main() {').replace('#include <aomap_fragment>', '{ vec3 swL = diffuseColor.rgb * lampy(-vViewPosition, normal); float swM = max(swL.r, max(swL.g, swL.b)); if (swM > .3) swL *= (.3 + (swM - .3) / (1. + (swM - .3) * 2.6)) / swM; reflectedLight.directDiffuse += swL; }\n\t#include <aomap_fragment>'); }
 
   let g = null, zT = 0, T = 0, klatka = 0, bezS = 0; const sloty = Array.from({ length: N }, () => ({ z: null, v: 0, cel: 0, p: new TH.Vector3(), d: new TH.Vector3(0, -1, 0), k: new TH.Color(), r: 1, m: 0, sn: -2, c: 0 })), halogeny = [], cienie = [];
   // źródło: { x, y, z, r zasięg, m siła, k barwa, sn cosinus połowy snopa (-2 świeci wszędzie), dx dy dz kierunek, c czy może rzucać cień, id }
