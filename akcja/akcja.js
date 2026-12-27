@@ -2,7 +2,7 @@
 window.Akcja = (() => {
   let g = null, you = null, gotowe = 0, czas = 1; const A = () => Walka.A;
   function start(S, api) {
-    g = api; you = api.you; const kolej = [[Bron], [Rzeczy], [Styl], [Walka], [Ludzie], [Chaos], [Sklepy], [Zlec, 'begin'], [Hud], [Zapory]]; for (const [m, f] of kolej) m[f || 'start'](api); void S;
+    g = api; you = api.you; const kolej = [[Bron], [Rzeczy], [Styl], [Walka], [Ludzie], [Chaos], [Teren], [Sklepy], [Zlec, 'begin'], [Hud], [Zapory]]; for (const [m, f] of kolej) m[f || 'start'](api); void S;
     // dorosłe głosy dołączają do zwykłych
     try { const Q = window.GLOSY_AKCJA, V = window.GLOSY && window.GLOSY.v; if (Q && V) for (const i in Q) if (V[i]) V[i].a = Q[i]; } catch {}
     const J = Walka.J; if (!J.nowy) { J.nowy = 1; J.bron.pistolet ||= { m: 15, z: 45 }; J.bron.kij ||= { m: 0, z: 0 }; J.leki ??= 1; J.zyc = 100; Walka.zapisz(); powitanie(); } document.addEventListener('visibilitychange', () => document.hidden && Walka.zapisz()); addEventListener('pagehide', () => Walka.zapisz()); mysz(); Mapa.EXTRA && Mapa.EXTRA.push(() => [...STALE, ...Chaos.piny().map(p => [p.x, p.z, p.t, p.c]), ...Sklepy.piny().map(p => [p.x, p.z, p.t, p.c])]); gotowe = 1;
@@ -27,7 +27,7 @@ window.Akcja = (() => {
   function stuk(x, y) { if (!gotowe || Life.inside || you.car || Hud.kolo || !g.started) return false; const p = new THREE.Vector3(you.x, g.hero.g.position.y + .95, you.z).project(g.cam), r = View, X = (p.x + 1) / 2 * r.w, Y = (1 - p.y) / 2 * r.h, d = g.cam.position.distanceTo(g.hero.g.position), R = Math.max(38, r.h * 1.25 / d); if (p.z > 1 || Math.abs(X - x) > R * .7 || Math.abs(Y - y) > R * 1.1) return false; Hud.otworzKolo(); return true; }
 
   let RU = [0, 1, 0]; function ruch(dt, mx, mz, mag) { if (!gotowe) return null; RU = [mx, mz, mag]; return Styl.ruch(dt, mx, mz, mag); }
-  function tick(dt) { if (!gotowe) return; powitanie.t && powitanie.t(); czas += ((Hud.kolo ? .12 : 1) - czas) * Math.min(1, dt / Math.max(.05, czas) * 9); Walka.tick(dt); if (!Life.inside) { Ludzie.tick(dt); Rzeczy.tick(dt); } Chaos.tick(dt); Zapory.tick(dt); Zlec.tick(dt); Sklepy.tick(dt); Hud.tick(dt); }
+  function tick(dt) { if (!gotowe) return; powitanie.t && powitanie.t(); czas += ((Hud.kolo ? .12 : 1) - czas) * Math.min(1, dt / Math.max(.05, czas) * 9); Walka.tick(dt); if (!Life.inside) { Ludzie.tick(dt); Rzeczy.tick(dt); } Chaos.tick(dt); Teren.tick(dt); Zapory.tick(dt); Zlec.tick(dt); Sklepy.tick(dt); Hud.tick(dt); }
   function opcje(b) {
     const K = Life.kit, J = Walka.J, grupa = (t, k, L) => { const w = K.el('div', 'set'), o = K.el('div', 'opt'); w.append(K.el('h3', '', t), o); for (const [v, n] of L) { const x = K.btn(n, () => { J[k] = v; Walka.zapisz(); for (const q of o.children) q.setAttribute('aria-pressed', q === x); }); x.setAttribute('aria-pressed', J[k] === v); o.append(x); } b.append(w); }; grupa('Krew', 'krew', [[1, 'Włączona'], [0, 'Wyłączona']]); grupa('Pomoc w celowaniu', 'pomoc', [['auto', 'Tylko na dotyku'], ['tak', 'Zawsze'], ['nie', 'Bez pomocy']]);
   }

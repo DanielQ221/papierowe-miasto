@@ -33,7 +33,7 @@ const Chod = (() => {
 
   // stan kroku: faza, udział chodu, wygładzona prędkość i przyspieszenie, skręt, przysiad po skoku
   function stan(u, dt, v, wst, chodzi) {
-    const s = u.s, g = u.bones[0].parent.parent, sk = g && g.scale.x > .05 ? g.scale.x : 1, V = v / sk; if (s.w === undefined) { s.w = s.vg = s.ac = s.skr = s.lad = s.kc = s.bj = 0; s.ust = 9; s.od = Math.random(); }
+    const s = u.s, g = u.bones[0].parent.parent, sk = g && g.scale.x > .05 ? g.scale.x : 1, V = v / sk; if (s.ac === undefined) { s.w = s.vg = s.ac = s.skr = s.lad = s.kc = s.bj = 0; s.ust = 9; s.od = Math.random(); }
     if (u.lx !== undefined) wst = 1; const ob = !chodzi || v > .3 ? 0 : cl((Math.abs(u.skr || 0) - .9) / 2.2, 0, 1), idzie = chodzi && v > .3; if (idzie && s.w < .04) { s.vg = V; s.ph = PI / 2 + PI2 * (krok(V).d - .02) + (Math.random() < .5 ? PI : 0); }
     const a0 = s.vg; if (idzie) s.vg += (V - s.vg) * Math.min(1, dt * 11); s.ac += ((idzie ? (s.vg - a0) / Math.max(dt, .004) : V < .2 && s.w > .2 ? -9 : 0) - s.ac) * Math.min(1, dt * 7); s.skr += ((u.skr || 0) - s.skr) * Math.min(1, dt * 8);
     const cel = idzie ? 1 : ob; s.w += cl(cel - s.w, -dt * 4.6, dt * 6.5); krok(s.vg); G.E = idzie || s.w > ob + .05 || s.obr < .01 ? 1 : 0; s.obr = idzie ? 0 : Math.max(ob, (s.obr || 0) - dt * 3); if (s.obr > .01 && !idzie && s.vg < 1.2) { G.E = 0; s.ph += PI2 * dt * 1.5; } if (!idzie && !(s.w > .02)) s.vg = 0;
