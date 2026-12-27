@@ -4,7 +4,7 @@
 
 Otwórz https://claude.ai/code, wybierz repozytorium `papierowe-miasto` i wklej:
 
-> Wracamy do gry Wonderdoodle. Kod jest w tym repozytorium, gałąź `main`, wersja 5.0.
+> Wracamy do gry LITTLE CITY: SAN VENTURA (dawniej Wonderdoodle). Kod jest w tym repozytorium, gałąź `main`, wersja 6.0.
 >
 > Zanim cokolwiek zmienisz, przeczytaj w tej kolejności: `PROJECT_CONTEXT.md` (wymagania i decyzje), `ARCHITECTURE.md`, `GAME_DESIGN.md`, `USTAWIENIA.md`, `ZASOBY.md`, `RAPORT-4.0.md`, `KNOWN_BUGS.md`, `ROADMAP.md`, `SILNIK.md` i `BUILD_INSTRUCTIONS.md`. Nie buduj gry od nowa i nie usuwaj działających funkcji.
 >
@@ -18,14 +18,15 @@ Do zbudowania aplikacji na telefon dołącz w rozmowie plik `wonderdoodle-klucz-
 
 ## Gdy nie ma repozytorium
 
-Rozpakuj `Wonderdoodle-5.0-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. Cała historia zmian, razem z wersjami 2.2, 3.0, 3.1, 4.0, 4.1 i 4.2, jest w pliku `Wonderdoodle-historia.bundle` (`git clone Wonderdoodle-historia.bundle wonderdoodle`).
+Rozpakuj `LittleCity-6.0-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. Cała historia zmian, razem z wersjami 2.2, 3.0, 3.1, 4.0, 4.1, 4.2 i 5.0, jest w pliku `LittleCity-historia.bundle` (`git clone LittleCity-historia.bundle little-city`).
 
 ## Zabezpieczone wersje
 
 | Wersja | Gdzie |
 | --- | --- |
-| 5.0, bieżąca | gałąź `main` na GitHubie, `Wonderdoodle-5.0-caly-projekt.zip`, znacznik `v5.0` w pliku z historią |
-| 4.2, poprzednia stabilna | commit `c9250fb` na GitHubie, `Wonderdoodle-4.2-caly-projekt.zip`, znacznik `v4.2` w pliku z historią |
+| 6.0, bieżąca | gałąź `main` na GitHubie, `LittleCity-6.0-caly-projekt.zip`, znacznik `v6.0` w pliku z historią |
+| 5.0, poprzednia stabilna | commit `7aac627` na GitHubie, `Wonderdoodle-5.0-caly-projekt.zip`, znacznik `v5.0` w pliku z historią |
+| 4.2, starsza | commit `c9250fb` na GitHubie, `Wonderdoodle-4.2-caly-projekt.zip`, znacznik `v4.2` w pliku z historią |
 | 4.1, starsza | commit `44b754f` na GitHubie, `Wonderdoodle-4.1-caly-projekt.zip`, znacznik `v4.1` w pliku z historią |
 | 4.0, starsza | commit `8d73a4e` na GitHubie, `Wonderdoodle-4.0-caly-projekt.zip`, znacznik `v4.0` w pliku z historią |
 | 3.1, starsza | commit `4e48390` na GitHubie, `Wonderdoodle-3.1-caly-projekt.zip`, znacznik `v3.1` w pliku z historią |
@@ -36,11 +37,11 @@ Powrót do wersji 3.1 na próbę: `git switch --detach 4e48390`, a potem `git sw
 
 ## Co jest gotowe
 
-Wszystkie prośby do 27 grudnia 2026. Co doszło w 5.0, mówi `CHANGELOG.md`. Dokładny stan każdego punktu wersji 4.0 (ukończone, częściowe, niesprawdzone) jest w `RAPORT-4.0.md`. Wersję 4.0 sprawdziły testy automatyczne i granie w przeglądarce, ale nie prawdziwy telefon ani prawdziwy Windows.
+Wszystkie prośby do 27 grudnia 2026. Co doszło w 5.0 i 6.0, mówi `CHANGELOG.md`. Próba przeniesienia gry na silnik Godot leży w gałęzi `godot` i jest porzucona na prośbę właściciela. Dokładny stan każdego punktu wersji 4.0 (ukończone, częściowe, niesprawdzone) jest w `RAPORT-4.0.md`. Wersję 4.0 sprawdziły testy automatyczne i granie w przeglądarce, ale nie prawdziwy telefon ani prawdziwy Windows.
 
 ## Od czego zacząć
 
-1. Zapytaj o wrażenia z wersji 5.0 na telefonie i komputerze.
+1. Zapytaj o wrażenia z wersji 6.0 na telefonie i komputerze.
 2. Napraw zgłoszone błędy, a potem weź punkty P1 z `ROADMAP.md`.
 
 ## Czego nie wolno zmieniać bez zgody właściciela
@@ -55,4 +56,5 @@ Pełna lista jest w `PROJECT_CONTEXT.md`. Najważniejsze: przedrostki zapisu `pm
 - Po zderzeniu pola `y`, `gy` i `b` pojazdu bywają puste.
 - Zła liczba w pozycji jednej osoby przenosi się na sąsiadów przy mijaniu. Test `trwa.js` to wykrywa (pole `NAN`).
 - Zmiana stylu grafiki wymaga ponownego wczytania gry.
+- San Ventura leży daleko od starego świata (środek w `Ventura.OX`, `Ventura.OZ`), a jej ulice mają wysokość 2, nie 0. Wysokość podłoża bierz z `World.y`, nigdy z zera.
 - Pliki powyżej 100 MB nie wejdą na GitHuba.

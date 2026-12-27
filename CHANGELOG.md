@@ -2,6 +2,38 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 6.0 (27 grudnia 2026)
+
+**Nowa nazwa: LITTLE CITY: SAN VENTURA**
+- Gra zmieniła nazwę z Wonderdoodle. Aplikacja aktualizuje się na starej i zachowuje zapisy.
+
+**San Ventura, realistyczne miasto nad morzem**
+- Tu zaczyna się nowa gra. Miasto ma plażę, promenadę, molo, palmy, sklepy z oświetlonymi wystawami, wieżowce, neony i wzgórza nad zatoką. Ulice są naprawdę wyżej niż morze.
+- Auta jadą po swoich pasach i stoją na światłach. Ludzie chodzą chodnikami i po pasach, siedzą na ławkach i leżą na plaży.
+- Do komendy, szpitala, poczty, szkoły, sklepu, warsztatu, ratusza, hotelu, domu gracza i innych miejsc można wejść.
+- Między San Venturą a starymi krainami jeździ autobus. Można też przenieść się z mapy.
+
+**Jazda jak w prawdziwym aucie**
+- Nowy model jazdy: obroty i moment silnika, automatyczna skrzynia, przyczepność opon, przenoszenie ciężaru, ABS i ESP. Każdy pojazd ma własne dane wzięte z osiągów prawdziwych aut tej klasy.
+- Kamera stoi niżej i bliżej, oddala się z prędkością i wyprzedza ruch auta.
+
+**Zniszczenia aut**
+- Wgniecenia zależą od miejsca i siły uderzenia. Szyby pękają i wypadają, odpadają zderzaki, maska się podnosi, z chłodnicy leci para.
+
+**Walka i akcja**
+- Ciosy, uniki i bloki płynnie przechodzą jeden w drugi, a trafienie na ułamek sekundy zatrzymuje ruch. Nokaut widać w zwolnionym tempie, a kamera obchodzi walczących z boku, żeby było widać obu.
+
+**Realistyczni ludzie**
+- Nowe twarze z kośćmi policzkowymi, powiekami i ustami, fryzury, zarost i zmarszczki u starszych, fałdy ubrań. Dorośli i dzieci mają prawdziwe proporcje.
+- Poprzednie, bajkowe postacie zostają do wyboru w ustawieniach grafiki.
+
+**Kolory i tekstury**
+- W stylu realistycznym trawa, drzewa, piasek i góry mają naturalne barwy, a asfalt mniej pęknięć. Style bajkowy i pluszowy zostały żywe jak w 5.0.
+
+**Poprawki**
+- Łódź, samolot i inne pojazdy gracza nie robią się przezroczyste przy bliskiej kamerze. W pociągu kamera stoi dalej.
+- Daleko od gracza auta rysują się szybciej, bo mają jedną wspólną siatkę szyb.
+
 ## 5.0 (27 grudnia 2026)
 
 **Kolory świata**

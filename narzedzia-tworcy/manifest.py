@@ -10,9 +10,9 @@ for f in pliki:
     k = f.split('/')[0] if '/' in f else '(główny)'; d = grupy.setdefault(k, {'pliki': 0, 'bajty': 0}); d['pliki'] += 1; d['bajty'] += os.path.getsize(f)
 kod = [f for f in re.findall(r'<script src="([^"]+)"', open('index.html').read())]
 M = {
-  'nazwa': 'Wonderdoodle', 'wersja': re.search(r"versionName '([^']+)'", g).group(1), 'data': '2026-12-26',
+  'nazwa': 'LITTLE CITY: SAN VENTURA', 'wersja': re.search(r"versionName '([^']+)'", g).group(1), 'data': '2026-12-27',
   'repozytorium': 'https://github.com/DanielQ221/papierowe-miasto', 'galaz': 'main',
-  'poprzednia_stabilna': {'wersja': '4.2', 'commit': 'c9250fb'},
+  'poprzednia_stabilna': {'wersja': '5.0', 'commit': '7aac627'},
   'platformy': {
     'przegladarka': 'WebGL 2, Chrome, Edge, Firefox, Safari', 
     'android': {'id': 'app.wonderdoodle.game', 'versionCode': int(re.search(r'versionCode (\d+)', g).group(1)), 'minSdk': 26, 'targetSdk': 36},

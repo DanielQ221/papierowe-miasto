@@ -16,7 +16,7 @@ Pomocne adresy: `?silnik` włącza podgląd fizyki, a `window.gra` w konsoli daj
 
 GitHub Pages z gałęzi `main`, katalog główny (Settings → Pages → Deploy from a branch). Każdy push na `main` od razu zmienia stronę, więc wysyłaj tylko sprawdzoną wersję.
 
-Druga strona to artefakt Claude o nazwie „Wonderdoodle”. Aktualizuje go sesja Claude: wysyła zmienione pliki pod tymi samymi ścieżkami co w repozytorium.
+Druga strona to artefakt Claude o nazwie „LITTLE CITY: SAN VENTURA” (wcześniej „Wonderdoodle”). Aktualizuje go sesja Claude: wysyła zmienione pliki pod tymi samymi ścieżkami co w repozytorium.
 
 ## 3. Android
 
@@ -50,14 +50,14 @@ Potrzebne: Node.js 20 lub nowszy, `curl`, `unzip`, Python 3 z biblioteką Pillow
 ```
 cd pc
 npm install
-node buduj.mjs win ../gotowe      # instalator Wonderdoodle-5.0-instalator.exe
+node buduj.mjs win ../gotowe      # instalator LittleCity-6.0-instalator.exe
 node buduj.mjs linux              # wersja do sprawdzenia na Linuksie: build/Wonderdoodle-linux
 ```
 
 - Skrypt sam pobiera Electron z GitHuba i sprawdza jego sumę SHA-256. Przy zmianie wersji Electrona trzeba podmienić też sumy na początku pliku `buduj.mjs`.
 - Numer wersji jest w `pc/package.json`.
 - Pakowanie instalatora trwa kilka minut, bo kompresja jest mocna.
-- Instalator nie pyta o hasło administratora i instaluje do `%LOCALAPPDATA%\Programs\Wonderdoodle`. Zapisy gry są w `%APPDATA%\Wonderdoodle` i zostają po odinstalowaniu.
+- Instalator nie pyta o hasło administratora i instaluje do `%LOCALAPPDATA%\Programs\Wonderdoodle`. Zapisy gry są w `%APPDATA%\Wonderdoodle` i zostają po odinstalowaniu. Foldery mają starą nazwę gry celowo: dzięki temu nowa wersja zastępuje starą i widzi jej zapisy.
 - Program jest niepodpisany, więc SmartScreen może ostrzec przy pierwszym uruchomieniu.
 
 ## 5. Testy

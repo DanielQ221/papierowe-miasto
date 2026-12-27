@@ -1,9 +1,9 @@
 # Plan rozwoju
 
-Stan: wersja 5.0. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
+Stan: wersja 6.0. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
 
 ## P0: błędy krytyczne
-Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gier od 4.0 do 5.0 jeszcze nikt nie sprawdził.
+Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gier od 4.0 do 6.0 jeszcze nikt nie sprawdził.
 
 1. Uruchomić instalator na prawdziwym Windows 10 lub 11: start, dźwięk, pełny ekran, zapis po ponownym włączeniu.
 2. Sprawdzić płynność na słabym telefonie w trybie „Sama dobiera”. Pomoże licznik klatek w ustawieniach zaawansowanych.
@@ -16,6 +16,7 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 5. Sprawdzić grę razem między telefonem a komputerem.
 
 ## P2: mechaniki i funkcje
+0. Misje, praca i wydarzenia przygotowane specjalnie dla San Ventury.
 1. Więcej zawodów z całym dniem pracy: lekarz, rolnik.
 2. Zmiana przypisania klawiszy i przycisków pada.
 3. Zwierzęta hodowlane i opieka nad nimi.
@@ -35,9 +36,9 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 5. Nowe zrzuty ekranu do Sklepu Play (te w `sklep/` pokazują wersję 2.x).
 
 ## Gdzie skończono pracę
-Wersja 5.0 to żywsze kolory, postęp krain, cztery historie, nowe pojazdy, kolej, szkoły, umiejętności, ekipa, dzielnice, rozrywka i sekrety. Wszystko jest w gałęzi `main`.
+Wersja 6.0 to nowa nazwa, miasto San Ventura, nowy model jazdy, mocniejsze zniszczenia aut, płynniejsza walka, realistyczni ludzie, kamera jak w grach akcji i naturalne barwy. Wszystko jest w gałęzi `main`.
 
 ## Od czego zacząć następną sesję
 1. Przeczytać `CONTINUE_PROJECT.md`.
-2. Zapytać właściciela o wrażenia z 5.0 na telefonie i komputerze.
+2. Zapytać właściciela o wrażenia z 6.0 na telefonie i komputerze.
 3. Naprawić to, co zgłosi, potem punkty P1.

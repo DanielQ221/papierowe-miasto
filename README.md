@@ -1,6 +1,6 @@
-# Wonderdoodle
+# LITTLE CITY: SAN VENTURA
 
-Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodają do nich własne rysunki i uczą się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 5.0.
+Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście nad morzem, a dalej są kolejne krainy bez końca. Można jeździć, pracować, budować dom, dodawać własne rysunki i uczyć się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 6.0. Wcześniej gra nazywała się Wonderdoodle.
 
 | Dokument | Co w nim jest |
 | --- | --- |
@@ -15,7 +15,8 @@ Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodaj�
 | [CHANGELOG.md](CHANGELOG.md), [KNOWN_BUGS.md](KNOWN_BUGS.md), [ROADMAP.md](ROADMAP.md) | historia, znane błędy, plan |
 | [PROJECT_MANIFEST.json](PROJECT_MANIFEST.json) | wersje, zależności i sumy najważniejszych plików |
 
-- Świat bez granic: miasto i kolejne krainy bez końca, między innymi Stare Miasto, Park miejski, Kolorowe Osiedle, Kraina Czarów, Cukierkowo, dżungla, jesienny las, kwitnące wiśnie, plaża, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko. W świecie czekają niespodzianki, na przykład wrak statku i latający spodek.
+- San Ventura: miasto nad morzem z plażą, promenadą, molem, palmami, sklepami z oświetlonymi wystawami, wieżowcami i wzgórzami. Jeżdżą po nim auta zgodnie z pasami i światłami, a ludzie chodzą chodnikami, siedzą na ławkach i opalają się na plaży.
+- Świat bez granic: stare miasto i kolejne krainy bez końca, między innymi Stare Miasto, Park miejski, Kolorowe Osiedle, Kraina Czarów, Cukierkowo, dżungla, jesienny las, kwitnące wiśnie, plaża, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko. W świecie czekają niespodzianki, na przykład wrak statku i latający spodek.
 - Własny dom: ponad 100 mebli do kupienia, przestawiania i malowania, tapety, powiększanie i ogródek. Lampy naprawdę świecą, każdą można włączyć i wyłączyć osobno. W szafie wiszą kupione ubrania, a lodówka się otwiera i ma w środku jedzenie. Postać je kanapkę, płatki łyżką i pije z butelki albo kubka.
 - Do prawie każdego budynku można wejść: sklep, szkoła, szpital, poczta, straż, biblioteka, zamek i domki w muchomorach.
 - Życie postaci: potrzeby (można je wyłączyć), pora dnia, przyjaciele, prośby, gotowanie, wędkowanie, skarby, zwierzak i praca w krótkich grach za monety.
@@ -39,7 +40,7 @@ Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodaj�
 - Pojazdy: auta, rower, skuter, quad, śmigłowiec, samolot, łódź motorowa, skuter wodny i pociąg, który można poprowadzić. W autach gra radio z kilkoma stacjami.
 - Kreator postaci: fryzury, kolory, korona, peleryna i skrzydła.
 - Postacie, auta i zwierzęta w pełnym 3D, w prawdziwych rozmiarach. Zwierzęta chodzą, siadają i kładą się jak w naturze, można je głaskać, a do aut wsiadać.
-- Cztery style grafiki: realistyczny, bajkowy, rysunkowy i pluszowy, w którym ludzie i zwierzęta są uszyci jak maskotki.
+- Style grafiki: realistyczny (domyślny), z bajkowymi postaciami, bajkowy, rysunkowy i pluszowy, w którym ludzie i zwierzęta są uszyci jak maskotki.
 - Tryby jakości od bardzo słabego telefonu po mocny komputer. Gra sama dobiera jakość do sprzętu, a w ustawieniach zaawansowanych można zmienić cienie, zasięg widzenia, tekstury, ruch uliczny i limit klatek.
 - Dźwięk przestrzenny: słychać, skąd i z jak daleka ktoś mówi, a ściana go tłumi. Osobne głośności rozmów, mieszkańców, zwierząt i otoczenia.
 - Sto różnych polskich głosów, mimika twarzy i reakcje ludzi na to, co się dzieje: uskakują, wołają, nagrywają telefonem, pomagają.
@@ -48,7 +49,7 @@ Gra 3D z otwartym światem. Dzieci zwiedzają miasto i krainy bez końca, dodaj�
 - Policja zależnie od sytuacji zabezpiecza miejsce stłuczki, kieruje ruchem, pomaga przy pożarze albo rusza w pościg.
 - Duże budowy przy mieście: rusztowania, winda, betoniarki, murarze i tablice informacyjne.
 - Mapa całego świata z wyborem celu i trasą. Napisy oraz przepisy można wyłączyć w ustawieniach.
-- Prowadzenie jak w prawdziwym aucie: każdy pojazd inaczej przyspiesza i skręca, są poślizgi, hamulec ręczny, ślady opon i uszkodzenia. W ustawieniach jest też łatwe prowadzenie z pomocą gry.
+- Prowadzenie jak w prawdziwym aucie: silnik ma obroty i moment, skrzynia biegi, a opony swoją przyczepność. Nadwozie nurkuje przy hamowaniu i przechyla się w zakręcie. Są poślizgi, hamulec ręczny, ABS i ESP, ślady opon i uszkodzenia. Każdy pojazd ma dane wzięte z osiągów prawdziwych aut tej klasy. W ustawieniach jest też łatwe prowadzenie z pomocą gry.
 - Wypadki bez krwi: potrącona osoba leży i widzi gwiazdki, można zadzwonić pod 112 i pomóc. Karetka zabiera ją do szpitala. Gdy trafi tam gracz, zostaje na leczeniu i ogląda pracę lekarzy albo wypisuje się na własne życzenie.
 - Zniszczenia i naprawy: blacha się gnie, szyby pękają, odpadają zderzaki i lusterka, łapie się gumę. Latarnie, znaki, płoty, ławki i hydranty można przewrócić, a za szkody przychodzi rachunek. Po pewnym czasie służby stawiają je z powrotem.
 - Prawdziwe zderzenia: każdy pojazd ma swoją masę. Trafiony radiowóz, autobus albo zaparkowane auto odjeżdża, obraca się i gnie, a motocykl się przewraca i trzeba go podnieść. Drugi kierowca wysiada i spisuje się z nim oświadczenie. Po mocnym uderzeniu koło jest krzywe, drzwi się nie domykają, silnik słabnie, a kierowcę chroni poduszka powietrzna.
@@ -122,6 +123,9 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | --- | --- |
 | `index.html` | strona, okna i wygląd |
 | `game.js` | ruch, sterowanie, kamera i zadania |
+| `ventura.js`, `miasto.js`, `ventura/` | San Ventura: wygląd miasta, ruch uliczny i przechodnie, siatki i tekstury |
+| `silnik/handling.js` | silnik, biegi, opony i dane jazdy każdego auta |
+| `twarz.js` | realistyczne twarze, fryzury i zarost |
 | `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty, zniszczenia, zderzenia, nawierzchnie, scena (opis w `SILNIK.md`) |
 | `world.js` | krainy, teren, niebo i zwierzęta |
 | `models.js` | postacie, rośliny i animacje |

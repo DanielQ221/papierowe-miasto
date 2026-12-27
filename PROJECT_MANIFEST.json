@@ -1,23 +1,23 @@
 {
-  "nazwa": "Wonderdoodle",
-  "wersja": "5.0",
-  "data": "2026-12-26",
+  "nazwa": "LITTLE CITY: SAN VENTURA",
+  "wersja": "6.0",
+  "data": "2026-12-27",
   "repozytorium": "https://github.com/DanielQ221/papierowe-miasto",
   "galaz": "main",
   "poprzednia_stabilna": {
-    "wersja": "4.2",
-    "commit": "c9250fb"
+    "wersja": "5.0",
+    "commit": "7aac627"
   },
   "platformy": {
     "przegladarka": "WebGL 2, Chrome, Edge, Firefox, Safari",
     "android": {
       "id": "app.wonderdoodle.game",
-      "versionCode": 16,
+      "versionCode": 17,
       "minSdk": 26,
       "targetSdk": 36
     },
     "windows": {
-      "wersja": "5.0.0",
+      "wersja": "6.0.0",
       "electron": "45.8.2",
       "instalator": "NSIS",
       "system": "Windows 10 lub nowszy, 64 bity"
@@ -57,16 +57,16 @@
   ],
   "foldery": {
     "(główny)": {
-      "pliki": 119,
-      "bajty": 6618579
+      "pliki": 122,
+      "bajty": 6726435
     },
     "akcja": {
       "pliki": 48,
-      "bajty": 2294246
+      "bajty": 2296011
     },
     "android": {
       "pliki": 14,
-      "bajty": 80792
+      "bajty": 80992
     },
     "glosy": {
       "pliki": 207,
@@ -78,32 +78,36 @@
     },
     "lib": {
       "pliki": 9,
-      "bajty": 829818
+      "bajty": 829921
     },
     "narzedzia-tworcy": {
       "pliki": 584,
-      "bajty": 1036807
+      "bajty": 1036819
     },
     "pc": {
       "pliki": 6,
-      "bajty": 14794
+      "bajty": 15447
     },
     "silnik": {
-      "pliki": 17,
-      "bajty": 153440
+      "pliki": 18,
+      "bajty": 164837
     },
     "sklep": {
       "pliki": 11,
-      "bajty": 20670576
+      "bajty": 20670688
     },
     "tex": {
       "pliki": 50,
       "bajty": 6280350
+    },
+    "ventura": {
+      "pliki": 34,
+      "bajty": 4567974
     }
   },
   "razem": {
-    "pliki": 1068,
-    "bajty": 70777467
+    "pliki": 1106,
+    "bajty": 75467539
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -121,6 +125,7 @@
     "swiatlo.js",
     "tex.js",
     "silnik/skora.js",
+    "twarz.js",
     "real.js",
     "chod.js",
     "models.js",
@@ -148,6 +153,7 @@
     "silnik/place.js",
     "silnik/podglad.js",
     "cars.js",
+    "silnik/handling.js",
     "kierowcy.js",
     "auta.js",
     "maszyny.js",
@@ -188,6 +194,9 @@
     "glosy.js",
     "regiony.js",
     "kolorowe.js",
+    "ventura/dane.js",
+    "ventura.js",
+    "miasto.js",
     "world.js",
     "inside.js",
     "leczenie.js",
@@ -229,8 +238,8 @@
     {
       "plik": "index.html",
       "opis": "",
-      "bajty": 52541,
-      "sha256": "fa3d0736b67c53ffdbdb1573bab63e6c6415d33ba7e6ab55c31e3e84ded3d99f"
+      "bajty": 53003,
+      "sha256": "313a983fda567eeb57d4cf19e0afbcc88ffb90cd7378e1640a6d29f72be225f7"
     },
     {
       "plik": "ekran.css",
@@ -241,8 +250,8 @@
     {
       "plik": "lib/three.min.js",
       "opis": "",
-      "bajty": 618151,
-      "sha256": "6985f5893496a92e6ce853f9dad08f343be570c18db5bc879762aba95d6bee71"
+      "bajty": 618254,
+      "sha256": "55ed53d9df0f45aa2ce73020b56402e4d5cebe850eb3fc7b91042e4285bc7dd5"
     },
     {
       "plik": "trzy.js",
@@ -253,8 +262,8 @@
     {
       "plik": "dorosli.js",
       "opis": "Tryb 18+: osobna gra dla dorosłych. Domyślnie jest wyłączony, a otwiera go PIN ustawiony przez dorosłego.",
-      "bajty": 11483,
-      "sha256": "1f50e99374f9040de9d14c8514a25d4de55c28c5feb5f4f76d57272b43eda587"
+      "bajty": 11690,
+      "sha256": "9281da2fc242685f091e3859f43c8944d03efb6f6627471e51b860ea09dc7803"
     },
     {
       "plik": "poziomy.js",
@@ -289,8 +298,8 @@
     {
       "plik": "learn.js",
       "opis": "Nauka przepisów: znaki, pytania, statystyki. Stan prawny sprawdzony w grudniu 2026.",
-      "bajty": 38796,
-      "sha256": "9fda0a759d17888891339eae79a9dfd8dd928a81cf9653edc61abb090c69ceb3"
+      "bajty": 39024,
+      "sha256": "638a0e90a59dcc9b1d5775daab3cf6633a5ea6fe22c49f0043d40ab064b2c016"
     },
     {
       "plik": "scan.js",
@@ -307,8 +316,8 @@
     {
       "plik": "grafika.js",
       "opis": "Grafika: światło liczone tak jak w prawdziwym świecie, filmowe odwzorowanie barw, niebo z chmurami,",
-      "bajty": 14262,
-      "sha256": "10fde007983858ded48162782fc9de710711bb48337e299f179a4ca1cbd3c540"
+      "bajty": 14735,
+      "sha256": "7e94a4e6b3af84b36a5080e594b49ef7d5229205714f9360e82a44dbc98cb369"
     },
     {
       "plik": "swiatlo.js",
@@ -319,8 +328,8 @@
     {
       "plik": "tex.js",
       "opis": "Tekstury HD (folder tex, zdjęcia Poly Haven na licencji CC0) i szkła, które nakładają je na modele i ziemię.",
-      "bajty": 30057,
-      "sha256": "6805266befd860fd1023e00fe7babcce20766220cb0eb2870615e018a8794d7f"
+      "bajty": 30433,
+      "sha256": "e001253cd900651b1a3f7b348b4a119ecff0afbce3d8716e108f9fa01fbb772e"
     },
     {
       "plik": "silnik/skora.js",
@@ -329,10 +338,16 @@
       "sha256": "5feebcd55e96ff33632b9ecf6d214bbf79a82110809771c91516a3a98d8a9dfb"
     },
     {
+      "plik": "twarz.js",
+      "opis": "Realistyczna głowa: czaszka, szczęka, kości policzkowe, nos, usta, uszy i oczy z powiekami. Kształt powstaje z „mięśni” (silnik/skora.js).",
+      "bajty": 18856,
+      "sha256": "eb31aa55ee5bebfd7872be61aebfd1f0d2a318659b5dbf737d9c6497a14effaf"
+    },
+    {
       "plik": "real.js",
       "opis": "Modele w stylu realistycznym: ludzie o dorosłych proporcjach, drzewa z gałęzi, domy i ulica.",
-      "bajty": 44529,
-      "sha256": "359cfc3083760d354daa2685d74f498b130a543ace445bbe6e2e286ad5fadd11"
+      "bajty": 45333,
+      "sha256": "dc10dbae65f264d99803ac9744f1251c890e61480ca6b8126ba3723a02fac739"
     },
     {
       "plik": "chod.js",
@@ -343,8 +358,8 @@
     {
       "plik": "models.js",
       "opis": "Modele 3D budowane w kodzie: postacie ze szkieletem, zwierzęta, auta, drzewa i budynki.",
-      "bajty": 114938,
-      "sha256": "b59ea6b9632c86cb062bf9d2cb33ea70c12a4835a54b61f21898fc79a987dcd9"
+      "bajty": 115257,
+      "sha256": "d5a2b68ed7abcf2ecea00cd464a2b101ea63a0a7f2ee9887a4b8f376e7dfa4dd"
     },
     {
       "plik": "siadanie.js",
@@ -397,8 +412,8 @@
     {
       "plik": "silnik/pojazdy.js",
       "opis": "Silnik gry, część 3: pojazdy. Nadwozie ma masę i bezwładność, stoi na czterech sprężynach z tłumieniem,",
-      "bajty": 22792,
-      "sha256": "17fe07da3f9f447e2fdf021bb622ff69d4246a197e9859ee41d78983ff9286d9"
+      "bajty": 26138,
+      "sha256": "6724a78a18eaca9da944c62c3b03fbefa14703204f554b7fe637c0c7edc56efa"
     },
     {
       "plik": "silnik/ragdoll.js",
@@ -421,8 +436,8 @@
     {
       "plik": "silnik/zniszczenia.js",
       "opis": "Silnik gry, część 8: zniszczenia. Dwa działy:",
-      "bajty": 21733,
-      "sha256": "64cff73c381758cc8e8bf2364b0da68f987ae400b158c2005e6d70eeadb8a38f"
+      "bajty": 24012,
+      "sha256": "f5d6792d6d691bae4ea2616b03ded31b5b3738ae65272b687bfa81f4f622ccb4"
     },
     {
       "plik": "silnik/rozpad.js",
@@ -469,8 +484,8 @@
     {
       "plik": "silnik/scena.js",
       "opis": "Silnik gry: scena. Sektory świata, stopnie szczegółów, punkty modeli i magazyn grafiki.",
-      "bajty": 7969,
-      "sha256": "2a20d2195134e9e669affa94e0ef7aeac25c98adeae3ad5b52d26b5dbf2d2109"
+      "bajty": 8160,
+      "sha256": "709f2f82b69417649392a6b533ef517b5bf0f7d5b6d8075539081ffce1fb4e3c"
     },
     {
       "plik": "silnik/place.js",
@@ -487,8 +502,14 @@
     {
       "plik": "cars.js",
       "opis": "Pojazdy: przód w stronę +z. Kości: 0 nadwozie, 1-4 koła, 5 kierownica (rower: widelec, 6 korba, 7-8 pedały).",
-      "bajty": 49763,
-      "sha256": "5c4a1951619d0dbb47b5974f5d2ea31ecb0379585d8b3239aad430801b318a2b"
+      "bajty": 50766,
+      "sha256": "41ac2b4842016c481ec3ab8b10a06177109d128c60186eb56118651c7795b446"
+    },
+    {
+      "plik": "silnik/handling.js",
+      "opis": "Silnik gry: prowadzenie aut. Własne dane każdego auta, wzięte z typowych osiągów prawdziwych klas pojazdów.",
+      "bajty": 5581,
+      "sha256": "40133c5c67e524855844c8913d2f290ca0940fa10733df860db4d5f45702535c"
     },
     {
       "plik": "kierowcy.js",
@@ -565,8 +586,8 @@
     {
       "plik": "pory.js",
       "opis": "Cztery pory roku: barwią świat, zmieniają pogodę, trawę, przyczepność kół i wzrost roślin.",
-      "bajty": 4630,
-      "sha256": "221826fe43d71f382c55f735e916347d9008c42fd25c505eae41f9ea097a85e1"
+      "bajty": 4754,
+      "sha256": "6f862dd36df7a484888370ec46c76732de86a80da09d1d5148928929b617f15e"
     },
     {
       "plik": "grunt.js",
@@ -637,8 +658,8 @@
     {
       "plik": "budowy.js",
       "opis": "Budowy przy mieście: bloki i domy w różnych stadiach. Rusztowanie, winda na materiał, żuraw, gruszka z betonem,",
-      "bajty": 63364,
-      "sha256": "e2d23e84b270ddc8f77354cec3a53f2eb31b5dbdac44aa512b95079dbbf15bd4"
+      "bajty": 63363,
+      "sha256": "f75a0c74607787332c48e669eff26858313b092291a3591f9e4382a0169d8fa4"
     },
     {
       "plik": "tuning.js",
@@ -679,8 +700,8 @@
     {
       "plik": "sound.js",
       "opis": "Wszystkie dźwięki gry powstają w kodzie (WebAudio), bez plików.",
-      "bajty": 44021,
-      "sha256": "df9faf5cb27a268df5913e065fc645dedaa95f7a7dd234f8fa29d00735d4fe78"
+      "bajty": 44090,
+      "sha256": "26d01cf26a298a0553fd02fcf8cdf3867496df8c2641ed49dfd2f71b0303439c"
     },
     {
       "plik": "glosy/spis.js",
@@ -731,16 +752,34 @@
       "sha256": "3c231c86ffc7cc7e727e9386a150abcae27a72ce54944d7648ac2330847b3b9c"
     },
     {
+      "plik": "ventura/dane.js",
+      "opis": "San Ventura: ulice, światła, drzwi, bryły zderzeń, latarnie i spis siatek. Plik składa narzedzia-tworcy/ventura (nie zmieniaj ręcznie).",
+      "bajty": 195551,
+      "sha256": "ea6f64a06249ee612852d37506b71c6373ebb4226aa6e9cd51443ab8cad6c53f"
+    },
+    {
+      "plik": "ventura.js",
+      "opis": "San Ventura: słoneczne miasto nad morzem. Gotowe siatki domów, ulic, plaży i wzgórz wczytują się z folderu ventura/,",
+      "bajty": 46153,
+      "sha256": "bfffb963056d6b62998f7c269bedcd90abaca7f93c10c8141d60406b42893cd8"
+    },
+    {
+      "plik": "miasto.js",
+      "opis": "Życie San Ventury: auta na pasach, światła, przechodnie na chodnikach i pasach, ludzie na plaży i ławkach,",
+      "bajty": 27259,
+      "sha256": "e36b0036fe0c038734cafd288f2db4347a699bebff08e3b63f35a5398c44eaca"
+    },
+    {
       "plik": "world.js",
       "opis": "Świat bez granic: środek miasta i dookoła kwadraty 224 m, budowane z ziarna, gdy gracz się zbliża.",
-      "bajty": 100981,
-      "sha256": "8648d91d82044d273ffe9402f866e23f49edc50629616fdd78ff3d554ae6f5c2"
+      "bajty": 101803,
+      "sha256": "7af3ca5f6b4997928366f6e8c43f86cf2d505d7e36e44e3db6a0c104c0a7e8a5"
     },
     {
       "plik": "inside.js",
       "opis": "Wnętrza budynków: meble, tapety, podłogi i pokoje oglądane jak domek dla lalek.",
-      "bajty": 73127,
-      "sha256": "3b1990e8091af64607c0a31b8e22ee724a3f5fa0bf7c5dbe995a819466c8c44d"
+      "bajty": 73895,
+      "sha256": "d46f625ea0136c0187a8085ee99a7c43d4663a6510f74ad86759ca4315b35115"
     },
     {
       "plik": "leczenie.js",
@@ -751,8 +790,8 @@
     {
       "plik": "life.js",
       "opis": "Życie w bajce: potrzeby, plecak, monety, przyjaźnie, ogródek, gotowanie, praca, dom i skarby.",
-      "bajty": 88314,
-      "sha256": "7eb75fea54b4ed1792fe9b474172935c89b2beae3dde0b4d6fb196fcdb13d787"
+      "bajty": 88575,
+      "sha256": "1257d8f9219d38edb659add55fe536c09dca2b70bcc3cb71723a10e72ccabd82"
     },
     {
       "plik": "umiejetnosci.js",
@@ -793,8 +832,8 @@
     {
       "plik": "city.js",
       "opis": "Dorosłe życie miasta: telefon, praca w terenie, budowa, domy, auta, ubrania i policja.",
-      "bajty": 80203,
-      "sha256": "b8b9a946690f31b081037264571aaf442bf7d42660cbddf189c7ab9fc164b6ff"
+      "bajty": 80661,
+      "sha256": "3a59e086846a90c1396b8081ebd1dfed143bee94da373f6f305491af0ac78dbc"
     },
     {
       "plik": "zajecia.js",
@@ -805,8 +844,8 @@
     {
       "plik": "mapa.js",
       "opis": "Mapa świata: ulice, budynki, przesuwanie i przybliżanie, znacznik celu oraz trasa po drogach.",
-      "bajty": 17542,
-      "sha256": "50578cf803469d30555b59ec62da0f1597d5b980abf52d9912b42ac4a9c3ef66"
+      "bajty": 18238,
+      "sha256": "73551d3d17c282d76a29a510accf2230ef67d77c13c9a7c05e3eec8e069d5a89"
     },
     {
       "plik": "story.js",
@@ -841,8 +880,8 @@
     {
       "plik": "krainy.js",
       "opis": "Dwadzieścia pięć krain. W każdej mieszka gospodarz z dwiema misjami. Gdy pomożesz mu dwa razy, kraina jest twoja:",
-      "bajty": 43608,
-      "sha256": "8020d235af1ca3c29f62eee2e75f678290539786efac825dcbe7a72217308ee4"
+      "bajty": 43607,
+      "sha256": "6b3958bf2b222c7e7907db4a65f43bbd7a5fc75e13f1fee9ac69792cbb061b33"
     },
     {
       "plik": "watki.js",
@@ -877,8 +916,8 @@
     {
       "plik": "street.js",
       "opis": "Życie ulicy: potrącenia, karetka i szpital, mandaty, patrole przy drogach, fotoradary oraz rozum przechodniów.",
-      "bajty": 52669,
-      "sha256": "07b07de6e13ad3201af3073b5351af0d1a22645f18dcb18bd094f5ec3868c13f"
+      "bajty": 52752,
+      "sha256": "965e7a9c27a1ae8f0ad2d264e7a40fd5ab870113e2244badf5a77165f8f7bb30"
     },
     {
       "plik": "warsztat.js",
@@ -943,20 +982,20 @@
     {
       "plik": "game.js",
       "opis": "---------- zapis w przeglądarce ----------",
-      "bajty": 204695,
-      "sha256": "ac801cbf9e89ee2bb347385ff47b88ab8dcdc27178660660b4f71f730a57b111"
+      "bajty": 208199,
+      "sha256": "40e8f3c7245d9f5ae6a589d45dca29e16c8fe0ae7226c3a18e14078837566f63"
     },
     {
       "plik": "akcja/akcja.js",
       "opis": "Tryb 18+: połączenie wszystkich części z grą. Gra woła tylko to, co jest tutaj.",
-      "bajty": 8706,
-      "sha256": "0c6b941a2afd4838ecc84ca891a5267777fdb783f2ad1c4ce14edb06f32d0930"
+      "bajty": 8949,
+      "sha256": "6cde30d5f04565c4e6b76fb8a98bb5e253d7a25740f0ed0064ff44c8935f4e6e"
     },
     {
       "plik": "akcja/bron.js",
       "opis": "Tryb 18+, część 1: broń. Modele zbudowane z brył, trzymanie w dłoniach, celowanie, odrzut, przeładowanie,",
-      "bajty": 28815,
-      "sha256": "10695641f622cef215dce221128786daf45b9c7a46fe1c7754481a2c2b371650"
+      "bajty": 29742,
+      "sha256": "f3834dd1400adb699abb9cb9195f02a5573e162e742e851cc431e0d0b89e6962"
     },
     {
       "plik": "akcja/chaos.js",
@@ -1009,8 +1048,8 @@
     {
       "plik": "akcja/walka.js",
       "opis": "Tryb 18+, część 2: walka. Lot pocisków i odłamków, trafienia w ludzi, auta i mury, krew, ogień, wybuchy,",
-      "bajty": 58256,
-      "sha256": "7ed8d59b13b67991ab43267ee1d46119c3596d396e83dcb53a290982992f67ff"
+      "bajty": 58851,
+      "sha256": "ae684ef144b32eb35dd792252b243879458fc48d42dbf4ced8b0e58d5fc795c6"
     },
     {
       "plik": "akcja/zlecenia.js",
@@ -1021,14 +1060,14 @@
     {
       "plik": "android/app/build.gradle",
       "opis": "klucz do podpisu trzymaj poza repozytorium: android/klucz.properties (plik, haslo, alias)",
-      "bajty": 2106,
-      "sha256": "fa3564bb202d7131c21fd010e98636d964a789b75e2e862d54b1c1f73345e49f"
+      "bajty": 2120,
+      "sha256": "6b0d5af653376766fd0d0770ad8bfc1e88ea131e7a58afb80dad8d3f7f07ad1d"
     },
     {
       "plik": "pc/main.js",
-      "opis": "Wonderdoodle na komputer: okno z grą. Gra leży w katalogu obok (gra/) i działa bez internetu.",
-      "bajty": 4545,
-      "sha256": "e1ebd89d1ae1bfc09d9b1831b9a2fbf955cb486735439e6b932403f865e37ed1"
+      "opis": "LITTLE CITY: SAN VENTURA na komputer: okno z grą. Gra leży w katalogu obok (gra/) i działa bez internetu.",
+      "bajty": 4834,
+      "sha256": "33e952fa9c3c70d8b4f86acc7e7afccee9f30f3f6539934fe03778af4141e0d0"
     },
     {
       "plik": "pc/preload.js",
@@ -1039,14 +1078,14 @@
     {
       "plik": "pc/buduj.mjs",
       "opis": "Buduje wersję na komputer: node buduj.mjs [win|linux] [katalog wyjściowy]",
-      "bajty": 5307,
-      "sha256": "b383a8cbc5919e6fde087fa0e2dc855f162b0e1fdce91b659043c5f53f2902fb"
+      "bajty": 5316,
+      "sha256": "593baec82a32b0a6d0e3dfc0c0497c9ead71c38892de536ed383a01398708f7b"
     },
     {
       "plik": "pc/instalator.nsi",
       "opis": "",
-      "bajty": 4396,
-      "sha256": "1730e91cc24e33929fe53e29a9c24cf0887804e7ff5049ecf3e7bc38a7c993af"
+      "bajty": 4727,
+      "sha256": "8d3cbc7463f89a36ca875dde78615cbb00a4b5d537d20b1efcdfc0a5a11fcb06"
     }
   ]
 }

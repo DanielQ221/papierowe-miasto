@@ -1,4 +1,4 @@
-# Wonderdoodle w Sklepie Play
+# LITTLE CITY: SAN VENTURA w Sklepie Play
 
 W tym katalogu jest wszystko do strony gry w sklepie. Plik `.aab` do wysłania powstaje poleceniem `gradle -Pdzieci :app:bundleRelease` w katalogu `android`. To wydanie dla dzieci: nie ma w nim trybu 18+.
 
@@ -6,8 +6,8 @@ W tym katalogu jest wszystko do strony gry w sklepie. Plik `.aab` do wysłania p
 
 | Pole w Play Console | Co wpisać lub wgrać |
 | --- | --- |
-| Nazwa | Wonderdoodle |
-| Krótki opis | Narysuj, wskocz i jedź! Otwarty świat 3D dla dzieci. |
+| Nazwa | LITTLE CITY: SAN VENTURA |
+| Krótki opis | Słoneczne miasto nad morzem, auta i twoje rysunki w otwartym świecie 3D. |
 | Ikona | `ikona-512.png` |
 | Grafika główna | `grafika-1024x500.png` |
 | Zrzuty ekranu telefonu | `zrzut-1.png` … `zrzut-8.png` |
@@ -16,13 +16,13 @@ W tym katalogu jest wszystko do strony gry w sklepie. Plik `.aab` do wysłania p
 
 ## Pełny opis
 
-Wonderdoodle to bajkowy, rysunkowy świat, w którym twoje rysunki ożywają!
+Witaj w San Venturze, słonecznym mieście nad morzem! Jeździj, pracuj, buduj dom i zapraszaj do świata własne rysunki.
 
 • Narysuj zwierzaka, auto albo potwora na ekranie lub na kartce, a stanie w świecie jako model 3D.
 • Zwiedzaj miasto i kolejne krainy bez końca: Krainę Czarów, Cukierkowo, zamek, dżunglę, śnieg i pustynię.
 • Jeździj autem, jeepem, autobusem, motocyklem i rowerem. Lataj śmigłowcem i skacz ze spadochronem.
 • Uważaj na drodze! Auta mają prawdziwą fizykę: blacha się gnie, motocykl się przewraca, a w warsztacie wszystko naprawisz.
-• Podziwiaj świat: prawdziwe światło, góry, chmury i woda z odbiciami. Możesz też włączyć styl rysunkowy.
+• Podziwiaj świat: prawdziwe światło, góry, chmury i woda z odbiciami. Możesz też włączyć styl bajkowy, rysunkowy albo pluszowy.
 • Posłuchaj mieszkańców: sto różnych polskich głosów.
 • Ugaś pożar wodą z węża i patrz, jak rosną bloki na wielkich budowach.
 • Zjedź z asfaltu: drogi polne, piasek, śnieg i błoto prowadzą się inaczej, a koła zostawiają ślady.
