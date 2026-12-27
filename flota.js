@@ -3,7 +3,7 @@
 const Flota = (() => {
   const TH = window.THREE, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), CZ = '#211f26', CH = '#c9cdd4'; let g = null, you = null, K = null, trz = { g: 0, d: 0 }, toT = -99;
   Object.assign(CARS, {
-    motorowka: { hd: [6, 9, 8, .9], n: 'motorówkę', L: 2.8, top: 78, big: 1, seat: null }, slizgacz: { hd: [8, 9, 8, .9], n: 'ślizgacz', L: 2.7, top: 104, big: 1, seat: null },
+    motorowka: { hd: [6, 9, 8, .9], n: 'motorówkę', L: 2.8, top: 78, big: 1, seat: null }, slizgacz: { hd: [8, 9, 8, .9], n: 'skuter wodny', L: 2.7, top: 104, big: 1, seat: null },
     awionetka: { hd: [6, 9, 8, .9], n: 'samolot', L: 3.1, top: 150, big: 1, fly: 1, seat: null }, quad: { hd: [8.6, 13, 11.8, 1.15], n: 'quad', L: 1.2, top: 88, seat: [0, .99, -.3], size: LUDZ, lean: .3, r: 1.2, teren: 1 },
   });
   Silnik.pojazdy.DANE.quad = { masa: .5, srodek: .46, naped: '4', dol: .2, gora: .22, tlum: .36, przechyl: .26, strata: .9, bh: .55, wys: 1.15, szer: 1.34 };

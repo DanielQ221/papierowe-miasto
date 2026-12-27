@@ -84,7 +84,7 @@ const Dzielnice = (() => {
   function pojedynek(k) {
     const q = L[k], n = q.szef, p = miejsceG(k), t = { kosz: 'Pięć rzutów. Kto trafi więcej, ten rządzi tą dzielnicą.', taniec: 'Jeden utwór. Lepszy tancerz decyduje, jakiego koloru jest ta dzielnica.', sprint: 'Biegniemy przez punkty i z powrotem. Kto pierwszy, tego dzielnica.' }[q.typ]; if (!n) return;
     const s = q.typ === 'sprint' ? { sprint: { P: q.P.map(r => [q.X + r[0], q.Z + r[1]]), n }, text: 'Biegnij do znaku' } : { mini: { typ: q.typ, p, rywal: n, cel: q.typ === 'kosz' ? q.cel || .5 : .62 + (q.utwor || 0) * .05, utwor: q.utwor || 0, zle: `${n.name} był lepszy. Możesz spróbować jeszcze raz.` }, text: 'Stań na środku' };
-    Story.begin({ n: 'Szara Ekipa: ' + q.n, who: n.name, c: 60, t: ['Bardzo kolorowo tu się zrobiło. Za kolorowo!', t], s: [s], end: '', po: () => wygrana(k), nie: () => { } });
+    Story.begin({ n: 'Szara Ekipa: ' + q.n, who: n.name, c: 60, t: ['Bardzo kolorowo tu się zrobiło. Za kolorowo!', t], s: [s], end: '', po: () => wygrana(k), nie: z => g.say(z || `${n.name} był lepszy. Możesz spróbować jeszcze raz.`, 5500) });
   }
   function wygrana(k) {
     const d = zap(), q = L[k]; if (!d.wyg[k]) d.wyg[k] = Life.d.day || 1; Kasa.pensja(60, 'Dzielnica: ' + q.n); City.resp(6); K.gain({ z: 24, p: 14 }); Snd.fanfare(); g.confetti(); przebierz(k); odnowW(k); K.toast(q.n + ' w kolorach!'); K.friend && K.friend(q.sz[0], 3); const ile = KL.filter(wyg).length; City.mail('Dzielnica odzyskana', `${q.n} jest znowu kolorowa. Co dzień dostaniesz stąd ${K.money(DOCHOD)}.`);
