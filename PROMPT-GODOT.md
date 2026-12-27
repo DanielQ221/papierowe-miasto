@@ -1,6 +1,6 @@
-# Wonderdoodle w silniku Godot: prompt
+# LITTLE CITY: SAN VENTURA (silnik Godot): prompt
 
-Przenosisz istniejącą grę Wonderdoodle z obecnego silnika (Three.js w przeglądarce) do **Godot 4.8**. Gra ma wyglądać jak na dołączonych zdjęciach: realistyczne, słoneczne miasto nad morzem, a w nim bajkowe postacie z obecnej gry. Odpowiadaj po polsku, prostym językiem.
+Przenosisz istniejącą grę Wonderdoodle z obecnego silnika (Three.js w przeglądarce) do **Godot 4.8**. Nowa gra nazywa się **LITTLE CITY: SAN VENTURA**. Gra ma wyglądać jak na dołączonych zdjęciach: realistyczne, słoneczne miasto nad morzem, a w nim bajkowe postacie z obecnej gry. Odpowiadaj po polsku, prostym językiem.
 
 Stary kod jest w repozytorium `papierowe-miasto`, gałąź `main`, wersja 5.0. Nowa gra powstaje obok, w folderze `godot/` na gałęzi `godot`. Stara wersja działa dalej, dopóki nowa jej nie dorówna.
 

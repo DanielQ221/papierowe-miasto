@@ -33,3 +33,17 @@ Modele zostały uproszczone, pomalowane barwami na wierzchołkach i zapisane w `
 Pozostałe tekstury opisuje `README.md`. Zmniejsza je i dopasowuje `narzedzia-tworcy/tekstury/foto.py`.
 
 Strony itch.io i kenney.nl nie pozwalają na automatyczne pobieranie, dlatego modele Kenneya i KayKit pochodzą z oficjalnych repozytoriów autorów na GitHubie.
+
+## Little City: San Ventura (folder `godot/`)
+
+| Co | Skąd | Licencja |
+| --- | --- | --- |
+| Tekstury w `godot/tex/` (tynk, cegła, beton, chodnik, asfalt, deski, piasek, trawa, kora, skała) | Poly Haven, https://polyhaven.com | CC0 |
+| `liscie.png`, `napisy.png`, `szum.png`, `fale.png`, mapa miasta, ikony i logo | własne, robią je skrypty z `godot/narzedzia/` | własne |
+| Miasto, teren, drogi, budynki, łodzie, młyn | własne, buduje je `godot/narzedzia/piecz.gd` | własne |
+| Postacie, auta i ruchy | przeniesione z Wonderdoodle | własne |
+| Dźwięki w `godot/dzwieki/` | własne, robi je `godot/narzedzia/dzwieki.py` | własne |
+| Głosy w `godot/glosy/` | z Wonderdoodle, syntezator Piper, polskie głosy CC0 | CC0 |
+| Bebas Neue, Grandstander, Monoton, Pacifico | Google Fonts | SIL OFL 1.1 |
+
+`Grandstander-Gruby.ttf` to ten sam krój z ustaloną grubością 650, bo silnik rysował odmianę zmienną jako puste litery.

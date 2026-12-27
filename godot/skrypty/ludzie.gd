@@ -73,7 +73,7 @@ func _physics_process(dt: float) -> void:
 				if o.os >= 0 and o.t * dl < 1.2 and not _wolno(o): cel_v = 0.0
 				o.vt = move_toward(o.get("vt", o.v), cel_v, dt * 4); if pieszo and Vector2(gp.x - p.x, gp.z - p.z).length() < 2.6 and gra.gracz.velocity.length() < .6 and o.hej <= 0: o.st = "macha"; o.cz = 2.2; mow(o, HEJ, "czesc"); w.graj("macha"); continue
 				o.t += o.vt * dt / dl; if o.t >= 1.0: _dalej(o)
-				var c := W[o.a].lerp(W[o.b], clampf(o.t, 0, 1)); var srb := _srodek_bloku(o); var wo: Vector2 = (srb - c).normalized() * o.bok if o.os < 0 else sr * (o.bok - .4) * 1.5; var np := Vector3(c.x + wo.x, 2.14 if o.os < 0 else 2.0, c.y + wo.y); var ru := np - p; ru.y = 0; var l := ru.length(); var mx: float = (o.vt + .6) * dt if o.vt > .05 else 0.0; if l > mx: np = p + ru / maxf(l, .001) * mx; np.y = lerpf(p.y, 2.14 if o.os < 0 else 2.0, .2)
+				var c := W[o.a].lerp(W[o.b], clampf(o.t, 0, 1)); var srb := _srodek_bloku(o); var wo: Vector2 = (srb - c).normalized() * (maxf(o.bok, .55) if o.a >= 192 else o.bok) if o.os < 0 else sr * (o.bok - .4) * 1.5; var np := Vector3(c.x + wo.x, 2.14 if o.os < 0 else 2.0, c.y + wo.y); var ru := np - p; ru.y = 0; var l := ru.length(); var mx: float = (o.vt + .6) * dt if o.vt > .05 else 0.0; if l > mx: np = p + ru / maxf(l, .001) * mx; np.y = lerpf(p.y, 2.14 if o.os < 0 else 2.0, .2)
 				o.p = np; if ru.length() > .004: o.h = lerp_angle(o.h, atan2(ru.x, ru.z), dt * 7)
 				w.idz(o.vt)
 				if pieszo:   # nie przenika przez gracza
@@ -95,9 +95,15 @@ func _srodek_bloku(o: Dictionary) -> Vector2:
 	var b: int = o.a / 8; if b >= 24: return Vector2(W[o.a].x, 30)
 	return (W[b * 8] + W[b * 8 + 4]) * .5
 
+# kierunek osoby, która weszła już na jezdnię; zero, gdy stoi przy krawężniku albo nie idzie
+func dokad(o: Dictionary) -> Vector3:
+	if o.os < 0 or o.st != "idzie" or o.get("vt", 0.0) < .3: return Vector3.ZERO
+	var k := W[o.b] - W[o.a]; var dl := k.length(); if o.t * dl < 1.0: return Vector3.ZERO
+	k /= dl; return Vector3(k.x, 0, k.y) if (1.0 - o.t) * dl > 2.0 else Vector3.ZERO
+
 func _wolno(o: Dictionary) -> bool:
 	for q: Dictionary in sw.syg: if q.w == o.sk: return sw.stan(q, o.os) == 0 and fposmod(sw.czas + q.f + (1 - o.os) * 14.0, 28.0) < 4.5
-	for a: Auto in gra.ruch.auta: if a.v > 1.0 and a.global_position.distance_to(o.p) < 17 and (o.p - a.global_position).dot(a.global_basis.z) > 0: return false
+	for a: Auto in gra.ruch.auta: if a.v > 1.0 and a.global_position.distance_to(o.p) < maxf(17.0, a.v * 1.6 + 5.0) and (o.p - a.global_position).dot(a.global_basis.z) > 0: return false
 	return not (gra.auto and gra.auto.linear_velocity.length() > 3 and gra.auto.global_position.distance_to(o.p) < 25)
 
 func _dalej(o: Dictionary) -> void:

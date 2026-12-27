@@ -8,7 +8,7 @@ func palec(i: int, p: Vector2, on: bool) -> void: var e := InputEventScreenTouch
 func ciag(i: int, p: Vector2, r: Vector2) -> void: var e := InputEventScreenDrag.new(); e.index = i; e.position = p; e.relative = r; root.push_input(e, true)
 func tel(x: float, z: float, y := 200.0) -> void: G.gracz.global_position = Vector3(x, G.grunt(Vector3(x, y, z)) + .05, z); G.gracz.velocity = Vector3.ZERO; G.gracz.st = "norm"; G.gracz.reset_physics_interpolation()
 func przycisk(n: String) -> Vector2: return G.hud.B[n][0]
-func wez() -> void: var a: Node3D = G.moje; var p: Vector3 = a.global_transform * Vector3(2.4, 0, 0); tel(p.x, p.z, p.y + 2); await czek(.4); G.wsiadz(); await czek(2.5)
+func wez() -> void: var a: Node3D = G.moje; var p: Vector3 = a.global_transform * Vector3(2.4, 0, 0); tel(p.x, p.z, p.y + 2); await czek(.4); var opis := "st %s blisko %s zajety %s gracz %s auto %s up %.2f v %.1f" % [G.gracz.st, G.blisko != null, G.zajety, G.gracz.global_position.snapped(Vector3.ONE * .1), a.global_position.snapped(Vector3.ONE * .1), a.global_basis.y.y, a.linear_velocity.length()]; G.wsiadz(); await czek(2.5); if G.auto == null: print("     nie wsiadl: ", opis, " teraz st ", G.gracz.st, " zajety ", G.zajety)
 func start() -> void:
 	RenderingServer.render_loop_enabled = false; G = (load("res://sceny/gra.tscn") as PackedScene).instantiate(); root.add_child(G); G.hud.hide(); while G.miejsca.is_empty(): await process_frame
 func _initialize() -> void:
@@ -26,7 +26,7 @@ func dotyk() -> void:
 	palec(1, przycisk("skok"), false); await czek(.7); ok("przycisk skoku", my - y0 > .5, "%.2f m" % (my - y0))
 	var ky: float = G.kam_yaw; palec(2, W * Vector2(.45, .4), true); ciag(2, W * Vector2(.55, .4), Vector2(W.x * .1, 0)); await czek(.2); palec(2, W * Vector2(.55, .4), false); ok("obrot kamery palcem", absf(angle_difference(ky, G.kam_yaw)) > .1, "%.2f" % angle_difference(ky, G.kam_yaw))
 	await wez(); ok("wsiadanie", G.auto != null); if G.auto == null: return
-	var b: Dictionary = G.hud.B; print("     przyciski w aucie: ", b.keys()); var gz := "gaz" if b.has("gaz") else ""; p0 = G.auto.global_position; palec(0, przycisk(gz), true); await czek(3); ok("gaz", G.auto.v > 8, "%.1f m/s" % G.auto.v)
+	var b: Dictionary = G.hud.B; print("     przyciski w aucie: ", b.keys()); var gz := "gaz" if b.has("gaz") else ""; G.auto.global_transform = Transform3D(Basis(Vector3.UP, PI * .5), Vector3(-90, 2.1, 1.9)); G.auto.linear_velocity = Vector3.ZERO; G.auto.reset_physics_interpolation(); await czek(.3); p0 = G.auto.global_position; palec(0, przycisk(gz), true); await czek(3); ok("gaz", G.auto.v > 8, "%.1f m/s" % G.auto.v)
 	var h0: float = G.auto.global_rotation.y; palec(1, przycisk("lewo"), true); await czek(.7); ok("skret w lewo", angle_difference(h0, G.auto.global_rotation.y) > .1, "%.2f" % angle_difference(h0, G.auto.global_rotation.y)); palec(1, przycisk("lewo"), false); palec(0, przycisk(gz), false)
 	palec(0, przycisk("hamulec"), true); await czek(.4); while G.auto.v > .3: await physics_frame
 	palec(0, przycisk("hamulec"), false); await czek(.5); print("     v ", snappedf(G.auto.v, .1)); palec(3, przycisk("wysiadz"), true); await physics_frame; palec(3, Vector2.ZERO, false); await czek(1.6); ok("wysiadanie", G.auto == null and G.gracz.visible); var gg: Vector3 = G.gracz.global_position; ok("stoi na ziemi", absf(gg.y - G.grunt(gg + Vector3(0, 1, 0))) < .15, str(gg.snapped(Vector3.ONE * .1)))

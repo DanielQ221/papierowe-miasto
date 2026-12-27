@@ -61,7 +61,7 @@ func _daleko(p: Vector3, mn: float, mx: float) -> bool:
 
 func _postaw(a: Auto, daleko := true) -> bool:
 	for pr in 30:
-		var i := R.randi() % seg.size(); var kier := 1 if R.randf() < .5 else -1; var pas: int = R.randi() % seg[i].pasy; var d := R.randf_range(4, seg[i].dl - 10); var q := pkt(i, kier, pas, d)
+		var i := R.randi() % seg.size(); var kier := 1 if R.randf() < .5 else -1; var pas: int = R.randi() % seg[i].pasy; var d := R.randf_range(4, maxf(5.0, seg[i].dl - 30.0)); var q := pkt(i, kier, pas, d)
 		if not _daleko(q[0], 45.0 if daleko else 18.0, 230.0): continue
 		a.tor = {s = i, k = kier, p = pas, d = d, v = 8.0, cel = [], b = null, bt = 0.0, stoi = 0.0}; a.freeze = true; a.v = 8; a.global_transform = Transform3D(Basis.looking_at(-q[1], Vector3.UP), q[0] + Vector3(0, .02, 0)); a.reset_physics_interpolation(); _dalej(a); return true
 	return false
@@ -84,7 +84,7 @@ func _dalej(a: Auto) -> void:   # wybór następnej ulicy
 		W.append(q); if pr > .7: W.append(q)
 	if W.is_empty(): W = L
 	var c: Array = W[R.randi() % W.size()]; var n2: Vector3 = pkt(c[0], c[1], 0, 0)[1]; var bok2 := kon.cross(Vector3.UP).dot(n2); var pas := 0; if seg[c[0]].pasy == 2: pas = 1 if bok2 > .5 else (0 if bok2 < -.5 else (t.p if s.pasy == 2 else R.randi() % 2))
-	t.cel = [c[0], c[1], pas]; t.w = w; t.bok = bok2
+	t.cel = [c[0], c[1], pas]; t.w = w; t.bok = bok2; t.erase("droga")
 
 func _physics_process(dt: float) -> void:
 	_n += 1; _st -= dt; if _st < 0: _st = .15; _nowe()
@@ -144,24 +144,58 @@ func _limit(a: Auto, t: Dictionary, s: Dictionary) -> float:
 		if absf(t.get("bok", 0.0)) > .5: lim = minf(lim, 5.0 + maxf(0, do_k - 3) * .32)
 		var stop: float = do_k - 7.2 - dl
 		if sygn.has(t.w):
-			var os := 0 if absf(f.z) > absf(f.x) else 1; var q := sw.stan(sygn[t.w], os); if stop > -1.5 and stop < 30 and (q != 2) and not (q == 1 and stop < t.v * .7): lim = minf(lim, sqrt(maxf(0, stop - .3) * 7.0) if stop > .5 else 0.0)
+			var os := 0 if absf(f.z) > absf(f.x) else 1; var q := sw.stan(sygn[t.w], os); if stop > -1.5 and stop < 30 and (q != 2) and not (q == 1 and t.v * t.v / 15.0 > stop + .4): lim = minf(lim, sqrt(maxf(0, stop - .3) * 7.0) if stop > .5 else 0.0)
 			elif stop < 6 and stop > -3 and t.get("bok", 0.0) < -.5 and _naprzeciw(a, f): lim = minf(lim, sqrt(maxf(0, stop - .3) * 7.0) if stop > .5 else 0.0)
-		elif s.hw > 5 and do_k < 26:
-			var z = zajete.get(t.w); if z != null and (not is_instance_valid(z) or z.global_position.distance_to(p) > 60 or z.gracz): zajete.erase(t.w); z = null
+		if stop > -1.2 and stop < 9 and _przetnie(a, t, stop): lim = minf(lim, sqrt(maxf(0, stop - .3) * 7.0) if stop > .5 else 0.0)
+		if not sygn.has(t.w) and s.hw > 5 and do_k < 26:
+			var z = zajete.get(t.w); if z != null and (not is_instance_valid(z) or z.global_position.distance_to(p) > 60 or z.gracz or z.tor == null or z != a and z.tor.get("stoi", 0.0) > 4.0): zajete.erase(t.w); z = null
 			if z == null and do_k < 18: zajete[t.w] = a
 			elif z != a and z != null and stop > -1: lim = minf(lim, sqrt(maxf(0, stop - .3) * 7.0) if stop > .5 else 0.0)
 	else:
 		lim = minf(lim, 6.0 if absf(t.bok) > .5 else 10.0)
-		for m: float in [3.5, 6.0, 8.5, 11.0]:   # czy ktoś wchodzi na pasy, na które skręcam
+		for m: float in [dl + 1.2, dl + 3.7, dl + 6.2, dl + 8.7, dl + 11.2]:   # czy ktoś wchodzi na pasy, na które skręcam
 			var u: float = t.bt + m / t.b[4]; var q: Vector3 = (t.b[0] as Vector3).bezier_interpolate(t.b[1], t.b[2], t.b[3], u) if u < 1.0 else pkt(t.cel[0], t.cel[1], t.cel[2], (u - 1.0) * t.b[4])[0]
-			for o: Dictionary in gra.ludzie.os_: if (o.os >= 0 or o.st != "idzie") and Vector2(o.p.x - q.x, o.p.z - q.z).length() < 2.7: lim = minf(lim, sqrt(maxf(0, m - dl - .4) * 6.0) if m - dl > .7 else 0.0)
-			if m < 8:   # dwa auta na jednym skrzyżowaniu: jedno ustępuje
-				for b in auta: if b != a and b.freeze and b.tor != null and not b.tor.is_empty() and b.tor.b != null and b.tor.get("w", -1) == t.w and b.get_instance_id() < a.get_instance_id() and Vector2(b.global_position.x - q.x, b.global_position.z - q.z).length() < 3.6 and (b.global_position - p).dot(f) > 0: lim = 0.0
-	for o: Array in gra.przeszkody(a):   # [miejsce, pół długości, prędkość wzdłuż, pół szerokości]
+			for o: Dictionary in gra.ludzie.os_:
+				if o.os < 0 and o.st == "idzie" or absf(o.p.x - q.x) > 7 or absf(o.p.z - q.z) > 7: continue
+				var e := Vector2(o.p.x, o.p.z); var kd: Vector3 = gra.ludzie.dokad(o); var bl := Geometry2D.get_closest_point_to_segment(Vector2(q.x, q.z), e, e + Vector2(kd.x, kd.z) * 3.4); if bl.distance_to(Vector2(q.x, q.z)) < 2.4: lim = minf(lim, sqrt(maxf(0, m - dl - 1.6) * 6.0) if m - dl > 1.8 else 0.0)
+			for b: Auto in auta:   # inne auto na tym samym skrzyżowaniu liczy się tylko wtedy, gdy stoi na moim łuku
+				if not _razem(a, b): continue
+				var bf: Vector3 = b.global_basis.z * (b.opis.mx[2] - .9); var bp := b.global_position; var bl := Geometry3D.get_closest_point_to_segment(Vector3(q.x, bp.y, q.z), bp - bf, bp + bf)
+				if Vector2(bl.x - q.x, bl.z - q.z).length() < 2.15: lim = minf(lim, maxf(0.0, b.v * b.global_basis.z.dot(f)) + (sqrt(maxf(0, m - dl - 1.4) * 6.0) if m - dl > 1.6 else 0.0))
+	for o: Array in gra.przeszkody(a):   # [miejsce, pół długości, prędkość wzdłuż, pół szerokości, auto]
+		if o[4] != null and _razem(a, o[4]): continue
 		var d: Vector3 = o[0] - p; var z := d.dot(f); if z < 0 or z > 26: continue
 		var x := absf(d.dot(r)); if x > o[3] + 1.1 or absf(d.y) > 3: continue
 		var od: float = z - dl - o[1] - 1.6; lim = minf(lim, maxf(0.0, o[2]) + sqrt(maxf(0, od) * 6.5) if od > .2 else 0.0)
 	return lim
+
+# punkty toru przez skrzyżowanie: 5 m przed, łuk, 8 m za
+func _tor(t: Dictionary) -> PackedVector3Array:
+	if t.has("droga"): return t.droga
+	var x := pkt(t.s, t.k, t.p, seg[t.s].dl); var y := pkt(t.cel[0], t.cel[1], t.cel[2], 0); var h: float = x[0].distance_to(y[0]) * (.4 if absf(t.bok) > .5 else .33); var A: Vector3 = x[0]; var E: Vector3 = y[0]; var L := PackedVector3Array([A - x[1] * 5.0, A - x[1] * 2.5])
+	for i in 9: L.append(A.bezier_interpolate(A + x[1] * h, E - y[1] * h, E, i / 8.0))
+	for d: float in [2.5, 5.0, 8.0]: L.append(E + y[1] * d)
+	t.droga = L; return L
+
+# czy na skrzyżowaniu jest auto, którego dalsza droga przetnie moją
+func _przetnie(a: Auto, t: Dictionary, stop: float) -> bool:
+	if t.cel.is_empty(): return false
+	var L := _tor(t)
+	for b: Auto in auta:
+		if b == a or not b.freeze or b.tor == null or b.tor.is_empty() or b.tor.get("w", -1) != t.w or b.tor.cel.is_empty(): continue
+		var z: Dictionary = b.tor; if z.s == t.s and z.k == t.k: continue
+		var od := 0
+		if z.b != null: od = 1 + int(z.bt * 8.0)
+		else:
+			var sb: float = seg[z.s].dl - z.d - 7.2 - b.opis.mx[2]; if z.v < 1.0 or sb > 8.0: continue
+			if sb > 0.0 and (sb > stop or (sb == stop and a.get_instance_id() < b.get_instance_id())): continue
+			if sb > 0.0 and sygn.has(t.w): var fb := b.global_basis.z; if sw.stan(sygn[t.w], 0 if absf(fb.z) > absf(fb.x) else 1) != 2: continue
+		var Z := _tor(z); var pr := 3.6 if a.opis.mx[2] > 3.6 or b.opis.mx[2] > 3.6 else 3.0; pr *= pr
+		for i in range(od, Z.size()): for q in L: if q.distance_squared_to(Z[i]) < pr: return true
+	return false
+
+func _razem(a: Auto, b: Auto) -> bool:   # oba auta są na łuku tego samego skrzyżowania
+	return b != a and b.freeze and a.tor.b != null and b.tor != null and not b.tor.is_empty() and b.tor.b != null and b.tor.get("w", -1) == a.tor.w
 
 func _naprzeciw(a: Auto, f: Vector3) -> bool:
 	for b in auta:

@@ -37,6 +37,7 @@ renderer/rendering_method="mobile"
 renderer/rendering_method.pc="forward_plus"
 renderer/rendering_method.mobile="mobile"
 renderer/rendering_method.web="gl_compatibility"
+rendering_device/driver.windows="vulkan"
 rendering_device/fallback_to_opengl3=true
 textures/vram_compression/import_etc2_astc=true
 textures/vram_compression/import_s3tc_bptc=true

@@ -3,6 +3,8 @@ extends Node3D
 
 const BOH := ["h0", "h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8", "h9", "h10"]
 const START := Vector3(-22.5, 2.2, 10.6)
+const ZATOKA := Vector3(-30.5, 2.14, 8.85)   # miejsce postojowe przy promenadzie, skosem do jezdni, żeby auto wyjechało na samym gazie
+const ZATOKA_H := 2.18
 const PLIK := "user://zapis.json"
 var ust := {grafika = -1, ruch = 1.0, czas = 1.0, g_oto = .5, g_efe = .5, g_glo = .5, czul = 1.0, przepisy = true, strony = false, drgania = true, fps = false}
 var sw := Swiat.new()
@@ -49,12 +51,16 @@ func _ready() -> void:
 	add_child(sw); ruch.name = "Ruch"; add_child(ruch); ludzie.name = "Ludzie"; add_child(ludzie); gracz = Gracz.new(kto); gracz.position = START; gracz.h = -PI * .45; add_child(gracz); kam.far = 6000; kam.near = .12; kam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(kam); kam.make_current(); dz.gra = self; add_child(dz)
 	var w := CanvasLayer.new(); add_child(w); hud.gra = self; w.add_child(hud); menu.gra = self; w.add_child(menu); fpsl.position = Vector2(26, 690); w.add_child(fpsl)
 	gracz.gra = self; gracz.krok.connect(dz.krok); gracz.plusk.connect(func(): dz.graj("plusk")); await get_tree().physics_frame; await get_tree().physics_frame
-	moje = Auto.new("sport", Color("d81f1c")); add_child(moje); _moje_na_start(); _miejsca(); ruch.start(sw, self); ludzie.start(sw, self); zastosuj(); menu.otworz("start")
+	moje = Auto.new("sport", Color("d81f1c")); add_child(moje); _zatoka(); _moje_na_start(); _miejsca(); ruch.start(sw, self); ludzie.start(sw, self); zastosuj(); menu.otworz("start")
 
 func _moje_na_start() -> void:
-	var naj := 1e9; var b: Array = []
-	for q: Array in sw.dane.parking: var d := Vector2(q[0] - START.x - 7, q[2] + 9).length(); if d < naj: naj = d; b = q
-	moje.kto = null; moje.freeze = true; moje.zaparkowane = true; moje.v = 0; moje.global_transform = Transform3D(Basis(Vector3.UP, b[3]), Vector3(b[0], b[1] + .02, b[2])); moje.reset_physics_interpolation()
+	moje.kto = null; moje.freeze = true; moje.zaparkowane = true; moje.v = 0; moje.global_transform = Transform3D(Basis(Vector3.UP, ZATOKA_H), ZATOKA + Vector3(0, .02, 0)); moje.reset_physics_interpolation()
+
+func _zatoka() -> void:   # białe linie miejsca, na którym czeka auto gracza
+	var m := StandardMaterial3D.new(); m.albedo_color = Color("e8e6e0"); m.roughness = .8
+	var n := Node3D.new(); n.position = ZATOKA; n.rotation.y = ZATOKA_H; add_child(n)
+	for q: Array in [[-1.25, 0.0, .1, 4.4], [1.25, 0.0, .1, 4.4], [0.0, -2.2, 2.6, .1]]:
+		var b := BoxMesh.new(); b.size = Vector3(q[2], .012, q[3]); b.material = m; var w := MeshInstance3D.new(); w.mesh = b; w.position = Vector3(q[0], .008, q[1]); w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; w.visibility_range_end = 90; n.add_child(w)
 
 func _miejsca() -> void:
 	var L := [["Molo i diabelski młyn", -150, 118, 8], ["Przystań", 142, 74, 6], ["Wieża zegarowa", 55, -14, 6], ["Plaża", -60, 34, 5], ["Wieżowce", 8.6, -212, 6], ["Aleja Palmowa", -275, -161.5, 6], ["Boisko", 275, -212, 8], ["Rynek", 275, -42, 7], ["Park", -275, -297, 8], ["Latarnia na cyplu", 672, 24, 14], ["Jezioro na wzgórzu", -15, -606, 6], ["Napis San Ventura", 0, -440, 8]]
@@ -82,7 +88,7 @@ func zapisz() -> void:
 
 func zastosuj() -> void:
 	var mob := OS.has_feature("mobile"); poziom = int(ust.grafika) if int(ust.grafika) >= 0 else (1 if mob else 2); var p := poziom; var v := get_viewport()
-	var Q: Dictionary = [{s = .62, c = 1024, d = 55.0, m = .55, a = 8, l = 8, st = 6, ms = 0}, {s = .8, c = 2048, d = 100.0, m = .8, a = 11, l = 14, st = 9, ms = 0}, {s = 1.0, c = 2048 if mob else 4096, d = 170.0, m = 1.0, a = 15, l = 22, st = 13, ms = 1}, {s = 1.0, c = 4096, d = 260.0, m = 1.6, a = 20, l = 32, st = 18, ms = 2}][p]
+	var Q: Dictionary = [{s = .62, c = 1024, d = 55.0, m = .55, a = 8, l = 8, st = 6, ms = 0}, {s = .8, c = 2048, d = 72.0, m = .62, a = 11, l = 14, st = 9, ms = 0}, {s = 1.0, c = 2048 if mob else 4096, d = 170.0, m = 1.0, a = 15, l = 22, st = 13, ms = 1}, {s = 1.0, c = 4096, d = 260.0, m = 1.6, a = 20, l = 32, st = 18, ms = 2}][p]
 	skala = Q.s; v.scaling_3d_scale = skala; v.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][Q.ms]; v.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if p == 1 else Viewport.SCREEN_SPACE_AA_DISABLED
 	RenderingServer.directional_shadow_atlas_set_size(Q.c, true); sw.slonce.directional_shadow_max_distance = Q.d; sw.slonce.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if p == 0 else (DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if p == 1 or mob else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS); sw.env.glow_enabled = p > 0 and RenderingServer.get_current_rendering_method() != "gl_compatibility"
 	var pc := RenderingServer.get_current_rendering_method() == "forward_plus"; sw.env.ssao_enabled = pc and p >= 2; sw.env.ssao_radius = 1.4; sw.env.ssao_intensity = 1.6; sw.env.ssr_enabled = pc and p >= 3; sw.env.ssil_enabled = false
@@ -140,12 +146,16 @@ func przeszkody(a: Auto) -> Array:   # inne auta i ludzie na jezdni widziani prz
 		for b: Auto in ruch.auta: _pr.append([b.global_position, b.opis.mx[2], b.opis.mx[0], b.global_basis.z, b.global_basis.z * b.v if b.freeze else b.linear_velocity, b])
 		for b: Auto in ruch.stojace: if not b.zaparkowane: _pr.append([b.global_position, b.opis.mx[2], b.opis.mx[0], b.global_basis.z, b.linear_velocity, b])
 		if moje and not moje.zaparkowane or auto == moje and moje: _pr.append([moje.global_position, moje.opis.mx[2], moje.opis.mx[0], moje.global_basis.z, moje.linear_velocity, moje])
-		for o: Dictionary in ludzie.os_: if o.p.y > -5 and (o.os >= 0 or o.st == "leci" or o.st == "skok"): _pr.append([o.p, .5, .75, Vector3.BACK, Vector3.ZERO, null])
+		for o: Dictionary in ludzie.os_:
+			if o.p.y < -5 or o.os < 0 and o.st != "leci" and o.st != "skok": continue
+			var k2: Vector3 = ludzie.dokad(o)   # przed idącym po pasach kierowca zwalnia wcześniej
+			if k2 == Vector3.ZERO: _pr.append([o.p, .5, .75, Vector3.BACK, Vector3.ZERO, null])
+			else: _pr.append([o.p + k2 * 1.7, 2.3, .6, k2, Vector3.ZERO, null])
 		if auto == null: _pr.append([gracz.global_position, .6, .8, Vector3.BACK, Vector3.ZERO, null])
 	var f := a.global_basis.z; var r := f.cross(Vector3.UP); var W := []
 	for q: Array in _pr:
 		if q[5] == a or q[0].distance_squared_to(a.global_position) > 1100: continue
-		var c := absf(f.dot(q[3])); var s := absf(r.dot(q[3])); W.append([q[0], q[1] * c + q[2] * s, q[4].dot(f), q[1] * s + q[2] * c])
+		var c := absf(f.dot(q[3])); var s := absf(r.dot(q[3])); W.append([q[0], q[1] * c + q[2] * s, q[4].dot(f), q[1] * s + q[2] * c, q[5]])
 	return W
 
 # ── sterowanie ──
@@ -210,7 +220,7 @@ func _drzwi(a: Auto, bok: float, otw: bool) -> void:
 
 func wsiadz() -> void:
 	if blisko == null or zajety: return
-	var a := blisko; zajety = true; blisko = null; gracz.st = "zajety"; gracz.velocity = Vector3.ZERO; gracz.collision_layer = 0; a.przejmij(true); a.reczny = true; a.gaz = 0
+	var a := blisko; zajety = true; blisko = null; gracz.st = "zajety"; gracz.velocity = Vector3.ZERO; gracz.collision_layer = 0; gracz.collision_mask = 0; a.przejmij(true); a.reczny = true; a.gaz = 0
 	var l := a.global_transform.affine_inverse() * gracz.global_position; var bok := 1.0 if l.x >= -.3 else -1.0; if not _wolne(a.wejscie(bok), a): bok = -bok
 	var c := a.wejscie(bok); c.y = grunt(c + Vector3(0, 1.5, 0)); var pr := [gracz.global_position]; if signf(l.x) != bok or absf(l.z) > a.opis.mx[2] - .2: var rog := Vector3(bok * (a.opis.mx[0] + .6), 0, signf(l.z) * (a.opis.mx[2] + .5)); if signf(l.x) != bok: pr.append(a.global_transform * Vector3(signf(l.x) * (a.opis.mx[0] + .6), 0, rog.z)); 
 	if pr.size() > 1 or absf(l.z) > a.opis.mx[2]: pr.append(a.global_transform * Vector3(bok * (a.opis.mx[0] + .6), 0, signf(l.z) * (a.opis.mx[2] + .5)))
@@ -228,6 +238,11 @@ func wysiadz() -> void:
 	if absf(auto.v) > 4.5: powiedz("Najpierw zwolnij."); return
 	_wysiadl(false)
 
+# Zderzenia gracza wracają dopiero, gdy stoi już obok auta. Włączone od razu przeciągają go przez karoserię i przewracają auto.
+func _twardy() -> void:
+	await get_tree().physics_frame; await get_tree().physics_frame; await get_tree().physics_frame
+	if auto == null and gracz.st != "zajety": gracz.collision_layer = 8; gracz.collision_mask = 7
+
 func _wysiadl(natychmiast: bool) -> void:
 	var a := auto; zajety = true; a.gaz = 0; a.reczny = true; a.skret = 0; trabi = false; var bok := 1.0
 	for b: float in [1.0, -1.0]: if _wolne(a.wejscie(b), a): bok = b; break
@@ -235,7 +250,7 @@ func _wysiadl(natychmiast: bool) -> void:
 	c.y = grunt(c + Vector3(0, 1.6, 0)) + .03
 	if not natychmiast: _drzwi(a, bok, true); await get_tree().create_timer(.3).timeout
 	if a.kto: a.kto.queue_free(); a.kto = null
-	auto = null; gracz.global_position = c; gracz.h = a.global_rotation.y + PI * .5 * bok; gracz.p.rotation.y = gracz.h; gracz.visible = true; gracz.collision_layer = 8; gracz.velocity = Vector3.ZERO; gracz.st = "norm"; gracz.p.graj("stoi", 1, 0); gracz.reset_physics_interpolation()
+	auto = null; gracz.global_position = c; gracz.h = a.global_rotation.y + PI * .5 * bok; gracz.p.rotation.y = gracz.h; gracz.visible = true; _twardy(); gracz.velocity = Vector3.ZERO; gracz.st = "norm"; gracz.p.graj("stoi", 1, 0); gracz.reset_physics_interpolation()
 	if not natychmiast: await get_tree().create_timer(.25).timeout; _drzwi(a, bok, false); await get_tree().create_timer(.3).timeout
 	a.przejmij(false); if a != moje and not a in ruch.stojace: ruch.stojace.append(a)
 	zajety = false
@@ -282,7 +297,7 @@ func _granice() -> void:
 
 func _utopil() -> void:
 	var a := auto; _woda = 0; powiedz("Auto wpadło do wody! Płyń do brzegu."); dz.graj("plusk"); if a.kto: a.kto.queue_free(); a.kto = null
-	auto = null; gracz.add_collision_exception_with(a); var bk := a.global_basis.x; bk.y = 0; gracz.global_position = a.global_position + bk.normalized() * (a.opis.mx[0] + .7); gracz.global_position.y = maxf(woda(a.global_position) - 1.0, grunt(gracz.global_position + Vector3(0, 3, 0)) + .05); gracz.visible = true; gracz.collision_layer = 8; gracz.st = "norm"; gracz.velocity = Vector3.ZERO; gracz.reset_physics_interpolation(); a.przejmij(false); await get_tree().create_timer(6.0).timeout
+	auto = null; gracz.add_collision_exception_with(a); var bk := a.global_basis.x; bk.y = 0; gracz.global_position = a.global_position + bk.normalized() * (a.opis.mx[0] + .7); gracz.global_position.y = maxf(woda(a.global_position) - 1.0, grunt(gracz.global_position + Vector3(0, 3, 0)) + .05); gracz.visible = true; _twardy(); gracz.st = "norm"; gracz.velocity = Vector3.ZERO; gracz.reset_physics_interpolation(); a.przejmij(false); await get_tree().create_timer(6.0).timeout
 	gracz.remove_collision_exception_with(a)
 	if a == moje: _moje_na_start(); powiedz("Laweta odstawiła twoje auto na promenadę.")
 	else: a.freeze = true; ruch._parkuj(a)
