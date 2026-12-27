@@ -57,7 +57,7 @@
   "foldery": {
     "(główny)": {
       "pliki": 104,
-      "bajty": 6204094
+      "bajty": 6204119
     },
     "akcja": {
       "pliki": 47,
@@ -102,7 +102,7 @@
   },
   "razem": {
     "pliki": 1052,
-    "bajty": 70345681
+    "bajty": 70345706
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -298,8 +298,8 @@
     {
       "plik": "swiatlo.js",
       "opis": "Światło świata: wędrówka słońca i księżyca, płynne barwy doby (noc, świt, dzień, zachód) oraz prawdziwe lampy:",
-      "bajty": 16990,
-      "sha256": "9fb56552e49563e300137de838eac7f39f0db9a7555020736edd1d7e90ba179e"
+      "bajty": 17006,
+      "sha256": "3ecd06f2a8ae044b388e5c2c0fce973e408ea9c5a7c5cae658e44f741f6445ec"
     },
     {
       "plik": "tex.js",
@@ -772,8 +772,8 @@
     {
       "plik": "misje.js",
       "opis": "Drugi rozdział fabuły: Festiwal Kolorów. Osiem misji, nowe rodzaje kroków, scena w parku i osoby, które naprawdę czekają przy znaku misji.",
-      "bajty": 35782,
-      "sha256": "4ec9a03da497d23321b316571504daa88c5e9d30f8b18685d83f615fe5c2ee45"
+      "bajty": 35791,
+      "sha256": "cfe0e7be2c4bd82a17f718be3c283c5f37748e065390db6c1f4639934209d8c8"
     },
     {
       "plik": "street.js",
