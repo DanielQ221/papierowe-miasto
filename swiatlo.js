@@ -51,18 +51,16 @@ const Swiatlo = (() => {
   // wspólne dla wszystkich materiałów: miejsce i zasięg, barwa z siłą, kierunek i szerokość snopa; miejsca liczone względem kamery
   const V4 = n => Array.from({ length: n }, () => new TH.Vector4()), U = { uLP: { value: V4(N) }, uLK: { value: V4(N) }, uLD: { value: V4(N) }, uLN: { value: new TH.Vector2(0, 0) } }; for (let i = 0; i < NC; i++) { U['uLM' + i] = { value: null }; U['uLX' + i] = { value: new TH.Matrix4() }; } if (NC) U.uLC = { value: new TH.Vector4(-1, 0, -1, 0) };
   const f1 = v => v.toFixed(5), GLSL = `uniform vec4 uLP[${N}]; uniform vec4 uLK[${N}]; uniform vec4 uLD[${N}]; uniform vec2 uLN;
-${NC ? 'uniform vec4 uLC; ' + Array.from({ length: NC }, (_, i) => `uniform highp sampler2D uLM${i}; uniform highp mat4 uLX${i};`).join(' ') + `
-float cienL(highp sampler2D m, vec4 q) { if (q.w <= 0.) return 1.; q.xyz /= q.w; if (q.x < .01 || q.x > .99 || q.y < .01 || q.y > .99 || q.z > 1.) return 1.; q.z -= .0005; const float e = ${f1(1.1 / MAPA)};
-  return (step(q.z, unpackRGBAToDepth(texture2D(m, q.xy + vec2(-e, -e)))) + step(q.z, unpackRGBAToDepth(texture2D(m, q.xy + vec2(e, -e)))) + step(q.z, unpackRGBAToDepth(texture2D(m, q.xy + vec2(-e, e)))) + step(q.z, unpackRGBAToDepth(texture2D(m, q.xy + vec2(e, e)))) + step(q.z, unpackRGBAToDepth(texture2D(m, q.xy)))) * .2; }` : ''}
+${NC ? 'uniform vec4 uLC; ' + Array.from({ length: NC }, (_, i) => `uniform highp sampler2DShadow uLM${i}; uniform highp mat4 uLX${i};`).join(' ') + `
+float cienL(highp sampler2DShadow m, vec4 q) { if (q.w <= 0.) return 1.; q.xyz /= q.w; if (q.x < .01 || q.x > .99 || q.y < .01 || q.y > .99 || q.z > 1.) return 1.; q.z -= .0005; const float e = ${f1(1.1 / MAPA)};
+  return (texture(m, vec3(q.xy + vec2(-e, -e), q.z)) + texture(m, vec3(q.xy + vec2(e, -e), q.z)) + texture(m, vec3(q.xy + vec2(-e, e), q.z)) + texture(m, vec3(q.xy + vec2(e, e), q.z))) * .25; }` : ''}
 vec3 lampy(vec3 P, vec3 nn) { vec3 s = vec3(0.); if (uLN.x < .5) return s;
   for (int i = 0; i < ${N}; i++) { if (float(i) > uLN.x - .5) break; vec3 L = uLP[i].xyz - P; float d2 = dot(L, L), r = uLP[i].w; if (d2 > r * r || uLK[i].w < .004) continue; L *= inversesqrt(d2 + .0001); float a = 1. - d2 / (r * r); a *= a * uLK[i].w * smoothstep(uLD[i].w, mix(uLD[i].w, 1., .45), dot(-L, uLD[i].xyz)) * clamp(dot(nn, L) * .86 + .14, 0., 1.); if (a < .003) continue;
 ${Array.from({ length: NC }, (_, i) => `    if (abs(float(i) - uLC.${'xz'[i]}) < .5) a *= mix(1., cienL(uLM${i}, uLX${i} * vec4(P + nn * .05, 1.)), uLC.${'yw'[i]});\n`).join('')}    s += uLK[i].rgb * a; }
   return s * uLN.y; }
 `;
-  const POZ = 'varying highp vec3 vPL; varying vec3 vNL;\n';
   { const L = TH.ShaderLib.lambert, T = TH.ShaderLib.toon;
-    L.vertexShader = POZ + L.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvPL = mvPosition.xyz; vNL = transformedNormal;'); L.fragmentShader = POZ + L.fragmentShader.replace('void main() {', GLSL + 'void main() {').replace('#include <aomap_fragment>', 'reflectedLight.directDiffuse += diffuseColor.rgb * lampy(vPL, normalize(vNL));\n\t#include <aomap_fragment>');
-    T.fragmentShader = T.fragmentShader.replace('void main() {', GLSL + 'void main() {').replace('#include <aomap_fragment>', 'reflectedLight.directDiffuse += diffuseColor.rgb * lampy(-vViewPosition, normal);\n\t#include <aomap_fragment>'); }
+    for (const q of [L, T]) q.fragmentShader = q.fragmentShader.replace('void main() {', GLSL + 'void main() {').replace('#include <aomap_fragment>', 'reflectedLight.directDiffuse += diffuseColor.rgb * lampy(-vViewPosition, normal);\n\t#include <aomap_fragment>'); }
 
   let g = null, zT = 0, T = 0, klatka = 0, bezS = 0; const sloty = Array.from({ length: N }, () => ({ z: null, v: 0, cel: 0, p: new TH.Vector3(), d: new TH.Vector3(0, -1, 0), k: new TH.Color(), r: 1, m: 0, sn: -2, c: 0 })), halogeny = [], cienie = [];
   // źródło: { x, y, z, r zasięg, m siła, k barwa, sn cosinus połowy snopa (-2 świeci wszędzie), dx dy dz kierunek, c czy może rzucać cień, id }
@@ -103,7 +101,7 @@ ${Array.from({ length: NC }, (_, i) => `    if (abs(float(i) - uLC.${'xz'[i]}) <
     if (slonceT) f0.call(sm, L, scena, cam); if (lampT && Jakosc.q.cienie > 1) cienie.forEach((c, i) => { if (!c.s || !c.s.v || !c.v && !c.cel) return; const s = c.s, l = c.l, R = s.r, pion = s.d.y < -.9; l.position.copy(s.p); l.target.position.copy(s.p).add(s.d); l.distance = R; l.angle = pion ? 1.2 : Math.min(1.1, Math.acos(cl(s.sn, -.2, .99)) * 1.04); l.shadow.bias = 0; l.updateMatrixWorld(); l.target.updateMatrixWorld();
       for (const t of World.tiles.values()) for (const o of t.group.children) { const q = o.userData.sphere; if (!q || !o.visible) continue; if (Math.hypot(q.center.x + t.x - s.p.x, q.center.z + t.z - s.p.z) - q.radius > R * .8 || o.userData.small) { o.visible = false; ukryte.push(o); } }
       sm.needsUpdate = true; f0.call(sm, [l], scena, cam); for (const o of ukryte) o.visible = true; ukryte.length = 0; c.swiezy = 0; });
-    sm.needsUpdate = false; if (NC) { const C = U.uLC.value; cienie.forEach((c, i) => { const on = c.s && c.l.shadow.map && !c.swiezy && Jakosc.q.cienie > 1; C.setComponent(i * 2, on ? map[sloty.indexOf(c.s)] ?? -1 : -1); C.setComponent(i * 2 + 1, on ? c.v : 0); U['uLM' + i].value = c.l.shadow.map ? c.l.shadow.map.texture : null; U['uLX' + i].value.multiplyMatrices(c.l.shadow.matrix, cam.matrixWorld); }); }
+    sm.needsUpdate = false; if (NC) { const C = U.uLC.value; cienie.forEach((c, i) => { const on = c.s && c.l.shadow.map && !c.swiezy && Jakosc.q.cienie > 1; C.setComponent(i * 2, on ? map[sloty.indexOf(c.s)] ?? -1 : -1); C.setComponent(i * 2 + 1, on ? c.v : 0); U['uLM' + i].value = c.l.shadow.map ? c.l.shadow.map.depthTexture : null; U['uLX' + i].value.multiplyMatrices(c.l.shadow.matrix, cam.matrixWorld); }); }
   }
 
   // kierunkowe światło idzie za graczem; jego mapa cieni przesuwa się o całe punkty, żeby krawędzie cieni nie drżały

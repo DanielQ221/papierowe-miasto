@@ -5,7 +5,7 @@ const Tex = (() => {
   const K = { tynk: 5, stiuk: 3, cegla: 2.2, luska: 2.5, dachowka: 2.2, jade: 3, deski: 1.8, boazeria: 1.3, kamien: 2.8, bruk: 1.9, kora: 1.7, skala: 6, liscie: 3.2, siatka: 3, blacha: 2, gont: 2.4, plotno: 1.1, dzins: 1, wlosy: .5, futro: .42, dzianina: .34, paski: .46, kropki: .5, kratka: .5, gwiazdki: .66, serduszka: .6, kwiatki: .62, galaz: 1, iglak: 1, pioro: 1, lakier: 1 };
   if (LU) Object.assign(K, { paski: .17, kropki: .16, kratka: .2, gwiazdki: .24, serduszka: .22, kwiatki: .24, dzianina: .2 });
   const Z = { laka: 5, kwiaty: 6, jesien: 4, mech: 5, lawenda: 5, ziemia: 5, piasek: 5, wisnia: 5, plac: 3.2, skala: 9, asfalt: 9 }, KN = Object.keys(K), ZN = Object.keys(Z), OK = window.THREE;
-  const blankA = () => { const t = new TH.DataTexture2DArray(new Uint8Array([127, 127, 127, 255]), 1, 1, 1); t.format = TH.RGBAFormat; t.type = TH.UnsignedByteType; return t; };
+  const blankA = () => { const t = new TH.DataArrayTexture(new Uint8Array([127, 127, 127, 255]), 1, 1, 1); t.format = TH.RGBAFormat; t.type = TH.UnsignedByteType; return t; };
   const uK = { value: null }, uZ = { value: null }, uOn = { value: 0 }, imgs = {}, wait = []; let done = false;
   // materiały liczone w szkle, bez obrazka: metal, chrom, guma z bieżnikiem, plastik, skóra ze szwami, mat, karbon, ciemne szkło, kratka
   const EX = { metal: 100, chrom: 101, opona: 102, plastik: 103, skora: 104, mat: 105, karbon: 106, szkloc: 107, kratka2: 108, szew: 109 }, uNiebo = { value: new (window.THREE ? window.THREE.Vector3 : Object)(1, 1, 1) };
@@ -21,7 +21,7 @@ const Tex = (() => {
     lakier() {},
   };
   async function one(n) { try { const r = await fetch('tex/' + n + '.webp'); if (!r.ok) return null; const b = await r.blob(), u = URL.createObjectURL(b), i = new Image(); i.src = u; await i.decode(); URL.revokeObjectURL(u); return i; } catch { return null; } }
-  function pack(names, list, S, uni) { const D = new Uint8Array(S * S * 4 * names.length).fill(127), c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }); let ok = 0; names.forEach((n, i) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, S, S); if (list[i]) { g.drawImage(list[i], 0, 0, S, S); ok++; } else { g.fillStyle = '#7f7f7f'; g.fillRect(0, 0, S, S); if (CLOTH[n]) { g.save(); g.scale(S / 256, S / 256); CLOTH[n](g); g.restore(); } } const d = g.getImageData(0, 0, S, S).data; for (let y = 0; y < S; y++) D.set(d.subarray(y * S * 4, (y + 1) * S * 4), (i * S + (S - 1 - y)) * S * 4); }); const t = new TH.DataTexture2DArray(D, S, S, names.length); t.format = TH.RGBAFormat; t.type = TH.UnsignedByteType; t.wrapS = t.wrapT = TH.RepeatWrapping; t.minFilter = TH.LinearMipmapLinearFilter; t.magFilter = TH.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; uni.value = t; return ok; }
+  function pack(names, list, S, uni) { const D = new Uint8Array(S * S * 4 * names.length).fill(127), c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }); let ok = 0; names.forEach((n, i) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, S, S); if (list[i]) { g.drawImage(list[i], 0, 0, S, S); ok++; } else { g.fillStyle = '#7f7f7f'; g.fillRect(0, 0, S, S); if (CLOTH[n]) { g.save(); g.scale(S / 256, S / 256); CLOTH[n](g); g.restore(); } } const d = g.getImageData(0, 0, S, S).data; for (let y = 0; y < S; y++) D.set(d.subarray(y * S * 4, (y + 1) * S * 4), (i * S + (S - 1 - y)) * S * 4); }); const t = new TH.DataArrayTexture(D, S, S, names.length); t.format = TH.RGBAFormat; t.type = TH.UnsignedByteType; t.wrapS = t.wrapT = TH.RepeatWrapping; t.minFilter = TH.LinearMipmapLinearFilter; t.magFilter = TH.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; uni.value = t; return ok; }
   // pobiera obrazki w tle; gra działa też bez nich
   async function load(gl2, roz = 1024) {
     const raw = ['woda', 'morze', 'jodelka', 'mozaika', 'kafle', 'deski', 'tatami', 'shoji', 'runy', 'cegla', 'boazeria'], q = [...KN.map(n => CLOTH[n] ? null : 'k-' + n), ...ZN.map(n => 'z-' + n), ...raw.map(n => 'o-' + n)], out = []; let i = 0;
@@ -73,7 +73,7 @@ vec3 swiat(vec3 d) { float a = atan(d.x, d.z), dom = .05 + .05 * step(.45, fract
         else { vec2 q = fract(vTp.xy * 17. + vec2(floor(vTp.y * 17.) * .5, 0.)); outgoingLight = c * lum * (.5 + 1.5 * step(.8, max(abs(q.x - .5), abs(q.y - .5)) * 2.)); }
       }
 #ifdef USE_COLOR
-      if (distance(vColor, vec3(.6627, .8588, .9098)) < .02 || distance(vColor, vec3(.5765, .7608, .8235)) < .02) { vec3 ws = (vec4(reflect(-vv, normal), 0.) * viewMatrix).xyz; outgoingLight = vec3(.018, .026, .034) + swiat(ws) * (.24 + .7 * pow(rim, 3.)) + totalEmissiveRadiance; }
+      if (distance(vColor.rgb, vec3(.6627, .8588, .9098)) < .02 || distance(vColor.rgb, vec3(.5765, .7608, .8235)) < .02) { vec3 ws = (vec4(reflect(-vv, normal), 0.) * viewMatrix).xyz; outgoingLight = vec3(.018, .026, .034) + swiat(ws) * (.24 + .7 * pow(rim, 3.)) + totalEmissiveRadiance; }
 #endif
       gl_FragColor = vec4( outgoingLight, diffuseColor.a );`);
   }

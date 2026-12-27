@@ -48,8 +48,8 @@ void main() { float a = atan(vQ.x, vQ.z), h = vQ.y; vec2 q = vec2(a * 4., h * .0
     ustaw(styl);
   }
   // cieniowanie: łagodne przejście jak na prawdziwej bryle albo cztery płaskie tony jak w kreskówce
-  function rampy() { const n = 64, D = new Uint8Array(n * 3); for (let i = 0; i < n; i++) { const l = i / (n - 1) * 2 - 1; for (let c = 0; c < 3; c++) D[i * 3 + c] = 255 * (styl !== 'rys' ? Math.pow(Math.max(0, (l + .06) / 1.06), [.92, .98, 1.04][c]) : l < -.35 ? 0 : l < .1 ? .22 : l < .55 ? .72 : 1); } return D; }
-  function nowaRampa() { const t = new TH.DataTexture(rampy(), 64, 1, TH.RGBFormat); t.minFilter = t.magFilter = TH.LinearFilter; t.generateMipmaps = false; t.unpackAlignment = 1; t.needsUpdate = true; return t; }
+  function rampy() { const n = 64, D = new Uint8Array(n * 4).fill(255); for (let i = 0; i < n; i++) { const l = i / (n - 1) * 2 - 1; for (let c = 0; c < 3; c++) D[i * 4 + c] = 255 * (styl !== 'rys' ? Math.pow(Math.max(0, (l + .06) / 1.06), [.92, .98, 1.04][c]) : l < -.35 ? 0 : l < .1 ? .22 : l < .55 ? .72 : 1); } return D; }
+  function nowaRampa() { const t = new TH.DataTexture(rampy(), 64, 1, TH.RGBAFormat); t.minFilter = t.magFilter = TH.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; }
   function ustaw(s) { styl = /^(rys|sa)$/.test(s) ? s : 'real'; kolor(); if (rampa) { rampa.image.data.set(rampy()); rampa.needsUpdate = true; } for (const q of TUSZ) q.visible = styl === 'rys'; if (niebo) niebo.visible = gory.visible = styl !== 'rys'; if (typeof World !== 'undefined' && World.przebierz) World.przebierz(); }
   // styl realistyczny: czyste, żywe barwy z lekkim ciepłem słońca i wyraźniejszym kontrastem; bajkowy jest o ton słodszy
   function kolor() { const q = uKol.value, n = typeof dusk === 'undefined' ? 0 : dusk.value; if (styl === 'sa') q.set(1.05 - n * .15, .22 * (1 - n), .16 - n * .08, 0); else if (styl === 'real') q.set(1.16, .12 * (1 - n), .06, 0); else q.set(1, 0, 0, 0); }
