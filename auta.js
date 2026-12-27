@@ -164,7 +164,7 @@ const Auta = (() => {
   const NOWE = ['lazik', 'wyprawa', 'busik', 'farmer', 'retro', 'retrohb', 'retrokombi'].filter(Zas.ma), losowe = () => [NOWE.length && Math.random() < .24 ? los(NOWE) : los(ULICA), los(LAK)];
   // radiowóz: osobowy, terenowy albo motocykl z policjantem w siodle
   const COP = { skin: '#eebb95', hair: '#5a3b28', top: '#1e3566', leg: '#1d2c4d', shoe: '#26242b', style: 'czapka', cap: '#1e3566', badge: 1, vest: 1 };
-  function jezdziec(g, p) { const m = human({ ...COP, skin: los(['#eebb95', '#f6cfb0', '#c98d5b', '#8f5f42']), ...p }, .68); g.userData.auto = 1; mount(g, m); return g; }
+  function jezdziec(g, p) { const m = human({ ...COP, skin: los(['#eebb95', '#f6cfb0', '#c98d5b', '#8f5f42']), ...p }, LUDZ); g.userData.auto = 1; mount(g, m); return g; }
   function radiowoz(kto, rodzaj) { const k = rodzaj || los(['policja', 'policja', 'policja', 'policjasuv', 'policjasuv', 'policjamoto']), g = car(k, '#dde2e7', '', kto); if (kto && k === 'policjamoto') jezdziec(g); g.userData.rodzaj = k; return g; }
   return { N, TYP, LAK, losowe, radiowoz, jezdziec, ma: k => k in TYP, zbuduj, moto, kolo, napis, dane, plat, pas, oko, wycDaj, wycRuch };
 })();

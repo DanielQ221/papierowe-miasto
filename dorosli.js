@@ -68,7 +68,7 @@ const Dorosli = (() => {
   const NOWE = { 0: 'Nina', 1: 'Kamil', 2: 'Daria', 3: 'Oskar', 8: 'Monika' };
   const IMIE = { Hania: 'Nina', Kuba: 'Kamil', Zosia: 'Daria', Olek: 'Oskar', Lena: 'Monika' };
   const MOWA = { Nina: ['Po zmroku trzymaj się oświetlonych ulic.', 'Wczoraj znowu strzelali przy rondzie.'], Kamil: ['Dobre auto trzymaj w garażu, bo zniknie.', 'Zbrojownia? Czerwony szyld, blisko komendy.'], Daria: ['Policja nie nadąża. Miej oczy dookoła głowy.', 'Słyszałam syreny całą noc.'], Oskar: ['Jak zaczną strzelać, chowaj się za autem.', 'Kamizelka to najlepszy zakup w tym mieście.'], Monika: ['Straż gasi dziś trzeci pożar.', 'Uważaj na ludzi w czerwonych bluzach.'] };
-  const ludzie = L => { if (on) for (const i in NOWE) L[i] = { ...dorosly(L[i]), name: NOWE[i] }; return L; };
+  const ludzie = L => { if (on) for (const i in NOWE) L[i] = { ...dorosly(L[i]), name: NOWE[i], size: Math.max(.95, L[i].size || 1) }; return L; };
 
   return { DZIECI, get on() { return on; }, PRE: on ? 'pm18-' : 'pm-', menu, wejdz, wyjdz, jest, wczytaj, ustaw, zapiszUstaw, wyglad, ludzie, imie: n => on && IMIE[n] || n, mowa: n => MOWA[n], gotowe: () => !!dane().pin, init(w) { okno = w; }, skrot };
 })();

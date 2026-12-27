@@ -17,17 +17,17 @@ function sticker(src, r = 9) {
 }
 
 const PEOPLE = [
-  { name: 'Hania', skin: '#f6cfb0', hair: '#8a4b2a', top: '#e5483a', leg: '#3f5f9e', style: 'kitki' },
-  { name: 'Kuba', skin: '#f1c39f', hair: '#e0a63c', top: '#1f8a8c', leg: '#6b4a3a', style: 'czapka', cap: '#ffc93c' },
-  { name: 'Zosia', skin: '#b97a50', hair: '#2f2320', top: '#ffc93c', leg: '#a4478f', style: 'loki' },
-  { name: 'Olek', skin: '#f6d2b8', hair: '#3b2a24', top: '#7fb74e', leg: '#4a4a66', style: 'jez' },
-  { name: 'Pani Basia', skin: '#f3c7a6', hair: '#c9c3bd', top: '#8e5aa8', leg: '#8e5aa8', style: 'kok' },
+  { name: 'Hania', skin: '#f6cfb0', hair: '#8a4b2a', top: '#e5483a', leg: '#3f5f9e', style: 'kitki', size: .8 },
+  { name: 'Kuba', skin: '#f1c39f', hair: '#e0a63c', top: '#1f8a8c', leg: '#6b4a3a', style: 'czapka', cap: '#ffc93c', size: .84 },
+  { name: 'Zosia', skin: '#b97a50', hair: '#2f2320', top: '#ffc93c', leg: '#a4478f', style: 'loki', size: .82 },
+  { name: 'Olek', skin: '#f6d2b8', hair: '#3b2a24', top: '#7fb74e', leg: '#4a4a66', style: 'jez', size: .86 },
+  { name: 'Pani Basia', skin: '#f3c7a6', hair: '#c9c3bd', top: '#8e5aa8', leg: '#8e5aa8', style: 'kok', size: .95 },
   { name: 'Pan Tadek', skin: '#eebb95', hair: '#6d625c', top: '#f0f0ea', leg: '#46506b', style: 'wasy' },
-  { name: 'Majster Zbyszek', skin: '#e9b48c', hair: '#5a3b28', top: '#f08a24', leg: '#355070', style: 'kask', cap: '#ffc93c' },
-  { name: 'Policjantka Anna', skin: '#f3c7a6', hair: '#7a4a2c', top: '#23407a', leg: '#1d2c4d', style: 'czapka', cap: '#23407a' },
-  { name: 'Lena', skin: '#8d5a3a', hair: '#1f1715', top: '#ff8fa3', leg: '#2e7f86', style: 'kitki' },
-  { name: 'Pani doktor Ewa', skin: '#f6cfb0', hair: '#a63f22', top: '#ffffff', leg: '#6fb7c8', style: 'loki' },
-  { name: 'Strażak Marek', skin: '#eebb95', hair: '#3b2a24', top: '#b52a22', leg: '#2f2a33', style: 'kask', cap: '#e5483a' },
+  { name: 'Majster Zbyszek', skin: '#e9b48c', hair: '#5a3b28', top: '#f08a24', leg: '#355070', style: 'kask', cap: '#ffc93c', size: 1.03 },
+  { name: 'Policjantka Anna', skin: '#f3c7a6', hair: '#7a4a2c', top: '#23407a', leg: '#1d2c4d', style: 'czapka', cap: '#23407a', size: .98 },
+  { name: 'Lena', skin: '#8d5a3a', hair: '#1f1715', top: '#ff8fa3', leg: '#2e7f86', style: 'kitki', size: .78 },
+  { name: 'Pani doktor Ewa', skin: '#f6cfb0', hair: '#a63f22', top: '#ffffff', leg: '#6fb7c8', style: 'loki', size: .97 },
+  { name: 'Strażak Marek', skin: '#eebb95', hair: '#3b2a24', top: '#b52a22', leg: '#2f2a33', style: 'kask', cap: '#e5483a', size: 1.05 },
 ];
 Dorosli.ludzie(PEOPLE);
 function drawPerson(p) {
