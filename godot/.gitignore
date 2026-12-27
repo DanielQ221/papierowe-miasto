@@ -1,0 +1,8 @@
+.godot/
+budowa/
+*.apk
+*.exe
+*.pck
+*.keystore
+*.jks
+export_credentials.cfg
