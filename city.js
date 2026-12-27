@@ -223,7 +223,7 @@ const City = (() => {
   const RADIO = [['Radio Kredka', 'miasto'], ['Disco Papier', 'disco'], ['Rock na kartce', 'rock'], ['Radio Bajka', 'bajka'], ['Radio Lizak', 'slodycze'], ['Nocne granie', 'noca'], ['Kołysanki', 'dom']];
   function resp(n) { c.resp += n; K.save(); }
   let runM = 0, carM = 0, px = 0, pz = 0, weak = 0; function fitTick(dt) {
-    const q = Math.hypot(you.x - px, you.z - pz); px = you.x; pz = you.z; if (q < 4) { if (!you.car || you.car.kind === 'rower') { if ((runM += q) > 260) { runM = 0; K.xp('kondycja'); } } else if ((carM += q) > 900) { carM = 0; K.xp('jazda'); } }
+    const q = Math.hypot(you.x - px, you.z - pz); px = you.x; pz = you.z; if (q < 4) { if (you.wet && !you.car) { /* pływanie liczy umiejetnosci.js */ } else if (!you.car || you.car.kind === 'rower') { if ((runM += q) > 260) { runM = 0; K.xp('kondycja'); } } else if (!you.car.g.userData.lodz && !you.car.g.userData.spec.fly && !you.car.g.userData.two && (carM += q) > 900) { carM = 0; K.xp('jazda'); } }
     // z pustym brzuchem albo bez snu bohater trafia pod opiekę lekarza
     const N = d().need; if (g.set.needs !== false && !Poz.w.niesm && !W && !Story.on && !g.open && (N.j <= 0 || N.e <= 0)) { if ((weak += dt) > 25) { weak = 0; K.fade(() => { Street.hospital('sily'); }, 900, 'Szpital'); } } else weak = 0;
   }

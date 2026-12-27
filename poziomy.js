@@ -85,6 +85,7 @@ const Poz = (() => {
   B('potrz', 'zdrowie', 'Potrzeby postaci', true, 'Jedzenie, sen, czystość, zabawa i przyjaciele. Wyłączone znikają z ekranu.');
   N('glod', 'zdrowie', 'Głód i pragnienie', ['Wolne', 'Średnie', 'Szybkie'], [.5, 1, 1.6], 'Jak szybko trzeba coś zjeść i wypić.', { wyl: 1 });
   N('zmecz', 'zdrowie', 'Zmęczenie', ['Wolne', 'Średnie', 'Szybkie'], [.5, 1, 1.6], 'Jak szybko postać robi się śpiąca.', { wyl: 1 });
+  B('zadysz', 'zdrowie', 'Zadyszka po biegu', true, 'Długi bieg męczy i postać na chwilę zwalnia. Trening wydłuża bieg.');
   N('obrg', 'zdrowie', 'Obrażenia gracza', ['Lekkie', 'Średnie', 'Poważne'], [.6, 1, 1.5], 'Jak mocno bolą upadki i uderzenia.');
   N('obrn', 'zdrowie', 'Obrażenia NPC', ['Lekkie', 'Średnie', 'Poważne'], [.6, 1, 1.5], 'Jak mocno upadki i uderzenia szkodzą innym.');
   B('niesm', 'zdrowie', 'Nic ci nie może się stać', false, 'Postać nie traci zdrowia i nie trafia do szpitala.');
