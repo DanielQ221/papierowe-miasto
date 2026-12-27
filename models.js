@@ -243,11 +243,11 @@ function robocze(k, p, R, light) {
 }
 const bareKit = k => { k.mt = {}; return k; };
 const kitOf = new Map(); const memo = (k, f) => { if (!kitOf.has(k)) kitOf.set(k, f()); return kitOf.get(k); };
-const bodyOf = p => memo('h' + JSON.stringify([p.skin, p.hair, p.top, p.leg, p.style, p.cap, p.vest, p.bag, p.skirt, p.short, p.badge, p.wings, p.cape, p.crown, p.bow, p.glasses, p.eye, p.pat, p.lpat, p.shoe, p.hat, p.fat, p.beard, p.tie, p.dress, p.purse, p.pearl, p.frec, p.coat, p.scarf, p.chusta, p.sun, p.cane, p.old, p.rob, p.apr, LU ? [p.kind, (p.size || 1) < .9] : 0]), () => { const k = humanKit(p); k.slim(); k.dla = p; return k; });
+const bodyOf = p => memo('h' + JSON.stringify([p.skin, p.hair, p.top, p.leg, p.style, p.cap, p.vest, p.bag, p.skirt, p.short, p.badge, p.wings, p.cape, p.crown, p.bow, p.glasses, p.eye, p.pat, p.lpat, p.shoe, p.hat, p.fat, p.beard, p.tie, p.dress, p.purse, p.pearl, p.frec, p.coat, p.scarf, p.chusta, p.sun, p.cane, p.old, p.rob, p.apr, LU ? [p.kind, (p.size || 1) < .9] : 0]), () => { const k = Chod.kostki(humanKit(p)); k.slim(); k.dla = p; return k; });
 // w wolnej chwili szyje następnych mieszkańców, żeby gra nie szarpała, gdy ktoś się pojawi
 const warm = () => { for (const t in FOLK) { const L = FOLK[t]; for (const n of [1, 2]) { const p = L[(L.at + n) % L.length]; if (!p.ok) { p.ok = 1; bodyOf(p); return true; } } } return false; };
 // GLOWA: głowa jest mniejsza niż w lalce, dzięki temu człowiek ma naturalne proporcje; dzieci mają ją trochę większą
-const GLOWA = LU ? Real.GL : .76, human = (p, scale = 1) => { const g = rigged(bodyOf(p), HB || Real.KOSCI), z = p.size || 1; g.scale.setScalar(scale * z); g.userData.kind = 'human'; g.userData.osoba = p; g.userData.bones[2].scale.setScalar(GLOWA * (z < .9 ? LU ? 1.3 : 1.1 : 1)); return g; };
+let KOSCIEC = null; const GLOWA = LU ? Real.GL : .76, human = (p, scale = 1) => { const g = rigged(bodyOf(p), KOSCIEC ||= Chod.KOSTKI(HB || Real.KOSCI)), z = p.size || 1; g.scale.setScalar(scale * z); g.userData.kind = 'human'; g.userData.osoba = p; g.userData.bones[2].scale.setScalar(GLOWA * (z < .9 ? LU ? 1.3 : 1.1 : 1)); return g; };
 const SKINS = ['#f6cfb0', '#f1c39f', '#e2a97e', '#b97a50', '#8d5a3a', '#f3d3bd'], HAIR = ['#2f2320', '#5a3b28', '#8a4b2a', '#e0a63c', '#c9c3bd', '#a63f22'], TOPS = ['#e5483a', '#1f8a8c', '#ffc93c', '#7fb74e', '#8e5aa8', '#f08a24', '#3f8fd2', '#ff8fa3', '#f0f0ea'], LEGS = ['#3f5f9e', '#6b4a3a', '#4a4a66', '#355070', '#2e7f86', '#7a4a6a'];
 // mieszkańcy: talia stu różnych ludzi, wydawana po kolei, więc nikt się nie powtarza
 const FOLK = { M: [], W: [], B: [], G: [] }, BOYS = 'Kuba Olek Staś Bartek Franek Maciek Kacper Antek Wojtek Leon Tymek Igor Adaś Filip', GIRLS = 'Ala Nela Iga Ania Julka Tosia Zosia Hania Lena Maja Pola Ola Basia Amelka';
@@ -265,12 +265,12 @@ const someone = (r, name) => { let q = 0; for (let i = 0; i < 8; i++) q = r(); l
 // ręka (3 lewa, 5 prawa) albo noga (7, 9) sięga dokładnie do punktu podanego w układzie postaci
 const iq = TH && new TH.Quaternion(), iq2 = TH && new TH.Quaternion(), iv = TH && new TH.Vector3(), iw = TH && new TH.Vector3(), ix = TH && new TH.Vector3(1, 0, 0);
 function reach(B, i, x, y, z, k, out = .5) {
-  const arm = i < 7, sd = i === 3 || i === 7 ? 1 : -1, L1 = arm ? LU ? .4005 : .412 : .46, L2 = arm ? .43 : .59; iv.set(x, y, z).sub(B[0].position); if (arm) iv.sub(B[1].position).applyQuaternion(iq.copy(B[1].quaternion).invert()); iv.sub(B[i].position); const d = Math.min(iv.length(), (L1 + L2) * .995), c = Math.max(Math.abs(L1 - L2) + .02, arm ? Math.sqrt(Math.max(.01, d * d - .015)) : d); iv.normalize();
+  const arm = i < 7, sd = i === 3 || i === 7 ? 1 : -1, L1 = arm ? LU ? .4005 : .412 : .46, L2 = arm ? .43 : .59; iv.set(x, y, z).sub(B[0].position).applyQuaternion(iq.copy(B[0].quaternion).invert()); if (arm) iv.sub(B[1].position).applyQuaternion(iq.copy(B[1].quaternion).invert()); iv.sub(B[i].position); const d = Math.min(iv.length(), (L1 + L2) * .995), c = Math.max(Math.abs(L1 - L2) + .02, arm ? Math.sqrt(Math.max(.01, d * d - .015)) : d); iv.normalize();
   const A = Math.acos(clamp((L1 * L1 + c * c - L2 * L2) / (2 * L1 * c), -1, 1)), K = PI - Math.acos(clamp((L1 * L1 + L2 * L2 - c * c) / (2 * L1 * L2), -1, 1)), a = arm ? A : -A, b = arm ? -K : K; // łokieć w tył, kolano w przód
   if (arm) iw.set(sd * .025, -L2, 0).applyAxisAngle(ix, b).add(iq2.set(0, 0, 0, 1) && _p.set(sd * (LU ? .02 : .1), -.4, 0)); else iw.set(0, -L2, .04).applyAxisAngle(ix, b).add(_p.set(0, -.46, 0)); iw.applyAxisAngle(ix, a).normalize(); iq.setFromUnitVectors(iw, iv); if (arm) iq.premultiply(iq2.setFromAxisAngle(iv, sd * out)); iq.multiply(iq2.setFromAxisAngle(ix, a)); k < 1 ? B[i].quaternion.slerp(iq, k) : B[i].quaternion.copy(iq); iq2.setFromAxisAngle(ix, b); k < 1 ? B[i + 1].quaternion.slerp(iq2, k) : B[i + 1].quaternion.copy(iq2);
 }
 // środek dłoni (3 lewa, 5 prawa) w układzie postaci; rzecz trzymana w ręce leży właśnie tam, więc nie wisi w powietrzu
-function dlon(B, i, o) { const sd = i === 3 ? 1 : -1; return o.set(sd * .025, LU ? -.45 : -.47, LU ? .02 : .03).applyQuaternion(B[i + 1].quaternion).add(B[i + 1].position).applyQuaternion(B[i].quaternion).add(B[i].position).applyQuaternion(B[1].quaternion).add(B[1].position).add(B[0].position); }
+function dlon(B, i, o) { const sd = i === 3 ? 1 : -1; return o.set(sd * .025, LU ? -.45 : -.47, LU ? .02 : .03).applyQuaternion(B[i + 1].quaternion).add(B[i + 1].position).applyQuaternion(B[i].quaternion).add(B[i].position).applyQuaternion(B[1].quaternion).add(B[1].position).applyQuaternion(B[0].quaternion).add(B[0].position); }
 // dłoń sięga do punktu, a rzecz m (uchwyt w zerze, dziecko postaci) trafia do tej dłoni
 function doReki(m) { if (m.userData.reka) return m; m.userData.reka = 1; m.traverse(q => { if (q.material === Mat.toon) q.material = Mat.reka; else if (q.material === Mat.inkFine || q.material === Mat.ink) q.material = Mat.inkR; }); return m; }
 function wDloni(u, m, i, x, y, z, rx = 0, ry = 0, rz = 0, k = 1, out = .35) { doReki(m); reach(u.bones, i, x, y, z, k, out); dlon(u.bones, i, m.position); m.rotation.set(rx, ry, rz, 'YXZ'); }
@@ -290,9 +290,10 @@ function mimika(u, F, E, M, dt, how) {
   const mw = tk ? .16 + Math.abs(Math.sin(F.t * 13.7) * Math.sin(F.t * 5.3 + 1)) * 1.05 + Math.abs(Math.sin(F.t * 8.1)) * .25 : 0; M.scale.set((tk ? .72 + Math.sin(F.t * 7.3) * .2 : .5 + Math.max(0, C[4] - .1) * .55) * C[5], Math.max(mw, C[4] * 1.35), tk || C[4] > .3 ? 1 : .2);
 }
 const REKZ = LU ? .012 : .06; // ręce luźno wzdłuż ciała
+const INNE = new Set(['bike', 'sit', 'lie', 'use', 'eat', 'dance', 'cheer', 'down', 'kneel', 'stop']); // pozy, które same ustawiają nogi
 function moveHuman(u, dt, v, how) {
   const F = u.f || (u.f = { b: 1 + Math.random() * 4, t: 0 }), E = u.bones[11], M = u.bones[12]; F.t += dt; if ((F.b -= dt) < -.16) F.b = 1.6 + Math.random() * 3.6; mimika(u, F, E, M, dt, how);
-  const wst = v < -.3 ? -1 : 1; v = Math.abs(v); const B = u.bones, s = u.s || (u.s = { ph: Math.random() * 6, t: Math.random() * 9, a: 0, how: 0 }); s.t += dt; s.a += ((v > .3 ? Math.min(1.15, .45 + v / 11) : 0) - s.a) * Math.min(1, dt * 9); s.ph += wst * dt * (v > .3 ? 4.6 + v * .85 : 0) * (u.tempo || 1); const A = s.a, sn = Math.sin(s.ph), cs = Math.cos(s.ph), k = Math.min(1, dt * 12), br = Math.sin(s.t * 2) * .02;
+  const wst = v < -.3 ? -1 : 1; v = Math.abs(v); const B = u.bones, s = u.s || (u.s = { ph: Math.random() * 6, t: Math.random() * 9, a: 0, how: 0 }); s.t += dt; s.a += ((v > .3 ? Math.min(1.15, .45 + v / 11) : 0) - s.a) * Math.min(1, dt * 9); if (u.sat && how !== 'lie' || INNE.has(how)) { Chod.zero(u, dt); if (how !== 'bike' && how !== 'sit') s.ph += wst * dt * (v > .3 ? 5 : 0); } const A = s.a, sn = Math.sin(s.ph), cs = Math.cos(s.ph), k = Math.min(1, dt * 12), br = Math.sin(s.t * 2) * .02;
   const set = (i, x, y = 0, z = 0) => { const r = B[i].rotation; r.x += (x - r.x) * k; r.y += (y - r.y) * k; r.z += (z - r.z) * k; };
   if (u.sat && how !== 'lie') { set(7, -1.4, 0, .08); set(9, -1.4, 0, -.08); set(8, 1.25); set(10, 1.25); B[0].position.y = .8; if (how === 'rest') { const od = u.siad ? u.siad.odch || 0 : 0; set(1, -.06 - od); set(2, .04 + od * .75, Math.sin(s.t * .5) * .25); if (Siad.poza(u, B, k, s.t)) return; const wy = LU ? .83 : .87; reach(B, 3, .15, wy + br * .3, .3, k, .75); reach(B, 5, -.15, wy + br * .3, .27, k, .75); return; } }
   if (how !== 'sit' && how !== 'bike') s.bk = 0; else if (u.grip) s.bk = Math.min(1, (s.bk || 0) + dt * 3);
@@ -303,13 +304,10 @@ function moveHuman(u, dt, v, how) {
   if (how === 'down') { set(1, 0, 0, .05); set(2, -.1 + br, .35, .1); set(3, -.1, 0, 1.15); set(4, -.5); set(5, -.1, 0, -.7); set(6, -.3); set(7, -.15, 0, .16); set(8, .5); set(9, .05, 0, -.14); set(10, .15); B[0].position.y = 1.1; return; }
   if (how === 'kneel') { const w = Math.sin(s.t * 5); set(7, -1.5, 0, .1); set(8, 1.9); set(9, -.1); set(10, 1.7); set(1, .35); set(2, .25, w * .1); set(3, -1 + w * .15, 0, -.1); set(5, -1 - w * .15, 0, .1); set(4, -.5); set(6, -.5); B[0].position.y = .62; return; }
   if (how === 'stop') { set(1, 0); set(2, 0); set(5, -1.75, 0, -.35); set(6, -.1); set(3, br, 0, .06); set(4, -.18); for (const i of [7, 8, 9, 10]) set(i, 0); B[0].position.y = 1.1; return; }
-  if (Gest[how]) { set(7, -sn * A * .95); set(9, sn * A * .95); set(8, Math.max(0, cs) * A * 1.35 + .02); set(10, Math.max(0, -cs) * A * 1.35 + .02); B[0].position.y = 1.1 + Math.abs(cs) * A * .13 - A * .05 + (A < .1 ? br : 0); if (u.sat) { set(7, -1.4, 0, .08); set(9, -1.4, 0, -.08); set(8, 1.25); set(10, 1.25); B[0].position.y = .8; } Gest[how](set, s, sn, A, u); return; }
-  if (how === 'jump') { set(7, -.7); set(9, .3); set(8, .9); set(10, .7); set(3, -.4, 0, 2); set(5, -.4, 0, -2); set(4, -.3); set(6, -.3); set(1, .05); set(2, -.15); B[0].position.y = 1.1; return; }
-  set(7, -sn * A * .95); set(9, sn * A * .95); set(8, Math.max(0, cs) * A * 1.35 + .02); set(10, Math.max(0, -cs) * A * 1.35 + .02);
-  if (how === 'carry') { set(3, -.55, 0, .05); set(5, -.55, 0, -.05); set(4, -.25); set(6, -.25); } else set(3, sn * A * .9 + br, 0, REKZ); if (how === 'wave') { set(5, -.2, 0, -2.5); set(6, -.2, 0, Math.sin(s.t * 9) * .45); } else if (how !== 'carry') { set(5, -sn * A * .9 - br, 0, -REKZ); set(6, -.18 - A * .75); } if (how !== 'carry') set(4, -.18 - A * .75);
-  const bg = how || u.sat ? 0 : clamp((v - 4.2) / 3.6, 0, 1); if (bg) { // bieg: tułów pochylony, łokcie zgięte, kolana wysoko, pięty do tyłu
-    for (const [i, q, c] of [[7, -sn, cs], [9, sn, -cs]]) { set(i, q * (.95 + .12 * bg) - .22 * bg); set(i + 1, Math.max(0, c) * (1.3 + .75 * bg) + .1 + .18 * bg); } set(3, sn * (.9 + .2 * bg), 0, .1); set(5, -sn * (.9 + .2 * bg), 0, -.1); set(4, -.9 - .75 * bg); set(6, -.9 - .75 * bg); set(1, .12 + .15 * bg, sn * .2, 0); set(2, -.1 - .1 * bg, -sn * .16); B[0].position.y = 1.08 + Math.abs(cs) * (.1 + .07 * bg); return; }
-  set(1, A * .12, sn * A * .14); set(2, -A * .08, A > .1 ? -sn * A * .1 : Math.sin(s.t * .6) * .35, Math.sin(s.t * .9) * .04); B[0].position.y = 1.1 + Math.abs(cs) * A * .13 - A * .05 + (A < .1 ? br : 0);
+  if (how === 'jump') return Chod.skok(u, dt, v);
+  // chód, bieg i stanie: nogi liczy Chod, tu dochodzą gesty rąk
+  Chod.ladowanie(s); const C = Chod.nogi(u, dt, v, wst); if (Gest[how]) { Gest[how](set, s, sn, A, u); return; } Chod.gora(u, C, how === 'carry' ? 0 : how === 'wave' ? 3 : 1);
+  if (how === 'carry') { set(3, -.55, 0, .05); set(5, -.55, 0, -.05); set(4, -.25); set(6, -.25); } else if (how === 'wave') { set(5, -.2, 0, -2.5); set(6, -.2, 0, Math.sin(s.t * 9) * .45); }
 }
 
 // ---------- zwierzęta ----------

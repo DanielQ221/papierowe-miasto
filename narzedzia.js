@@ -94,7 +94,7 @@ const Narz = (() => {
   const T1 = [], T2 = [], T3 = [], T4 = [], T5 = [];
   // jedna klatka ruchu; u dane modelu postaci, w: { h wysokość muru, d jak daleko }
   function ustaw(u, n, t, w = {}, dt = .016) {
-    const c = K[n], B = u.bones; if (!c) return; P.h = w.h ?? 1; P.d = w.d ?? .95; t = Math.max(0, Math.min(c.len, t)); u.nk = u.nn === n ? Math.min(1, (u.nk || 0) + dt * 6) : 0; u.nn = n; const k = u.nk < 1 ? Math.min(1, .12 + u.nk) : 1, L = (x, y) => x + (y - x) * k;
+    const c = K[n], B = u.bones; if (!c) return; P.h = w.h ?? 1; P.d = w.d ?? .95; t = Math.max(0, Math.min(c.len, t)); u.nk = u.nn === n ? Math.min(1, (u.nk || 0) + dt * 6) : 0; u.nn = n; Chod.zero(u, dt); const k = u.nk < 1 ? Math.min(1, .12 + u.nk) : 1, L = (x, y) => x + (y - x) * k;
     tor(c.cialo, t, c.len, T1); B[0].position.y = L(B[0].position.y, T1[0]); B[1].rotation.set(L(B[1].rotation.x, T1[1]), L(B[1].rotation.y, T1[2]), L(B[1].rotation.z, 0)); B[2].rotation.set(L(B[2].rotation.x, T1[3]), L(B[2].rotation.y, -T1[2] * .4), L(B[2].rotation.z, 0));
     if (c.kolana) { reach(B, 7, .24, 0, .3, k); B[9].rotation.set(L(B[9].rotation.x, .1), 0, -.05); B[10].rotation.set(L(B[10].rotation.x, 1.75), 0, 0); B[0].position.y = L(B[0].position.y, .62); } else if (c.st) { tor(c.st, t, c.len, T2); reach(B, 7, T2[0], T2[1], T2[2], k); reach(B, 9, T2[3], T2[4], T2[5], k); } else { const s = Math.max(0, 1.05 - T1[0]); reach(B, 7, .24 + s * .1, 0, .08 + s * .25, k); reach(B, 9, -.24 - s * .1, 0, -.06 + s * .1, k); }
     const nz = u.narz, rz = u.rzecz;

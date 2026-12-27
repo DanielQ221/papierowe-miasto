@@ -61,11 +61,8 @@ const Bron = (() => {
   };
   function cios(n, k) { const a = n.u.ak || daj(n, ''); a.cios = { k, t: 0, bylo: 0, d: 0, v: 0 }; a.prz = 0; return CIOSY[k]; }
   const klucze = (B, k, t) => { for (const i in k) { const L = k[i]; B[i].rotation.set(kl(L, t, 1), kl(L, t, 2), kl(L, t, 3)); } };
-  function noga(B, u, a, v, dt) { // nogi liczone od stóp: działa w przysiadzie i przy chodzeniu bokiem
-    const kk = a.kk, ph = u.s ? u.s.ph : 0, A = cl(v / 3.2, 0, 1), sk = v > 5 ? .5 : .4; const wr = a.cios || a.w && a.w.typ === 'biala' ? 1.7 : 1, nk = a.nk || 0, yb = a.cios ? Styl.biodra(a) : 0; B[0].position.y = 1.1 - .46 * kk - .05 * nk * Math.max(0, 1 - kk) * wr + Math.abs(Math.cos(ph)) * A * .05 - yb; const sy = Math.sin(a.dy || 0), cy = Math.cos(a.dy || 0);
-    for (const s of [1, -1]) { const f = ph + (s > 0 ? 0 : PI), w = Math.sin(f) * A, li = Math.max(0, Math.cos(f)) * A, x = s * (.2 + .05 * kk), z = (s > 0 ? .22 : -.2) * (1 - A) * (Math.min(1, kk) * .9 + nk * .6 * wr); reach(B, s > 0 ? 7 : 9, x + a.lx * w * sk, .06 + li * .24, z + a.lz * w * sk, 1); }
-    void sy; void cy;
-  }
+  function noga(u, a) { // nogi liczy Chod: przysiad, postawa bojowa i krok w bok (w następnej klatce)
+    const kk = a.kk, nk = a.nk || 0, on = kk > .02 || nk > .05; u.kuc = kk; u.boj = nk * Math.max(0, 1 - kk) * (a.cios || a.w && a.w.typ === 'biala' ? 1.5 : 1); u.bdy = a.dy || 0; u.bio = a.cios ? Styl.biodra(a) : 0; if (on) { u.lx = a.lx; u.lz = a.lz; } else u.lx = undefined; }
   // wywoływane po zwykłej pozie: poprawia ręce, tułów i nogi. v prędkość chodu
   function poza(n, dt, v = 0) {
     const u = n.u, a = u.ak, B = u.bones; if (!a || u.kind !== 'human') return; const w = a.w, m = a.m, prt = a.prz > 0, k = r => Math.min(1, dt * r);
@@ -73,9 +70,9 @@ const Bron = (() => {
     a.ck += ((a.cel && !prt ? 1 : prt ? .35 : 0) - a.ck) * k(a.cel ? 13 : 8); a.kk += ((+a.kuca || 0) - a.kk) * k(a.osl ? 13 : 9); a.ow = (a.ow || 0) + ((a.osl ? 1 : 0) - (a.ow || 0)) * k(12); a.wyj = Math.min(1, a.wyj + dt * 3.6); a.kick *= Math.exp(-dt * 13); a.traf = Math.max(0, (a.traf || 0) - dt * 3.4); a.pk = (a.pk || 0) + ((a.cel ? a.pitch : 0) - (a.pk || 0)) * k(16);
     const dyC = a.cel ? cl(angD(a.yaw, n.rh ?? n.h), -1.25, 1.25) : 0; a.dy = (a.dy || 0) + (dyC - (a.dy || 0)) * k(16); const { ck, kk, pk, dy } = a, off = -.46 * kk - .05 * ck * Math.max(0, 1 - kk);
     if (a.prw) { a.rot0 = 1; Styl.przewrot(n, a); if (m) wDloni(n, a, dt, 0); return; } if (a.rot0 && !a.cios) { a.rot0 = 0; B[0].rotation.set(0, 0, 0); }
-    a.nk = Math.max(ck, (a.nk || 0) + ((a.cios && a.cios.k !== 'rzut' ? 1 : 0) - (a.nk || 0)) * k(16)); if (kk > .02 || a.nk > .05) noga(B, u, a, v, dt); const typ = w ? w.typ : 'biala', dl = typ === 'dluga' || typ === 'ramie';
+    a.nk = Math.max(ck, (a.nk || 0) + ((a.cios && a.cios.k !== 'rzut' ? 1 : 0) - (a.nk || 0)) * k(16)); noga(u, a); const typ = w ? w.typ : 'biala', dl = typ === 'dluga' || typ === 'ramie';
     // cios albo rzut prowadzi całe ciało
-    if (a.cios) { const c = CIOSY[a.cios.k]; if (c.k[0]) a.rot0 = 1; if (a.cios.k === 'rzut') { a.cios.t += dt; klucze(B, c.k, a.cios.t); if (m) wDloni(n, a, dt, 0); } else Styl.cios(n, a, dt, () => wDloni(n, a, dt, 0)); if (a.cios.t >= c.len) a.cios = null; return; }
+    if (a.cios) { const c = CIOSY[a.cios.k]; if (c.k[0]) a.rot0 = 1; if (a.cios.k === 'rzut') { a.cios.t += dt; klucze(B, c.k, a.cios.t); if (m) wDloni(n, a, dt, 0); } else Styl.cios(n, a, dt, () => wDloni(n, a, dt, 0)); if (a.cios.t >= c.len) { a.cios = null; if (u.s) u.s.ust = 0; } return; }
     if (a.ow > .02 && ck < .98) Styl.przyMurze(n, a, a.ow * (1 - ck), !!m && (dl || prt)); if (kk > .02 && typ === 'biala' && !m && ck < .05 && !a.osl) { B[1].rotation.x += .32 * kk; B[2].rotation.x -= .28 * kk; reach(B, 3, .26, 1.32 + off, .4, .8 * Math.min(1, kk), .5); reach(B, 5, -.26, 1.3 + off, .36, .8 * Math.min(1, kk), .5); }
     if (typ === 'biala' && ck > .05) { if (m) B[1].rotation.y += -.35 * ck; else Styl.garda(n, a, dt, ck, off); }
     if (a.traf > 0 && !u.reak) { const e = Math.sin(a.traf * PI) * .55; B[1].rotation.x -= e * .7; B[1].rotation.y += e * (a.trafS || 0); B[2].rotation.x += e * .5; }

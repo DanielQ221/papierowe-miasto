@@ -22,7 +22,7 @@ Silnik.zniszczenia = (() => {
     const wx = m[0] * C + m[2] * D, wz = -m[0] * D + m[2] * C; return { o, pol: [0, 1, 2].map(i => Math.max(.04, (hi[i] - lo[i]) / 2)), x: wx, y: m[1], z: wz, n };
   }
   const zwin = (at, pa, pb) => { const p = at.array, x = p[pa * 3], z = p[pa * 3 + 2]; for (let i = pa * 3; i < pb * 3; i += 3) { p[i] = x; p[i + 1] = -40; p[i + 2] = z; } odswiez(at, pa, pb); };
-  const odswiez = (at, pa, pb) => { const u = at.updateRange, o = pa * 3, e = pb * 3; if (u.count > 0) { const s = Math.min(u.offset, o), k = Math.max(u.offset + u.count, e); u.offset = s; u.count = k - s; } else if (at.needsUpd !== T) { u.offset = o; u.count = e - o; } at.needsUpd = T; at.needsUpdate = true; };
+  const odswiez = (at, pa, pb) => { if (at.updateRanges.length > 12) { at.clearUpdateRanges(); pa = 0; pb = at.count; } at.addUpdateRange(pa * 3, (pb - pa) * 3); at.needsUpdate = true; };
 
   // ---------- rzeczy kruche ----------
   const trojkaty = (idx, od, ile, pa) => { const l = new Array(ile); for (let i = 0; i < ile; i++) l[i] = idx[od + i] - pa; return l; };
@@ -68,7 +68,7 @@ Silnik.zniszczenia = (() => {
   function maska(g, w) { const u = g.userData, [y, z, len, sz, kat] = u.lod.k.mk, col = u.col || '#e5483a'; w.maska = 1; const kl = still(memo('maska' + [y, len, sz, col], () => { const k = new Kit(); k.mt = { [col]: 'lakier' }; k.rb(col, sz, .07, len, .03, 0, 0, len / 2); k.rb('#4a4550', sz * .8, .03, len * .8, .01, 0, -.05, len / 2, { f: 1 }); return k; }), Mat.inkFine), sil = still(memo('silnik' + [len, sz], () => { const k = new Kit(); k.box('#2a2630', sz * .92, .05, len * .92, 0, .01, len / 2); k.rb('#8f8a90', sz * .42, .16, len * .5, .04, 0, .07, len * .5); k.rb('#e5483a', sz * .3, .05, len * .3, .02, 0, .17, len * .5, { f: 1 }); k.rb('#38333a', sz * .2, .12, len * .26, .03, sz * .33, .06, len * .3); k.cyl('#cfcac4', .07, .1, -sz * .33, .08, len * .6, { n: 8 }); return k; }), Mat.inkFine); sil.position.set(0, y - .5, z); sil.rotation.x = kat; kl.position.set(0, y - .5 + .03, z); kl.rotation.x = -.3; u.bones[0].add(sil, kl); w.dod.push(sil, kl); w.klapa = kl; }
   function odpadnij(g, n, cicho) {
     const u = g.userData, w = kopia(g), [pa, pb] = u.lod.k.cz[n]; w.od.add(n); const at = w.own.position; if (!cicho && g.parent) { const G = w.L[0], tri = [], tu = []; for (const [geo, out] of [[G, tri], [w.L[1], tu]]) { const I = geo.index.array; for (let i = 0; i < I.length; i += 3) if (I[i] >= pa && I[i] < pb) out.push(I[i] - pa, I[i + 1] - pa, I[i + 2] - pa); } const q = wytnij(G, pa, pb, tri, tu, 0); g.updateMatrixWorld(true); a.set(q.x, q.y, q.z).applyMatrix4(g.matrixWorld); const R = Silnik.rzeczy.wlasny({ r: .26, h: .2, masa: .015, odbicie: .3, tarcie: .55, pol: q.pol, dzwiek: 'plastik' }, q.o, a.x, a.y, a.z, 0); R.q.copy(g.quaternion); R.budz(); const v = u.vsw || [0, 0]; R.v.set(v[0] * .55 + (Math.random() - .5) * 3, 2.4 + Math.random() * 2, v[1] * .55 + (Math.random() - .5) * 3); R.w.set((Math.random() - .5) * 9, (Math.random() - .5) * 9, (Math.random() - .5) * 9); luzne.push({ R, t: T }); }
-    zwin(at, pa, pb); at.updateRange.count = -1; }
+    zwin(at, pa, pb); at.clearUpdateRanges(); at.addUpdateRange(0, at.array.length); }
   // koło bez powietrza: i od 1 do 4
   function guma(g, i) { const u = g.userData; if (!u.bones || u.flak || !u.bones[i]) return 0; u.flak = i; u.bones[i].scale.set(1.18, .84, .84); if (u.lod && !u.two) kopia(g).flak = i; return 1; }
   function napraw(g) {

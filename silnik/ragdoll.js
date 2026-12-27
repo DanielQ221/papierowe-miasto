@@ -17,7 +17,7 @@ Silnik.ragdoll = (() => {
   // najbardziej wystające punkty każdej kości, liczone raz na model (człowiek albo zwierzę)
   function punkty(u) {
     const k = u.lod && u.lod.k; if (!k || !u.spocz) return null; const zr = k.wzor || k; if (zr.pkt) return zr.pkt; const A = (k.g || k.geo(true)).attributes, P = A.position.array, I = A.skinIndex.array, W = A.skinWeight && A.skinWeight.array, R = u.spocz.map(q => q.slice(1)), czl = u.kind === 'human', naj = R.map(() => null), O = [];
-    for (let v = 0; v < P.length / 3; v++) { let b = I[v * 4]; if (W && W[v * 4] < .75) continue; if (czl && b > 10) b = 2; const x = P[v * 3] - R[b][0], y = P[v * 3 + 1] - R[b][1], z = P[v * 3 + 2] - R[b][2], L = naj[b] ||= KIER.map(() => [-1e9, 0, 0, 0]); for (let i = 0; i < 26; i++) { const q = KIER[i], d = q[0] * x + q[1] * y + q[2] * z; if (d > L[i][0]) { const e = L[i]; e[0] = d; e[1] = x; e[2] = y; e[3] = z; } } }
+    for (let v = 0; v < P.length / 3; v++) { let b = I[v * 4]; if (W && W[v * 4] < .75) continue; if (czl && b > 10) b = b === 16 ? 8 : b === 17 ? 10 : 2; const x = P[v * 3] - R[b][0], y = P[v * 3 + 1] - R[b][1], z = P[v * 3 + 2] - R[b][2], L = naj[b] ||= KIER.map(() => [-1e9, 0, 0, 0]); for (let i = 0; i < 26; i++) { const q = KIER[i], d = q[0] * x + q[1] * y + q[2] * z; if (d > L[i][0]) { const e = L[i]; e[0] = d; e[1] = x; e[2] = y; e[3] = z; } } }
     for (const N of naj) { const L = [], byl = new Set(); for (const e of N || []) { if (e[0] < -1e8) continue; const kl = Math.round(e[1] * 40) + ',' + Math.round(e[2] * 40) + ',' + Math.round(e[3] * 40); if (!byl.has(kl)) { byl.add(kl); L.push([e[1], e[2], e[3]]); } } O.push(L); }
     return zr.pkt = { O, R };
   }
