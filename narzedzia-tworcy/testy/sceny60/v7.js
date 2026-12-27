@@ -1,0 +1,3 @@
+for(let i=0;i<200&&!Ventura.gotowe;i++)await new Promise(r=>setTimeout(r,100));
+const Y=gra.you,O=Ventura.OX,P=Ventura.OZ,k=gra.api.keys;Y.x=O-60;Y.z=P+3;Y.sy=undefined;Y.y=0;K(30);const r=gra.api.ride(car('sedan','#c8452e','',1),O-60,P+3.5,Math.PI/2,'auto');K(5);gra.api.enter(r);K(60);const L=[];const c=Y.car;L.push(c&&{wsi:!!Y.wsi,h:c.h,v:c.v,b:!!c.b});for(let i=0;i<60;i++){k.add('ArrowUp');K(1);if(i%15===14)L.push(c.b?{v:c.b.v&&[c.b.v.x,c.b.v.y,c.b.v.z].map(v=>+v.toFixed(2)),gaz:c.b.gaz,ob:c.b.obr,bieg:c.b.bieg,sil:c.b.silnik,ham:c.b.ham,kl:Object.keys(c.b).join(',').slice(0,700)}:'brak b')}
+return JSON.stringify(L)

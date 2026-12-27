@@ -61,6 +61,8 @@ bash g.sh 7803 < pl1.txt      # płynność jazdy przez wiele krain
 
 W poleceniach działają: `E(funkcja)` wykonuje kod w grze, `out(...)` pokazuje wynik, `S('nazwa')` robi zrzut do `gr/`.
 
+Sceny wersji 6.0 leżą w `testy/sceny60/`. Uruchamia je `node sc.js tryb styl scena.js nazwa W H` ze zmienną `D` wskazującą folder gry (na przykład `ARG=12 D=… node sc.js 0 sa sceny60/v20.js widok 700 400`). Najważniejsze: `v12`–`v13` jazda, `v14` uszkodzenia, `v29` wnętrza San Ventury, `v30` pościg, `v31` stare krainy, `v33` długa losowa jazda, `v36` czapki i kaski. `program-pc.js` uruchamia program na komputer i robi zrzut.
+
 Pozostałe pliki to jednorazowe próby z poprzednich wersji. Część z nich może już nie pasować do gry.
 
 ## Głosy (`glosy/`)

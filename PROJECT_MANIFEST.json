@@ -56,6 +56,10 @@
     "ZASOBY.md"
   ],
   "foldery": {
+    "narzedzia-tworcy": {
+      "pliki": 619,
+      "bajty": 1075325
+    },
     "(główny)": {
       "pliki": 122,
       "bajty": 6726435
@@ -80,10 +84,6 @@
       "pliki": 9,
       "bajty": 829921
     },
-    "narzedzia-tworcy": {
-      "pliki": 584,
-      "bajty": 1036819
-    },
     "pc": {
       "pliki": 6,
       "bajty": 15447
@@ -106,8 +106,8 @@
     }
   },
   "razem": {
-    "pliki": 1106,
-    "bajty": 75467539
+    "pliki": 1141,
+    "bajty": 75506045
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",

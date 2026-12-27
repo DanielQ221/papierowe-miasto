@@ -1,0 +1,1 @@
+const L={};for(const k in CARS){const s=CARS[k];L[k]=[s.top,s.hd&&s.hd[0],Silnik.pojazdy.DANE[k]?Silnik.pojazdy.DANE[k].masa+(Silnik.pojazdy.DANE[k].dwa?'d':''):'-',Silnik.handling.D[k]?+Silnik.handling.D[k].A1.toFixed(1):'-'].join('/')}return JSON.stringify(L)

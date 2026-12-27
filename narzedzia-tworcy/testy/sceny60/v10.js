@@ -1,0 +1,2 @@
+const Y=gra.you;Y.x=50;Y.z=57;K(60);const L=[];for(let x=30;x<75;x+=1)for(let z=30;z<80;z+=1){const d=Road.at(x,z).d;if(d<6.6||d>8.6)continue;let ok=1;for(const [a,b] of [[0,0],[1.6,0],[-1.6,0],[0,1.6],[0,-1.6],[1.4,1.4],[-1.4,-1.4],[1.4,-1.4],[-1.4,1.4]])if(!gra.api.free(x+a,z+b,.7)){ok=0;break}if(ok&&!Road.zebra(x,z,9,5))L.push([x,z,d.toFixed(1),Road.at(x,z).v,Math.hypot(x-50,z-57).toFixed(0)])}
+return JSON.stringify(L.sort((a,b)=>a[4]-b[4]).slice(0,14))
