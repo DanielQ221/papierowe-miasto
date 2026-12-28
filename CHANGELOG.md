@@ -11,7 +11,7 @@ Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane
 
 **Budynki**
 - Ponad 45 różnych wnętrz: apteka, kino, bank, hotel, pralnia, muzeum, galeria, radio, telewizja, sklepy i restauracje. Każde ma inny towar i inne zajęcie.
-- Tabliczki „Otwarte” i „Zamknięte” na drzwiach, godziny otwarcia i informacja, gdy lokal jest zamknięty.
+- Tabliczki „Otwarte” i „Zamknięte” na drzwiach, godziny otwarcia i informacja, gdy lokal jest zamknięty. Domy mieszkalne tabliczek nie mają, do nich się puka.
 
 **Polskie auta**
 - Maluch, Lanek, Polon i Żuczek: wymyślone auta na wzór dawnych polskich, każde z własnym silnikiem, wagą i prowadzeniem. Jeżdżą i parkują w całym mieście.
@@ -30,6 +30,7 @@ Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane
 - Biały ekran: gra wykrywa, że telefon odebrał jej grafikę, i wznawia ją.
 - Wejście do niektórych domów psuło wnętrze.
 - Napis zachodził na portfel na małym ekranie.
+- Nad ulicą przy starcie nie wisi już betonowa płyta, a stacje paliw mają swoje place.
 - Rzeczy tuż przed kamerą znikają całkiem, bez białych kropek.
 
 ## 6.3 (28 grudnia 2026)

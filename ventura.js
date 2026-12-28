@@ -194,7 +194,7 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
     let t0 = performance.now(); const oddech = async () => { if (performance.now() - t0 > 14) { await new Promise(r => setTimeout(r, 0)); t0 = performance.now(); } };
     mlyn = new TH.Group(); mlyn.position.set(-164, 15.8, 112); G.add(mlyn);
     for (const e of V.siatki) {
-      if (e.w === 'B') { bliski(e); continue; } const g = caly(geometria(B, e)); if (e.s === 'M' && LIT.test(e.g)) wytnij(e, g); await oddech(); if (e.s === 'R') { wzory[e.w] = { g, e }; continue; }
+      if (e.w === 'B') { bliski(e); continue; } const g = caly(geometria(B, e)); if (e.s === 'M' && LIT.test(e.g)) wytnij(e, g); if (e.s === 'M' && e.w === 'A' && PLACE[e.g]) naMiejsce(e, g); await oddech(); if (e.s === 'R') { wzory[e.w] = { g, e }; continue; }
       const m = new TH.Mesh(g, M[e.s]); m.scale.setScalar(e.q); m.position.set(...e.o); m.receiveShadow = !/[ZS]/.test(e.s) && e.w !== 'dal'; m.name = e.g + e.w + e.s;
       if (e.g === 'KoloMlyna') { mlyn.add(m); continue; } if (e.g === 'Gondola') { const kol = ['#e8604c', '#ffd24a', '#2fa6d0', '#f08fb0', '#7bc86c', '#b48cff']; const GK = kol.map(c => { const d = new TH.Color(c), q = g.clone(), a = q.getAttribute('kol').array.slice(); for (let i = 0; i < a.length; i += 4) { a[i] *= d.r; a[i + 1] *= d.g; a[i + 2] *= d.b; } q.setAttribute('kol', new TH.BufferAttribute(a, 4, true)); q.boundingSphere = g.boundingSphere; return q; }); for (let i = 0; i < 12; i++) { const h = new TH.Group(), q = m.clone(); q.geometry = GK[i % 6]; h.add(q); h.a = i / 12 * PI * 2; mlyn.add(h); gond.push(h); } continue; }
       if (e.s === 'Z' || e.s === 'S') m.renderOrder = 2; m.updateMatrix(); m.matrixAutoUpdate = false; G.add(m); kaw.push(wpis(e, m));
@@ -203,6 +203,12 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
   }
   // Wielki napis na zboczu stał dawniej w poprzek górskiej drogi. Litery wycinamy z siatek kafelków i ustawiamy wyżej, każdą na jej kawałku ziemi.
   const LIT = /^K[12]995$/, LITX = [-70, -57, -44, -18, -4.8, 8, 21, 34, 47, 60], LITS = [90, -770, 0], wyc = [], wzL = new Set();
+  // Betonowe place dwóch stacji paliw zapisały się w pliku miasta w złym miejscu: wisiały płasko nad ulicą kilkaset metrów dalej.
+  const PLACE = { Blok_13_4_stacja: [676.7, -408.5], Blok_2_3_stacja: [-531.7, -322.9] };
+  function naMiejsce(e, g) {
+    const A = g.attributes.position, [a, b] = PLACE[e.g], q = e.q, [ox, oy, oz] = e.o;
+    for (let i = 0; i < A.count; i++) { const x = A.getX(i) * q + ox, z = A.getZ(i) * q + oz; if (x > -90 && x < 9 && z > -60 && z < 0) A.setXYZ(i, Math.round((a - x - ox) / q), Math.round((A.getY(i) * q - 2.14) / q), Math.round((b - z - oz) / q)); } A.data.needsUpdate = true;
+  }
   function wytnij(e, g) {
     const P = g.attributes.position, K = g.attributes.kol, L = g.attributes.lay, N = g.attributes.normal, I = g.index.array, q = e.q, moje = i => { const X = P.getX(i) * q + e.o[0], Y = P.getY(i) * q + e.o[1], Z = P.getZ(i) * q + e.o[2]; if (X < -74 || X > 64 || Z < -798 || Z > -787 || Y < 12) return 0; const l = L.getX(i), a = K.getX(i), b = K.getZ(i); return l === 0 && a > .93 && b > .88 || l === 1 && Math.abs(a - .47) < .02 && Math.abs(b - .47) < .02; };
     const daj = e.w === 'A' && !wzL.has(e.g); if (daj) wzL.add(e.g); for (let i = 0; i < I.length; i += 3) { if (!(moje(I[i]) && moje(I[i + 1]) && moje(I[i + 2]))) continue; if (daj) for (let k = 0; k < 3; k++) { const j = I[i + k]; wyc.push([P.getX(j) * q + e.o[0], P.getY(j) * q + e.o[1], P.getZ(j) * q + e.o[2], N.getX(j), N.getY(j), N.getZ(j), K.getX(j), K.getY(j), K.getZ(j), K.getW(j), L.getX(j)]); } I[i] = I[i + 1] = I[i + 2] = 0; }

@@ -31,6 +31,8 @@ const Lokale = (() => {
     if (t >= a && t < b) return { ok: true, tekst: 'otwarte do ' + hh(b), zaraz: b - t < .5 }; return { ok: false, od: a, tekst: `zamknięte, otwarcie o ${hh(a)}` };
   }
   const RODZ = { dom: 'Dom', 'STRAŻ': 'Straż pożarna', FARMA: 'Stodoła', BUDOWA: 'Warsztat' }, naz = o => o.nm || RODZ[o.kind] || o.kind[0] + o.kind.slice(1).toLowerCase();
+  // tabliczki i napis przy wejściu mają tylko firmy i budynki usługowe, nigdy domy mieszkalne
+  const firma = o => o.kind !== 'dom' && o.kind !== 'moj' && !!(GODZ[o.wn] || GODZ[o.kind]) && !City.home(o);
   // zamknięte drzwi: szarpnięcie za klamkę, a w domu pukanie
   function zamkniete(o) {
     const s = stan(o); if (s.ok) return false; const G = GODZ[o.wn] || GODZ[o.kind]; you.h = Math.atan2(o.x - you.x, o.z - you.z); if (o.h !== undefined) you.h = o.h + PI; you.how = 'use'; you.howT = g.T + .9;
@@ -48,10 +50,10 @@ const Lokale = (() => {
   function wieszaj() {
     if (!zn) tabliczki(); const L = [], X = you.x, Z = you.z, R = 46, kaf = new Set(); for (const a of [-R, 0, R]) for (const b of [-R, 0, R]) { const t = World.tile(X + a, Z + b); if (t && t.doors) kaf.add(t); }
     for (const t of kaf) for (const o of t.doors) { if (o.rys || o.kind === 'grzyb' || o.kind === 'ZAMEK' || o.kind === 'moj') continue; const q = Math.hypot(o.x - X, o.z - Z); if (q < R) L.push([q, o]); } L.sort((a, b) => a[0] - b[0]);
-    let a = 0, b = 0; if (Poz.w.tabl) for (const [, o] of L) { if (a + b >= N) break; const s = stan(o); if (o.kind === 'dom' && s.ok) continue; const off = o.off ?? (o.mia ? .1 : -1.3), y = (o.y ?? World.y(o.x, o.z)) + (o.mia ? 1.72 : 1.75); QQ.setFromAxisAngle(OO, o.h || 0); VV.set(o.x + Math.sin(o.h || 0) * off, y, o.z + Math.cos(o.h || 0) * off); MM.compose(VV, QQ, JJ); s.ok ? zn[0].setMatrixAt(a++, MM) : zn[1].setMatrixAt(b++, MM); }
+    let a = 0, b = 0; if (Poz.w.tabl) for (const [, o] of L) { if (a + b >= N) break; const s = stan(o); if (!firma(o)) continue; const off = o.off ?? (o.mia ? .1 : -1.3), y = (o.y ?? World.y(o.x, o.z)) + (o.mia ? 1.72 : 1.75); QQ.setFromAxisAngle(OO, o.h || 0); VV.set(o.x + Math.sin(o.h || 0) * off, y, o.z + Math.cos(o.h || 0) * off); MM.compose(VV, QQ, JJ); s.ok ? zn[0].setMatrixAt(a++, MM) : zn[1].setMatrixAt(b++, MM); }
     zn[0].count = a; zn[1].count = b; zn[0].instanceMatrix.needsUpdate = zn[1].instanceMatrix.needsUpdate = true;
     // krótka wiadomość przy wejściu (z prawej strony ekranu)
-    if (you.car || !L.length || L[0][0] > 4.2) { if (!L.length || L[0][0] > 9) ost = null; return; } const o = L[0][1]; if (o === ost || g.T - ostT < 1.5) return; ost = o; ostT = g.T; const s = stan(o); if (o.kind === 'dom' && s.ok) return; K.toast(`${naz(o)}: ${s.tekst || 'otwarte'}`);
+    if (you.car || !L.length || L[0][0] > 4.2) { if (!L.length || L[0][0] > 9) ost = null; return; } const o = L[0][1]; if (o === ost || g.T - ostT < 1.5) return; ost = o; ostT = g.T; const s = stan(o); if (!firma(o)) return; K.toast(`${naz(o)}: ${s.tekst || 'otwarte'}`);
   }
 
   // ---------- nowe towary i meble ----------

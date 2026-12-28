@@ -121,6 +121,7 @@ Do dwunastu osób. Są dwa sposoby łączenia: internet z kodem pokoju oraz wsp�
 
 ## Lokale (od 6.4)
 - Każdy szyld w San Venturze ma własne wnętrze i godziny. Sklepy zamykają się na noc, część także w niedzielę. Domy są zamknięte, gdy nikogo nie ma albo gdy jest noc.
+- Tabliczki mają tylko firmy i budynki usługowe. Do domów się puka.
 - Zamknięte drzwi: czerwona tabliczka, przycisk „Zamknięte” i napis, kiedy znów otwierają. Misje, własny dom, własna firma i miejsce pracy wpuszczają zawsze. Obie rzeczy można wyłączyć w ustawieniach.
 - Czynności: film w kinie, obiad, pranie, rachunek w banku z odsetkami, nocleg w hotelu, eksponaty, badanie wzroku, zakup roweru.
 
