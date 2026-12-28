@@ -471,6 +471,7 @@ function tick(dt) {
   } else if (you.wsi) { wsiKrok(mag); surf = 'road';
   } else if (you.tum) { tarzaj(dt); surf = 'road';
   } else if (you.pod) { podnoszeKrok(dt); surf = 'road';
+  } else if (Life.progKrok(dt, mag)) { surf = 'road'; foot = false; gas = 0;
   } else if (you.wsp) { Um.wspinaj(dt); surf = 'road';
   } else if (Um.plynie(dt, mx, mz, mag)) { surf = 'water'; foot = false; gas = 0;
   } else if (Rysunki.trzyma(dt, mag) || Stroj.trzyma(dt, mag) || Rozrywka.trzyma(dt) || Polska.trzyma(dt, mag) || Prace.trzyma(dt, mag)) { surf = 'road';

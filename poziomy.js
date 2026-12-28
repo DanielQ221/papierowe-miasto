@@ -148,6 +148,7 @@ const Poz = (() => {
   N('hud', 'ekran', 'Wielkość przycisków', ['Małe', 'Średnie', 'Duże'], [.86, 1, 1.15], 'Przyciski, mapa i liczniki.', { sprzet: 1, zak: [.7, 1.3, .02] });
   N('przezr', 'ekran', 'Widoczność przycisków', NSW, [.55, 1, 1.4], 'Jak mocno widać przyciski w czasie gry.', { sprzet: 1, zak: [.3, 1.5, .05] });
   B('minimap', 'ekran', 'Mapka na ekranie', true, '', { sprzet: 1 });
+  W('wnwidok', 'ster', 'Widok we wnętrzach', [['srodek', 'W środku, za postacią'], ['gora', 'Z góry, jak domek dla lalek']], 'srodek', '„W środku”: pokój ma pełne ściany, sufit i drzwi, a kamera idzie za tobą. „Z góry”: widzisz cały pokój naraz.');
   B('znajdz', 'swiat', 'Znajdźki na mapie', false, 'Monety, skrzynie, złote kredki, skocznie oraz stosy pudeł i opon porozstawiane po świecie. Wyłączone: ulice wyglądają zwyczajnie.');
   B('znaczn', 'ekran', 'Znaczniki miejsc', true, 'Kropki usług i celów na mapach.', { sprzet: 1 });
   B('trasa', 'ekran', 'Podpowiedź trasy', true, 'Fioletowa linia prowadzi do celu.', { sprzet: 1 });

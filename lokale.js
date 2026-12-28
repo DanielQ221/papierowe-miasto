@@ -50,7 +50,7 @@ const Lokale = (() => {
   function wieszaj() {
     if (!zn) tabliczki(); const L = [], X = you.x, Z = you.z, R = 46, kaf = new Set(); for (const a of [-R, 0, R]) for (const b of [-R, 0, R]) { const t = World.tile(X + a, Z + b); if (t && t.doors) kaf.add(t); }
     for (const t of kaf) for (const o of t.doors) { if (o.rys || o.kind === 'grzyb' || o.kind === 'ZAMEK' || o.kind === 'moj') continue; const q = Math.hypot(o.x - X, o.z - Z); if (q < R) L.push([q, o]); } L.sort((a, b) => a[0] - b[0]);
-    let a = 0, b = 0; if (Poz.w.tabl) for (const [, o] of L) { if (a + b >= N) break; const s = stan(o); if (!firma(o)) continue; const off = o.off ?? (o.mia ? .1 : -1.3), y = (o.y ?? World.y(o.x, o.z)) + (o.mia ? 1.72 : 1.75); QQ.setFromAxisAngle(OO, o.h || 0); VV.set(o.x + Math.sin(o.h || 0) * off, y, o.z + Math.cos(o.h || 0) * off); MM.compose(VV, QQ, JJ); s.ok ? zn[0].setMatrixAt(a++, MM) : zn[1].setMatrixAt(b++, MM); }
+    let a = 0, b = 0; if (Poz.w.tabl) for (const [, o] of L) { if (a + b >= N) break; const s = stan(o); if (!firma(o) || Drzwi.otwarte.has(o)) continue; const off = o.off ?? (o.mia ? .1 : -1.3), y = (o.y ?? World.y(o.x, o.z)) + (o.mia ? 1.72 : 1.75); QQ.setFromAxisAngle(OO, o.h || 0); VV.set(o.x + Math.sin(o.h || 0) * off, y, o.z + Math.cos(o.h || 0) * off); MM.compose(VV, QQ, JJ); s.ok ? zn[0].setMatrixAt(a++, MM) : zn[1].setMatrixAt(b++, MM); }
     zn[0].count = a; zn[1].count = b; zn[0].instanceMatrix.needsUpdate = zn[1].instanceMatrix.needsUpdate = true;
     // krótka wiadomość przy wejściu (z prawej strony ekranu)
     if (you.car || !L.length || L[0][0] > 4.2) { if (!L.length || L[0][0] > 9) ost = null; return; } const o = L[0][1]; if (o === ost || g.T - ostT < 1.5) return; ost = o; ostT = g.T; const s = stan(o); if (!firma(o)) return; K.toast(`${naz(o)}: ${s.tekst || 'otwarte'}`);
@@ -229,6 +229,6 @@ const Lokale = (() => {
     stan, zamkniete, naz, hh, GODZ, PLAN, ASORT, FN, bank, wnetrze: o => o && PLAN[o.wn] ? PLAN[o.wn] : null, asort: k => { const r = Inn.room && Inn.room.asort; if (!r) return null; if (ASORT[r]) return ASORT[r]; return Inn.room.dania || null; },
     // osoba za ladą w banku i w hotelu
     menuNpc: n => n.menu === 'bank' ? ['Rachunek', () => oknoB(n), 'go'] : n.menu === 'hotel' ? ['Pokój na noc', () => hotel(n), 'go'] : null,
-    init(G) { g = G; you = G.you; K = Life.kit; }, tick(dt) { if (!g || !g.started) return; if (Life.inside) return klatka(dt); if (film) film = null; znT -= dt; if (znT <= 0) { znT = .4; wieszaj(); } },
+    init(G) { g = G; you = G.you; K = Life.kit; }, tick(dt) { if (!g || !g.started) return; if (Life.inside) return klatka(dt); if (film) film = null; znT -= dt; { const m = Drzwi.otwarte.size; if (m !== this.dO) { this.dO = m; znT = 0; } } if (znT <= 0) { znT = .4; wieszaj(); } },
   };
 })();
