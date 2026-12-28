@@ -299,6 +299,7 @@ function mimika(u, F, E, M, dt, how) {
 const REKZ = LU ? .012 : .06; // ręce luźno wzdłuż ciała
 const INNE = new Set(['bike', 'sit', 'lie', 'use', 'eat', 'dance', 'cheer', 'down', 'kneel', 'stop']); // pozy, które same ustawiają nogi
 function moveHuman(u, dt, v, how) {
+  if (u.bz) Ruchy.prosto(u, dt);
   if (u.zwierz) Goscie.prowadz(u, dt, v, how); if (v > .4 && u.lod && u.lod.dach && !u.grip && !u.lid) Goscie.podDach(u, 0);
   const F = u.f || (u.f = { b: 1 + Math.random() * 4, t: 0 }), E = u.bones[11], M = u.bones[12]; F.t += dt; if ((F.b -= dt) < -.16) F.b = 1.6 + Math.random() * 3.6; mimika(u, F, E, M, dt, how);
   const wst = v < -.3 ? -1 : 1; v = Math.abs(v); const B = u.bones, s = u.s || (u.s = { ph: Math.random() * 6, t: Math.random() * 9, a: 0, how: 0 }); s.t += dt; s.a += ((v > .3 ? Math.min(1.15, .45 + v / 11) : 0) - s.a) * Math.min(1, dt * 9); if (u.sat && how !== 'lie' || INNE.has(how)) { Chod.zero(u, dt); if (how !== 'bike' && how !== 'sit') s.ph += wst * dt * (v > .3 ? 5 : 0); } const A = s.a, sn = Math.sin(s.ph), cs = Math.cos(s.ph), k = Math.min(1, dt * 12), br = Math.sin(s.t * 2) * .02;
