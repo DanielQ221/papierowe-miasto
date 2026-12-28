@@ -20,7 +20,7 @@ const Street = (() => {
   // ---------- potrącenie ----------
   function fell(n, src, v, h, me) {
     if (V || Life.inside) return false; const q = Math.min(v, 14), [fx, fz] = vec(h); V = { n, me, t: 0, st: 'fly', x: n.x, z: n.z, vx: fx * q * .5, vz: fz * q * .5, vy: 3 + q * .12, y: 0, h: h + rnd(-.6, .6), by: src, help: 0, call: 0, star: 0, look: 0, z0: !!Road.zebra(n.x, n.z, 8, 3.4), km: Math.round(v * 3.6) }; n.down = V; if (n.u) n.u.wow = 1; if (n.u && n.u.kind === 'human' && n.g.parent && n.g.visible) V.rag = Silnik.ragdoll.upadek(n, { x: fx * q * .84, y: 3.6 + q * .24, z: fz * q * .84 }, q * .6, rnd(-3, 3)); if (v > 13 && !me && Math.random() < .45) n.nieprz = g.T + 30; Dzwiek.uraz(n, { klasa: Dzwiek.zPredkosci(v), gdzie: pick(['noga', 'noga', 'noga', 'tulow', 'tulow', 'reka', 'glowa']) }); Dzwiek.halas(n.x, n.z, 28, 'wypadek', n); if (n.u) n.u.bol = 1; Snd.crash(5); Snd.boing(); g.dust(n.x, World.y(n.x, n.z), n.z, '#fffaf0', 8, 1); g.spark(n.x, World.y(n.x, n.z) + 1.6, n.z, 10);
-    if (me) { g.keys.clear(); g.say('Auć! Potrąciło cię auto. Leż spokojnie, świadkowie dzwonią po karetkę.', 6500); V.call = 1; V.callT = 1.5; }
+    if (me) { g.keys.clear(); g.say('Potrąciło cię auto. Leż spokojnie, świadkowie dzwonią po karetkę.', 6500); V.call = 1; V.callT = 1.5; }
     else if (src === 'you') { Stats.bad('ped'); City.resp(-2); g.say(`${n.name || 'Pieszy'} leży na ziemi! Zatrzymaj się, zadzwoń pod 112 i pomóż.`, 7000); }
     for (const o of g.npcs) if (o !== n && !o.down && Math.hypot(o.x - n.x, o.z - n.z) < 26) { o.gawk = 9; if (o.u) { o.u.wow = 1; setTimeout(() => o.u.wow = 0, 2500); } } return true;
   }

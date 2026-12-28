@@ -33,12 +33,10 @@ const Glosy = (() => {
     let i = o.glos ?? (n && n !== g.you && n !== g.hero ? kto(n) : glosGracza()), v = S.v[i], z = v && linie(v, kat), t0 = o.tempo; if (!v) return null; if (!z) { const J = S.v.map((q, j) => j).filter(j => S.v[j].p === v.p && linie(S.v[j], kat)); if (!J.length) return null; t0 = .94 + (i % 9) * .015; i = J[(i * 7) % J.length]; z = linie(S.v[i], kat); }
     let L = z[0]; if (o.co) L = L.filter(q => o.co.test(q[2])); let M = L.filter(q => Dzwiek.swieze(q[2])); if (!M.length && W.p <= 2) M = L; if (!M.length) return o.dialog && L.length ? L[Math.random() * L.length | 0][2] : null; const [od, ile, t] = M[Math.random() * M.length | 0], e = Dzwiek.powiedzial(n || g.you, kat, t, ile, W, o); mina(n, MINA[kat], ile + 1.4); start(z[1] + i, od, ile, n, { ...o, tempo: t0 }, e); return t;
   }
-  // reakcja głosowa na uraz: 'jek', 'ala', 'wolanie' albo miejsce ('reka', 'noga', 'tulow', 'glowa'); decyzję podjął już menedżer
-  const ZLE = /ręk|rami|nog|kolan|plec|żebr|brzuch|bok|głow/i, MSC = { reka: /ręk|rami/i, noga: /nog|kolan/i, tulow: /plec|żebr|brzuch|bok/i, glowa: /głow/i };
+  // krótkie stęknięcie bez słów ('jek') po mocnym urazie; decyzję podjął już menedżer
   function uraz(n, kat, W) {
-    const S = spis(); if (!S || !g || !wl || !Snd.gotowy()) return null; const ja = n === g.you || n === g.hero, i = ja ? glosGracza() : kto(n), v = S.v[i]; if (!v) return null; const L = [], daj = (A, f, co) => { for (const q of A || []) if (!co || co(q[2])) L.push([f, ...q]); }, A = v.a && v.a.ranny; daj(v.u && v.u[kat], 'r/' + (i / 5 | 0));
-    if (MSC[kat]) { daj(v.k.ala, 'g/' + i, t => MSC[kat].test(t)); daj(A, '../akcja/glosy/' + i, t => MSC[kat].test(t)); } else if (kat === 'ala') { daj(v.k.ala, 'g/' + i, t => !ZLE.test(t)); daj(A, '../akcja/glosy/' + i, t => !ZLE.test(t)); } else if (kat === 'wolanie') daj(v.k.strach, 'g/' + i, t => /Pomocy|Ratunku/.test(t));
-    const M = L.filter(q => Dzwiek.swieze(q[3])); if (!M.length) return null; const [f, od, ile, t] = M[Math.random() * M.length | 0], e = Dzwiek.powiedzial(ja ? g.you : n, 'ból:' + kat, t, ile, { ...W, kat }); mina(ja ? g.hero : n, 'bol', ile + 1.2); start(f, od, ile, ja ? g.you : n, { cicho: W.cicho }, e); return e;
+    const S = spis(); if (!S || !g || !wl || !Snd.gotowy()) return null; const ja = n === g.you || n === g.hero, i = ja ? glosGracza() : kto(n), v = S.v[i]; if (!v || !v.u || !v.u[kat]) return null;
+    const M = v.u[kat].filter(q => /^(Ach|Och|Uch|Ech|Ych|Mm)/.test(q[2])); if (!M.length) return null; const [od, ile, t] = M[Math.random() * M.length | 0], e = Dzwiek.powiedzial(ja ? g.you : n, 'ból:' + kat, t, ile, { ...W, kat }); start('r/' + (i / 5 | 0), od, ile, ja ? g.you : n, { cicho: 1 }, e); return e;
   }
   // cała kwestia z dialogu: najpierw szuka nagrania tej osoby, potem głosu ogólnego.
   // o.tlo: rozmowa innych ludzi, a nie z graczem

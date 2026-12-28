@@ -17,7 +17,7 @@ const Dzwiek = (() => {
     czesc: { p: 5, R: 10, tlo: .7 }, zwierz: { p: 5, R: 10, tlo: .5 }, dzieci: { p: 5, R: 14, tlo: .4 }, _: { p: 5, R: 10, tlo: .55 },
   };
   // ---------- pamięć ----------
-  const LOG = [], TEKST = new Map(), GRA = []; let ostNpc = -99, ostPrz = 5, ostNpcN = null, ostKto = null; const BOL = [];
+  const LOG = [], TEKST = new Map(), GRA = []; let ostNpc = -99, ostPrz = 5, ostNpcN = null, ostKto = null;
   const zapis = (n, kat, t, d, wynik) => { LOG.push({ t: Math.round(T * 100) / 100, kto: n && (n.name || n.n) || (n === you ? 'gracz' : '-'), n, kat, tekst: t || '', d: Math.round(d * 10) / 10, wynik }); if (LOG.length > 600) LOG.shift(); return wynik === 'gra'; };
   const cichoOd = s => T - s, dawno = t => T - (TEKST.get(t) ?? -999);
   const gracz = n => !n || n === you || g && (n === g.hero), odl = n => gracz(n) || !isFinite(n.x + n.z) ? 0 : Math.hypot(n.x - you.x, n.z - you.z);
@@ -48,8 +48,10 @@ const Dzwiek = (() => {
   const swieze = t => dawno(t) >= 120;
 
   // ---------- ból ----------
-  // klasy: 0 znikomy, 1 lekki, 2 średni, 3 poważny, 4 krytyczny; szansa na głos
-  const SZANSA = [.03, .10, .25, .55, .80], EV = new Map(), KON = { reka: 'reka', noga: 'noga', nogi: 'noga', glowa: 'glowa', tulow: 'tulow', cialo: 'tulow', brzuch: 'tulow', plecy: 'tulow', twarz: 'glowa', udo: 'noga' };
+  // klasy: 0 znikomy, 1 lekki, 2 średni, 3 poważny, 4 krytyczny.
+  // Zwykły cios, potrącenie ramieniem czy mały upadek to sam odgłos uderzenia i ruch ciała, bez głosu. Krótkie stęknięcie bez słów zdarza się
+  // tylko po naprawdę mocnym urazie, rzadko i nigdy seryjnie. Nikt nie mówi, co go boli.
+  const SZANSA = [0, 0, 0, .3, .45], EV = new Map(), KON = { reka: 'reka', noga: 'noga', nogi: 'noga', glowa: 'glowa', tulow: 'tulow', cialo: 'tulow', brzuch: 'tulow', plecy: 'tulow', twarz: 'glowa', udo: 'noga' }; let stekT = -99;
   const zPredkosci = v => v < 2.6 ? 0 : v < 4.6 ? 1 : v < 7.5 ? 2 : v < 12 ? 3 : 4, zObrazen = (f, zost) => zost < .12 && f > .04 ? 4 : f < .05 ? 0 : f < .14 ? 1 : f < .32 ? 2 : f < .55 ? 3 : 4;
   // zgłoszenie obrażeń; kilka trafień w krótkim czasie to jedno zdarzenie
   function uraz(n, o = {}) {
@@ -62,18 +64,13 @@ const Dzwiek = (() => {
     const n = e.n, k = e.k, P = prof(); n.bolE = e; n.bolI = (n.bolI || 0) + 1; const u = gracz(n) ? g.hero && g.hero.u : n.u, d = odl(n); if (u && u.kind === 'human' && !niemy(n)) { u.mina = 'bol'; u.minaT = .5 + k * .7; }
     // noga: utyka; ręka: trzyma się za ramię; tułów: zgina się
     if (k >= 2 && e.gdzie === 'noga') { n.kuleje = Math.max(n.kuleje || 0, T + 6 + k * 5); n.kulS ||= Math.random() < .5 ? 1 : -1; } if (k >= 2 && !gracz(n)) { n.trzyma = e.gdzie; n.trzymaT = T + 1.6 + k; }
-    if (niemy(n)) return zapis(n, 'ból', '', d, 'nieprzytomny'); const charakter = n.char ??= .75 + ((n.name || 'x').length * 7 + (n.name || 'x').charCodeAt(0)) % 11 / 20, oswojony = (n.mwH || []).filter(q => T - q[0] < 60).length ? .6 : 1;
-    let sz = SZANSA[k] * P.bol * ust('emo') * (k < 4 ? charakter : 1) * oswojony; if (Math.random() > Math.min(.95, sz)) { zapis(n, 'ból', '', d, 'tylko ciało'); return oddech(n, k, d); }
-    const R = slychac(k >= 3 ? 22 : k === 2 ? 14 : 9); if (d > R) return zapis(n, 'ból', '', d, 'za daleko'); if (Life.inside && !n.inside && !gracz(n)) return; while (BOL.length && T - BOL[0] > 30) BOL.shift(); if (BOL.length >= 2) { zapis(n, 'ból', '', d, 'dość krzyków'); return oddech(n, k, d); }
-    if (T < (n.mwN || -1)) { zapis(n, 'ból', '', d, 'przerwa postaci'); return oddech(n, k, d); }
-    const p = gracz(n) ? 3 : 5; if (p === 5 && cichoOd(ostNpc) < ostPrz * P.przerwa) { zapis(n, 'ból', '', d, 'przerwa między ludźmi'); return oddech(n, k, d); } if (GRA.some(q => q.do_ > T && q.p <= p)) { zapis(n, 'ból', '', d, 'ważniejszy głos'); return oddech(n, k, d); }
-    // co powie: lekkie to krótkie jęknięcie, średnie i poważne mówią o miejscu, krytyczne wołają o pomoc
-    const lezy = n.down || gracz(n) && you.down, m = e.gdzie, bylo = (n.bolM ||= {})[m], tenSam = m && T - (bylo ?? -999) < 90; let L; if (k <= 1) L = ['jek']; else if (k === 2) L = m && !tenSam && Math.random() < .6 ? [m, 'jek'] : m === 'tulow' ? ['jek'] : ['jek', 'ala']; else if (k === 3) L = lezy && Math.random() < .3 ? ['wolanie', 'jek'] : m && !tenSam ? [m, 'ala', 'jek'] : ['ala', 'jek']; else L = lezy || Math.random() < .5 ? ['wolanie', 'ala'] : m && !tenSam ? [m, 'wolanie'] : ['ala', 'wolanie'];
-    for (const kat of L) { const q = Glosy.uraz(n, kat, { p, R, gr: 'gBol', cicho: k <= 1 }); if (q) { BOL.push(T); if (kat === m) n.bolM[m] = T; for (const z of [...GRA]) if (z.p > p && z !== q && z.do_ > T) z.stop && z.stop(); if (k >= 3) halas(n.x, n.z, 18, 'krzyk', n); return; } }
-    zapis(n, 'ból', '', d, 'nic nowego do powiedzenia'); oddech(n, k, d);
+    if (niemy(n)) return zapis(n, 'ból', '', d, 'nieprzytomny'); if (k < 3) return zapis(n, 'ból', '', d, 'tylko ciało');
+    if (Math.random() > SZANSA[k] * P.bol * ust('emo') || T - stekT < 14 || T - (n.stekT || -99) < 45) { zapis(n, 'ból', '', d, 'tylko ciało'); return oddech(n, k, d); }
+    const R = slychac(18), p = gracz(n) ? 3 : 5; if (d > R) return zapis(n, 'ból', '', d, 'za daleko'); if (Life.inside && !n.inside && !gracz(n)) return; if (GRA.some(q => q.do_ > T && q.p <= p)) { zapis(n, 'ból', '', d, 'ważniejszy głos'); return oddech(n, k, d); }
+    if (Glosy.uraz(n, 'jek', { p, R, gr: 'gBol' })) { stekT = n.stekT = T; if (k >= 3) halas(n.x, n.z, 14, 'krzyk', n); return; } zapis(n, 'ból', '', d, 'cisza'); oddech(n, k, d);
   }
   // samo ciało: krótki wydech albo ciężki oddech, słyszalny tylko z bliska
-  function oddech(n, k, d) { if (k < 1 || d > 6 || !Snd.gotowy() || T < (n.oddT || 0)) return; n.oddT = T + rnd(7, 12); przy(n, { R: 7, gr: 'gBol', vol: .5 + k * .1, p: 6 }, () => { Snd.burst(.22 + k * .05, 620, { vol: .16, a: .03, q: .9, to: 300 }); if (k >= 3) for (let i = 1; i < 4; i++) { Snd.burst(.34, 900, { vol: .07, a: .14, q: .7, at: i * .85, to: 1300 }); Snd.burst(.38, 700, { vol: .08, a: .06, q: .7, at: i * .85 + .42, to: 340 }); } }, 4); }
+  function oddech(n, k, d) { if (k < 3 || d > 6 || !Snd.gotowy() || T < (n.oddT || 0)) return; n.oddT = T + rnd(7, 12); przy(n, { R: 7, gr: 'gBol', vol: .5 + k * .1, p: 6 }, () => { Snd.burst(.22 + k * .05, 620, { vol: .16, a: .03, q: .9, to: 300 }); if (k >= 3) for (let i = 1; i < 4; i++) { Snd.burst(.34, 900, { vol: .07, a: .14, q: .7, at: i * .85, to: 1300 }); Snd.burst(.38, 700, { vol: .08, a: .06, q: .7, at: i * .85 + .42, to: 340 }); } }, 4); }
 
   // ---------- tor dźwięku w przestrzeni ----------
   const KAN = {}, AKT = []; let pog = null, pogA = 0, pogK = '', miejsceT = 0; const ZAN = [[0, 1], [.2, 1], [.3, .75], [.5, .45], [.7, .2], [.86, .07], [1, 0]];

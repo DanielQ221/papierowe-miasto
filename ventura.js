@@ -3,43 +3,52 @@
 // Miasto leży daleko od pozostałych krain (środek w OX, OZ). Ulice mają wysokość 2 m, morze 0 m.
 const Ventura = (() => {
   const TH = window.THREE, OX = 5376, OZ = 5376, V = VENTURA, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), ss = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-  const KX = [4260, 6500], KZ = [4260, 5930]; // cały kawałek świata zajęty przez miasto, góry i morze
+  const [PX0, PZ0, NX, NZ] = V.pole, KX = [OX + PX0 - 40, OX + PX0 + NX + 40], KZ = [OZ + PZ0 - 40, 5930]; // cały kawałek świata zajęty przez miasto, góry i morze
   const tu = (x, z) => x > KX[0] && x < KX[1] && z > KZ[0] && z < KZ[1];
   let S = null, G = null, gotowe = false, H = null, wlaczone = false, T = 0;
 
   // ---------- czytanie plików ----------
   const jeszcze = async (f, n) => { for (let i = 0; ; i++) try { return await f(n); } catch (e) { if (i > 1) throw e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } }; // przy słabym internecie próbujemy trzy razy
   const plik = n => jeszcze(plik1, n), obraz = n => jeszcze(obraz1, n);
-  async function plik1(n) { const r = await fetch('ventura/' + n); if (!r.ok) throw Error(n + ' ' + r.status); const b = await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); return new Uint8Array(b); }
+  async function plik1(n) { const r = await fetch('ventura/' + n); if (!r.ok) throw Error(n + ' ' + r.status); if (n === 'blisko.bin') return new Uint8Array(await r.arrayBuffer()); const b = await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); return new Uint8Array(b); }
+  const rozpakuj = async b => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
   // liczby zapisane są jako różnice; k mówi, ile bajtów ma każda
   function ciag(B, p, n, k, out, st = 1, o = 0) { let v = 0; if (k === 1) for (let i = 0; i < n; i++) { v = v + B[p + i] & 255; out[o + i * st] = v; } else { const n2 = n * 2; for (let i = 0; i < n; i++) { const z = B[p + i] | B[p + n + i] << 8 | (k > 2 ? B[p + n2 + i] << 16 : 0); v += z >>> 1 ^ -(z & 1); out[o + i * st] = v; } } return p + n * k; }
 
   // ---------- wysokości ----------
-  const NX = 1801, NZ = 1341, XS = [-330, -220, -110, 0, 110, 220, 330], ZS = [-340, -255, -170, -85, 0], hx = x => x ? 6.4 : 7, hz = z => z ? 6.4 : 7, JEZ = V.jezioro;
+  const XS = V.xs, ZS = V.zs, KOL = XS.length - 1, WIE = ZS.length - 1, SX = XS[1] - XS[0], SZ = ZS[1] - ZS[0], GX0 = XS[0], GX1 = XS[KOL], GZ0 = ZS[0], hx = x => V.szx.includes(x) ? 7 : 6.4, hz = z => V.szz.includes(z) ? 7 : 6.4, HX = XS.map(hx), HZ = ZS.map(hz), JEZ = V.jezioro;
   function wysokosci(B) { const n = NX * NZ; H = new Int16Array(n); let v = 0; for (let i = 0; i < n; i++) { const z = B[i] | B[n + i] << 8; v += z >>> 1 ^ -(z & 1); H[i] = v; } for (let i = NX; i < n; i++) H[i] += H[i - NX]; }
   // kwartał z zaokrąglonymi rogami: chodnik leży 14 cm nad jezdnią
-  function kwartal(x, z) { for (const q of V.kwartaly) if (x > q[0] && x < q[2] && z > q[1] && z < q[3]) { const a = Math.max(q[0] + 4 - x, x - q[2] + 4, 0), b = Math.max(q[1] + 4 - z, z - q[3] + 4, 0); return a * a + b * b < 16 ? q : null; } return null; }
+  function kwartal(x, z) { const i = Math.floor((x - GX0) / SX), j = Math.floor((z - GZ0) / SZ); if (i < 0 || j < 0 || i >= KOL || j >= WIE) return null; const q = V.kwartaly[V.kom[j * KOL + i]]; if (x > q[0] && x < q[2] && z > q[1] && z < q[3]) { const a = Math.max(q[0] + 4 - x, x - q[2] + 4, 0), b = Math.max(q[1] + 4 - z, z - q[3] + 4, 0); return a * a + b * b < 16 ? q : null; } return null; }
   V.kwartaly.forEach((q, i) => { q.typ = V.typy[i]; q.nr = i; });
-  function dno(x, z) { if (!H) return x > -345 && x < 345 && z > -350 && z < 13 ? 2 : z > 45 ? -3 : 2; const a = cl(x + 900, 0, NX - 1.001), b = cl(z + 900, 0, NZ - 1.001), i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * NX + i; return ((H[k] * (1 - u) + H[k + 1] * u) * (1 - v) + (H[k + NX] * (1 - u) + H[k + NX + 1] * u) * v) / 100; }
-  function wys(x, z) { x -= OX; z -= OZ; if (x > -337 && x < 337 && z > -347 && z < 6.9) return kwartal(x, z) ? 2.14 : 2; if (x > -340 && x < 340 && z >= 6.9 && z < 13) return 2.14; return dno(x, z); }
+  function dno(x, z) { if (!H) return x > GX0 - 15 && x < GX1 + 15 && z > GZ0 - 10 && z < 13 ? 2 : z > 45 ? -3 : 2; const a = cl(x - PX0, 0, NX - 1.001), b = cl(z - PZ0, 0, NZ - 1.001), i = a | 0, j = b | 0, u = a - i, v = b - j, k = j * NX + i; return ((H[k] * (1 - u) + H[k + 1] * u) * (1 - v) + (H[k + NX] * (1 - u) + H[k + NX + 1] * u) * v) / 100; }
+  function wys(x, z) { x -= OX; z -= OZ; if (x > GX0 - 6.4 && x < GX1 + 6.4 && z > GZ0 - 6.4 && z < 6.9) return kwartal(x, z) ? 2.14 : 2; if (x > GX0 - 10 && x < GX1 + 10 && z >= 6.9 && z < 13) return 2.14; return dno(x, z); }
   const naJeziorze = (x, z) => Math.hypot(x - JEZ[0], z - JEZ[2]) < 95;
   // poziom wody w tym miejscu
   const poziom = (x, z) => naJeziorze(x - OX, z - OZ) ? JEZ[1] : 0;
   const mokro = (x, z) => { const h = wys(x, z); return naJeziorze(x - OX, z - OZ) ? h < JEZ[1] - .4 : h < -.4; };
 
   // ---------- ulice ----------
-  const KR = 20, siatka = new Map(); V.odcinki.forEach((o, i) => { o.nr = i; if (o.p.length < 3) return; for (let k = 0; k < o.p.length - 1; k++) { const a = o.p[k], b = o.p[k + 1], q = [a[0], a[2], b[0], b[2], o, k]; for (let I = Math.floor((Math.min(a[0], b[0]) - 16) / KR); I <= Math.floor((Math.max(a[0], b[0]) + 16) / KR); I++) for (let J = Math.floor((Math.min(a[2], b[2]) - 16) / KR); J <= Math.floor((Math.max(a[2], b[2]) + 16) / KR); J++) { const w = I * 4096 + J; siatka.has(w) ? siatka.get(w).push(q) : siatka.set(w, [q]); } } });
+  // ulice między kwartałami: jestP(i, j) to ulica z północy na południe na linii i w wierszu j, jestK(i, j) ulica z zachodu na wschód na linii j w kolumnie i
+  const kom = (i, j) => i < 0 || j < 0 || i >= KOL || j >= WIE ? -1 : V.kom[j * KOL + i], jestP = (i, j) => j >= 0 && j < WIE && (i === 0 || i === KOL || kom(i - 1, j) !== kom(i, j)), jestK = (i, j) => i >= 0 && i < KOL && (j === 0 || j === WIE || kom(i, j - 1) !== kom(i, j));
+  // drogi za miastem w kratkach po 20 m, razem z ich odcinkami na skrzyżowaniach
+  const KR = 20, siatka = new Map(); { const dod = (x0, z0, x1, z1, o, k) => { const q = [x0, z0, x1, z1, o, k]; for (let I = Math.floor((Math.min(x0, x1) - 16) / KR); I <= Math.floor((Math.max(x0, x1) + 16) / KR); I++) for (let J = Math.floor((Math.min(z0, z1) - 16) / KR); J <= Math.floor((Math.max(z0, z1) + 16) / KR); J++) { const w = I * 4096 + J; siatka.has(w) ? siatka.get(w).push(q) : siatka.set(w, [q]); } };
+    V.odcinki.forEach((o, i) => { o.nr = i; if (!o.o) return; const L = o.p, n = L.length; for (let k = 0; k < n - 1; k++) dod(L[k][0], L[k][2], L[k + 1][0], L[k + 1][2], o, k); for (const [w, p] of [[V.wezly[o.a], L[0]], [V.wezly[o.b], L[n - 1]]]) if (w[2] < GZ0 - 20) dod(w[0], w[2], p[0], p[2], o, 0); }); }
   // najbliższa ulica: d od osi, off ze znakiem, v czy biegnie z północy na południe, hw pół szerokości, h kierunek
   function droga(x, z) {
-    x -= OX; z -= OZ; let b = null; if (x > -345 && x < 345 && z > -355 && z < 15) { let d = 1e9; for (const a of XS) { const q = Math.abs(x - a), e = Math.max(-346 - z, z - 7, 0), r = Math.hypot(q, e); if (r < d) { d = r; b = { d: r, v: true, off: x - a, hw: hx(a), h: 0, os: a }; } } for (const a of ZS) { const q = Math.abs(z - a); if (q < d) { d = q; b = { d: q, v: false, off: z - a, hw: hz(a), h: PI / 2, os: a }; } } if (b.d < 11) return b; }
+    x -= OX; z -= OZ; let b = null; if (x > GX0 - 15 && x < GX1 + 15 && z > GZ0 - 15 && z < 15) { let d = 11; const i = cl(Math.round((x - GX0) / SX), 0, KOL), j = cl(Math.round((z - GZ0) / SZ), 0, WIE), kr = Math.floor((z - GZ0) / SZ), kk = Math.floor((x - GX0) / SX), wz = Math.abs(z - ZS[j]) < HZ[j] + 4, wx = Math.abs(x - XS[i]) < HX[i] + 4;
+      if (jestP(i, kr) || wz && (jestP(i, j) || jestP(i, j - 1))) { const e = Math.max(GZ0 - 6 - z, z - 7, 0), r = Math.hypot(x - XS[i], e); if (r < d) { d = r; b = { d: r, v: true, off: x - XS[i], hw: HX[i], h: 0, os: XS[i] }; } }
+      if (jestK(kk, j) || wx && (jestK(i, j) || jestK(i - 1, j))) { const e = Math.max(GX0 - 6 - x, x - GX1 - 6, 0), r = Math.hypot(z - ZS[j], e); if (r < d) { d = r; b = { d: r, v: false, off: z - ZS[j], hw: HZ[j], h: PI / 2, os: ZS[j] }; } } if (b) return b; }
     const L = siatka.get(Math.floor(x / KR) * 4096 + Math.floor(z / KR)); if (L) for (const q of L) { const dx = q[2] - q[0], dz = q[3] - q[1], l = dx * dx + dz * dz || 1, t = cl(((x - q[0]) * dx + (z - q[1]) * dz) / l, 0, 1), ex = x - q[0] - dx * t, ez = z - q[1] - dz * t, d = Math.hypot(ex, ez); if (!b || d < b.d) { const s = ex * dz - ez * dx > 0 ? 1 : -1; b = { d, v: Math.abs(dz) > Math.abs(dx), off: d * s, hw: q[4].hw, h: Math.atan2(dx, dz), o: q[4] }; } } return b || { d: 99, v: true, off: 99, hw: 5, h: 0 };
   }
   const wezel = (x, z, r = 9) => { x -= OX; z -= OZ; return V.wezly.some(n => Math.abs(n[0] - x) < r && Math.abs(n[2] - z) < r); };
   // przejścia leżą przy każdym skrzyżowaniu, 3,2 m od rogu; c[2] mówi, że ulica biegnie wzdłuż osi x (pieszy idzie wzdłuż z)
   function zebra(x, z, zas, wzdluz = 2.6) { const X = x - OX, Z = z - OZ; for (const n of V.wezly) { const dx = X - n[0], dz = Z - n[2]; if (Math.abs(dx) > 34 || Math.abs(dz) > 34) continue; for (const e of [-1, 1]) { const c = n[4] + 7.2, a = dz - e * c; if (Math.abs(a) < wzdluz && Math.abs(dx) < Math.max(zas, 3) + 1.6 && jest(n, 0, e)) return { c: [n[0] + OX, n[2] + e * c + OZ, 0], s: dx, light: swiatlo(n) }; const c2 = n[3] + 7.2, b = dx - e * c2; if (Math.abs(b) < wzdluz && Math.abs(dz) < Math.max(zas, 3) + 1.6 && jest(n, e, 0)) return { c: [n[0] + e * c2 + OX, n[2] + OZ, 1], s: dz, light: swiatlo(n) }; } } return null; }
-  const jest = (n, a, b) => { const x = n[0] + a * 110, z = n[2] + b * 85; return x >= -331 && x <= 331 && z >= -341 && z <= 1; }, SW = new Set(V.swiatla.map(s => s.w)); V.wezly.forEach((n, i) => { n.nr = i; n.sw = SW.has(i); }); const swiatlo = n => n.sw;
+  // ramiona skrzyżowania z pasami dla pieszych: bity 1 północ, 2 wschód, 4 południe, 8 zachód
+  V.wezly.forEach(n => { n.zb = 0; }); for (const o of V.odcinki) for (const [w, p, f] of [[o.a, o.p[0], o.z[0]], [o.b, o.p[o.p.length - 1], o.z[1]]]) if (f) { const n = V.wezly[w], dx = p[0] - n[0], dz = p[2] - n[2]; n.zb |= Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 2 : 8 : dz < 0 ? 1 : 4; }
+  const jest = (n, a, b) => !!(n.zb & (a > 0 ? 2 : a < 0 ? 8 : b < 0 ? 1 : 4)), SW = new Set(V.swiatla.map(s => s.w)); V.wezly.forEach((n, i) => { n.nr = i; n.sw = SW.has(i); }); const swiatlo = n => n.sw;
   function nawierzchnia(x, z) {
-    if (mokro(x, z)) return 'water'; const X = x - OX, Z = z - OZ; if (X > -340 && X < 340 && Z > -347 && Z < 13.2) { const q = kwartal(X, Z); if (q && /wille|domki|park|boisko/.test(q.typ)) { const e = 3.7; return X > q[0] + e && X < q[2] - e && Z > q[1] + e && Z < q[3] - e ? 'grass' : 'road'; } return 'road'; }
+    if (mokro(x, z)) return 'water'; const X = x - OX, Z = z - OZ; if (X > GX0 - 10 && X < GX1 + 10 && Z > GZ0 - 7 && Z < 13.2) { const q = kwartal(X, Z); if (q && q.typ === 'stadion') return Math.hypot((X - (q[0] + q[2]) / 2) / 48, (Z - (q[1] + q[3]) / 2) / 30) < 1 ? 'grass' : 'road'; if (q && /wille|domki|park|boisko|osiedle|apart|szpital/.test(q.typ)) { const e = 3.7; return X > q[0] + e && X < q[2] - e && Z > q[1] + e && Z < q[3] - e ? 'grass' : 'road'; } return 'road'; }
     const d = droga(x, z); if (d.d < d.hw + .4) return 'road'; if (d.d < d.hw + 1.8) return 'dirt'; const h = wys(x, z); if (Z > -120 && h < 2.1) return 'sand'; if (naJeziorze(X, Z) && h < JEZ[1] + .5) return 'dirt'; return 'grass';
   }
 
@@ -60,7 +69,7 @@ const Ventura = (() => {
     u.uVK.value = k; u.uVN.value = n; u.uVF.value = tekst(f); u.uVS.value = tekst(sz); u.uVL.value = tekst(l, { raz: 1, an: 8 }); u.uVP.value = tekst(p, { raz: 1, an: 8 }); u.norm = !!n;
   }
   // głębokość morza w siatce co 4 m
-  function glebia() { const w = 450, h = 335, D = new Uint8Array(w * h * 4); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const v = H[Math.min(NZ - 1, j * 4) * NX + Math.min(NX - 1, i * 4)] / 100, k = (j * w + i) * 4; D[k] = cl((v + 14) / 16 * 255, 0, 255); D[k + 3] = 255; } const t = new TH.DataTexture(D, w, h, TH.RGBAFormat); t.minFilter = t.magFilter = TH.LinearFilter; t.needsUpdate = true; u.uVD.value = t; }
+  function glebia() { const w = Math.ceil(NX / 4), h = Math.ceil(NZ / 4), D = new Uint8Array(w * h * 4); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const v = H[Math.min(NZ - 1, j * 4) * NX + Math.min(NX - 1, i * 4)] / 100, k = (j * w + i) * 4; D[k] = cl((v + 14) / 16 * 255, 0, 255); D[k + 3] = 255; } const t = new TH.DataTexture(D, w, h, TH.RGBAFormat); t.minFilter = t.magFilter = TH.LinearFilter; t.needsUpdate = true; u.uVD.value = t; }
 
   // ---------- materiały ----------
   const f1 = v => v.toFixed(4), GL = { };
@@ -153,7 +162,7 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
       f: `vec3 kl = vlin(vKol.rgb); if (vLay < 1.5) { vec4 t = texture2D(uVL, vUv2); vec2 a = dFdx(vUv2) * vec2(2048., 1024.), b = dFdy(vUv2) * vec2(2048., 1024.); float ml = max(0., .5 * log2(max(dot(a, a), dot(b, b)))); if (t.a * (1. + ml * .22) < .42) discard; vAl = min(vlin(t.rgb) * kl * vec3(1.7, 1.6, 1.25), vec3(.95)); vNn = normalize(vNn + uS * .45); vec3 V = normalize(uKam - vWp); float nv = dot(vNn, V); if (nv < .15) vNn = normalize(vNn + V * (.15 - nv)); vRou = .9; vEm = vAl * vlin(uSC) * .16 * uCh.z * (1. - uNoc) * pow(max(dot(-V, uS), 0.), 3.); }
  else if (vLay > 3.5) { vAl = kl; } else { int l = vLay < 2.5 ? 8 : 6; vec2 dX = dFdx(vUv2), dY = dFdy(vUv2); vAl = kl * vk(l, vUv2, dX, dY) / (l == 8 ? vec3(.12, .075, .043) : vec3(.331, .281, .221)); vec3 n = vn(l, vUv2, dX, dY); ${NORMALKA('n', '1.')} vRou = .95; }` });
     M.H = mat('morze', { fp: PROBKA() + 'uniform sampler2D uVF, uVD; uniform float uPoz;\n',
-      f: `vec2 p = vWp.xz - vec2(${f1(OX)}, ${f1(OZ)}); float od = length(vWp - uKam); vec2 uu = (p + 900.) / vec2(1800., 1340.), br = smoothstep(vec2(0.), vec2(.02), uu) * smoothstep(vec2(0.), vec2(.02), 1. - uu); float gl = mix(14., -(texture2D(uVD, uu).r * 16. - 14.), br.x * br.y);
+      f: `vec2 p = vWp.xz - vec2(${f1(OX)}, ${f1(OZ)}); float od = length(vWp - uKam); vec2 uu = (p - vec2(${f1(PX0)}, ${f1(PZ0)})) / vec2(${f1(NX - 1)}, ${f1(NZ - 1)}), br = smoothstep(vec2(0.), vec2(.02), uu) * smoothstep(vec2(0.), vec2(.02), 1. - uu); float gl = mix(14., -(texture2D(uVD, uu).r * 16. - 14.), br.x * br.y);
  vec2 a = texture2D(uVF, p * .11 + uT * vec2(.021, .016)).xy - .5, b = texture2D(uVF, p.yx * .037 - uT * vec2(.009, .013)).xy - .5, c = texture2D(uVF, p * .009 + uT * vec2(.003, -.002)).xy - .5, n = a * .55 + b * .85 + c * .9; float dal = smoothstep(30., 500., od), fala = sin(uT * .7 + texture2D(uVS, p * .01).r * 7.) * .5 + .5, g2 = gl - fala * .16 + n.x * .12;
  vec2 qp = (p + n * 3.) * .23; vec3 pi = vk(10, qp, dFdx(qp), dFdy(qp)) / vec3(.216, .165, .101) * vec3(.34, .26, .16), pl = vec3(.015, .33, .34), gle = vec3(.004, .075, .13); float t1 = 1. - exp(-max(g2, 0.) * .95), t2 = 1. - exp(-max(gl - .8, 0.) * .27); vec3 k = mix(mix(pi, pl, t1), gle, t2);
  float s = texture2D(uVS, p * .16 + n * .3 + uT * .012).g, pn = smoothstep(.34, .0, g2) * smoothstep(.36, .6, s + .16 * smoothstep(.2, 0., g2)), li = smoothstep(.11, 0., abs(g2 - .5 - .5 * fala)) * smoothstep(.45, .62, s) * .75, pia = clamp(pn + li, 0., 1.) * step(gl, 3.);
@@ -167,35 +176,50 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
 
   // ---------- siatki ----------
   const kaw = [], wzory = {}; let sad = {};
-  function geometria(B, e) {
+  function* geometria(B, e) {   // po kawałku, żeby gra nie przycinała przy doczytywaniu
     const n = e.nv, P = new Int16Array(n * 4), N = new Int8Array(n * 4), K = new Uint8Array(n * 4), g = new TH.BufferGeometry(); let p = e.b; const t = new Uint8Array(n);
-    for (let k = 0; k < 3; k++) p = ciag(B, p, n, 3, P, 4, k); for (let k = 0; k < 3; k++) p = ciag(B, p, n, 1, N, 4, k); for (let k = 0; k < 4; k++) p = ciag(B, p, n, 1, K, 4, k);
-    if (e.s === 'M' || e.s === 'R') p = ciag(B, p, n, 1, P, 4, 3);
+    for (let k = 0; k < 3; k++) { p = ciag(B, p, n, 3, P, 4, k); yield; } for (let k = 0; k < 3; k++) p = ciag(B, p, n, 1, N, 4, k); yield; for (let k = 0; k < 4; k++) p = ciag(B, p, n, 1, K, 4, k);
+    if (e.s === 'M' || e.s === 'R') p = ciag(B, p, n, 1, P, 4, 3); yield;
     const ib = new TH.InterleavedBuffer(P, 4); g.setAttribute('position', new TH.InterleavedBufferAttribute(ib, 3, 0)); if (e.s === 'M' || e.s === 'R') g.setAttribute('lay', new TH.InterleavedBufferAttribute(ib, 1, 3)); g.setAttribute('normal', new TH.InterleavedBufferAttribute(new TH.InterleavedBuffer(N, 4), 3, 0, true)); g.setAttribute('kol', new TH.BufferAttribute(K, 4, true));
-    if (e.uq) { const q = new Int32Array(n * 2), U = new Float32Array(n * 2); for (let k = 0; k < 2; k++) p = ciag(B, p, n, 3, q, 2, k); for (let i = 0; i < n * 2; i++) U[i] = q[i] * e.uq; g.setAttribute('uvv', new TH.BufferAttribute(U, 2)); } else if ('MOWZ'.includes(e.s)) g.setAttribute('uvv', new TH.BufferAttribute(new Float32Array(n * 2), 2));
+    if (e.uq) { const q = new Int32Array(n * 2), U = new Float32Array(n * 2); for (let k = 0; k < 2; k++) { p = ciag(B, p, n, 3, q, 2, k); yield; } for (let i = 0; i < n * 2; i++) U[i] = q[i] * e.uq; g.setAttribute('uvv', new TH.BufferAttribute(U, 2)); } else if ('MOWZ'.includes(e.s)) g.setAttribute('uvv', new TH.BufferAttribute(new Float32Array(n * 2), 2));
     if (e.s === 'O' || e.s === 'W') { const q = new Int32Array(n * 2), U = new Float32Array(n * 2); for (let k = 0; k < 2; k++) p = ciag(B, p, n, 2, q, 2, k); for (let i = 0; i < n * 2; i++) U[i] = q[i] / 100; g.setAttribute('uvw', new TH.BufferAttribute(U, 2)); }
     if (e.s === 'D') { const F = new Float32Array(B.slice(p, p + n * 16).buffer); p += n * 16; g.setAttribute('uvv', new TH.BufferAttribute(F.subarray(0, n * 2), 2)); g.setAttribute('uvw', new TH.BufferAttribute(F.subarray(n * 2), 2)); }
     const I = n < 65536 ? new Uint16Array(e.ni) : new Uint32Array(e.ni); ciag(B, p, e.ni, 3, I); g.setIndex(new TH.BufferAttribute(I, 1)); g.boundingSphere = new TH.Sphere(new TH.Vector3(), e.r / e.q); return g;
   }
+  const caly = g => { let r; do r = g.next(); while (!r.done); return r.value; };
   let mlyn = null; const gond = [];
   async function siatki(B) {
     let t0 = performance.now(); const oddech = async () => { if (performance.now() - t0 > 14) { await new Promise(r => setTimeout(r, 0)); t0 = performance.now(); } };
     mlyn = new TH.Group(); mlyn.position.set(-164, 15.8, 112); G.add(mlyn);
     for (const e of V.siatki) {
-      const g = geometria(B, e); await oddech(); if (e.s === 'R') { wzory[e.w] = { g, e }; continue; }
+      if (e.w === 'B') { bliski(e); continue; } const g = caly(geometria(B, e)); await oddech(); if (e.s === 'R') { wzory[e.w] = { g, e }; continue; }
       const m = new TH.Mesh(g, M[e.s]); m.scale.setScalar(e.q); m.position.set(...e.o); m.receiveShadow = !/[ZS]/.test(e.s) && e.w !== 'dal'; m.name = e.g + e.w + e.s;
       if (e.g === 'KoloMlyna') { mlyn.add(m); continue; } if (e.g === 'Gondola') { const kol = ['#e8604c', '#ffd24a', '#2fa6d0', '#f08fb0', '#7bc86c', '#b48cff']; const GK = kol.map(c => { const d = new TH.Color(c), q = g.clone(), a = q.getAttribute('kol').array.slice(); for (let i = 0; i < a.length; i += 4) { a[i] *= d.r; a[i + 1] *= d.g; a[i + 2] *= d.b; } q.setAttribute('kol', new TH.BufferAttribute(a, 4, true)); q.boundingSphere = g.boundingSphere; return q; }); for (let i = 0; i < 12; i++) { const h = new TH.Group(), q = m.clone(); q.geometry = GK[i % 6]; h.add(q); h.a = i / 12 * PI * 2; mlyn.add(h); gond.push(h); } continue; }
-      if (e.s === 'Z' || e.s === 'S') m.renderOrder = 2; m.updateMatrix(); m.matrixAutoUpdate = false; G.add(m); const blok = e.g.startsWith('Blok') ? 1 : 0; kaw.push({ m, w: e.w, s: e.s, x: e.o[0], z: e.o[2], r: e.r, blok, cien: e.w === 'A' && 'MO'.includes(e.s) || e.w === 'B' && !blok || e.s === 'T' || e.s === 'W' });
+      if (e.s === 'Z' || e.s === 'S') m.renderOrder = 2; m.updateMatrix(); m.matrixAutoUpdate = false; G.add(m); kaw.push(wpis(e, m));
     }
   }
+  // środek i promień, od których liczy się poziom szczegółów: wspólne dla wszystkich siatek tego samego kwartału albo kawałka ziemi
+  function osrodek(e) { let q = /^Blok_(\d+)_(\d+)/.exec(e.g); if (q) { q = V.kwartaly[V.kom[(WIE - 1 - q[2]) * KOL + +q[1]]]; return [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2, Math.hypot(q[2] - q[0], q[3] - q[1]) / 2]; } if (e.s === 'T') { const n = +e.g.slice(1); let b = (n % 1000 + 1000) % 1000; if (b > 500) b -= 1000; return [((n - b) / 1000 + .5) * 200, (b + .5) * 200, 141]; } return [e.o[0], e.o[2], e.r]; }
+  function wpis(e, m) { const blok = e.g.startsWith('Blok') ? 1 : 0, [sx, sz, sr] = osrodek(e); return { m, g: e.g, w: e.w, s: e.s, x: e.o[0], z: e.o[2], r: e.r, sx, sz, sr, blok, cien: e.w === 'A' && 'MO'.includes(e.s) || e.w === 'B' && !blok || e.s === 'T' && e.w === 'A' || e.s === 'W' && e.w === 'A' }; }
+  // ---------- bliskie detale: okna, balkony, gzymsy, drzwi. Trzymane ściśnięte, rozpakowywane tylko wokół gracza ----------
+  const BLI = new Map(), wBloku = new Map(); let KB = null, prac = null, bt = 0;
+  function bliski(e) { let b = BLI.get(e.g); if (!b) { const [x, z, r] = osrodek(e); BLI.set(e.g, b = { g: e.g, x, z, r, blok: e.g.startsWith('Blok') ? 1 : 0, L: [], st: 0, k: [] }); } b.L.push(e); if (!b.blok) { b.x = b.L.reduce((a, q) => a + q.o[0], 0) / b.L.length; b.z = b.L.reduce((a, q) => a + q.o[2], 0) / b.L.length; b.r = Math.max(...b.L.map(q => q.r)); } }
+  function* wstaw(b, B) { const K = []; for (const e of b.L) { const g = yield* geometria(B, e), m = new TH.Mesh(g, M[e.s]); m.scale.setScalar(e.q); m.position.set(...e.o); m.receiveShadow = !/[ZS]/.test(e.s); m.name = e.g + e.w + e.s; if (e.s === 'Z' || e.s === 'S') m.renderOrder = 2; m.updateMatrix(); m.matrixAutoUpdate = false; m.visible = false; K.push(wpis(e, m)); yield; } for (const k of K) { G.add(k.m); kaw.push(k); } b.k = K; b.st = 2; }
+  function wyrzuc(b) { for (const k of b.k) { G.remove(k.m); k.m.geometry.dispose(); const i = kaw.indexOf(k); if (i >= 0) { kaw[i] = kaw[kaw.length - 1]; kaw.pop(); } } b.k = []; b.st = 0; }
+  // co klatkę pracuje najwyżej kilka milisekund; naraz tylko jeden kwartał
+  function doczytaj(cx, cz, bl, ms = 4) {
+    if (prac && prac.gen) { const t0 = performance.now(); let r; do r = prac.gen.next(); while (!r.done && performance.now() - t0 < ms); if (r.done) prac = null; }
+    if ((bt -= 1) > 0 && prac) return; if (bt > 0) return; bt = 8; let naj = null, nd = 1e9; for (const b of BLI.values()) { const d = Math.hypot(b.x - cx, b.z - cz) - b.r * .8, m = b.blok ? bl : bl * 1.6; if (b.st === 2 && d > m + 130) wyrzuc(b); else if (!b.st && d < m + 75 && d < nd) { nd = d; naj = b; } }
+    if (!prac && naj) { const b = naj, p = prac = { b, gen: null }; b.st = 1; const [o, n] = V.bliskie[b.g]; rozpakuj(KB.subarray(o, o + n)).then(B => { p.gen = wstaw(b, B); }, () => { b.st = 0; if (prac === p) prac = null; }); }
+  }
+
   // ---------- rośliny ----------
   const ZAS = { palma: 90, kokos: 80, drzewo: 75, sosna: 62, krzew: 42, kwiat: 40, trawa: 70 }, KON = { krzew: 260, kwiat: 190, trawa: 70 }; const rosl = [];
   function rosliny(B) {
-    const L = Jakosc.q.rosliny;
     for (const k in V.sadz) { const [n, b] = V.sadz[k], q = new Int32Array(n * 3), r = new Uint8Array(n * 5); let p = b; for (let i = 0; i < 3; i++) p = ciag(B, p, n, 3, q, 3, i); for (let i = 0; i < 5; i++) p = ciag(B, p, n, 1, r, 5, i);
-      const A = new Float32Array(n * 16), C = new Float32Array(n * 3), P = new Float32Array(n * 4), bl = wzory[k], da = wzory[k + '_d']; for (let i = 0; i < n; i++) { const x = q[i * 3] / 50, y = q[i * 3 + 1] / 50, z = q[i * 3 + 2] / 50, a = (r[i * 5] > 126 ? r[i * 5] - 256 : r[i * 5]) / 40, s = r[i * 5 + 1] / 50, c = Math.cos(a) * s, d = Math.sin(a) * s; A.set([c, 0, -d, 0, 0, s, 0, 0, d, 0, c, 0, x, y, z, 1], i * 16); C.set([r[i * 5 + 2] / 200, r[i * 5 + 3] / 200, r[i * 5 + 4] / 200], i * 3); P.set([x, y, z, s], i * 4); }
+      const A = new Float32Array(n * 16), C = new Float32Array(n * 3), P = new Float32Array(n * 4), bl = wzory[k], da = wzory[k + '_d'], kr = i => Math.floor(q[i * 3] / 5000) * 1000 + Math.floor(q[i * 3 + 2] / 5000), O = Array.from({ length: n }, (_, i) => i).sort((a, b) => kr(a) - kr(b)), KK = []; let pk = null; for (let i = 0; i < n; i++) { const j = O[i], x = q[j * 3] / 50, y = q[j * 3 + 1] / 50, z = q[j * 3 + 2] / 50, a = (r[j * 5] > 126 ? r[j * 5] - 256 : r[j * 5]) / 40, s = r[j * 5 + 1] / 50, c = Math.cos(a) * s, d = Math.sin(a) * s; A.set([c, 0, -d, 0, 0, s, 0, 0, d, 0, c, 0, x, y, z, 1], i * 16); C.set([r[j * 5 + 2] / 200, r[j * 5 + 3] / 200, r[j * 5 + 4] / 200], i * 3); P.set([x, y, z, s], i * 4); const w = kr(j); if (w !== pk) { pk = w; if (KK.length) KK[KK.length - 1].b = i; KK.push({ a: i, b: n, x: (Math.floor(x / 100) + .5) * 100, z: (Math.floor(z / 100) + .5) * 100 }); } }
       const im = (w, mt) => { const Q = w.e.q, g = w.g, m = new TH.InstancedMesh(g, mt, n); m.instanceColor = new TH.InstancedBufferAttribute(new Float32Array(n * 3).fill(1), 3); m.count = 0; m.frustumCulled = false; m.userData.q = Q; m.receiveShadow = mt === M.R && k !== 'trawa'; G.add(m); return m; };
-      const o = { k, n, A, C, P, bl: im(bl, M.R), da: da ? im(da, M.R) : null, ci: null, zas: ZAS[k], kon: KON[k] || 1e9, h: bl.e.h, qb: bl.e.q, qd: da ? da.e.q : 1 }; if (da && Jakosc.start.cienie > 1) { o.ci = im(da, M.CR); o.ci.customDepthMaterial = M.cr; o.ci.castShadow = true; } rosl.push(o); }
+      const o = { k, n, A, C, P, KK, bl: im(bl, M.R), da: da ? im(da, M.R) : null, ci: null, zas: ZAS[k], kon: KON[k] || 1e9, h: bl.e.h, qb: bl.e.q, qd: da ? da.e.q : 1 }; if (da && Jakosc.start.cienie > 1) { o.ci = im(da, M.CR); o.ci.customDepthMaterial = M.cr; o.ci.castShadow = true; } rosl.push(o); }
   }
   const wid = { x: 1e9, z: 1e9, f: [0, 0], t: 0 };
   function wybierz(cam, you, si) {
@@ -203,7 +227,7 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
     const kat = Math.cos(Math.min(1.5, Math.atan(1 / Math.max(.2, f[0]) / Math.max(.25, l)) + .22)), wsz = l < .55, q = Jakosc.q, zr = cl(q.rosliny, .3, 1.3), zz = cl(q.zasieg, .5, 1.3), dal = S.fog.far, ux = you.x - OX, uz = you.z - OZ;
     for (const r of rosl) { const zas = (r.zas * zr) ** 2, kon = Math.min(r.kon * zz, dal) ** 2, B = r.bl.instanceMatrix.array, D = r.da && r.da.instanceMatrix.array, C = r.ci && r.ci.instanceMatrix.array, BC = r.bl.instanceColor.array, DC = r.da && r.da.instanceColor.array, P = r.P; let b = 0, d = 0, c = 0;
       const daj = (A, i, k, Q) => { const s = i * 16, t = k * 16, R = r.A; for (let j = 0; j < 12; j++) A[t + j] = R[s + j] * Q; A[t + 12] = R[s + 12]; A[t + 13] = R[s + 13]; A[t + 14] = R[s + 14]; A[t + 15] = 1; };
-      for (let i = 0; i < r.n; i++) { const x = P[i * 4] - cx, z = P[i * 4 + 2] - cz, d2 = x * x + z * z; if (d2 > kon) continue; const widac = wsz || d2 < 400 || (x * fx + z * fz) > kat * Math.sqrt(d2) - 7; if (widac) { if (d2 < zas) { if (r.k === 'trawa' && zr < .9 && i % 10 > zr * 10) continue; daj(B, i, b, r.qb); BC.set(r.C.subarray(i * 3, i * 3 + 3), b * 3); b++; } else if (D) { daj(D, i, d, r.qd); DC.set(r.C.subarray(i * 3, i * 3 + 3), d * 3); d++; } } if (C) { const X = P[i * 4] - ux, Z = P[i * 4 + 2] - uz; if (X * X + Z * Z < 3000) { daj(C, i, c, r.qd); c++; } } }
+      const kd = Math.sqrt(kon) + 71; for (const w of r.KK) { const X0 = w.x - cx, Z0 = w.z - cz, D0 = Math.hypot(X0, Z0); if (D0 > kd || D0 > 150 && !wsz && X0 * fx + Z0 * fz < kat * D0 - 80) continue; const co = D0 > 1100 ? 6 : D0 > 520 ? 3 : 1; for (let i = w.a; i < w.b; i += co) { const x = P[i * 4] - cx, z = P[i * 4 + 2] - cz, d2 = x * x + z * z; if (d2 > kon) continue; const widac = wsz || d2 < 400 || (x * fx + z * fz) > kat * Math.sqrt(d2) - 7; if (widac) { if (d2 < zas) { if (r.k === 'trawa' && zr < .9 && i % 10 > zr * 10) continue; daj(B, i, b, r.qb); BC.set(r.C.subarray(i * 3, i * 3 + 3), b * 3); b++; } else if (D) { daj(D, i, d, r.qd); DC.set(r.C.subarray(i * 3, i * 3 + 3), d * 3); d++; } } if (C) { const X = P[i * 4] - ux, Z = P[i * 4 + 2] - uz; if (X * X + Z * Z < 3000) { daj(C, i, c, r.qd); c++; } } } }
       for (const [m, k] of [[r.bl, b], [r.da, d], [r.ci, c]]) if (m) { m.count = k; m.visible = k > 0; if (k) { zakres(m.instanceMatrix, 0, k * 16); zakres(m.instanceColor, 0, k * 3); } } }
   }
 
@@ -211,16 +235,20 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
   const fr = TH ? new TH.Frustum() : null, pm = TH ? new TH.Matrix4() : null, kul = TH ? new TH.Sphere() : null;
   function widok(cam, you) {
     pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); fr.setFromProjectionMatrix(pm); const q = cl(Jakosc.q.zasieg, .5, 1.4), bl = 118 * q, sz = 300 * q, cien = Jakosc.q.cienie > 1, cx = cam.position.x - OX, cz = cam.position.z - OZ, ux = you.x - OX, uz = you.z - OZ, far = S.fog.far;
-    for (const k of kaw) { const m = k.m, d = Math.hypot(k.x - cx, k.z - cz) - k.r * .8, du = Math.hypot(k.x - ux, k.z - uz) - k.r * .9; let on = k.w === 'dal' || d < far + 20; if (on) { kul.center.set(k.x + OX, m.position.y, k.z + OZ); kul.radius = k.r; on = k.w === 'dal' || fr.intersectsSphere(kul); } const rzuca = cien && du < 40;
-      if (k.w === 'B') on = on && d < (k.blok ? bl : bl * 1.6); else if (k.w === 'S') on = on && d < sz; else if (k.w === 'D') { const daleko = d >= bl; m.material = daleko ? M[k.s] : M.C; m.castShadow = !daleko && rzuca; on = daleko ? on : rzuca; } if (k.cien) { m.castShadow = rzuca; } m.visible = on || k.cien && rzuca && du < 12; if (k.s === 'M' && (m.material === M.M || m.material === M.MZ)) m.material = du < 16 ? M.MZ : M.M; }
+    const dA = Math.max(260, 430 * q), dT = Math.max(230, 340 * q); doczytaj(cx, cz, bl, zegar.start ? 4 : 12);
+    for (const k of kaw) { const m = k.m, d = Math.hypot(k.sx - cx, k.sz - cz) - k.sr * .8, du = Math.hypot(k.x - ux, k.z - uz) - k.r * .9; let on = k.w === 'dal' || d < far + 20; if (on) { kul.center.set(k.x + OX, m.position.y, k.z + OZ); kul.radius = k.r; on = k.w === 'dal' || fr.intersectsSphere(kul); } const rzuca = cien && du < 40;
+      if (k.s === 'T') { m.visible = on && (k.w === 'D') === (d >= dT) || k.w === 'A' && rzuca && du < 12; if (k.w === 'A') m.castShadow = rzuca; continue; }
+      if (k.w === 'E') { m.visible = on && d >= dA; continue; }
+      if (k.w === 'B') on = on && d < (k.blok ? bl : bl * 1.6); else if (k.w === 'S') on = on && d < sz; else if (k.w === 'D') { const daleko = d >= bl || BLI.get(k.g)?.st !== 2; m.material = daleko ? M[k.s] : M.C; m.castShadow = !daleko && rzuca; on = daleko ? on && d < dA : rzuca; } else if (k.blok && k.w === 'A') on = on && d < dA; if (k.cien) { m.castShadow = rzuca; } m.visible = on || k.cien && rzuca && du < 12; if (k.s === 'M' && (m.material === M.M || m.material === M.MZ)) m.material = du < 16 ? M.MZ : M.M; }
   }
   let morze = null, tafla = null;
   function woda() {
     const g = new TH.PlaneGeometry(1, 1, 1, 1); g.rotateX(-PI / 2); morze = new TH.Mesh(g, M.H); morze.scale.set(9000, 1, 9000); morze.frustumCulled = false; morze.receiveShadow = false; G.add(morze);
     const j = new TH.CircleGeometry(98, 48); j.rotateX(-PI / 2); const mt = new TH.MeshLambertMaterial({ color: 0x3f8fa0, transparent: true, opacity: .93 }); mt.onBeforeCompile = Tex.sea ? s => Tex.sea(s, u.uT) : null; tafla = new TH.Mesh(j, mt); tafla.position.set(JEZ[0], JEZ[1], JEZ[2]); G.add(tafla);
   }
-  function plamy() { // kręgi światła pod latarniami, żeby nocą świeciły wszystkie, a nie tylko najbliższe
-    const g = new TH.CircleGeometry(1, 20); g.rotateX(-PI / 2); const L = V.lampy, m = new TH.InstancedMesh(g, M.P, L.length + V.neony.length), o = new TH.Matrix4(), c = new TH.Color(); L.forEach((l, i) => { const x = l[5] ?? l[0], z = l[6] ?? l[2]; o.makeScale(l[4], 1, l[4]); o.setPosition(x, l[3] + .06, z); m.setMatrixAt(i, o); m.setColorAt(i, c.set('#ffb765')); }); V.neony.forEach((l, i) => { const y = wys(l[0] + OX, l[2] + OZ); o.makeScale(4.2, 1, 4.2); o.setPosition(l[0], y + .07, l[2]); m.setMatrixAt(L.length + i, o); m.setColorAt(L.length + i, c.setRGB(l[3], l[4], l[5]).multiplyScalar(.7)); }); m.frustumCulled = false; m.renderOrder = 1; G.add(m); return m;
+  function plamy() { // kręgi światła pod latarniami i neonami, żeby nocą świeciły wszystkie w okolicy, a nie tylko najbliższe
+    const g = new TH.CircleGeometry(1, 16); g.rotateX(-PI / 2); const zl = new TH.Color('#ffb765'), L = [...V.lampy.map(l => [l[5] ?? l[0], l[3] + .06, l[6] ?? l[2], l[4], zl.r, zl.g, zl.b]), ...V.neony.map(l => [l[0], wys(l[0] + OX, l[2] + OZ) + .07, l[2], 4.2, l[3] * .7, l[4] * .7, l[5] * .7])], m = new TH.InstancedMesh(g, M.P, L.length), o = new TH.Matrix4(), c = new TH.Color(); m.setColorAt(0, c); m.count = 0; m.frustumCulled = false; m.renderOrder = 1; G.add(m); let px = 1e9, pz = 1e9;
+    m.odnow = (x, z) => { if (Math.hypot(x - px, z - pz) < 25) return; px = x; pz = z; const R = Math.min(S.fog.far, 700) ** 2; let k = 0; for (const l of L) { if ((l[0] - x) ** 2 + (l[2] - z) ** 2 > R) continue; o.makeScale(l[3], 1, l[3]); o.setPosition(l[0], l[1], l[2]); m.setMatrixAt(k, o); m.setColorAt(k++, c.setRGB(l[4], l[5], l[6])); } m.count = k; m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; }; return m;
   }
   let pla = null;
 
@@ -228,23 +256,23 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
   let prace = null, brak = false; const zegar = {};
   function wczytaj(scena, postep) {
     if (prace) return prace; S = scena || S; brak = false; return prace = (async () => {
-      const t0 = performance.now(); G = new TH.Group(); G.position.set(OX, 0, OZ); G.visible = false; G.name = 'San Ventura'; S.add(G); const [B, W] = await Promise.all([plik('miasto.bin'), plik('wysokosci.bin'), obrazki()]); zegar.pliki = performance.now() - t0; postep && postep(.4); wysokosci(W); glebia(); materialy(); await siatki(B); zegar.siatki = performance.now() - t0; postep && postep(.9); rosliny(B); woda(); pla = plamy(); gotowe = true; zegar.koniec = performance.now() - t0; postep && postep(1);
+      const t0 = performance.now(); G = new TH.Group(); G.position.set(OX, 0, OZ); G.visible = false; G.name = 'San Ventura'; S.add(G); const [B, W, K] = await Promise.all([plik('miasto.bin'), plik('wysokosci.bin'), plik('blisko.bin'), obrazki()]); KB = K; zegar.pliki = performance.now() - t0; postep && postep(.4); wysokosci(W); glebia(); materialy(); await siatki(B); zegar.siatki = performance.now() - t0; postep && postep(.9); rosliny(B); woda(); pla = plamy(); gotowe = true; zegar.koniec = performance.now() - t0; setTimeout(() => zegar.start = 1, 6000); postep && postep(1);
     })().catch(e => { brak = true; prace = null; if (G) S.remove(G); throw e; }); // można spróbować jeszcze raz
   }
   const zakr = { near: 95, far: 235 };
   function tick(dt, you, cam) {
     if (!gotowe) return; const on = tu(you.x, you.z); if (on !== wlaczone) { wlaczone = on; G.visible = on; if (Graf.gory) Graf.gory.visible = !on && Graf.real; cam.far = on ? 5200 : 900; cam.updateProjectionMatrix(); wid.t = 99; } if (!on) return;
-    T += dt; u.uT.value = T; u.uWi.value = .35 + Math.min(1.6, Pogoda.s.wiatr); mlyn.rotation.z = T * .07; for (const h of gond) { h.position.set(Math.cos(h.a) * 11, Math.sin(h.a) * 11, 0); h.rotation.z = -mlyn.rotation.z; } pla.visible = dusk.value > .1; morze.position.set(cam.position.x - OX, 0, Math.max(cam.position.z - OZ, 0) + 4400); widok(cam, you); wybierz(cam, you);
+    T += dt; u.uT.value = T; u.uWi.value = .35 + Math.min(1.6, Pogoda.s.wiatr); mlyn.rotation.z = T * .07; for (const h of gond) { h.position.set(Math.cos(h.a) * 11, Math.sin(h.a) * 11, 0); h.rotation.z = -mlyn.rotation.z; } pla.visible = dusk.value > .1; if (pla.visible) pla.odnow(cam.position.x - OX, cam.position.z - OZ); morze.position.set(cam.position.x - OX, 0, Math.max(cam.position.z - OZ, 0) + 4400); widok(cam, you); wybierz(cam, you);
   }
   // ---------- kawałek miasta dla gry: bryły zderzeń, pomosty, drzwi, lampy ----------
-  const miasto = (x, z) => { x -= OX; z -= OZ; return x > -345 && x < 345 && z > -355 && z < 20; };
+  const miasto = (x, z) => { x -= OX; z -= OZ; return x > GX0 - 15 && x < GX1 + 15 && z > GZ0 - 15 && z < 20; };
   const przyWodzie = (x, z) => { const X = x - OX, Z = z - OZ; if (naJeziorze(X, Z)) return 1; let d = 80; for (let i = 0; i < 80; i += 8) if (dno(X, Z + i) < -.3) { d = i; break; } return cl(1 - d / 70, 0, 1); };
   function* kafel(t, B) {
     const X = t.x - OX, Z = t.z - OZ, w = (x, z, r = 0) => Math.abs(x - X) <= 112 + r && Math.abs(z - Z) <= 112 + r, moje = (x, z) => x >= X - 112 && x < X + 112 && z >= Z - 112 && z < Z + 112;
     // duże proste domy to bryły budynków (zna je kamera i policja), a reszta to obrócone prostokąty
     const br = []; let n = 0; for (const q of V.bryly) { const r = Math.hypot(q[2], q[3]); if (!w(q[0], q[1], r)) continue; if (++n % 200 === 0) yield; if (!q[4] && q[2] > 1.6 && q[3] > 1.6 && q[6] - q[5] > 2.4) t.solid.push({ x: q[0] + OX, z: q[1] + OZ, a: q[2], b: q[3], h: q[6] }); else br.push([q[0] - X, q[1] - Z, q[2], q[3], q[4], q[5], q[6]]); }
     for (const p of V.poklady) if (w(p[0], p[1], Math.max(p[2], p[3]))) { (t.deck = t.deck || []).push([p[0] + OX, p[1] + OZ, p[2], p[3], p[4]]); br.push([p[0] - X, p[1] - Z, p[2] - .05, p[3] - .05, 0, p[4] - .6, p[4] - .02]); }
-    t.vbr = br; yield;
+    t.vbr = br; for (const s of V.stacje) if (moje(s[0], s[1])) (t.stacje = t.stacje || []).push([s[0] + OX, s[1] + OZ]); yield;
     for (const l of V.lampy) if (moje(l[0], l[2])) t.lights.push([l[0] + OX, l[1], l[2] + OZ, 0, '#ffc684', l[4] > 8 ? 1.5 : 1.2, l[4] > 8 ? 20 : 13]);
   }
   // bryły wchodzą do siatki zderzeń po zbudowaniu kawałka świata
@@ -254,5 +282,7 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
   }
   // jak daleko sięga wzrok w mieście
   const mgla = q => { zakr.near = 160 * q; zakr.far = q < .6 ? 420 : q < .9 ? 900 : q < 1.05 ? 1500 : 2200; return zakr; };
-  return { miasto, przyWodzie, kafel, poKaflu, OX, OZ, KX, KZ, V, tu, wys, dno, mokro, poziom, droga, wezel, zebra, nawierzchnia, kwartal, wczytaj, tick, mgla, XS, ZS, zegar, kaw, rosl, M, u, swiatlo, get G() { return G; }, get gotowe() { return gotowe; }, get wlaczone() { return wlaczone; }, get brak() { return brak; }, get T() { return T; }, lok: (x, z) => [x - OX, z - OZ], get morze() { return morze; } };
+  // dozwolona prędkość: obwodnica 100, ulice w mieście 50, drogi w górach 70
+  const limit = (x, z) => { const d = droga(x, z); return d.o && d.o.v > 18 && d.d < 16 ? 100 : miasto(x, z) ? 50 : 70; };
+  return { limit, BLI, jestP, jestK, GX: [GX0, GX1], GZ: [GZ0, 0], miasto, przyWodzie, kafel, poKaflu, OX, OZ, KX, KZ, V, tu, wys, dno, mokro, poziom, droga, wezel, zebra, nawierzchnia, kwartal, wczytaj, tick, mgla, XS, ZS, zegar, kaw, rosl, M, u, swiatlo, get G() { return G; }, get gotowe() { return gotowe; }, get wlaczone() { return wlaczone; }, get brak() { return brak; }, get T() { return T; }, lok: (x, z) => [x - OX, z - OZ], get morze() { return morze; } };
 })();
