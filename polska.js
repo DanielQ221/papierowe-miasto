@@ -146,7 +146,7 @@ const Polska = (() => {
   };
   // [rodzaj, x, z, kierunek]; stare miasto i San Ventura
   const OX = 5376, SPIS = [['kiosk', -61, 89, PI], ['paczka', -76, 88.5, PI], ['podworko', -63, 47, -PI / 2], ['bar', 165, 13.6, PI], ['urzad', -32, 237, PI],
-    ['kiosk', 5541, 4933, 0], ['paczka', 5556, 4940, 0], ['podworko', 5425, 4911, 0], ['urzad', 5541, 5019, 0], ['bar', OX + 14, OX + 22, PI], ...[-52, -34, -18, 40, 58, 76].map((x, i) => ['parawan', OX + x, OX + 33 + i % 3 * 4, 0, i])].map(([k, x, z, h, i = 0], nr) => ({ k, x, z, h, i, nr }));
+    ['kiosk', 5541, 4933, 0], ['paczka', 5556, 4940, 0], ['podworko', 5425, 4911, 0], ['urzad', 5541, 5019, 0], ['bar', OX + 14, OX + 22, PI], ...[-52, -34, -18, 38, -72, 84].map((x, i) => ['parawan', OX + x, OX + 33 + i % 3 * 4, 0, i])].map(([k, x, z, h, i = 0], nr) => ({ k, x, z, h, i, nr }));
 
   // ---------- lada, menu i zakupy ----------
   function lada(M, L, txt, menu) { const q = M.kol, i = q.gracz, h = godz(); if (h < 6 || h > 22) return L.push([.2, 'Zamknięte', () => g.say('Zamknięte. Otwieramy o szóstej rano.', 2600)]); if (i === 0 || !q.L.length) return L.push([.2, txt, () => { if (i < 0) q.stan(); menu(M); }]); if (i > 0) return L.push([.3, `W kolejce: ${i} przed tobą`, () => g.say(`Jeszcze ${i}. Cierpliwości!`, 2000)], [.4, 'Wyjdź z kolejki', () => q.wyjdz('Wychodzisz z kolejki.')]); L.push([.2, 'Stań w kolejce', () => q.stan()], [.35, 'Wepchnij się', () => { if (!q.wepchnij()) menu(M); else setTimeout(() => g.say('Lepiej stanąć na końcu kolejki.', 2600), 1600); }]); }
