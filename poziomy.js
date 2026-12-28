@@ -19,6 +19,7 @@ const Poz = (() => {
   N('ruch', 'swiat', 'Natężenie ruchu', ['Małe', 'Średnie', 'Duże'], [.55, 1, 1.5], 'Ile aut jeździ po ulicach.', { moc: 2, zak: [.1, 2, .05] });
   N('sceny', 'swiat', 'Życie na ulicach', MSD, [.5, 1, 1.6], 'Jak często obok ciebie dzieją się zwykłe sceny: dostawy, przeprowadzki, kolejki, kontrole, spotkania, żonglerzy i inne.', { moc: 2, zak: [0, 2, .1] });
   N('piesi', 'swiat', 'Liczba przechodniów', MSD, [.55, 1, 1.5], 'Ilu ludzi chodzi po mieście. Rano i po południu jest ich więcej, a nocą mniej.', { moc: 2, zak: [.1, 2, .05] });
+  N('rozum', 'swiat', 'Mądrzejsi mieszkańcy', MSD, [.5, 1, 1.8], 'Jak często ludzie reagują na to, co robisz, i mają własne sprawy: kłótnie, spotkania, zgubione portfele. Zero wyłącza.', { zak: [0, 2.5, .1] });
   B('dzwonia', 'swiat', 'Znajomi dzwonią do ciebie', 1, 'Co jakiś czas dzwoni telefon: ktoś zaprasza na spacer albo na pierogi. Możesz odebrać albo nie.');
   N('goscie', 'swiat', 'Nowe postacie na ulicach', MSD, [.5, 1, 1.8], 'Ilu mieszkańców i ile zwierząt ma wygląd z nowych paczek (przebierańcy, piraci, husky, alpaki). Zero wyłącza.', { zak: [0, 2.5, .1] });
   N('zwierz', 'swiat', 'Liczba zwierząt', MSD, [.5, 1, 1.5], 'Ile zwierząt żyje w okolicy.', { moc: 1, zak: [.1, 2, .05] });

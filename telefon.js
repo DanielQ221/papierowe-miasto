@@ -1,5 +1,5 @@
 // Telefon: dzwonienie do ludzi i firm. Rozmowa ma okienko z twarzą, głosem i odpowiedziami do wyboru, a zamówiona usługa naprawdę przyjeżdża.
-const Telefon = (() => {
+const Dzwon = (() => {
   const PI = Math.PI, rnd = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.random() * l.length | 0]; let g = null, you = null, K = null, $ = null, R = null, T = null, P = null, B = null, dzT = 260, dzw = null;
   const D = (x, z) => Math.hypot(x - you.x, z - you.z), st = () => Nowe.d('tel', { kasa: {}, nr: {} }), KASIA = { skin: '#f1c39f', hair: '#8a4b2a', top: '#ff8fa3', leg: '#355070', style: 'kucyk', shoe: '#fffaf0' };
   // znajomi: imię, wygląd, opis; postać z paczki gości ma pierwszeństwo

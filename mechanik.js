@@ -13,7 +13,7 @@ const Mechanik = (() => {
   function pyta() {
     if (!M || !n()) return; const { r } = M, W = Serwis.zaklad(), H = Serwis.podDom(), wl = r.own && City.card.cars.find(q => q.id === r.own), L = [[`Na warsztat: ${K.money(Serwis.cenaL(r, W))}`, zabierz(W, 'warsztat'), 'go'], [`Pod mój dom: ${K.money(Serwis.cenaL(r, H))}`, zabierz(H, 'dom')]];
     if (!M.pr && M.oc !== 'spal') L.push(['Spróbuj mimo wszystko', () => { M.pr = 1; mow('probuj'); dalej('probuje'); }]); if (wl) { const c = Math.max(5, Math.round((TRYB18 ? .12 : .15) * City.wartosc(r.kind))); L.push([`Sprzedaj wrak: ${K.money(c)}`, () => { mow('zlom'); K.pie('Mechanik odkupi wrak na części.', [[`Zgoda, ${K.money(c)}`, () => { mow('zlomTak'); sprzedaj(r, wl, c); dalej('konczy'); }, 'go'], ['Jednak nie', pyta]], n()); }]); }
-    L.push(['Taksówka dla mnie', () => { mow('taxi'); Telefon.taxi(1); dalej('konczy'); }], ['Zostaw auto', () => { mow('zostaw'); dalej('konczy'); }]); K.pie('Mechanik czeka na decyzję.', L, n());
+    L.push(['Taksówka dla mnie', () => { mow('taxi'); Dzwon.taxi(1); dalej('konczy'); }], ['Zostaw auto', () => { mow('zostaw'); dalej('konczy'); }]); K.pie('Mechanik czeka na decyzję.', L, n());
   }
   function sprzedaj(r, q, c) { const L = City.card.cars; L.splice(L.indexOf(q), 1); if (you.car === r) g.leave(); setTimeout(() => { if (!g.rides.includes(r)) return; K.fade(() => { g.noRide(r); K.pay(c); K.save(true); g.say(`Wrak sprzedany za ${K.money(c)}.`, 3500); }, 900, 'Mechanik zabiera wrak…'); }, 2600); }
   function co(dt, e) {
