@@ -39,7 +39,7 @@ const Kier = (() => {
   // z bliska dokładniejszy, daleko niewidoczny
   function odleglosc(u, d) { const q = u.kierM, l = d < 11 && Jakosc.q.zasieg > .6 ? 0 : d < 75 ? 1 : 2; if (l === q.l) return; q.l = l; q.m.visible = l < 2; if (l < 2) q.m.geometry = q.R[l]; }
   // pierwsza postać dla każdego rodzaju auta powstaje jeszcze przy wczytywaniu
-  const DO_GRZANIA = ['auto', 'miejski', 'sedan', 'kombi', 'suv', 'jeep', 'pickup', 'taxi', 'van', 'sport', 'policja', 'policjasuv', 'karetka'];
+  const DO_GRZANIA = ['auto', 'miejski', 'sedan', 'kombi', 'suv', 'jeep', 'pickup', 'taxi', 'van', 'sport', 'policja', 'policjasuv', 'karetka', 'maluch', 'lanek', 'polon', 'zuczek'];
   function grzej() { const k = REAL && DO_GRZANIA.shift(); if (!k) return false; car(k, k === 'taxi' ? '#f2b632' : '#b9bec6', '', 1); return true; }
   // w wolnej chwili: jedna osoba z kolejki, sadzana na próbę w osobnym aucie
   const czeka = [], wzor = {}; function dorob() { const c = czeka.shift(); if (!c) return false; const g = wzor[c[0]] ??= car(c[0], '#b9bec6', '', 0); model(g, c[0], c[1], osoby(c[0])[c[1]]); return true; }

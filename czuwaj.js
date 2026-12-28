@@ -16,5 +16,6 @@ const Czuwaj = (() => {
   function start(graj) { try { const o = JSON.parse(sessionStorage[KL] || '{}'); if (o.graj && Date.now() - o.t < 60000) { o.graj = 0; sessionStorage[KL] = JSON.stringify(o); setTimeout(graj, 60); return true; } } catch {} return false; }
   // kamera z błędną liczbą pokazałaby pusty ekran; bierzemy wtedy ostatnie dobre ustawienie
   function kamera(cam) { const p = cam.position, q = cam.quaternion; if (isFinite(p.x + p.y + p.z + q.x + q.y + q.z + q.w)) { (ok.p ||= p.clone()).copy(p); (ok.q ||= q.clone()).copy(q); } else if (ok.p) { p.copy(ok.p); q.copy(ok.q); cam.updateMatrixWorld(); } }
-  return { init, start, kamera, get padl() { return padl; } };
+  const bylo = () => { try { return JSON.parse(sessionStorage[KL] || '{}').n > 0; } catch { return false; } };
+  return { init, start, kamera, bylo, get padl() { return padl; } };
 })();

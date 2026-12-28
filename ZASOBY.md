@@ -30,6 +30,21 @@ Modele zostały uproszczone, pomalowane barwami na wierzchołkach i zapisane w `
 | `k-farba` | brushed_concrete | pomalowane rzeczy |
 | `k-skoraz` | fabric_leather_02 | obicia ze skóry |
 
+Miasto San Ventura (`ventura/k-*`, `n-*` w 512 px oraz `k2-*`, `n2-*` w 1024 px dla mocnego sprzętu), od wersji 6.4:
+
+| Plik | Zdjęcie | Gdzie |
+| --- | --- | --- |
+| `asfalt` | aerial_asphalt_01 | ulice |
+| `cegla` | red_brick | ceglane kamienice |
+| `chodnik` | pavement_03 | chodniki |
+| `beton` | concrete_pavement | place i mury |
+| `dachowka` | clay_roof_tiles_03 | dachy |
+| `tynk` | painted_plaster_wall | ściany |
+| `piasek`, `trawa`, `skala` | sand_01, leafy_grass, rock_face_03 | teren |
+| `deski`, `palma` | weathered_planks, palm_tree_bark | molo, pnie palm |
+
+Pobiera je i przygotowuje `narzedzia-tworcy/tekstury/ventura.py`.
+
 Pozostałe tekstury opisuje `README.md`. Zmniejsza je i dopasowuje `narzedzia-tworcy/tekstury/foto.py`.
 
 Strony itch.io i kenney.nl nie pozwalają na automatyczne pobieranie, dlatego modele Kenneya i KayKit pochodzą z oficjalnych repozytoriów autorów na GitHubie.

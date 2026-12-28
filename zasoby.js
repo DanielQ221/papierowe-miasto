@@ -43,13 +43,17 @@ const Zas = (() => {
     k.bones = [[-1, 0, .5, 0], ...k.at.map(a => [-1, a[0], a[1], a[2]])]; k.wheel = [A.seat[0], A.seat[1] + .34, A.seat[2] + .56, .19, -.6]; k.bones.push([0, ...k.wheel.slice(0, 3)]); k.r = R; const rt = kind.startsWith('retro'); k.lamp = [rt ? .72 : .74, rt ? .74 : .92, A.L - .04, -A.L + .05, .13, rt ? .78 : .92]; k.plate = [rt ? .46 : .62, A.L + .02, -A.L - .01]; return k;
   }
   // wpis do tabel gry: jazda, nazwy, dźwięk, fizyka; każda tabela istnieje dopiero po wczytaniu swojego pliku
-  const NOWE = { lazik: ['Łazik terenowy', 'łazik', 380, [7.4, 14, 10.4, .96], 125], wyprawa: ['Auto wyprawowe', 'auto wyprawowe', 420, [7, 14, 10.2, .94], 120], busik: ['Kolorowy busik', 'busik', 300, [6, 13, 9.8, .92], 115], farmer: ['Pikap farmera', 'pikapa farmera', 320, [6.8, 14, 10, .92], 120], retro: ['Limuzyna retro', 'limuzynę retro', 280, [7, 15, 11.4, .98], 140], retrohb: ['Hatchback retro', 'hatchbacka retro', 220, [6.4, 15, 11.4, 1.04], 130], retrokombi: ['Kombi retro', 'kombi retro', 240, [6.4, 14, 11, .96], 130], retrotaxi: ['Taksówka retro', 'taksówkę retro', 260, [6.8, 15, 11.2, 1], 130], chopper: ['Chopper', 'choppera', 280, [10, 16, 12.4, 1.08], 150] };
+  const NOWE = { lazik: ['Łazik terenowy', 'łazik', 380, [7.4, 14, 10.4, .96], 125], wyprawa: ['Auto wyprawowe', 'auto wyprawowe', 420, [7, 14, 10.2, .94], 120], busik: ['Kolorowy busik', 'busik', 300, [6, 13, 9.8, .92], 115], farmer: ['Pikap farmera', 'pikapa farmera', 320, [6.8, 14, 10, .92], 120], retro: ['Limuzyna retro', 'limuzynę retro', 280, [7, 15, 11.4, .98], 140], retrohb: ['Hatchback retro', 'hatchbacka retro', 220, [6.4, 15, 11.4, 1.04], 130], retrokombi: ['Kombi retro', 'kombi retro', 240, [6.4, 14, 11, .96], 130], retrotaxi: ['Taksówka retro', 'taksówkę retro', 260, [6.8, 15, 11.2, 1], 130], chopper: ['Chopper', 'choppera', 280, [10, 16, 12.4, 1.08], 150],
+    maluch: ['Maluch', 'malucha', 90, [4.4, 13, 10.6, 1.12], 95], lanek: ['Lanek', 'lanka', 170, [6.2, 14, 11.2, 1.02], 130], polon: ['Polon', 'polona', 160, [5.8, 13, 10.6, .96], 125], zuczek: ['Dostawczy Żuczek', 'żuczka', 190, [4, 11, 8.6, .84], 85] };
+  // polskie auta: kształty są w auta-pl.js i zuczku niżej, tu tylko fizyka
+  const PLA = { maluch: { masa: .72, srodek: .5, naped: 'T', dol: .15, gora: .17, tlum: .3, przechyl: .4, strata: .84, bh: .55, wys: 1.7, szer: 1.76 }, lanek: { masa: 1.25, srodek: .53, naped: 'P', dol: .16, gora: .19, tlum: .34, przechyl: .36, strata: .86, bh: .6, wys: 1.84, szer: 2.08 }, polon: { masa: 1.35, srodek: .55, naped: 'T', dol: .17, gora: .2, tlum: .29, przechyl: .4, strata: .83, bh: .58, wys: 1.84, szer: 2.04 }, zuczek: { masa: 1.9, srodek: .85, naped: 'T', dol: .2, gora: .22, tlum: .28, przechyl: .42, strata: .84, bh: .58, wys: 2.5, szer: 2.1 } };
   function wpisz() {
+    for (const k in PLA) { const [, n, , hd, top] = NOWE[k]; if (typeof CARS !== 'undefined' && !CARS[k]) CARS[k] = { hd, n, top, ...(k === 'zuczek' ? { L: 2.5, seat: [.42, 1.32, 1.02] } : {}) }; Silnik.pojazdy.DANE[k] ||= PLA[k]; }
     for (const k in NOWE) { if (!ma(k)) continue; const [, bier, , hd, top] = NOWE[k], A = AUTA[k]; if (typeof CARS !== 'undefined' && !CARS[k]) CARS[k] = A ? { hd, n: bier, top, L: A.L, seat: A.seat, wys: A.wys, hip: 1, ...(/lazik|wyprawa|farmer/.test(k) ? { teren: 1 } : {}) } : { hd, n: bier, top, L: 1.55, seat: [0, 1.02, -.34], size: .7, lean: .1, r: 1.1 };
       const P = Silnik.pojazdy.DANE; if (!P[k]) P[k] = k === 'chopper' ? { ...P.motocykl, masa: .36 } : /retro/.test(k) ? { ...P.sedan, wys: 1.73, szer: 2 } : { ...P.jeep, wys: 2, szer: 2.26 }; }
   }
   // wybrana kolumna tabeli, tylko dla pojazdów, które są w paczce: 0 nazwa, 1 biernik, 2 cena
-  const kol = i => Object.fromEntries(Object.keys(NOWE).filter(ma).map(k => [k, Array.isArray(i) ? i.map(q => NOWE[k][q]) : NOWE[k][i]]));
+  const kol = i => Object.fromEntries(Object.keys(NOWE).filter(k => ma(k) || PLA[k]).map(k => [k, Array.isArray(i) ? i.map(q => NOWE[k][q]) : NOWE[k][i]]));
 
   // ---------- rzeczy przy ulicach ----------
   if (jest) {
@@ -71,5 +75,5 @@ const Zas = (() => {
   }
   // z dawnej donicy zostają kwiaty i krzak, a betonowe pudło wypada
   function memo0(f) { return k => { k.box = () => k; try { f(k); } finally { delete k.box; } }; }
-  return { siatka, ma, auto, wpisz, kol, AUTA, KOLORY, wym, jest, D, bajty, MT, NOWE };
+  return { siatka, ma, auto, wpisz, kol, AUTA, KOLORY, wym, jest, D, bajty, MT, NOWE, PLA };
 })();

@@ -27,7 +27,7 @@ const Serwis = (() => {
   }
 
   // ---------- diagnoza i kosztorys ----------
-  const klasa = r => ({ lazik: 1.3, wyprawa: 1.35, busik: 1.1, farmer: 1.2, retrohb: .9, chopper: .6, miejski: .8, auto: 1, kombi: 1.05, sedan: 1.2, suv: 1.35, jeep: 1.35, pickup: 1.3, sport: 1.8, van: 1.2, bus: 2, motocykl: .6, motor: .5, skuter: .4 }[r.kind] || 1), polisa = () => Warsztat.polisa();
+  const klasa = r => ({ maluch: .6, lanek: .85, polon: .85, zuczek: 1, lazik: 1.3, wyprawa: 1.35, busik: 1.1, farmer: 1.2, retrohb: .9, chopper: .6, miejski: .8, auto: 1, kombi: 1.05, sedan: 1.2, suv: 1.35, jeep: 1.35, pickup: 1.3, sport: 1.8, van: 1.2, bus: 2, motocykl: .6, motor: .5, skuter: .4 }[r.kind] || 1), polisa = () => Warsztat.polisa();
   // lista prac: { k, n, st, cz: części, rob: robocizna, min, gr, wym: czy jakość części ma znaczenie }
   function prace(r, Z) {
     const c = Podz.stan(r), st = Silnik.zniszczenia.stan(r.g), L = [], kn = Poz.w.kosztn, ro = m => m / 60 * 5 * kn * (Z ? Z.cena * Mieszk.rabat(Z.mech[0]) : 1) * (noc() ? 1.5 : 1), prog = { geo: 86, ci: 90, ole: 70, fil: 70, plc: 75, plh: 75 };
