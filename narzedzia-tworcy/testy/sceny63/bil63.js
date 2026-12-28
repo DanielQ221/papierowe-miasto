@@ -1,0 +1,4 @@
+// bl63: bilet i kontroler: ARG skas|gapa
+const G=gra,Y=G.you,o=[];Object.assign(Y,{x:5376+10,z:5376-6,y:0,by:undefined,sy:undefined});for(let k=0;k<60;k++){World.update(.05,Y,G.cam,60);const e=World.tile(Y.x,Y.z);if(e&&e.gotowe&&k>20)break;await new Promise(r=>setTimeout(r,2))}K(20);const c={f:'wsiadl',n:'Test',cena:0};const b=City.spawn?0:0;
+// udawany kurs: podmiana Przyst.kurs
+const r=G.rides[0]||null;Object.defineProperty(Przyst,'kurs',{value:c,configurable:true});c.r=Y.car=r;o.push('auto '+(r&&r.kind));Life.d.coin=100;Math.random=()=>.2;Polska.M;const mod=Nowe.M.find(m=>m.id==='polska');mod.tick(.03);o.push('przyciski '+mod.wAucie().map(q=>q[1]).join());if(ARG==='skas'){mod.wAucie()[0][2]();o.push('po: '+mod.wAucie().length)}for(let i=0;i<220;i++)mod.tick(.033);await new Promise(r=>setTimeout(r,3000));o.push('monety '+Life.d.coin+' gapa '+Polska.zap().gapa+' napis '+(document.querySelector('#say')||{}).textContent);return o.join('\n')

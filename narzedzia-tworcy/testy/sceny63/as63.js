@@ -1,0 +1,2 @@
+const [x0,z0,x1,z1]=ARG.split(',').map(Number),G=gra,Y=G.you;Object.assign(Y,{x:(x0+x1)/2,z:(z0+z1)/2,y:0,by:undefined,sy:undefined});for(let k=0;k<60;k++){World.update(.05,Y,G.cam,60);const e=World.tile(Y.x,Y.z);if(e&&e.gotowe&&k>20)break;await new Promise(r=>setTimeout(r,2))}
+const o=[];for(let z=z0;z<=z1;z+=2){let s=String(z).padStart(5)+' ';for(let x=x0;x<=x1;x+=2)s+=!G.free(x,z,.5)?'X':Ventura.trawnik(x,z)?'.':'#';o.push(s)}return o.join('\n')
