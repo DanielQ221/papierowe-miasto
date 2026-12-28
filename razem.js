@@ -81,6 +81,7 @@ const Razem = (() => {
   function okno(b, H, P) {
     const { el, btn } = K; H('Wspólne akcje'); if (A) { P(`${tekst()}. ${A.M.o}`); if (A.od === Net.ja) b.append(btn('Przerwij akcję', () => { g.hide(); zakoncz(0); }, 'wide')); }
     else { const G = el('div', 'nett'); for (const k in AK) G.append(btn(AK[k].n, () => { g.hide(); zacznij(k); }, 'alt')); G.append(btn('Wyścig do gwiazdy', () => { g.hide(); Net.start(); }, 'alt')); b.append(G); }
+    H('Gry i zabawy'); const Q = el('div', 'nett'); for (const q of Zabawy.lista().slice(0, 2)) Q.append(btn(q[0], () => { g.hide(); City.go(q[2], q[3], q[0], 6); g.say('Stań na boisku i wybierz „Zagraj mecz”. Znajomi dostaną zaproszenie.', 5000); }, 'alt')); for (const o of L().slice(0, 11)) Q.append(btn(`Bilard: ${o.name}`, () => Rozrywka.zapros(o), 'alt')); b.append(Q);
     const R = el('div', 'nett'); R.append(btn('Zawołaj wszystkich do mnie', () => { g.hide(); Net.wyslij('zbior', []); g.say('Znajomi widzą przycisk „Dołącz”.', 3000); })); for (const o of L().slice(0, 11)) R.append(btn(`Daj 20 monet: ${o.name}`, () => { if (K.buy(20)) { Net.wyslij('dar', [o.uid, 20]); g.say(`${o.name} dostaje od ciebie ${K.money(20)}.`, 3000); } })); b.append(R);
   }
   return Nowe.dodaj('razem', {
