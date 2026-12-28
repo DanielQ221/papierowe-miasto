@@ -131,7 +131,7 @@ body.car.joy #padH{left:calc(28px + 118px*var(--gal,1))}html:not(.mouse) body.ca
 /* krótkie informacje i napisy z prawej strony ekranu, nigdy na środku */
 #toast{position:fixed;right:calc(14px + env(safe-area-inset-right,0px) + var(--p,0px));top:196px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none;font-size:calc(14.5px*var(--nap,1));font-weight:700;color:#fff;max-width:min(240px,46cqw)}#toast[hidden]{display:none}
 #toast span{background:#17141dcc;border-radius:11px;padding:4px 11px;line-height:1.25;text-align:right;animation:napisP .2s ease-out}@keyframes napisP{from{transform:translateX(16px);opacity:0}}
-.napprawo #say{position:fixed;right:132px;top:12px;max-width:min(330px,38cqw);animation-name:napisP}.napprawo #say button{margin-left:auto}
+.napprawo #say{position:fixed;right:172px;top:12px;max-width:min(330px,38cqw);animation-name:napisP}.napprawo #say button{margin-left:auto}
 @container app (max-width:599px){.napprawo #say{right:12px;top:290px;max-width:min(300px,62cqw)}#toast{top:200px;font-size:calc(13.5px*var(--nap,1))}}
 @container app (min-width:900px) and (min-height:620px){.napprawo #say{right:202px;top:14px;max-width:min(430px,34cqw)}#toast{top:290px;font-size:calc(17px*var(--nap,1));max-width:320px}}
 /* strzałki w aucie: trzeci przycisk staje nad pierwszymi, żeby nie zasłaniać licznika */

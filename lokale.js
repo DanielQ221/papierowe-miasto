@@ -15,7 +15,7 @@ const Lokale = (() => {
   };
   // sklepy zamknięte w niedziele niehandlowe; lokale z jedzeniem, apteki i kwiaciarnie działają
   const HANDEL = /^(SKLEP|DELIKATESY|WARZYWA|ZABAWKI|MUZYKA|PŁYTY|ZEGARKI|OPTYK|ROWERY|MEBLE|ELEKTRONIKA|ANTYKI|ZOOLOGICZNY|MODA|GALERIA VENTURA|SALON AUT)$/;
-  const hh = t => { t = (t % 24 + 24) % 24; const h = Math.floor(t), m = Math.round((t - h) * 60); return `${h}:${String(m).padStart(2, '0')}`; };
+  const hh = t => { t = (t % 24 + 24) % 24; const h = Math.floor(t), m = Math.round((t - h) * 60); if (!h && !m) return 'północy'; return `${h}:${String(m).padStart(2, '0')}`; };
   const moj = o => o.kind === 'moj' || !!City.home(o) || !!(City.card && City.card.biz && City.card.biz[o.kind]);
   // misja, która każe wejść do środka, zawsze zastaje otwarte drzwi
   const chce = k => { const r = typeof Story !== 'undefined' && Story.run; return !!(r && r.s && r.s.wejdz === k); };
@@ -224,7 +224,7 @@ const Lokale = (() => {
   };
 
   return {
-    stan, zamkniete, naz, hh, GODZ, PLAN, ASORT, FN, bank, wnetrze: o => o && PLAN[o.wn] && !(City.praca && 0) ? PLAN[o.wn] : null, asort: k => { const r = Inn.room && Inn.room.asort; if (!r) return null; if (ASORT[r]) return ASORT[r]; return Inn.room.dania || null; },
+    stan, zamkniete, naz, hh, GODZ, PLAN, ASORT, FN, bank, wnetrze: o => o && PLAN[o.wn] ? PLAN[o.wn] : null, asort: k => { const r = Inn.room && Inn.room.asort; if (!r) return null; if (ASORT[r]) return ASORT[r]; return Inn.room.dania || null; },
     // osoba za ladą w banku i w hotelu
     menuNpc: n => n.menu === 'bank' ? ['Rachunek', () => oknoB(n), 'go'] : n.menu === 'hotel' ? ['Pokój na noc', () => hotel(n), 'go'] : null,
     init(G) { g = G; you = G.you; K = Life.kit; }, tick(dt) { if (!g || !g.started) return; if (Life.inside) return klatka(dt); if (film) film = null; znT -= dt; if (znT <= 0) { znT = .4; wieszaj(); } },
