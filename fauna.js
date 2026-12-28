@@ -244,6 +244,7 @@ const Fauna = (() => {
     u.polozony = 1;
   }
   function ruch(u, dt, v = 0, poza, o) {
+    if (u.gosc) return Goscie.ruchZ(u, dt, v, poza);
     const a = u.spec, B = u.bones, S = g => u.skala || 1, sk = S(), V = v / sk, s = u.f || (u.f = { ph: Math.random(), t: Math.random() * 40, a: 0, fr: 0, je: 0, siad: 0, lez: 0, zw: 0, gy: 0, gx: 0, of: [...CHOD], sk: 0 }), wyg = r => 1 - Math.exp(-dt * r); s.t += dt; const jed = !!V && Math.abs(V) > .04; if (a.st && (poza === 'siad' || poza === 'zwiniety')) poza = 'lezy'; // kopytne i słoń nie siadają jak pies
     s.a += ((jed ? 1 : 0) - s.a) * wyg(jed ? 9 : 7); for (const [q, n, r] of [['je', 'je', 3.2], ['siad', 'siad', 3], ['lez', 'lezy', 2.2], ['zw', 'zwiniety', 8]]) s[q] += ((poza === n && !jed ? 1 : 0) - s[q]) * wyg(r); const T = s.t, los = s.los ??= Math.random();
     const gy = o && o.glowa ? o.glowa[0] : si(T * .37 + los * 9) * .4 * (1 - s.je) * (1 - s.a * .8), gx = o && o.glowa ? o.glowa[1] : poza === 'czujny' ? -.16 : si(T * .23 + los * 5) * .07; s.gy += (cl(gy, -1.25, 1.25) - s.gy) * wyg(poza === 'czujny' ? 6 : 3); s.gx += (cl(gx, -.6, .6) - s.gx) * wyg(4);

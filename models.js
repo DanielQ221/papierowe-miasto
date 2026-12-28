@@ -249,11 +249,11 @@ function robocze(k, p, R, light) {
 }
 const bareKit = k => { k.mt = {}; return k; };
 const kitOf = new Map(); const memo = (k, f) => { if (!kitOf.has(k)) kitOf.set(k, f()); return kitOf.get(k); };
-const bodyOf = p => memo('h' + JSON.stringify([p.skin, p.hair, p.top, p.leg, p.style, p.cap, p.vest, p.bag, p.skirt, p.short, p.badge, p.wings, p.cape, p.crown, p.bow, p.glasses, p.eye, p.pat, p.lpat, p.shoe, p.hat, p.fat, p.beard, p.tie, p.dress, p.purse, p.pearl, p.frec, p.coat, p.scarf, p.chusta, p.sun, p.cane, p.old, p.rob, p.apr, LU ? [p.kind, p.size || 1] : 0]), () => { const k = Chod.kostki(humanKit(p)); if (LU && !PLUSZ) Twarz.wagi(k); k.slim(); k.dla = p; return k; });
+const bodyOf = p => (p.zq ? Goscie.pusty() : Goscie.cialo(p)) || memo('h' + JSON.stringify([p.skin, p.hair, p.top, p.leg, p.style, p.cap, p.vest, p.bag, p.skirt, p.short, p.badge, p.wings, p.cape, p.crown, p.bow, p.glasses, p.eye, p.pat, p.lpat, p.shoe, p.hat, p.fat, p.beard, p.tie, p.dress, p.purse, p.pearl, p.frec, p.coat, p.scarf, p.chusta, p.sun, p.cane, p.old, p.rob, p.apr, LU ? [p.kind, p.size || 1] : 0]), () => { const k = Chod.kostki(humanKit(p)); if (LU && !PLUSZ) Twarz.wagi(k); k.slim(); k.dla = p; return k; });
 // w wolnej chwili szyje następnych mieszkańców, żeby gra nie szarpała, gdy ktoś się pojawi
 const warm = () => { for (const t in FOLK) { const L = FOLK[t]; for (const n of [1, 2]) { const p = L[(L.at + n) % L.length]; if (!p.ok) { p.ok = 1; bodyOf(p); return true; } } } return false; };
 // GLOWA: głowa jest mniejsza niż w lalce, dzięki temu człowiek ma naturalne proporcje; dzieci mają ją trochę większą
-let KOSCIEC = null; const GLOWA = LU ? Real.GL : .76, human = (p, scale = 1) => { KOSCIEC ||= Chod.KOSTKI(HB || Real.KOSCI); const kb = bodyOf(p), g = rigged(kb, LU && !PLUSZ ? Twarz.kosci(kb, KOSCIEC) : KOSCIEC), z = p.size || 1; g.scale.setScalar(scale * z); g.userData.kind = 'human'; g.userData.osoba = p; g.userData.bones[2].scale.setScalar(GLOWA * (z < .9 ? LU ? 1.3 : 1.1 : 1)); return g; };
+let KOSCIEC = null; const GLOWA = LU ? Real.GL : .76, human = (p, scale = 1) => { KOSCIEC ||= Chod.KOSTKI(HB || Real.KOSCI); const kb = bodyOf(p), g = rigged(kb, kb.kosci || (LU && !PLUSZ ? Twarz.kosci(kb, KOSCIEC) : KOSCIEC)), z = p.size || 1; g.scale.setScalar(scale * z); g.userData.kind = 'human'; g.userData.osoba = p; g.userData.bones[2].scale.setScalar(kb.glowa || GLOWA * (z < .9 ? LU ? 1.3 : 1.1 : 1)); if (p.zq) Goscie.doczep(g, p.zq); else if (p.q) Goscie.podmien(g); return g; };
 const SKINS = ['#f6cfb0', '#f1c39f', '#e2a97e', '#b97a50', '#8d5a3a', '#f3d3bd'], HAIR = ['#2f2320', '#5a3b28', '#8a4b2a', '#e0a63c', '#c9c3bd', '#a63f22'], TOPS = ['#e5483a', '#1f8a8c', '#ffc93c', '#7fb74e', '#8e5aa8', '#f08a24', '#3f8fd2', '#ff8fa3', '#f0f0ea'], LEGS = ['#3f5f9e', '#6b4a3a', '#4a4a66', '#355070', '#2e7f86', '#7a4a6a'];
 // mieszkańcy: talia stu różnych ludzi, wydawana po kolei, więc nikt się nie powtarza
 const FOLK = { M: [], W: [], B: [], G: [] }, BOYS = 'Kuba Olek Staś Bartek Franek Maciek Kacper Antek Wojtek Leon Tymek Igor Adaś Filip', GIRLS = 'Ala Nela Iga Ania Julka Tosia Zosia Hania Lena Maja Pola Ola Basia Amelka';
@@ -267,7 +267,7 @@ const FOLK = { M: [], W: [], B: [], G: [] }, BOYS = 'Kuba Olek Staś Bartek Fran
   for (const t in FOLK) FOLK[t].at = 0;
 })();
 const kindOf = n => !n ? 0 : /^(Pani|Babcia|Pielęg|Królowa|Policjantka|Gospodyni|Komendantka|Krawcowa|Aspirant Zuza)/.test(n) ? 'W' : /^(Pan |Pan$|Dziadek|Majster|Doktor|Kierowca|Pasażer|Cukiernik|Listonosz|Malarz|Piekarz|Rusznikarz|Rycerz|Sierżant|Trener)/.test(n) ? 'M' : new RegExp('\\b' + n + '\\b').test(BOYS) ? 'B' : new RegExp('\\b' + n + '\\b').test(GIRLS) ? 'G' : 0;
-const someone = (r, name) => { let q = 0; for (let i = 0; i < 8; i++) q = r(); let t = kindOf(name) || 'MWBGMW'[q * 6 | 0]; if (TRYB18) t = { B: 'M', G: 'W' }[t] || t; const L = FOLK[t]; L.at = (L.at + 1) % L.length; return { ...L[L.at] }; };
+const someone = (r, name) => { let q = 0; for (let i = 0; i < 8; i++) q = r(); let t = kindOf(name) || 'MWBGMW'[q * 6 | 0]; if (TRYB18) t = { B: 'M', G: 'W' }[t] || t; const L = FOLK[t]; L.at = (L.at + 1) % L.length; return Goscie.kto({ ...L[L.at] }); };
 // ręka (3 lewa, 5 prawa) albo noga (7, 9) sięga dokładnie do punktu podanego w układzie postaci
 const iq = TH && new TH.Quaternion(), iq2 = TH && new TH.Quaternion(), iv = TH && new TH.Vector3(), iw = TH && new TH.Vector3(), ix = TH && new TH.Vector3(1, 0, 0);
 function reach(B, i, x, y, z, k, out = .5) {
@@ -282,7 +282,7 @@ function doReki(m) { if (m.userData.reka) return m; m.userData.reka = 1; m.trave
 function wDloni(u, m, i, x, y, z, rx = 0, ry = 0, rz = 0, k = 1, out = .35) { doReki(m); reach(u.bones, i, x, y, z, k, out); dlon(u.bones, i, m.position); m.rotation.set(rx, ry, rz, 'YXZ'); }
 // pod kaskiem nie ma kapelusza ani wysokiej fryzury; zdjęcie kasku przywraca poprzedni wygląd
 function podKask(u, tak) {
-  const q = u.lod, p = u.osoba; if (!q || !p) return; let k = q.przed; if (tak) { if (k || !(p.hat || p.crown || p.bow || p.chusta || /^(czapka|kask|afro|loki|kok|irokez|kitki)$/.test(p.style || ''))) return; q.przed = q.k; k = bodyOf({ ...p, hat: 0, crown: 0, bow: 0, chusta: 0, style: /^(dlugie|kucyk|warkocz|lysy|lysina)$/.test(p.style || '') ? p.style : 'krotkie' }); } else if (!k) return; else q.przed = null;
+  const q = u.lod, p = u.osoba; if (!q || !p || p.zq) return; if (q.k && q.k.gosc) return Goscie.podDach(u, tak); let k = q.przed; if (tak) { if (k || !(p.hat || p.crown || p.bow || p.chusta || /^(czapka|kask|afro|loki|kok|irokez|kitki)$/.test(p.style || ''))) return; q.przed = q.k; k = bodyOf({ ...p, hat: 0, crown: 0, bow: 0, chusta: 0, style: /^(dlugie|kucyk|warkocz|lysy|lysina)$/.test(p.style || '') ? p.style : 'krotkie' }); } else if (!k) return; else q.przed = null;
   q.k = k; q.l = 0; q.a.geometry = k.geo(true); k.line(true); if (Graf.real) k.slim(); q.b.geometry = Graf.real ? k.cie() : k.line(true); q.b.visible = true;
 }
 // ruch: v prędkość, how: walk | sit | bike | jump | wave
@@ -299,6 +299,7 @@ function mimika(u, F, E, M, dt, how) {
 const REKZ = LU ? .012 : .06; // ręce luźno wzdłuż ciała
 const INNE = new Set(['bike', 'sit', 'lie', 'use', 'eat', 'dance', 'cheer', 'down', 'kneel', 'stop']); // pozy, które same ustawiają nogi
 function moveHuman(u, dt, v, how) {
+  if (u.zwierz) Goscie.prowadz(u, dt, v, how); if (v > .4 && u.lod && u.lod.dach && !u.grip && !u.lid) Goscie.podDach(u, 0);
   const F = u.f || (u.f = { b: 1 + Math.random() * 4, t: 0 }), E = u.bones[11], M = u.bones[12]; F.t += dt; if ((F.b -= dt) < -.16) F.b = 1.6 + Math.random() * 3.6; mimika(u, F, E, M, dt, how);
   const wst = v < -.3 ? -1 : 1; v = Math.abs(v); const B = u.bones, s = u.s || (u.s = { ph: Math.random() * 6, t: Math.random() * 9, a: 0, how: 0 }); s.t += dt; s.a += ((v > .3 ? Math.min(1.15, .45 + v / 11) : 0) - s.a) * Math.min(1, dt * 9); if (u.sat && how !== 'lie' || INNE.has(how)) { Chod.zero(u, dt); if (how !== 'bike' && how !== 'sit') s.ph += wst * dt * (v > .3 ? 5 : 0); } const A = s.a, sn = Math.sin(s.ph), cs = Math.cos(s.ph), k = Math.min(1, dt * 12), br = Math.sin(s.t * 2) * .02;
   const set = (i, x, y = 0, z = 0) => { const r = B[i].rotation; r.x += (x - r.x) * k; r.y += (y - r.y) * k; r.z += (z - r.z) * k; };
@@ -380,7 +381,7 @@ function fowlKit(a) {
   for (const s of [1, -1]) { k.ball('#2b2326', r * .13, s * r * .38, hy + r * .16, hz + r * .46, { b: 1, n: 6, m: 5 }); k.ball(a.c, [r * .18, r * (a.tall ? .9 : .5), r * (a.tall ? .4 : .85)], s * r * .95, y, -.02, { b: s > 0 ? 4 : 5 }); k.cap(a.b, .035, .035, lg + .05, s * r * .4, lg + .08, 0, { b: s > 0 ? 2 : 3, n: 5 }); k.ball(a.b, [.09, .03, .14], s * r * .4, .035, .07, { b: s > 0 ? 2 : 3, n: 6, m: 5 }); }
   k.bones = [[-1, 0, y, 0], [0, 0, y + r * .4, hz * .7], [0, r * .4, lg + .1, 0], [0, -r * .4, lg + .1, 0], [0, r * .85, y + r * .35, 0], [0, -r * .85, y + r * .35, 0]]; return k;
 }
-const beast = (name, s = 1, ras) => { if (typeof Fauna !== 'undefined' && Fauna.ma(name)) return Fauna.model(name, s, ras); const f = FOWL[name], a = BEASTS[name] || f, k = memo('a' + name, () => f ? fowlKit(a) : beastKit(a)), g = rigged(k, k.bones); g.scale.setScalar(s); g.userData.kind = f ? 'fowl' : 'beast'; g.userData.spec = a; return g; };
+const beast = (name, s = 1, ras) => { const gosc = Goscie.zamiast(name, s, ras); if (gosc) return gosc; if (typeof Fauna !== 'undefined' && Fauna.ma(name)) return Fauna.model(name, s, ras); const f = FOWL[name], a = BEASTS[name] || f, k = memo('a' + name, () => f ? fowlKit(a) : beastKit(a)), g = rigged(k, k.bones); g.scale.setScalar(s); g.userData.kind = f ? 'fowl' : 'beast'; g.userData.spec = a; return g; };
 const moveBeast = (u, dt, v, poza, o) => u.gz || u.spec.stary ? Fauna.ruch(u, dt, v, poza, o) : staryRuch(u, dt, v);
 function staryRuch(u, dt, v, rest) {
   const B = u.bones, a = u.spec, s = u.s || (u.s = { ph: Math.random() * 6, t: Math.random() * 20, a: 0 }); s.t += dt; s.a += ((v > .1 ? Math.min(.75, .35 + v * .1) : 0) - s.a) * Math.min(1, dt * 8); s.ph += dt * (v > .1 ? 3 + v * 2.2 / Math.sqrt(a.H || .4) : 0); const A = s.a, q = Math.sin(s.ph), k = Math.min(1, dt * 7), eat = !v && Math.sin(s.t * .35) > .35;
