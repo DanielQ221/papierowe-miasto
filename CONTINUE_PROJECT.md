@@ -62,3 +62,7 @@ Pełna lista jest w `PROJECT_CONTEXT.md`. Najważniejsze: przedrostki zapisu `pm
 - Zmiana stylu grafiki wymaga ponownego wczytania gry.
 - San Ventura leży daleko od starego świata (środek w `Ventura.OX`, `Ventura.OZ`), a jej ulice mają wysokość 2, nie 0. Wysokość podłoża bierz z `World.y`, nigdy z zera.
 - Pliki powyżej 100 MB nie wejdą na GitHuba.
+
+## Strona w Claude
+
+Jedna strona mieści najwyżej 512 plików, a gra ma ich więcej. Dlatego nie trafiają tam `ventura/k2-*.webp` i `ventura/n2-*.webp`; gra wczytuje wtedy obrazki 512. Przy kolejnych plikach trzeba najpierw coś połączyć, na przykład nagrania z `glosy/`.

@@ -66,7 +66,8 @@ const Ventura = (() => {
     // ostre obrazki (1024) biorą sporo pamięci karty, więc na telefonie tylko wtedy, gdy ma jej dużo, i nigdy po utracie obrazu
     const kom = /Android|iPhone|iPad|Mobile/.test(navigator.userAgent), hd = Jakosc.start.tekstury > 512 && !Czuwaj.bylo() && (!kom || (navigator.deviceMemory || 0) >= 8), s0 = Jakosc.start.tekstury > 256 ? 512 : 256, N = WAR.length, norm = Jakosc.start.tekstury > 256, czek = () => new Promise(r => setTimeout(r, 0));
     const daj = async (p, s) => { if (s > 512) p = p[0] + '2-'; const D = new Uint8Array(s * s * 4 * N), I = await Promise.all(WAR.map(n => obraz(p + n))); for (let k = 0; k < N; k++) { D.set(plotno(I[k], s), k * s * s * 4); if (k % 4 === 3) await czek(); } const t = new TH.DataArrayTexture(D, s, s, N); t.format = TH.RGBAFormat; t.type = TH.UnsignedByteType; t.wrapS = t.wrapT = TH.RepeatWrapping; t.minFilter = TH.LinearMipmapLinearFilter; t.magFilter = TH.LinearFilter; t.generateMipmaps = true; t.anisotropy = s > 256 ? 8 : 4; t.needsUpdate = true; return t; };
-    const [k, n, f, sz, l, p] = await Promise.all([daj('k-', hd ? 1024 : s0), norm ? daj('n-', hd && !kom ? 1024 : s0) : null, obraz('fale'), obraz('szum'), obraz('liscie'), obraz('napisy')]);
+    const ostre = async (p, tak) => { if (tak && !window.claude) try { return await daj(p, 1024); } catch (e) { console.warn('ostre obrazki', p, e && e.message); } return daj(p, s0); }; // strona w Claude mieści do 512 plików, więc nie ma tam obrazków 1024
+    const [k, n, f, sz, l, p] = await Promise.all([ostre('k-', hd), norm ? ostre('n-', hd && !kom) : null, obraz('fale'), obraz('szum'), obraz('liscie'), obraz('napisy')]);
     u.uVK.value = k; u.uVN.value = n; u.uVF.value = tekst(f); u.uVS.value = tekst(sz); u.uVL.value = tekst(l, { raz: 1, an: 8 }); u.uVP.value = tekst(p, { raz: 1, an: 8 }); u.norm = !!n;
   }
   // głębokość morza w siatce co 4 m

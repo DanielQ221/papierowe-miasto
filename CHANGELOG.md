@@ -30,6 +30,7 @@ Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane
 - Biały ekran: gra wykrywa, że telefon odebrał jej grafikę, i wznawia ją.
 - Wejście do niektórych domów psuło wnętrze.
 - Napis zachodził na portfel na małym ekranie.
+- Rzeczy tuż przed kamerą znikają całkiem, bez białych kropek.
 
 ## 6.3 (28 grudnia 2026)
 

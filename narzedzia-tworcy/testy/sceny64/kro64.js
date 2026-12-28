@@ -1,0 +1,1 @@
+const G=gra,Y=G.you;HUD(0);G.set.help=false;const o=[];let n=0;for(const [x,z] of [[5362,5340],[5386,5362],[448,448]]){Object.assign(Y,{x,z,y:World.y(x,z),by:undefined});for(let q=0;q<45;q++){World.update(.05,Y,G.cam,60);await new Promise(r=>setTimeout(r,3))}K(25);R();await S(''+n++)}return 'ok'
