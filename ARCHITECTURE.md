@@ -84,6 +84,10 @@ Moduły dostają wspólny obiekt `api` z `game.js` (w testach `window.gra.api`):
 | `leczenie.js` | praca lekarzy |
 | `budowy-plany.js`, `budowlancy.js`, `rozmowy-budowa.js` | dane ośmiu budów, ruchy ekipy, rozmowy |
 | `dostawy.js` | skład budowlany, towary, dostawy, wielkie budowy w San Venturze |
+| `sceny.js` | scenki uliczne: `LISTA` (jedna funkcja na scenę), `WAGA` (jak często i w jakich godzinach), `krok` porusza osobą, `koniec` oddaje ludzi do tłumu |
+| `lokale.js` | `PLAN` (wnętrza po nazwie szyldu), `GODZ` (godziny), `stan(drzwi)`, tabliczki, `FN` (czynności) |
+| `auta-pl.js` | nadwozia i dane polskich aut |
+| `czuwaj.js` | odebranie grafiki przez telefon i wznowienie |
 | `polska.js` | miejsca polskiego życia (`SPIS`, `RODZ`), kolejki (`Kolejka`), kalendarz (`KAL`), teksty (`T`), dziury, bilety, rachunki |
 
 ### Gracz

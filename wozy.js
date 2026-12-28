@@ -57,7 +57,7 @@ const Wozy = (() => {
   function krok(e, dt) {
     const u = e.g.userData, n = e.n, d = D(e.x, e.z); e.t += dt; const auto = (v, st = 0, a = 0) => { if (d < 95) moveCar(u, dt, v, st, a, 0, g.T); }; if (d > 230) { porzuc(e); return true; }
     if (n && n.down && /idzie|spacer|wraca|odchodzi/.test(e.f)) { if (e.r) e.r.rez = null; else if (e.postoj) zostaw(e); oddaj(n); return true; }
-    if (e.f === 'idzie') { if (you.car === e.r || !g.rides.includes(e.r) || e.t > 45) { if (e.r.rez) e.r.rez = null; oddaj(n); return true; } e.r.rez.do = g.T + 6; n.g.visible = D(n.x, n.z) < 125; if (chod(e, dt, 1)) wsiada(e); return false; }
+    if (e.f === 'idzie') { if (you.car === e.r || !g.rides.includes(e.r) || e.t > 45) { if (e.r.rez) e.r.rez = null; oddaj(n); return true; } (e.r.rez ||= { st: 1, kto: 'npc' }).do = g.T + 6; n.g.visible = D(n.x, n.z) < 125; if (chod(e, dt, 1)) wsiada(e); return false; }
     if (e.f === 'wsiada') { auto(0); if (e.t > 9 && !e.siedzi) siedzi(e); if (e.siedzi) { e.f = 'pali'; e.t = 0; } return false; }
     if (e.f === 'pali') { if (!e.pal && e.t > .5) { e.pal = 1; const v = glos(e.x, e.z); if (v > .02) Snd.start(v, g.panOf(e.x, e.z)); } u.zgas = e.t < 1.2; auto(0); if (e.t > 2) { e.f = 'czeka'; e.t = 0; u.zgas = false; } return false; }
     if (e.f === 'czeka') { u.turn = 1; auto(0); if (e.t < 1.2 || (tlok(e) || stoiPrzed(e, 5)) && e.t < 40) return false; rusza(e); return true; }

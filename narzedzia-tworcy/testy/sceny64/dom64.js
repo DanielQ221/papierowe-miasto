@@ -1,0 +1,1 @@
+const o=[];let z=0;for(let i=0;i<400;i++){try{const f=ROOMS.dom;const R=f(seeded((i*7919+13)));if(!R.items.length)z++}catch(e){z++;o.push(i+' '+e.message)}}o.push('domy 400, błędów '+z);return o.slice(-4).join('\n')

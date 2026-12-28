@@ -2,6 +2,35 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 6.4 (28 grudnia 2026)
+
+**Miasto żyje**
+- Osiemnaście rodzajów scenek na ulicach: dostawy, przeprowadzki, kolejka po lody, kontrole drogowe, kłótnia o stłuczkę, spotkania, wycieczki z przewodnikiem, żongler, mycie okien, mandat za wycieraczką, karetka, telewizja, gołębie, piłka na plaży, wymiana koła, stoliki przed kawiarnią i malarz.
+- Do części można dołączyć: pomóc przy przeprowadzce, kupić lody, powiedzieć coś do kamery, nakarmić gołębie, zrobić turystom zdjęcie.
+- W San Venturze jest prawie o połowę więcej ludzi i aut.
+
+**Budynki**
+- Ponad 45 różnych wnętrz: apteka, kino, bank, hotel, pralnia, muzeum, galeria, radio, telewizja, sklepy i restauracje. Każde ma inny towar i inne zajęcie.
+- Tabliczki „Otwarte” i „Zamknięte” na drzwiach, godziny otwarcia i informacja, gdy lokal jest zamknięty.
+
+**Polskie auta**
+- Maluch, Lanek, Polon i Żuczek: wymyślone auta na wzór dawnych polskich, każde z własnym silnikiem, wagą i prowadzeniem. Jeżdżą i parkują w całym mieście.
+
+**Jazda**
+- Jazda po wzgórzach: auto trzyma się drogi, na stromym podjeździe redukuje bieg, a na postoju nie zjeżdża.
+- Silniki są trwalsze, a trwałość można ustawić.
+- Laweta przyjeżdża drogą, w swoim tempie, i nie pojawia się nagle obok auta.
+- Nowe dźwięki rozrusznika, inne dla różnych silników.
+
+**Obraz i napisy**
+- Nowe tekstury San Ventury z Poly Haven: asfalt, cegła, chodnik, tynk, dachówka, piasek, trawa i skała.
+- Napisy i krótkie informacje są z prawej strony. Można je wyłączyć w ustawieniach.
+
+**Naprawione**
+- Biały ekran: gra wykrywa, że telefon odebrał jej grafikę, i wznawia ją.
+- Wejście do niektórych domów psuło wnętrze.
+- Napis zachodził na portfel na małym ekranie.
+
 ## 6.3 (28 grudnia 2026)
 
 **Polskie życie**

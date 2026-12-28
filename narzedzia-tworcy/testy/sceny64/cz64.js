@@ -1,0 +1,3 @@
+// cz64: utrata obrazu (biały ekran) – czy nakładka się pojawia i czy kamera z NaN wraca
+const G=gra,o=[];o.push('tryb '+Jakosc.tryb);K(5);G.cam.position.x=NaN;G.draw();o.push('kamera po NaN '+isFinite(G.cam.position.x));
+const c=document.getElementById('view'),gl=c.getContext('webgl2')||c.getContext('webgl');o.push('gl '+!!gl);const L=gl.getExtension('WEBGL_lose_context');window.__zost=1;const loc=location.href;L.loseContext();await new Promise(r=>setTimeout(r,250));const e=document.getElementById('czuwaj');o.push('nakladka '+(e?!e.hidden+' '+e.textContent:'brak')+' ss '+sessionStorage.getItem('pm-wroc'));return o.join('\n')

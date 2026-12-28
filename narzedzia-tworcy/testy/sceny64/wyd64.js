@@ -1,0 +1,4 @@
+// koszt klatki: ludzie i auta; ARG x|z|tryb(stare/nowe)
+const G=gra,Y=G.you;const [X,Zz,t]=ARG.split('|');Life.d.t=12*60;HUD(0);Object.assign(Y,{x:+X,z:+Zz,y:0,by:undefined});for(let q=0;q<30;q++){World.update(.05,Y,G.cam,60);await new Promise(r=>setTimeout(r,2))}if(t==='bez'){Poz.w.sceny=0;Poz.w.piesi=.7;Poz.w.ruch=.7}Sceny.swieze();for(let i=0;i<70;i++){K(10);if(i%10===0)await new Promise(r=>setTimeout(r,2))}
+const a=performance.now();K(120);const js=(performance.now()-a)/120;Z(+X+3,4,+Zz+9,+X-14,1.5,+Zz-30);World.update(.02,Y,G.cam,60);R();const I=G.R?G.R.info:G.info;let cal='';try{cal=JSON.stringify(typeof I==='function'?I():I.render)}catch(e){}
+await S('0');return `${t} js ${js.toFixed(2)} ms, piesi ${Miasto.piesi.length} npc ${G.npcs.length} auta ${G.traffic.length} sceny ${Sceny.E.map(e=>e.k)} ${cal}`

@@ -29,10 +29,13 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Opcja | Do wyboru | Domyślnie | Co robi |
 | --- | --- | --- | --- |
 | Natężenie ruchu | Małe (0,55×) / Średnie (1×) / Duże (1,5×) | Średnie (1×); zakres 0,1×–2× | Ile aut jeździ po ulicach. |
+| Życie na ulicach | Mała (0,5×) / Średnia (1×) / Duża (1,6×) | Średnia (1×); zakres 0×–2× | Jak często obok ciebie dzieją się zwykłe sceny: dostawy, przeprowadzki, kolejki, kontrole, spotkania, żonglerzy i inne. |
 | Liczba przechodniów | Mała (0,55×) / Średnia (1×) / Duża (1,5×) | Średnia (1×); zakres 0,1×–2× | Ilu ludzi chodzi po mieście. Rano i po południu jest ich więcej, a nocą mniej. |
 | Liczba zwierząt | Mała (0,5×) / Średnia (1×) / Duża (1,5×) | Średnia (1×); zakres 0,1×–2× | Ile zwierząt żyje w okolicy. |
 | Losowe zdarzenia | Rzadkie (0,5×) / Umiarkowanie częste (1×) / Częste (1,8×) / wyłączone | Umiarkowanie częste (1×); zakres 0,25×–2,7× | Stłuczki, zgubione psy, roboty drogowe i inne sprawy, w których możesz pomóc. |
 | Długość doby | Krótka (12 min) / Średnia (24 min) / Długa (48 min) | Średnia (24 min); zakres 6 min–120 min | Ile minut trwa jeden dzień razem z nocą. |
+| Godziny otwarcia | tak / nie | tak | Sklepy, urzędy i domy bywają zamknięte. Po wyłączeniu wszystkie drzwi są zawsze otwarte. |
+| Tabliczki na drzwiach | tak / nie | tak | Na drzwiach wiszą napisy „Otwarte” i „Zamknięte”. |
 | Niedziele bez handlu | tak / nie | tak | W niedzielę sklepy są zamknięte. Kiosk i bar działają. Ostatnia niedziela miesiąca jest handlowa. |
 | Rachunki w skrzynce | tak / nie | tak | Raz w tygodniu przychodzi list z rachunkiem. Zapłacisz go w kiosku albo w urzędzie. |
 | Dziury w jezdni | Rzadkie (0,4×) / Umiarkowanie częste (1×) / Częste (1,7×) / wyłączone | Umiarkowanie częste (1×); zakres 0,2×–2,55× | Ile dziur jest na ulicach. Każdą możesz zgłosić, a drogowcy ją załatają. |
@@ -78,6 +81,7 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Pogotowie | tak / nie | tak | Karetka przyjeżdża do rannych. Bez niej ludzie po chwili wstają sami. |
 | Straż pożarna | tak / nie | tak | Straż gasi pożary i pomaga po wypadkach. |
 | Pomoc drogowa | tak / nie | tak | Można wezwać mechanika albo lawetę. |
+| Czas dojazdu pomocy | Krótki (8×) / Zwykły (32×) / Długi (70×) | Zwykły (32×); zakres 4×–105× | Ile trzeba czekać na lawetę albo mechanika. |
 
 ## Wsiadanie
 
@@ -103,6 +107,7 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Skrzynia biegów | Automatyczna / Ręczna | Automatyczna | W ręcznej zmieniasz biegi przyciskami + i − albo klawiszami , i . (przecinek i kropka). |
 | Tempomat | tak / nie | tak | Przycisk w aucie utrzymuje wybraną prędkość. Hamulec go wyłącza. |
 | Uszkodzenia pojazdów | Lekkie (0,5×) / Średnie (1×) / Poważne (1,7×) / wyłączone | Średnie (1×); zakres 0,25×–2,55× | Jak mocno zderzenie niszczy blachę i części. |
+| Wytrzymałość silnika | Duża (0,35×) / Zwykła (1×) / Mała (2,2×) / wyłączone | Zwykła (1×); zakres 0,18×–3,3× | Ile silnik znosi uderzeń, przegrzania i kilometrów. Wyłączone: silnik się nie psuje. |
 | Awaryjność | Niska (0,4×) / Średnia (1×) / Wysoka (2,2×) / wyłączone | Średnia (1×); zakres 0,2×–3,3× | Jak szybko zużywają się części i jak często coś się psuje. |
 | Zużycie opon | Powolne (0,5×) / Umiarkowane (1×) / Szybkie (2×) / wyłączone | Umiarkowane (1×); zakres 0,25×–3× | Poślizgi i zła nawierzchnia ścierają bieżnik. |
 | Zużycie paliwa | Niskie (0,6×) / Średnie (1×) / Wysokie (1,5×) / wyłączone | Średnie (1×); zakres 0,3×–2,25× | Ile auto pali. Wyłączone: bak jest zawsze pełny. |
@@ -187,7 +192,8 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Kolor napisów | Biały / Żółty / Błękitny | Biały |  |
 | Mocny kontrast | tak / nie | nie | Czarne tło bez przezroczystości, ramka i grubsze litery. |
 | Czas wyświetlania | Krótki (0,7×) / Średni (1×) / Długi (1,7×) | Średni (1×); zakres 0,5×–3× | Jak długo napis zostaje na ekranie. |
-| Miejsce napisów | U góry z lewej / Na dole pośrodku | U góry z lewej |  |
+| Miejsce napisów | Z prawej strony / U góry z lewej / Na dole pośrodku | Z prawej strony |  |
+| Krótkie informacje | tak / nie | tak | Zarobek, biegi, tempomat i podobne dymki z prawej strony ekranu. |
 | Opisy odgłosów | tak / nie | nie | Ważne dźwięki pojawiają się jako tekst, na przykład [syrena z lewej]. |
 
 ## Ekran i podpowiedzi

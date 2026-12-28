@@ -1,0 +1,6 @@
+// ui64: napisy z prawej, tempomat obok licznika; ARG auto|pieszo
+const G=gra,Y=G.you,o=[];HUD(1);Life.d.t=720;Pogoda.odRazu('slonce');Object.assign(Y,{x:5376+30,z:5376-85+4,y:0,by:undefined});for(let k=0;k<40;k++){World.update(.05,Y,G.cam,60);await new Promise(r=>setTimeout(r,2))}
+if(ARG==='auto'){const r=City.spawn('jeep','#f2b632',5376+30,5376-85+2.2,Math.PI/2,'',{ok:1});r.siln=1;G.wsiadz?0:0;G.api.wAucie(r);r.siln=1;K(4);r.v=16;Klucze.stan(r).klucz=1}
+K(6);G.api.say('Dyspozytor: „Laweta będzie około 14:35. Proszę czekać w bezpiecznym miejscu”.',9e5);Life.kit.toast('+12 monet');Life.kit.toast('Tempomat 58 km/h');K(2);if(Y.car){Y.car.v=16}K(1);G.context();G.context();await S('0');
+const R=q=>{const e=document.querySelector(q);if(!e||e.hidden)return null;const b=e.getBoundingClientRect();return b.width?[b.left,b.top,b.right,b.bottom].map(Math.round):null},E=['#say','#toast','#map','#wallet','#needs','#speed','#acts','#padL','#padR','#padH','#rzad','#stick'].map(q=>[q,R(q)]).filter(q=>q[1]);for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){const a=E[i][1],b=E[j][1],w=Math.min(a[2],b[2])-Math.max(a[0],b[0]),h=Math.min(a[3],b[3])-Math.max(a[1],b[1]);if(w>2&&h>2)o.push('NACHODZI '+E[i][0]+' '+E[j][0]+' '+w+'x'+h)}
+return E.map(q=>q[0]+' '+q[1]).join(' | ')+'\n'+o.join('\n')

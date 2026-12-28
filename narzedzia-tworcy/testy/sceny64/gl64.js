@@ -1,0 +1,3 @@
+const G=gra,Y=G.you,o=[];HUD(0);Life.d.t=680;Pogoda.odRazu('slonce');Object.assign(Y,{x:5376+30,z:5376-20,y:0,by:undefined});for(let k=0;k<50;k++){World.update(.05,Y,G.cam,60);await new Promise(r=>setTimeout(r,2))}
+const x0=5376+60,z0=5376+30;for(const [i,k] of ['maluch','sedan','zuczek'].entries()){const g=car(k,'#c8452e','',1);const X=x0+i*20;g.position.set(X,World.y(X,z0),z0);g.rotation.y=.62;G.S.add(g);if(i<2){Z(X+.9,1.7,z0+2.6,X,1.35,z0);await S(i+'')}else{Z(X+3,2,z0+4.6,X,1.2,z0);await S('2')}}
+G.S.traverse(m=>{if(m.isMesh&&m.material&&m.material.name)o.push(m.material.name)});return [...new Set(o)].join()

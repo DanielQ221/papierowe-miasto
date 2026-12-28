@@ -1,0 +1,2 @@
+const G=gra,Y=G.you,o=[];HUD(0);Life.d.t=660;Pogoda.odRazu('slonce');const L=ARG.split(';').map(q=>q.split(',').map(Number));let n=0;
+for(const [x,z,h,y,tx,ty,tz] of L){Object.assign(Y,{x:5376+x,z:5376+z,y:0,by:undefined});for(let k=0;k<45;k++){World.update(.05,Y,G.cam,60);await new Promise(r=>setTimeout(r,2))}K(20);const g=()=>Z(5376+x,y,5376+z,5376+tx,ty,5376+tz);g();for(let k=0;k<12;k++){World.update(.05,Y,G.cam,60);await new Promise(r=>setTimeout(r,2))}g();await S(''+n++)}return o.join('\n')

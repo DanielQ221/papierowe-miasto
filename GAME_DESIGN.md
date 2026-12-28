@@ -1,6 +1,6 @@
 # Projekt gry
 
-Opis zasad i mechanik wersji 6.3. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
+Opis zasad i mechanik wersji 6.4. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
 
 ## Rozgrywka w kilku zdaniach
 
@@ -112,6 +112,21 @@ Do dwunastu osób. Są dwa sposoby łączenia: internet z kodem pokoju oraz wsp�
 - Gospodarz ustala godzinę, pogodę i postęp budów.
 - Wspólne akcje: sprzątanie okolicy, szukanie skarbów, wielka budowa, konwój, berek i wyścig. Wynik to suma pracy wszystkich.
 - Praca obok siebie daje premię. Ruch uliczny i monety każdy ma własne.
+
+## Życie na ulicach (od 6.4)
+- W pobliżu gracza dzieje się naraz do sześciu scen, zależnie od sprzętu, pory dnia, pogody i ustawienia „Życie na ulicach”.
+- Osiemnaście rodzajów: dostawa, przeprowadzka, kolejka po lody, kontrola drogowa, kłótnia o stłuczkę, spotkanie z kwiatami, wycieczka, żongler, mycie okien, sadzenie kwiatów, mandat, karetka, telewizja, gołębie, piłka, wymiana koła, stoliki przed kawiarnią, malarz.
+- Ludzie po scenie wtapiają się w tłum, a auta odjeżdżają z kierowcą. Gdy gracz weźmie auto ze sceny albo kogoś przewróci, scena się rozchodzi.
+- W trybie 18+ biorą w nich udział tylko dorośli.
+
+## Lokale (od 6.4)
+- Każdy szyld w San Venturze ma własne wnętrze i godziny. Sklepy zamykają się na noc, część także w niedzielę. Domy są zamknięte, gdy nikogo nie ma albo gdy jest noc.
+- Zamknięte drzwi: czerwona tabliczka, przycisk „Zamknięte” i napis, kiedy znów otwierają. Misje, własny dom, własna firma i miejsce pracy wpuszczają zawsze. Obie rzeczy można wyłączyć w ustawieniach.
+- Czynności: film w kinie, obiad, pranie, rachunek w banku z odsetkami, nocleg w hotelu, eksponaty, badanie wzroku, zakup roweru.
+
+## Laweta i silniki (od 6.4)
+- Laweta rusza z daleka, jedzie po drodze, staje przy aucie i dopiero wtedy je wciąga. Tempo zależy od ustawienia.
+- Silnik zużywa się wolniej, a trwałość ustawia się na trzech poziomach.
 
 ## Polskie życie (od 6.3)
 - Miejsca są w Starym Mieście i San Venturze, na mapie mają własne litery. Powstają dopiero blisko gracza.
