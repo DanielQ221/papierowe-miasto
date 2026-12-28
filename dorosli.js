@@ -57,7 +57,7 @@ const Dorosli = (() => {
   // ---------- wspólny wygląd obu trybów ----------
   // obraz, dźwięk, sterowanie i wygląd bohatera są wspólne; osobne jest tylko to, co dotyczy samej rozgrywki
   const SWOJE = /^(przepisy|needs|crime|zd|help|day)$/, js = k => { try { return JSON.parse(czyt(k)) || {}; } catch { return {}; } };
-  function ustaw() { let z = js('pm-set'); if (!on) return z; const o = js('pm18-set'); if (!Object.keys(z).length) return o; if (!z.v62) z = { ...z, v30: 1, v60: 1, v61: 1, v62: 1, styl: z.styl === 'plusz' ? 'plusz' : 'sa', post: 'bajka' }; for (const k in z) if (!SWOJE.test(k)) o[k] = z[k]; return o; }
+  function ustaw() { let z = js('pm-set'); if (!on) return z; const o = js('pm18-set'); if (!Object.keys(z).length) return o; if (!z.v62) z = { ...z, v30: 1, v60: 1, v61: 1, v62: 1, styl: z.styl === 'plusz' ? 'plusz' : 'sa' }; for (const k in z) if (!SWOJE.test(k)) o[k] = z[k]; return o; }
   function zapiszUstaw(s) { pisz(on ? 'pm18-set' : 'pm-set', JSON.stringify(s)); if (!on) return; const z = js('pm-set'); for (const k in s) if (!SWOJE.test(k)) z[k] = s[k]; pisz('pm-set', JSON.stringify(z)); }
   // bohater z trybu zwykłego przechodzi do 18+ w tym samym wyglądzie; zmieniony tylko tutaj zostaje, dopóki tamten się nie zmieni
   const dorosly = L => L && L.style === 'kitki' ? { ...L, style: 'kucyk' } : L;
@@ -76,8 +76,8 @@ const Dorosli = (() => {
 const REAL = (() => { try { const q = Dorosli.ustaw(); return !q.v62 || (q.v30 ? q.styl === 'sa' || q.styl === 'plusz' : q.styl !== 'rys'); } catch { return true; } })();
 // Styl pluszowy: ta sama budowa ciała co w realistycznym, ale grube, miękkie sylwetki, guziki zamiast oczu i filc na wszystkim.
 const PLUSZ = REAL && Dorosli.ustaw().styl === 'plusz';
-// Wygląd ludzi jest osobno od grafiki świata. Od wersji 6.2 w całej grze są małe, bajkowe postacie, a realistycznych można wybrać w ustawieniach grafiki.
-// post: 'bajka' (małe postacie) albo 'sa' (realistyczni); v62: gracz grał już w 6.2, więc jego wybór się liczy; pierwsze uruchomienie 6.2 raz ustawia realistyczny świat i małe postacie (styl pluszowy zostaje). W stylu pluszowym ludzie są pluszowi.
-const LU = PLUSZ || REAL && (q => !!q.v62 && q.post === 'sa')(Dorosli.ustaw());
+// Od wersji 6.5 w całej grze, w obu trybach, są małe, bajkowe postacie i postacie z paczek (goscie.js). Duzi, realistyczni ludzie zniknęli;
+// szczegółowe sylwetki zostały tylko w stylu pluszowym.
+const LU = PLUSZ;
 // świat w naturalnych barwach: trawa i liście bez neonu, spokojniejszy piasek i asfalt, niezależnie od wyglądu ludzi
 const NAT = REAL && !PLUSZ;

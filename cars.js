@@ -65,7 +65,7 @@ function zmniejsz(k, f) {
 }
 function carKit(kind, col, driver, tu) { const k = nadwozie(kind, col, driver, tu); return DWA[kind] ? zmniejsz(k, DWA[kind]) : k; }
 function nadwozie(kind, col, driver, tu) {
-  if (Zas.ma(kind)) return Zas.auto(kind, col);
+  if (Zas.ma(kind)) return Zas.auto(kind, col); if (kind === 'busik' && Zas.ZAM.busik) kind = 'van';
   if (Auta.ma(kind)) return Auta.zbuduj(kind, col, driver, tu);
   const k = new Kit(); k.mt = {}; k.cz = {}; const cz = (n, f) => { const a = k.p.length / 3; f(); k.cz[n] = [a, k.p.length / 3]; }, D = shade(col, .72), U = tintUp(col, .45); k.mt[col] = k.mt[D] = k.mt[U] = 'lakier'; k.mt['#cfcac4'] = 'metal'; k.mt['#6d4d3c'] = 'skora'; const dk = '#38333a', gr = '#cfcac4'; k.glass = [];
   const gl = (...a) => k.glass.push(a), bar = (c, z1, y1, z2, y2, w = .09, x = 0) => k.box(c, w, Math.hypot(z2 - z1, y2 - y1), w, x, (y1 + y2) / 2, (z1 + z2) / 2, { r: [Math.atan2(z2 - z1, y2 - y1), 0, 0] });

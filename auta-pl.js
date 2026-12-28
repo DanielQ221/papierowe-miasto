@@ -15,6 +15,7 @@ const AutaPl = (() => {
     przod(k, { z1, yl, lw, CH, CZ }) { const y = yl - .05; k.rb(CZ, lw * 1.94, .27, .1, .03, 0, y, z1 - .05); k.box('#3c3943', .74, .2, .02, 0, y, z1 + .004, { f: 1, mt: 'kratka2' }); for (const m of [1, -1]) for (const [x, w] of [[.74, .22], [.49, .2]]) { k.rb(CH, w + .025, .205, .05, .025, m * x, y, z1 - .008, { mt: 'chrom' }); k.rb(KL, w, .18, .05, .022, m * x, y, z1 + .004, { f: 1 }); k.ball(SW, [.06, .06, .03], m * x, y, z1 + .026, { n: 12, f: 1 }); } for (const m of [1, -1]) k.rb(POM, .16, .06, .05, .015, m * .78, y - .2, z1 - .03, { f: 1 }); k.box(CH, lw * 1.92, .016, .03, 0, y + .14, z1 - .002, { f: 1, mt: 'chrom' }); k.rb(CH, .06, .1, .03, .01, 0, y, z1 + .014, { mt: 'chrom' }); },
     tylek(k, { z0, ty, tw2, CZ, CH }) { k.rb(CZ, tw2 * 1.96, .27, .08, .03, 0, ty - .02, z0 + .05); for (const m of [1, -1]) { k.rb(CZE, .34, .2, .09, .025, m * (tw2 - .22), ty - .02, z0 + .04, { f: 1 }); k.rb(POM, .1, .2, .092, .02, m * (tw2 - .03), ty - .02, z0 + .05, { f: 1 }); k.rb('#f4f2ee', .12, .2, .09, .02, m * (tw2 - .47), ty - .02, z0 + .04, { f: 1 }); k.box(CZ, .5, .012, .01, m * (tw2 - .24), ty - .02, z0 - .008, { f: 1 }); } } };
   for (const t of ['maluch', 'lanek', 'polon']) TYP[t] = t;
+  for (const k in Zas.ZAM) if (k !== 'busik') TYP[k] = Zas.ZAM[k];
 
   // Żuczek: nadwozie skrzyniowe z przetłoczeniami, krótki wypukły nos, okrągłe lampy, dwuczęściowa szyba
   function zuczek(k, col, driver, { cz, gl, D }) {

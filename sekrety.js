@@ -36,7 +36,7 @@ const Sekrety = (() => {
     else { K.save(); g.say(`Złota kredka! Masz ${n} z ${KR.length}.${dalej ? ` Przy ${dalej[0]} czeka ${dalej[2]}.` : ''}`, 3600); } City.ui();
   }
   function kredki(dt) {
-    const T = g.T, cicho = Life.inside; tK -= dt; const szuk = tK < 0; if (szuk) tK = .5; let bl = null, bd = 17;
+    const T = g.T, cicho = Life.inside || !Poz.w.znajdz; tK -= dt; const szuk = tK < 0; if (szuk) tK = .5; let bl = null, bd = 17;
     for (const q of KR) { if (szuk) { const r = D(q.x, q.z); q.blisko = !cicho && !ma(q.i) && r < (q.r === 'n' ? 210 : 85) && !(q.r !== 'w' && (() => { const t = World.tile(q.x, q.z); return !t || !t.gotowe; })()); if (!q.blisko && q.m) { S.remove(q.m); q.b.material.dispose(); q.m = null; } } if (!q.blisko || ma(q.i)) continue;
       const y = gdzieY(q), x = q.x - you.x, z = q.z - you.z, r = Math.hypot(x, z); if (!q.m) zrob(q); q.m.position.set(q.x, y + .4 + Math.sin(T * 2.2 + q.i) * .09, q.z); q.k.rotation.y = T * 1.7 + q.i; q.b.material.opacity = .62 + .3 * Math.sin(T * 3.1 + q.i); const h = Math.abs(moja() - y); if (r < bd && h < 9) { bd = r; bl = q; }
       if (q.r === 'n' ? r < 9 && h < 9 : r < (you.car ? 2.3 : 1.25) && h < (q.r === 'w' ? 2.6 : 1.9)) { if (!you.down) { wez(q); return; } } }

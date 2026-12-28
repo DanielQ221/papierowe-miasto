@@ -146,6 +146,7 @@ const Poz = (() => {
   N('hud', 'ekran', 'Wielkość przycisków', ['Małe', 'Średnie', 'Duże'], [.86, 1, 1.15], 'Przyciski, mapa i liczniki.', { sprzet: 1, zak: [.7, 1.3, .02] });
   N('przezr', 'ekran', 'Widoczność przycisków', NSW, [.55, 1, 1.4], 'Jak mocno widać przyciski w czasie gry.', { sprzet: 1, zak: [.3, 1.5, .05] });
   B('minimap', 'ekran', 'Mapka na ekranie', true, '', { sprzet: 1 });
+  B('znajdz', 'swiat', 'Znajdźki na mapie', false, 'Monety, skrzynie, złote kredki, skocznie oraz stosy pudeł i opon porozstawiane po świecie. Wyłączone: ulice wyglądają zwyczajnie.');
   B('znaczn', 'ekran', 'Znaczniki miejsc', true, 'Kropki usług i celów na mapach.', { sprzet: 1 });
   B('trasa', 'ekran', 'Podpowiedź trasy', true, 'Fioletowa linia prowadzi do celu.', { sprzet: 1 });
   B('podpow', 'ekran', 'Wskazówki', true, 'Krótkie podpowiedzi, na przykład jakie narzędzie jest potrzebne.', { sprzet: 1 });

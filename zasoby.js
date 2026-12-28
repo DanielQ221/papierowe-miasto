@@ -32,7 +32,9 @@ const Zas = (() => {
     retro: { m: 'retro', L: 2.22, R: .34, x: .827, z: [1.153, -1.204], wys: 1.73, seat: [.38, .92, -.1] }, retrohb: { m: 'retrohb', L: 1.93, R: .34, x: .827, z: [1.153, -1.204], wys: 1.73, seat: [.38, .92, -.1] },
     retrokombi: { m: 'retrokombi', L: 2.22, R: .34, x: .827, z: [1.153, -1.204], wys: 1.73, seat: [.38, .92, -.1] }, retrotaxi: { m: 'retrotaxi', L: 2.22, R: .34, x: .827, z: [1.153, -1.204], wys: 1.73, seat: [.38, .92, -.1] },
   }, KOLORY = { lazik: '#f2b632', wyprawa: '#3d8f68', busik: '#8260c8', farmer: '#e0603c', retro: '#4d6f8f', retrohb: '#c8352f', retrokombi: '#2f7a4f', retrotaxi: '#f2b632', chopper: '#2f7a5a' };
-  const ma = k => k in AUTA && !!D['a_' + k] || k === 'chopper' && !!D.a_chopper;
+  // dawne proste bryły z paczki mają dziś dokładne nadwozia: przejrzyste szyby, wnętrze, otwierane drzwi (kształty w auta.js)
+  const ZAM = REAL ? { lazik: 'jeep', wyprawa: 'suv', farmer: 'pickup', retro: 'polon', retrohb: 'lanek', retrokombi: 'kombi', retrotaxi: 'sedan', busik: 'van' } : {};
+  const ma = k => k in AUTA && !ZAM[k] && !!D['a_' + k] || k === 'chopper' && !!D.a_chopper;
   function auto(kind, col) {
     const k = new Kit(); k.mt = {}; k.cz = {}; k.glass = []; k.felga = 2;
     if (kind === 'chopper') {
@@ -49,11 +51,12 @@ const Zas = (() => {
   const PLA = { maluch: { masa: .72, srodek: .5, naped: 'T', dol: .15, gora: .17, tlum: .3, przechyl: .4, strata: .84, bh: .55, wys: 1.7, szer: 1.76 }, lanek: { masa: 1.25, srodek: .53, naped: 'P', dol: .16, gora: .19, tlum: .34, przechyl: .36, strata: .86, bh: .6, wys: 1.84, szer: 2.08 }, polon: { masa: 1.35, srodek: .55, naped: 'T', dol: .17, gora: .2, tlum: .29, przechyl: .4, strata: .83, bh: .58, wys: 1.84, szer: 2.04 }, zuczek: { masa: 1.9, srodek: .85, naped: 'T', dol: .2, gora: .22, tlum: .28, przechyl: .42, strata: .84, bh: .58, wys: 2.5, szer: 2.1 } };
   function wpisz() {
     for (const k in PLA) { const [, n, , hd, top] = NOWE[k]; if (typeof CARS !== 'undefined' && !CARS[k]) CARS[k] = { hd, n, top, ...(k === 'zuczek' ? { L: 2.5, seat: [.42, 1.32, 1.02] } : {}) }; Silnik.pojazdy.DANE[k] ||= PLA[k]; }
+    for (const k in ZAM) { const [, n, , hd, top] = NOWE[k]; if (typeof CARS !== 'undefined' && !CARS[k]) CARS[k] = k === 'busik' ? { ...CARS.van, hd, n, top } : { hd, n, top, ...(/lazik|wyprawa|farmer/.test(k) ? { teren: 1 } : {}) }; Silnik.pojazdy.DANE[k] ||= { ...(Silnik.pojazdy.DANE[ZAM[k]] || Silnik.pojazdy.DANE.sedan) }; }
     for (const k in NOWE) { if (!ma(k)) continue; const [, bier, , hd, top] = NOWE[k], A = AUTA[k]; if (typeof CARS !== 'undefined' && !CARS[k]) CARS[k] = A ? { hd, n: bier, top, L: A.L, seat: A.seat, wys: A.wys, hip: 1, ...(/lazik|wyprawa|farmer/.test(k) ? { teren: 1 } : {}) } : { hd, n: bier, top, L: 1.55, seat: [0, 1.02, -.34], size: .7, lean: .1, r: 1.1 };
       const P = Silnik.pojazdy.DANE; if (!P[k]) P[k] = k === 'chopper' ? { ...P.motocykl, masa: .36 } : /retro/.test(k) ? { ...P.sedan, wys: 1.73, szer: 2 } : { ...P.jeep, wys: 2, szer: 2.26 }; }
   }
   // wybrana kolumna tabeli, tylko dla pojazdów, które są w paczce: 0 nazwa, 1 biernik, 2 cena
-  const kol = i => Object.fromEntries(Object.keys(NOWE).filter(k => ma(k) || PLA[k]).map(k => [k, Array.isArray(i) ? i.map(q => NOWE[k][q]) : NOWE[k][i]]));
+  const kol = i => Object.fromEntries(Object.keys(NOWE).filter(k => ma(k) || PLA[k] || ZAM[k]).map(k => [k, Array.isArray(i) ? i.map(q => NOWE[k][q]) : NOWE[k][i]]));
 
   // ---------- rzeczy przy ulicach ----------
   if (jest) {
@@ -75,5 +78,5 @@ const Zas = (() => {
   }
   // z dawnej donicy zostają kwiaty i krzak, a betonowe pudło wypada
   function memo0(f) { return k => { k.box = () => k; try { f(k); } finally { delete k.box; } }; }
-  return { siatka, ma, auto, wpisz, kol, AUTA, KOLORY, wym, jest, D, bajty, MT, NOWE, PLA };
+  return { siatka, ma, ZAM, auto, wpisz, kol, AUTA, KOLORY, wym, jest, D, bajty, MT, NOWE, PLA };
 })();
