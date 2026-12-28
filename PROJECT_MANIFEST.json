@@ -93,8 +93,8 @@
       "bajty": 13123027
     },
     "narzedzia-tworcy": {
-      "pliki": 781,
-      "bajty": 1548429
+      "pliki": 783,
+      "bajty": 1551175
     },
     "pc": {
       "pliki": 6,
@@ -118,8 +118,8 @@
     }
   },
   "razem": {
-    "pliki": 1460,
-    "bajty": 111723926
+    "pliki": 1462,
+    "bajty": 111726672
   },
   "kolejnosc_skryptow": [
     "intro.js",
