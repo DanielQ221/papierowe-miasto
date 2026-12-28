@@ -35,7 +35,7 @@ const AutaPl = (() => {
     // żebrowany nos
     k.rb(CZB, .86, .32, .06, .06, 0, .98, 2.4); for (let i = 0; i < 6; i++) k.box(gr, .8, .02, .03, 0, .86 + i * .05, 2.436, { f: 1 }); k.rb('#3d3740', 1.7, .2, .3, .06, 0, 1.5, 1.24);
     cz('zderzakP', () => { k.rb(gr, 1.86, .13, .12, .045, 0, .56, z1 + .04); }); cz('zderzakT', () => { k.rb(gr, 1.86, .13, .12, .045, 0, .56, z0 - .04); }); k.box(D, .025, 1.7, .02, 0, 1.55, z0 + .012, { f: 1 }); k.rb(gr, .04, .16, .05, .015, .1, 1.3, z0 - .01, { f: 1 }); for (const e of [.5, -.5]) k.cyl(dk, .04, .5, e, .4, -2.4, { r: [L2, 0, 0], n: 10 });
-    k.mk = [1.46, 1.5, .62, 1.4, .3]; k.plate = [.72, z1 + .02, z0 - .02]; k.wheel = [.42, 1.62, 1.12, .21, -.7]; k.lamp = [.66, 1.02, 2.37, z0, .17, 1.12]; if (driver) dummy(k, .42, 1.28, .96); k.felga = 6; k.felgaK = '#cfd2d8'; wheelSet(k, .43, .25, .88, 1.5, -1.45); return k;
+    k.mk = [1.46, 1.5, .62, 1.4, .3]; k.plate = [.72, z1 + .02, z0 - .02]; k.wheel = [.42, 1.66, 1.2, .21, -.7]; k.lamp = [.66, 1.02, 2.37, z0, .17, 1.12]; if (driver) dummy(k, .42, 1.28, .96); k.felga = 6; k.felgaK = '#cfd2d8'; wheelSet(k, .43, .25, .88, 1.5, -1.45); return k;
   }
   const LAK = { maluch: ['#c8452e', '#d9a13a', '#e9ebee', '#3f8fd2', '#5aa04a', '#d8b48a', '#f08a24', '#8f1f24'], lanek: ['#b9bec6', '#2f5a44', '#1f3f6e', '#8f1f24', '#e9ebee', '#3f6f9e', '#4b5560'], polon: ['#e9ebee', '#1f3f6e', '#8f1f24', '#6d5a44', '#b9bec6', '#2b2f36', '#d9a13a'], zuczek: ['#d8c9a0', '#5f86a8', '#6f8f5a', '#c8452e', '#8a9aa6'] };
   return { zuczek, LAK, ULICA: ['maluch', 'maluch', 'maluch', 'lanek', 'lanek', 'lanek', 'polon', 'polon', 'zuczek'] };

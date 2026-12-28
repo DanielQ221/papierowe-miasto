@@ -16,7 +16,7 @@ fs.rmSync(path.join(P, 'resources', 'default_app.asar'), { force: true }); const
 const A = path.join(P, 'resources', 'app'), G = path.join(A, 'gra'); fs.mkdirSync(G, { recursive: true });
 for (const f of ['main.js', 'preload.js']) fs.copyFileSync(path.join(TU, f), path.join(A, f)); fs.writeFileSync(path.join(A, 'package.json'), JSON.stringify({ name: PK.name, productName: PK.productName, version: PK.version, main: PK.main, description: PK.description }));
 for (const f of fs.readdirSync(REPO)) if (f === 'index.html' || f === 'manifest.webmanifest' || /\.(js|css)$/.test(f)) fs.copyFileSync(path.join(REPO, f), path.join(G, f));
-for (const d of ['tex', 'glosy', 'silnik', 'lib', 'akcja', 'ikony', 'ventura']) fs.cpSync(path.join(REPO, d), path.join(G, d), { recursive: true });
+for (const d of ['tex', 'glosy', 'silnik', 'lib', 'akcja', 'ikony', 'ventura', 'goscie', 'muzyka', 'intro']) fs.cpSync(path.join(REPO, d), path.join(G, d), { recursive: true });
 
 // 3. ikona i nazwa programu
 const ICO = path.join(ROB, 'ikona.ico'); ex('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGBA").save(sys.argv[2],sizes=[(s,s) for s in (16,24,32,48,64,128,256)])', path.join(REPO, 'ikony', 'ikona-512.png'), ICO]);

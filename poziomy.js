@@ -126,6 +126,8 @@ const Poz = (() => {
   B('bezkon', 'praca', 'Nieograniczone środki', false, 'Pieniędzy nigdy nie brakuje. Przydatne w piaskownicy.');
 
   N('glosn', 'dzwiek', 'Głośność', NSW, [.5, 1, 1.5], 'Wszystkie dźwięki naraz. Osobne grupy ustawisz niżej.', { sprzet: 1, zak: [0, 2, .05] });
+  N('gradio', 'dzwiek', 'Radio w aucie', NSWe, [.5, 1, 1.5], 'Głośność stacji i twojej muzyki w pojazdach. Zmienia ją też suwak „Muzyka”.', { sprzet: 1, wyl: 1, zak: [0, 2, .05] });
+  B('muztlo', 'dzwiek', 'Melodie w tle poza autem', false, 'Cicha muzyczka podczas chodzenia. Wyłączona: słychać samo miasto, a muzyka gra z radia w autach.', { sprzet: 1 });
   N('gsil', 'dzwiek', 'Silniki i pojazdy', NSWe, [.5, 1, 1.5], 'Silniki, opony, hamulce i klaksony.', { sprzet: 1, wyl: 1, zak: [0, 2, .05] });
   N('gsyr', 'dzwiek', 'Syreny', NSWe, [.45, 1, 1.5], 'Radiowozy, karetki i straż.', { sprzet: 1, wyl: 1, zak: [0, 2, .05] });
   N('gnarz', 'dzwiek', 'Narzędzia i prace', NSWe, [.5, 1, 1.5], 'Łopata, młot, wiertarka, piła i sypanie ziemi.', { sprzet: 1, wyl: 1, zak: [0, 2, .05] });

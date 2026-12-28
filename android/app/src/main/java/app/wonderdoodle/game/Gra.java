@@ -59,10 +59,13 @@ public class Gra extends Activity {
     private long padla;
     private volatile String brzegi = "0,0,0,0";
     private final Siec siec = new Siec(this::doGry, new Wifi());
+    private static final int FOLDER = 21, UTWORY = 22;
+    private Muzyka muzyka;
     private final StringBuilder poczta = new StringBuilder();
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        muzyka = new Muzyka(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (Build.VERSION.SDK_INT >= 28) {
             WindowManager.LayoutParams p = getWindow().getAttributes();
@@ -208,6 +211,9 @@ public class Gra extends Activity {
         @JavascriptInterface public void udostepnij(String tekst) {
             runOnUiThread(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, tekst), null)); } catch (ActivityNotFoundException ignored) { } });
         }
+        @JavascriptInterface public String muzykaLista() { return muzyka.lista(); }
+        @JavascriptInterface public void muzykaFolder() { runOnUiThread(() -> { try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION), FOLDER); } catch (ActivityNotFoundException ignored) { } }); }
+        @JavascriptInterface public void muzykaPliki() { runOnUiThread(() -> { try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION), UTWORY); } catch (ActivityNotFoundException ignored) { } }); }
         @JavascriptInterface public void obrot(boolean poziom) {
             runOnUiThread(() -> setRequestedOrientation(poziom ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT));
         }
@@ -219,10 +225,11 @@ public class Gra extends Activity {
             if (!HOST.equals(u.getHost())) return null;
             String p = u.getPath() == null ? "" : u.getPath().substring(1);
             try {
+                if (p.startsWith("moja-muzyka/")) return new WebResourceResponse("audio/mpeg", null, muzyka.otworz(p.substring(12)));
                 WebResourceResponse o = new WebResourceResponse(typ(p), tekst(p) ? "utf-8" : null, getAssets().open(p));
                 o.setResponseHeaders(Collections.singletonMap("Cache-Control", "no-cache"));
                 return o;
-            } catch (IOException e) {
+            } catch (IOException | RuntimeException e) {
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
             }
         }
@@ -273,6 +280,10 @@ public class Gra extends Activity {
 
     @Override protected void onActivityResult(int kod, int wynik, Intent dane) {
         super.onActivityResult(kod, wynik, dane);
+        if (kod == FOLDER || kod == UTWORY) {
+            if (wynik == RESULT_OK && dane != null) { muzyka.wybrane(dane, kod == FOLDER); if (web != null) web.evaluateJavascript("window.mojaMuzyka&&mojaMuzyka()", null); }
+            return;
+        }
         if (kod != WYBOR || czeka == null) return;
         Uri u = null;
         if (wynik == RESULT_OK) u = dane != null && dane.getData() != null ? dane.getData() : Zdjecia.plik(this).length() > 0 ? Zdjecia.ADRES : null;

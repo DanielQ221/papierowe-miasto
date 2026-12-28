@@ -139,7 +139,7 @@ const Rysunki = (() => {
     krzeslo: o => ['Usiądź', () => usiadz(o, 'rest')], lozko: o => ['Połóż się', () => usiadz(o, 'lie')],
     lampa: o => [o.zgas ? 'Zapal' : 'Zgaś', () => { o.zgas = !o.zgas; Snd.click(); podbij(o, .6); }],
     trampolina: o => ['Wskocz', () => { you.x = o.x; you.z = o.z; you.vy = 14; you.y = .3; Snd.boing(); podbij(o, 1.4); }],
-    radio: o => [o.gra ? 'Wyłącz' : 'Włącz', () => { o.gra = !o.gra; Snd.click(); if (o.gra) { Snd.song('lunapark'); g.say('Gra muzyka! Zobacz, kto tańczy.', 3000); } else Life.song(); }],
+    radio: o => [o.gra ? 'Wyłącz' : 'Włącz', () => { o.gra = !o.gra; Snd.gramy = o.gra; Snd.click(); if (o.gra) { Snd.song('lunapark'); g.say('Gra muzyka! Zobacz, kto tańczy.', 3000); } else Life.song(); }],
     skarb: o => ['Otwórz', () => { podbij(o, 1.5); Snd.chest(); const d = Life.d, s = d.seen.skarby ||= {}; if (s[o.id] === d.day) return g.say('Dziś już tu zaglądałeś. Jutro będzie coś nowego.', 3200); s[o.id] = d.day; const n = 8 + (Math.random() * 13 | 0); setTimeout(() => { K.pay(n); g.spark(o.x, World.y(o.x, o.z) + 1, o.z, 16); g.say(`W skarbie było ${K.money(n)}.`, 3200); }, 500); }],
     znak: o => ['Przeczytaj', () => { podbij(o, .6); g.say('To twój znak. Kierowcy go szanują i zwalniają, gdy stoi blisko drogi.', 4500); }],
     slonce: o => ['Popatrz', () => { podbij(o, 1.5); K.gain({ z: 6 }); Snd.magic(); g.say('Świeci tylko dla ciebie.', 2400); }], chmura: o => [o.sucho ? 'Niech pada' : 'Niech nie pada', () => { o.sucho = !o.sucho; Snd.poof(); }],
