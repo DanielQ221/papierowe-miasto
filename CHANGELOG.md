@@ -2,6 +2,36 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 6.3 (28 grudnia 2026)
+
+**Polskie życie**
+- Kiosk „U Żuczka” z gazetą i butelkomatem, bar „Pod Pierogiem” ze stolikami, Urząd Miasta z numerkami, automat na paczki, podwórko z trzepakiem, sąsiadkami i grillem oraz parawany na plaży. Są w Starym Mieście i San Venturze.
+- Prawdziwe kolejki: można stanąć, wyjść albo się wepchnąć. „Pan tu nie stał!”
+- Niedziele bez handlu, tłusty czwartek, lany poniedziałek i inne dni w kalendarzu.
+- Dziury w jezdni, które można zgłosić, kasowanie biletu i kontroler w autobusie, rachunki w skrzynce i butelki na kaucję.
+- Prawie 150 nowych nagranych zdań. Ludzie na ulicy narzekają na pogodę, ceny i sąsiada z wiertarką.
+
+**Budowy**
+- Osiem różnych budów w Starym Mieście i dwie wielkie w San Venturze. Każda ma własny budynek, firmę, tablicę informacyjną, sprzęt i układ placu.
+- Nowe ruchy robotników i rozmowy inne na każdej budowie, przerwa śniadaniowa i kierownik, który pilnuje roboty.
+- Tylko w trybie 18+: piwo za paletami i przyłapanie przez kierownika. Po piwie gracz nie prowadzi auta.
+- Ekipa mała, różna albo duża, do wyboru w ustawieniach.
+
+**Praca i transport**
+- Skład budowlany: koparka ładuje piasek, żwir i tłuczeń, węzeł leje beton, a ludzie noszą cegły, cement, deski, stal i styropian. Auta ekip wożą towar na budowy.
+- Gracz może być kierowcą albo pomocnikiem. Dostawa posuwa budowę naprzód.
+
+**Gra razem, telefon z telefonem**
+- Do dwunastu osób przez internet z kodem pokoju albo przez wspólne Wi-Fi lub hotspot bez internetu (aplikacja na telefon).
+- Jazda jednym autem: jeden prowadzi, reszta siedzi na wolnych fotelach.
+- Wspólne akcje: sprzątanie okolicy, szukanie skarbów, wielka budowa, konwój, berek i wyścig. Praca obok siebie daje premię.
+- Gdy gospodarz wyjdzie, pokój działa dalej.
+
+**Naprawione**
+- W jeziorze w górach gracz i kamera lądowali pod dnem. Teraz pływa się po powierzchni.
+- Na wysokim, wąskim ekranie napis w lewym górnym rogu zasłaniał monety.
+- Trawa w San Venturze rosła na chodnikach i parkingach.
+
 ## 6.2 (28 grudnia 2026)
 
 **Małe, bajkowe postacie w całej grze**

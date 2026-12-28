@@ -33,8 +33,12 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Liczba zwierząt | Mała (0,5×) / Średnia (1×) / Duża (1,5×) | Średnia (1×); zakres 0,1×–2× | Ile zwierząt żyje w okolicy. |
 | Losowe zdarzenia | Rzadkie (0,5×) / Umiarkowanie częste (1×) / Częste (1,8×) / wyłączone | Umiarkowanie częste (1×); zakres 0,25×–2,7× | Stłuczki, zgubione psy, roboty drogowe i inne sprawy, w których możesz pomóc. |
 | Długość doby | Krótka (12 min) / Średnia (24 min) / Długa (48 min) | Średnia (24 min); zakres 6 min–120 min | Ile minut trwa jeden dzień razem z nocą. |
+| Niedziele bez handlu | tak / nie | tak | W niedzielę sklepy są zamknięte. Kiosk i bar działają. Ostatnia niedziela miesiąca jest handlowa. |
+| Rachunki w skrzynce | tak / nie | tak | Raz w tygodniu przychodzi list z rachunkiem. Zapłacisz go w kiosku albo w urzędzie. |
+| Dziury w jezdni | Rzadkie (0,4×) / Umiarkowanie częste (1×) / Częste (1,7×) / wyłączone | Umiarkowanie częste (1×); zakres 0,2×–2,55× | Ile dziur jest na ulicach. Każdą możesz zgłosić, a drogowcy ją załatają. |
 | Zatrzymany czas | tak / nie | nie | Zegar stoi. Pora dnia się nie zmienia, a rośliny i naprawy czekają. |
 | Trwałość zmian terenu | Mała (0,4×) / Średnia (1×) / Duża (4×) | Średnia (1×); zakres 0,2×–6× | Jak długo zostają dziury w jezdni, zanim naprawią je drogowcy. Wykopy na trawie zostają zawsze. |
+| Wspólna godzina i pogoda w grze razem | Nie (0×) / Tak (1×) | Tak (1×); zakres 0×–1,5× | Gdy gracie razem, godzinę, pogodę i porę roku ustala osoba, która założyła pokój. Po wyjściu wraca twoja pogoda. |
 
 ## Mieszkańcy
 
@@ -80,10 +84,10 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Opcja | Do wyboru | Domyślnie | Co robi |
 | --- | --- | --- | --- |
 | Przycisk „Wsiądź” | Jedno naciśnięcie / Przytrzymanie / Z potwierdzeniem | Jedno naciśnięcie | Domyślnie jedno naciśnięcie wystarczy i gra o nic nie pyta. |
-| Który fotel | Według drzwi / Zawsze kierowca / Wybieram sam | Według drzwi | „Według drzwi”: przy drzwiach pasażera siadasz jako pasażer, a gdy obok ciebie nie ma kierowcy, możesz się przesiąść. |
+| Który fotel | Zawsze kierowca / Według drzwi / Wybieram sam | Zawsze kierowca | „Zawsze kierowca”: postać sama obchodzi auto i siada za kierownicą. „Według drzwi”: przy drzwiach pasażera siadasz jako pasażer i możesz się przesiąść. |
 | Samodzielne podejście | tak / nie | tak | Postać sama obchodzi auto i podchodzi do drzwi. Wyłączone: trzeba stanąć przy drzwiach. |
 | Silnik rusza sam | tak / nie | tak | Po zajęciu miejsca silnik uruchamia się sam. Wyłączone: uruchamia go przycisk albo gaz po chwili. |
-| Zamki i kluczyki | tak / nie | tak | Część obcych aut jest zamknięta albo nie ma w nich kluczyków. Wyłączone: każde auto jest otwarte. |
+| Zamki i kluczyki | tak / nie | nie | Część obcych aut jest zamknięta albo nie ma w nich kluczyków. Wyłączone: każde auto jest otwarte. |
 | Pasy zapinane same | tak / nie | tak | Zapięte pasy zmniejszają obrażenia przy zderzeniu. |
 | Wysiadanie | Bezpieczna strona / Zawsze moje drzwi | Bezpieczna strona | „Bezpieczna strona” wybiera drzwi, przy których jest miejsce i nic nie jedzie. |
 
@@ -151,6 +155,7 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 
 | Opcja | Do wyboru | Domyślnie | Co robi |
 | --- | --- | --- | --- |
+| Ekipa na budowie | Mała (0×) / Różna (1×) / Duża (2×) | Różna (1×); zakres 0×–3× | Ilu ludzi pracuje na placach. Różna: raz garstka, raz cały tłum, a wieczorem mniej. |
 | Liczba dostępnych zleceń | Mała (0,6×) / Średnia (1×) / Duża (1,5×) | Średnia (1×); zakres 0,3×–2,25× | Ile ofert czeka na tablicy naraz. |
 | Presja czasu | Niska (1,5×) / Średnia (1×) / Wysoka (0,75×) / wyłączone | Średnia (1×); zakres 0,5×–3× | Ile masz czasu na zlecenie. Wyłączone: zlecenia bez zegara. |
 | Wynagrodzenia | Niskie (0,7×) / Średnie (1×) / Wysokie (1,4×) | Średnie (1×); zakres 0,35×–2,1× | Ile dostajesz za pracę. |

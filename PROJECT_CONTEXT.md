@@ -5,7 +5,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 ## W skrócie
 
 - **Nazwa:** LITTLE CITY: SAN VENTURA (od wersji 6.0). Wcześniejsze nazwy: „Papierowe miasto”, „Doodle Zoom”, „Wonderdoodle”. Repozytorium, identyfikator aplikacji, folder programu na Windows i zapisy gry nadal używają starych nazw, bo jej zmiana skasowałaby postępy graczy.
-- **Wersja:** 6.2, zapisana 28 grudnia 2026.
+- **Wersja:** 6.3, zapisana 28 grudnia 2026.
 - **Co to jest:** gra 3D z otwartym światem. Dzieci uczą się w niej polskich przepisów ruchu drogowego i wkładają do świata własne rysunki. Jest też osobny tryb 18+ zamknięty PIN-em.
 - **Gdzie działa:** przeglądarka, aplikacja na Androida, program na Windows.
 - **Kto gra i zleca:** właściciel projektu, który pisze po polsku i gra głównie na telefonie w poziomie, w zainstalowanej aplikacji. Odpowiadać trzeba po polsku, krótko i prostym językiem.
@@ -20,7 +20,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 
 ## Wymagania właściciela
 
-Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.2. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
+Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.3. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
 
 | Obszar | Wymaganie | Stan |
 | --- | --- | --- |
@@ -41,7 +41,9 @@ Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.2. Szcz
 | Praca | Zawody, stroje do pracy, prawdziwe kopanie łopatą i budowanie z cegieł, piachu ubywa z hałdy | jest |
 | Dom | Jak w The Sims: meble, światło lamp, lodówka, szafa, jedzenie i picie | jest |
 | Misje | Fabuła, zlecenia mieszkańców, losowe sytuacje | jest |
-| Razem | Gra wieloosobowa z kodem pokoju | jest |
+| Razem | Gra wieloosobowa telefon z telefonem: internet z kodem pokoju albo wspólne Wi-Fi, jazda jednym autem, wspólna praca i akcje | jest |
+| Świat | Symulator polskiego życia: kiosk, bar, urząd, paczki, podwórko, plaża, dziury, bilety, rachunki, zwyczaje | jest |
+| Budowy | Każda inna, własne ruchy i rozmowy ekipy, dowóz piasku, żwiru i materiałów. Picie na budowie i kierownik, który je przerywa, tylko w trybie 18+ | jest |
 | Ekran | Cały ekran w pionie i poziomie, nic nie zasłania środka, napisy w lewym górnym rogu, przyciski z boku | jest |
 | Sterowanie | Chodzenie gałką z prawej, w aucie skręt z lewej i gaz z prawej, do wyboru w ustawieniach | jest |
 | Grafika | Styl realistyczny w klimacie San Andreas, bajkowy, rysunkowy oraz pluszowy dla dzieci | jest |

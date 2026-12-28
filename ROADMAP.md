@@ -1,9 +1,9 @@
 # Plan rozwoju
 
-Stan: wersja 6.2. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
+Stan: wersja 6.3. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
 
 ## P0: błędy krytyczne
-Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gier od 4.0 do 6.2 jeszcze nikt nie sprawdził.
+Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gier od 4.0 do 6.3 jeszcze nikt nie sprawdził.
 
 1. Uruchomić instalator na prawdziwym Windows 10 lub 11: start, dźwięk, pełny ekran, zapis po ponownym włączeniu.
 2. Sprawdzić płynność na słabym telefonie w trybie „Sama dobiera”. Pomoże licznik klatek w ustawieniach zaawansowanych.
@@ -36,9 +36,9 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 5. Nowe zrzuty ekranu do Sklepu Play (te w `sklep/` pokazują wersję 2.x).
 
 ## Gdzie skończono pracę
-Wersja 6.2 to małe, bajkowe postacie w całej grze, dźwięk i odpalanie silnika, autobusy między miastami i krainami, budowy zapisywane na każdym etapie i sprzątane przez robotników, wsiadanie do każdego pojazdu i naturalniejsze tekstury. Wszystko jest w gałęzi `main`.
+Wersja 6.3 to różne budowy z własnymi ekipami i rozmowami, transport piasku, żwiru i innych towarów, polskie życie na ulicach oraz gra razem przez internet i wspólne Wi-Fi. Wszystko jest w gałęzi `main`.
 
 ## Od czego zacząć następną sesję
 1. Przeczytać `CONTINUE_PROJECT.md`.
-2. Zapytać właściciela o wrażenia z 6.2 na telefonie i komputerze.
+2. Zapytać właściciela o wrażenia z 6.3 na telefonie i komputerze.
 3. Naprawić to, co zgłosi, potem punkty P1.

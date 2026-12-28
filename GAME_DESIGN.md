@@ -1,6 +1,6 @@
 # Projekt gry
 
-Opis zasad i mechanik wersji 6.2. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
+Opis zasad i mechanik wersji 6.3. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
 
 ## Rozgrywka w kilku zdaniach
 
@@ -107,7 +107,24 @@ Ponad osiemdziesiąt mebli, tapety, powiększanie, ogródek. Każda lampa świec
 Zdjęcie kartki albo rysunek na ekranie staje się rzeczą: auto jeździ, rower ma pedały, dom ma drzwi, zwierzę chodzi. Rodzaj wybiera się przy dodawaniu, a wielkość jest rozsądna.
 
 ## Gra razem
-Pokój z kodem do dwunastu osób. Widać postacie, pojazdy i zniszczenia. Są gotowe zdania i wyścig do gwiazdy. Ruch, monety i zadania każdy ma własne.
+Do dwunastu osób. Są dwa sposoby łączenia: internet z kodem pokoju oraz wspólne Wi-Fi lub hotspot (tylko aplikacja na telefon, bez internetu). Gdy gospodarz wyjdzie, pokój przejmuje następna osoba.
+- Widać postacie, pojazdy, zniszczenia, ruchy przy pracy i trzymane rzeczy. Znajomy może wsiąść do auta jako pasażer.
+- Gospodarz ustala godzinę, pogodę i postęp budów.
+- Wspólne akcje: sprzątanie okolicy, szukanie skarbów, wielka budowa, konwój, berek i wyścig. Wynik to suma pracy wszystkich.
+- Praca obok siebie daje premię. Ruch uliczny i monety każdy ma własne.
+
+## Polskie życie (od 6.3)
+- Miejsca są w Starym Mieście i San Venturze, na mapie mają własne litery. Powstają dopiero blisko gracza.
+- Kolejka: „Stań w kolejce”, a gdy ktoś się wpycha, ludzie protestują i odsyłają go na koniec. Gracza także.
+- Urząd: numerek, wniosek, pieczątka, opłata. Na końcu jest zaświadczenie i nagroda.
+- Kalendarz ma 28 dni: niedziele bez handlu i niedziela handlowa, tłusty czwartek, Dzień Babci, lany poniedziałek, Święto Pieroga i inne.
+- Rachunek przychodzi raz w tygodniu, płaci się go w kiosku albo w urzędzie. Można to wyłączyć.
+- Dziura w jezdni uszkadza zawieszenie. Zgłoszoną łatają drogowcy.
+
+## Budowy i dostawy (od 6.3)
+- Osiem różnych budów w Starym Mieście i dwie wielkie w San Venturze. Każda ma własny budynek, firmę, tablicę, sprzęt i zestaw prac.
+- Ekipa jest mała, różna albo duża, do wyboru w ustawieniach.
+- Skład budowlany: gracz jest kierowcą albo pomocnikiem. Piasek i żwir wozi wywrotką, beton gruszką, resztę dowolnym autem. Dostawa posuwa budowę naprzód.
 
 ## Tryb 18+
 - Ta sama mapa, osobny zapis, sami dorośli, inne zdarzenia.
@@ -115,6 +132,7 @@ Pokój z kodem do dwunastu osób. Widać postacie, pojazdy i zniszczenia. Są go
 - Osłony, wychylanie, strzał na ślepo, przeskok, przewrót. Trzy style walki wręcz i kij, blok i kontra.
 - Życie 100 i kamizelka 100. Trafienie liczy się osobno dla głowy, tułowia i kończyn.
 - Gangi, złodzieje, najemnicy i policja z bronią od trzech gwiazdek. Sześć zleceń, tereny gangów, strzelnica.
+- Na budowie robotnicy czasem piją piwo za paletami i kierownik ich przyłapuje. Po piwie gracz nie prowadzi przez cztery godziny gry.
 - Krew można wyłączyć, pomoc w celowaniu ustawić.
 
 ## Style grafiki

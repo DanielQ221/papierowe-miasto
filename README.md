@@ -1,6 +1,6 @@
 # LITTLE CITY: SAN VENTURA
 
-Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście nad morzem, a dalej są kolejne krainy bez końca. Można jeździć, pracować, budować dom, dodawać własne rysunki i uczyć się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 6.2. Wcześniej gra nazywała się Wonderdoodle.
+Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście nad morzem, a dalej są kolejne krainy bez końca. Można jeździć, pracować, budować dom, dodawać własne rysunki i uczyć się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 6.3. Wcześniej gra nazywała się Wonderdoodle.
 
 | Dokument | Co w nim jest |
 | --- | --- |
@@ -26,8 +26,10 @@ Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście na
 - Osiem dzielnic do odzyskania od Szarej Ekipy malowaniem murali, sprzątaniem i pojedynkami.
 - Umiejętności, które się czuje: lepsza przyczepność, dłuższy bieg, wyższy skok, wspinanie i nurkowanie po skarby.
 - Rozrywka: koszykówka, taniec, bilard, wyścigi, fryzjer. Sekrety: 60 złotych kredek, 12 lunet i 22 skoki.
+- Polskie życie: kiosk, bar z pierogami i kolejką, urząd z numerkami i pieczątkami, automat na paczki, podwórko z trzepakiem i sąsiadkami, plaża z parawanami, butelki na kaucję, dziury w jezdni, kontroler biletów, rachunki i kalendarz polskich zwyczajów.
+- Budowy: każda jest inna i ma własny budynek, firmę, sprzęt i rozmowy. Ze składu budowlanego wozi się piasek, żwir, beton, cegły i inne towary.
 - Praca: kurier, taksówkarz, kierowca autobusu, pomoc drogowa, transport, targ, mechanik, zarządca domów, operator dźwigu, strażak i policjant. Do tego kurs jazdy, próby na czas, wycieczki, zdjęcia, pływanie i ryby. Zajęcie można przerwać i dokończyć później.
-- Ustawienia rozgrywki: siedem trybów gry, trzy trudności i 124 opcje na trzech poziomach albo z dokładną liczbą. Lista: [USTAWIENIA.md](USTAWIENIA.md).
+- Ustawienia rozgrywki: siedem trybów gry, trzy trudności i 129 opcji na trzech poziomach albo z dokładną liczbą. Lista: [USTAWIENIA.md](USTAWIENIA.md).
 - Świadkowie i zgłoszenia: policja wie tylko to, co ktoś zobaczył i jej przekazał.
 - Mieszkańcy z charakterem, pamięcią, planem dnia i własnymi potrzebami. Na ulicy robią zwykłe rzeczy: niosą zakupy i torebki, patrzą w telefon, piją kawę, biegają, sprzątają, roznoszą paczki i chronią się przed deszczem pod parasolem.
 - Zapis w sześciu miejscach, szybki zapis i kopie zapasowe.
@@ -72,7 +74,7 @@ Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście na
 - Przechodnie chodzą po chodnikach do swoich celów, czekają na zielone i uskakują przed autem. Kierowcy hamują z wyprzedzeniem, ustępują pieszym i karetce, omijają stojące auta.
 - Dźwięki: każdy rodzaj pojazdu ma własny silnik i biegi, traktor terkocze po swojemu, a policja, straż i karetka mają osobne sygnały.
 - Pościg za prędkość: radiowóz jedzie na sygnale, każe zjechać na pobocze, a policjant podchodzi do okna z mandatem. Ucieczka kończy się pościgiem.
-- Gra razem: pokój z kodem dla najwyżej dwunastu osób. Widać postacie i pojazdy znajomych, można mówić gotowymi zdaniami i ścigać się do gwiazdy. Ruch uliczny, monety i zadania każdy ma własne.
+- Gra razem: do dwunastu osób, przez internet z kodem pokoju albo w aplikacji na telefon przez wspólne Wi-Fi lub hotspot, bez internetu. Można jeździć jednym autem, razem pracować na budowie i grać we wspólne akcje: sprzątanie okolicy, szukanie skarbów, wielka budowa, konwój, berek i wyścig. Ruch uliczny i monety każdy ma własne.
 - Ponad sto różnych postaci mieszkańców.
 - Telefon w pionie i w poziomie, komputer (klawiatura i mysz) oraz pad. Wielkość przycisków, widok kamery i ostrość obrazu same dopasowują się do ekranu: od małego telefonu po duży monitor. Świat wypełnia cały ekran, a przyciski omijają paski telefonu i aplikacji.
 - Na telefonie gałka do chodzenia jest z prawej, w aucie skręca się lewą ręką, a gaz i hamulec są z prawej. Stronę gałki i joystick w aucie wybiera się w ustawieniach. Gra na bieżąco wyjaśnia przepisy.
@@ -149,7 +151,10 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `narzedzia-tworcy/` | testy oraz skrypty głosów i tekstur, niepotrzebne do gry |
 | `cars.js` | pojazdy, koła i kierowanie |
 | `view.js` | dopasowanie do ekranu, obrót, pełny ekran, mysz |
-| `net.js` | gra razem |
+| `net.js`, `razem.js` | gra razem: łączność (internet i Wi-Fi) oraz wspólne akcje |
+| `polska.js` | polskie życie: kiosk, bar, urząd, paczki, podwórko, plaża, dziury, bilety, rachunki |
+| `budowy-plany.js`, `budowlancy.js`, `rozmowy-budowa.js` | osiem różnych budów, ruchy robotników i ich rozmowy |
+| `dostawy.js` | skład budowlany i dostawy na budowy |
 | `inside.js` | meble i wnętrza budynków |
 | `life.js` | dom, potrzeby, przyjaciele, praca i ogródek |
 | `tex.js`, `tex/` | tekstury |

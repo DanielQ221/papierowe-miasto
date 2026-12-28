@@ -82,9 +82,12 @@ Moduły dostają wspólny obiekt `api` z `game.js` (w testach `window.gra.api`):
 | `zdarzenia.js`, `plac.js`, `budowy.js`, `halda.js` | losowe sytuacje, place budowy, piasek |
 | `prace.js`, `narzedzia.js`, `lopata.js`, `ziemia.js`, `buduj.js` | praca rękami, kopanie, murowanie |
 | `leczenie.js` | praca lekarzy |
+| `budowy-plany.js`, `budowlancy.js`, `rozmowy-budowa.js` | dane ośmiu budów, ruchy ekipy, rozmowy |
+| `dostawy.js` | skład budowlany, towary, dostawy, wielkie budowy w San Venturze |
+| `polska.js` | miejsca polskiego życia (`SPIS`, `RODZ`), kolejki (`Kolejka`), kalendarz (`KAL`), teksty (`T`), dziury, bilety, rachunki |
 
 ### Gracz
-`life.js` (potrzeby, plecak, dom), `inside.js`, `meble.js`, `dom.js` (wnętrza), `story.js` (misje), `learn.js` (przepisy, profile), `rules.js`, `scan.js`, `rysunki.js`, `art.js` (kartki i rysunki), `mapa.js`, `net.js` (gra razem).
+`life.js` (potrzeby, plecak, dom), `inside.js`, `meble.js`, `dom.js` (wnętrza), `story.js` (misje), `learn.js` (przepisy, profile), `rules.js`, `scan.js`, `rysunki.js`, `art.js` (kartki i rysunki), `mapa.js`, `net.js` i `razem.js` (gra razem). Tryb Wi-Fi w aplikacji daje `Siec.java`: jeden telefon otwiera gniazdo, a zasady pokoju są te same co przez internet.
 
 ### Zasady kolizji (od 3.1)
 - Bryły rzeczy powstają same z części modelu (`k.br` w `Kit`). Część z `f: 1` to drobiazg bez bryły. Gdy kształt jest zrobiony ręcznie, dopisz `k.br.push([x, z, połowa szer., połowa dł., obrót, dół, góra])`.

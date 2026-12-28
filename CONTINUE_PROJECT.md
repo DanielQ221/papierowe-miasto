@@ -4,7 +4,7 @@
 
 Otwórz https://claude.ai/code, wybierz repozytorium `papierowe-miasto` i wklej:
 
-> Wracamy do gry LITTLE CITY: SAN VENTURA (dawniej Wonderdoodle). Kod jest w tym repozytorium, gałąź `main`, wersja 6.2.
+> Wracamy do gry LITTLE CITY: SAN VENTURA (dawniej Wonderdoodle). Kod jest w tym repozytorium, gałąź `main`, wersja 6.3.
 >
 > Zanim cokolwiek zmienisz, przeczytaj w tej kolejności: `PROJECT_CONTEXT.md` (wymagania i decyzje), `ARCHITECTURE.md`, `GAME_DESIGN.md`, `USTAWIENIA.md`, `ZASOBY.md`, `RAPORT-4.0.md`, `KNOWN_BUGS.md`, `ROADMAP.md`, `SILNIK.md` i `BUILD_INSTRUCTIONS.md`. Nie buduj gry od nowa i nie usuwaj działających funkcji.
 >
@@ -18,13 +18,14 @@ Do zbudowania aplikacji na telefon dołącz w rozmowie plik `wonderdoodle-klucz-
 
 ## Gdy nie ma repozytorium
 
-Rozpakuj `LittleCity-6.2-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. Cała historia zmian, razem z wersjami 2.2, 3.0, 3.1, 4.0, 4.1, 4.2, 5.0, 6.0 i 6.1, jest w pliku `LittleCity-historia.bundle` (`git clone LittleCity-historia.bundle little-city`).
+Rozpakuj `LittleCity-6.3-caly-projekt.zip`, utwórz nowe puste repozytorium na GitHubie, wgraj zawartość i zacznij tak samo. Cała historia zmian, razem z wersjami 2.2, 3.0, 3.1, 4.0, 4.1, 4.2, 5.0, 6.0, 6.1 i 6.2, jest w pliku `LittleCity-historia.bundle` (`git clone LittleCity-historia.bundle little-city`).
 
 ## Zabezpieczone wersje
 
 | Wersja | Gdzie |
 | --- | --- |
-| 6.2, bieżąca | gałąź `main` na GitHubie, `LittleCity-6.2-caly-projekt.zip`, znacznik `v6.2` w pliku z historią |
+| 6.3, bieżąca | gałąź `main` na GitHubie, `LittleCity-6.3-caly-projekt.zip`, znacznik `v6.3` w pliku z historią |
+| 6.2 | gałąź `wersja-6.2`, zapis `4b28d66` |
 | 6.1 | gałąź `wersja-6.1`, zapis `1257034` |
 | 6.0, poprzednia stabilna | commit `68738d4` na GitHubie, `LittleCity-6.0-caly-projekt.zip`, znacznik `v6.0` w pliku z historią |
 | 5.0, starsza | commit `7aac627` na GitHubie, `Wonderdoodle-5.0-caly-projekt.zip`, znacznik `v5.0` w pliku z historią |
@@ -39,11 +40,11 @@ Powrót do wersji 3.1 na próbę: `git switch --detach 4e48390`, a potem `git sw
 
 ## Co jest gotowe
 
-Wszystkie prośby do 28 grudnia 2026. Co doszło w 5.0, 6.0, 6.1 i 6.2, mówi `CHANGELOG.md`. Próba przeniesienia gry na silnik Godot leży w gałęzi `godot` i jest porzucona na prośbę właściciela. Został z niej tylko generator miasta (`narzedzia-tworcy/miasto/`). Dokładny stan każdego punktu wersji 4.0 (ukończone, częściowe, niesprawdzone) jest w `RAPORT-4.0.md`. Wersję 4.0 sprawdziły testy automatyczne i granie w przeglądarce, ale nie prawdziwy telefon ani prawdziwy Windows.
+Wszystkie prośby do 28 grudnia 2026. Co doszło w 5.0, 6.0, 6.1, 6.2 i 6.3, mówi `CHANGELOG.md`. Próba przeniesienia gry na silnik Godot leży w gałęzi `godot` i jest porzucona na prośbę właściciela. Został z niej tylko generator miasta (`narzedzia-tworcy/miasto/`). Dokładny stan każdego punktu wersji 4.0 (ukończone, częściowe, niesprawdzone) jest w `RAPORT-4.0.md`. Wersję 4.0 sprawdziły testy automatyczne i granie w przeglądarce, ale nie prawdziwy telefon ani prawdziwy Windows.
 
 ## Od czego zacząć
 
-1. Zapytaj o wrażenia z wersji 6.2 na telefonie i komputerze.
+1. Zapytaj o wrażenia z wersji 6.3 na telefonie i komputerze.
 2. Napraw zgłoszone błędy, a potem weź punkty P1 z `ROADMAP.md`.
 
 ## Czego nie wolno zmieniać bez zgody właściciela
