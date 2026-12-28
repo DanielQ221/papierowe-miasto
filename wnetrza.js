@@ -120,5 +120,5 @@
   FLOORS.betonP = ['Beton', '#b9b8b3', g => plam(g, 900, 0, (r, i) => { g.globalAlpha = .06; g.fillStyle = r() < .5 ? '#d9d8d2' : '#8f8e89'; const s = i < 120 ? 20 + r() * 40 : 1 + r() * 4; g.beginPath(); g.ellipse(r() * 216, r() * 216, s, s * .7, r() * 3, 0, 7); g.fill(); })];
   FLOORS.guma = ['Guma sportowa', '#4a4d55', g => plam(g, 1500, 0, r => { g.globalAlpha = .5; g.fillStyle = ['#5ec8f2', '#8f9aa6', '#33363d', '#33363d'][r() * 4 | 0]; g.fillRect(r() * 216, r() * 216, 1.1, 1.1); })];
   for (const [t, k] of [[Kroki.PODLOGA, 0]]) Object.assign(t, { gres: 'plytki', betonP: 'beton', guma: 'dywan' });
-  window.Wnetrza = { TOW, rzecz, KL };
+  window.Wnetrza = { TOW, rzecz, KL, gondola, plakat, napis };
 })();
