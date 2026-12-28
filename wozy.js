@@ -5,7 +5,7 @@ const Wozy = (() => {
   let g = null, you = null, S = null, cz = 7; const E = [], NIE = /rower|heli|lodz|^own$|slizgacz|motorowka|awionetka|lazik|traktor|koparka/, MOWA = ['Wracam do domu.', 'Jadę na zakupy.', 'Zaraz jadę do pracy.', 'Nie pamiętam, gdzie zaparkowałem.'];
   const D = (x, z) => Math.hypot(x - you.x, z - you.z), sv = () => Ventura.wlaczone && Ventura.tu(you.x, you.z), glos = (x, z) => Math.max(0, 1 - D(x, z) / 42) ** 2 * .8;
   // czy przechodzień może ruszyć tym autem: nie bierze auta gracza ani takiego, z którego gracz korzystał
-  const wolne = r => r !== you.car && !r.own && !r.job && !r.ok && !r.sale && !r.lezy && !r.hol && !r.from && !r.uz && !r.alarm && !r.dead && !(r.hp < 40) && !(r.rez && r.rez.do > g.T) && !NIE.test(r.kind) && !!r.g.userData.bones && !!r.g.parent && !E.some(e => e.r === r);
+  const wolne = r => r !== you.car && !r.own && !r.job && !r.ok && !r.sale && !r.lezy && !r.hol && !r.from && !r.uz && !r.alarm && !r.dead && !(r.hp < 25) && !(r.rez && r.rez.do > g.T) && !NIE.test(r.kind) && !!r.g.userData.bones && !!r.g.parent && !E.some(e => e.r === r);
   const imie = p => FOLK.W.some(q => q.style === p.style && q.top === p.top) ? los(['Pani Marta', 'Pani Ewa', 'Pani Kasia', 'Pani Iwona', 'Pani Beata', 'Pani Kinga']) : los(['Pan Adam', 'Pan Tomek', 'Pan Leszek', 'Pan Marek', 'Pan Jacek', 'Pan Robert']);
   const TR = () => World.TILE || 224;
   // pas ruchu tuż obok auta stojącego przy krawężniku albo na poboczu; null, gdy nie da się od razu wyjechać

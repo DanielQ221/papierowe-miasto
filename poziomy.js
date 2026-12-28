@@ -53,6 +53,7 @@ const Poz = (() => {
   B('pogot', 'sluzby', 'Pogotowie', true, 'Karetka przyjeżdża do rannych. Bez niej ludzie po chwili wstają sami.');
   B('strazp', 'sluzby', 'Straż pożarna', true, 'Straż gasi pożary i pomaga po wypadkach.');
   B('lawety', 'sluzby', 'Pomoc drogowa', true, 'Można wezwać mechanika albo lawetę.');
+  N('dojazdp', 'sluzby', 'Czas dojazdu pomocy', ['Krótki', 'Zwykły', 'Długi'], [8, 32, 70], 'Ile trzeba czekać na lawetę albo mechanika.');
 
   W('wsiadtr', 'wsiad', 'Przycisk „Wsiądź”', [['raz', 'Jedno naciśnięcie'], ['trzym', 'Przytrzymanie'], ['pyt', 'Z potwierdzeniem']], 'raz', 'Domyślnie jedno naciśnięcie wystarczy i gra o nic nie pyta.');
   W('fotel', 'wsiad', 'Który fotel', [['kier', 'Zawsze kierowca'], ['drzwi', 'Według drzwi'], ['recz', 'Wybieram sam']], 'kier', '„Zawsze kierowca”: postać sama obchodzi auto i siada za kierownicą. „Według drzwi”: przy drzwiach pasażera siadasz jako pasażer i możesz się przesiąść.');
@@ -70,6 +71,7 @@ const Poz = (() => {
   W('skrzyn', 'auta', 'Skrzynia biegów', [['auto', 'Automatyczna'], ['recz', 'Ręczna']], 'auto', 'W ręcznej zmieniasz biegi przyciskami + i − albo klawiszami , i . (przecinek i kropka).');
   B('tempo', 'auta', 'Tempomat', true, 'Przycisk w aucie utrzymuje wybraną prędkość. Hamulec go wyłącza.');
   N('uszk', 'auta', 'Uszkodzenia pojazdów', ['Lekkie', 'Średnie', 'Poważne'], [.5, 1, 1.7], 'Jak mocno zderzenie niszczy blachę i części.', { wyl: 1 });
+  N('silnikt', 'auta', 'Wytrzymałość silnika', ['Duża', 'Zwykła', 'Mała'], [.35, 1, 2.2], 'Ile silnik znosi uderzeń, przegrzania i kilometrów. Wyłączone: silnik się nie psuje.', { wyl: 1 });
   N('awar', 'auta', 'Awaryjność', NSW, [.4, 1, 2.2], 'Jak szybko zużywają się części i jak często coś się psuje.', { wyl: 1 });
   N('opony', 'auta', 'Zużycie opon', ['Powolne', 'Umiarkowane', 'Szybkie'], [.5, 1, 2], 'Poślizgi i zła nawierzchnia ścierają bieżnik.', { wyl: 1 });
   N('paliwo', 'auta', 'Zużycie paliwa', NSWe, [.6, 1, 1.5], 'Ile auto pali. Wyłączone: bak jest zawsze pełny.', { wyl: 1 });
@@ -133,7 +135,8 @@ const Poz = (() => {
   W('napkol', 'napisy', 'Kolor napisów', [['bialy', 'Biały'], ['zolty', 'Żółty'], ['nieb', 'Błękitny']], 'bialy', '', { sprzet: 1 });
   B('napkon', 'napisy', 'Mocny kontrast', false, 'Czarne tło bez przezroczystości, ramka i grubsze litery.', { sprzet: 1 });
   N('napcz', 'napisy', 'Czas wyświetlania', KSD, [.7, 1, 1.7], 'Jak długo napis zostaje na ekranie.', { sprzet: 1, zak: [.5, 3, .1] });
-  W('napgdz', 'napisy', 'Miejsce napisów', [['gora', 'U góry z lewej'], ['dol', 'Na dole pośrodku']], 'gora', '', { sprzet: 1 });
+  W('napgdz', 'napisy', 'Miejsce napisów', [['prawo', 'Z prawej strony'], ['gora', 'U góry z lewej'], ['dol', 'Na dole pośrodku']], 'prawo', '', { sprzet: 1 });
+  B('infop', 'napisy', 'Krótkie informacje', true, 'Zarobek, biegi, tempomat i podobne dymki z prawej strony ekranu.', { sprzet: 1 });
   B('napodg', 'napisy', 'Opisy odgłosów', false, 'Ważne dźwięki pojawiają się jako tekst, na przykład [syrena z lewej].', { sprzet: 1 });
 
   N('hud', 'ekran', 'Wielkość przycisków', ['Małe', 'Średnie', 'Duże'], [.86, 1, 1.15], 'Przyciski, mapa i liczniki.', { sprzet: 1, zak: [.7, 1.3, .02] });

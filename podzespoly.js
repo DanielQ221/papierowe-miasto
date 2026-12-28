@@ -26,6 +26,12 @@ const Podz = (() => {
     else { const w = r.kl && r.kl.wl === 'wyp' ? L(0) * .3 : L(0); c.km = Math.round(6000 + w * 190000); KL.forEach((k, i) => { if (k !== 'sil' && k !== 'bez' && k[0] !== 'f') c[k] = Math.round(100 - w * 38 * L(i + 3)); }); c.zn = L(1) < .5 ? -1 : 1; if (r.g.userData.flak) c['ci' + (r.g.userData.flak - 1)] = 0; }
     return c;
   }
+  // wersja 6.4: silniki są trwalsze. Auta gracza zniszczone po staremu raz dostają darmowy przegląd silnika i chłodzenia
+  function przeglad() {
+    const C = City.card; if (!C || !Array.isArray(C.cars) || C.przegl) return; C.przegl = 1; let n = 0; const W = { sil: 100, ole: 100, fil: 100, chl: 100, plc: 100 };
+    for (const q of C.cars) { const w = q.cze && q.cze.w, zle = q.hp < 90 || w && KL.some((k, i) => W[k] && w[i] < 70); if (!zle) continue; n++; q.hp = 100; if (w) KL.forEach((k, i) => { if (W[k]) w[i] = Math.max(w[i], W[k]); }); for (const r of g.rides) if (r.own === q.id) { r.hp = 100; r.dead = r.warn = 0; const c = stan(r); for (const k in W) c[k] = W[k]; c.tem = Math.min(c.tem, 60); } }
+    if (n) City.mail('Darmowy przegląd silnika', 'Warsztat „Pod Kluczem” sprawdził Twoje auta: silnik, olej i chłodzenie są znowu w pełni sprawne. Od tej pory silniki wytrzymują znacznie więcej.');
+  }
   // zapis: liczby w kolejności z tabeli, potem przebieg i historia napraw
   const zapisz = r => { const c = r.cze; return c && { w: KL.map(k => Math.round(c[k])), km: Math.round(c.km), lad: Math.round(c.lad), tem: Math.round(c.tem), zap: c.zap, zn: c.zn, ts: c.ts ? 1 : 0, h: c.hist.slice(-12) }; };
   function odczyt(c, o) { if (!o || !Array.isArray(o.w)) return; KL.forEach((k, i) => { const v = o.w[i]; if (k !== 'sil' && isFinite(v)) c[k] = cl(+v, 0, 100); }); for (const k of ['km', 'lad', 'tem', 'zap', 'zn', 'ts']) if (isFinite(o[k])) c[k] = +o[k]; if (Array.isArray(o.h)) c.hist = o.h.slice(-12); }
@@ -37,10 +43,10 @@ const Podz = (() => {
   const wSilnik = (r, x, z) => { const [, lz] = miejsce(r, x, z), L = r.g.userData.len; return lz > L * .35 ? 1 : lz < -L * .35 ? .25 : .5; };
   function uderz(r, v, x, z) {
     if (!ma(r)) return; const U = Poz.w.uszk * ulga(); if (!U || v < 4) return; const u = r.g.userData, c = stan(r), [lx, lz] = miejsce(r, x, z), L = u.len, s = (v - 4) * U, zle = (k, n) => { if (maCz(r, k)) c[k] = cl(c[k] - n * (.7 + .6 * los()), 0, 100); }, lewa = lx > 0, bok = Math.abs(lx) > .5;
-    if (lz > L * .35) { zle('chl', s * 3.4); if (!bok || lewa) zle('swL', s * 9); if (!bok || !lewa) zle('swP', s * 9); if (v > 8) { zle('alt', s * 1.2); zle('aku', s * .8); } if (c.chl < 40) c.ts = 0; }
+    if (lz > L * .35) { if (v > 10) zle('chl', (v - 10) * U * 1.6 * Poz.w.silnikt); if (!bok || lewa) zle('swL', s * 9); if (!bok || !lewa) zle('swP', s * 9); if (v > 8) { zle('alt', s * 1.2); zle('aku', s * .8); } if (c.chl < 40) c.ts = 0; }
     else if (lz < -L * .35) { if (!bok || lewa) zle('tyL', s * 9); if (!bok || !lewa) zle('tyP', s * 9); zle('prz', s); }
     if (bok && !dwa(r)) { let i = -1, bd = 1.15; u.at.forEach((a, j) => { const d = Math.abs(a[2] - lz); if (a[0] * lx > 0 && d < bd) { bd = d; i = j; } }); if (i >= 0) { zle('fe' + i, s * 4.5); zle('wah', s * 3.4); zle('loz', s * 1.5); zle('amo', s * 1.3); if (i < 2) { zle('geo', s * 3.2); c.zn = lewa ? 1 : -1; } if (c['fe' + i] < 38 && los() < .6) kapec(r, i); } else if (v > 9) zle('wah', s * .8); }
-    if (v > 14) { zle('skr', s * .7); zle('spr', s * .5); } if (v > 12 && los() < .3) c.bez = 0; if (v > 7.5 && !g.set.help && los() < Math.min(.75, (v - 6) * .055) * Poz.w.uszk) zgas(r); if (r === you.car) wpT = 0; ruszZapis(r);
+    if (v > 14) { zle('skr', s * .7); zle('spr', s * .5); } if (v > 12 && los() < .3) c.bez = 0; if (v > 12 && !g.set.help && los() < Math.min(.6, (v - 11) * .05) * Poz.w.uszk) zgas(r); if (r === you.car) wpT = 0; ruszZapis(r);
   }
   // twarde lądowanie i dziury biją w zawieszenie
   function dol(r, v) { if (!ma(r)) return; const U = Poz.w.uszk * ulga(), s = (v - 6) * U; if (s <= 0) return; const c = stan(r); for (const [k, n] of [['amo', 2.2], ['spz', 1.6], ['loz', .9], ['wah', .8], ['fe' + (los() * 4 | 0), 1.6]]) if (maCz(r, k)) c[k] = cl(c[k] - s * n, 0, 100); if (v > 13) c.ole = cl(c.ole - s * 1.5, 0, 100); ruszZapis(r); }
@@ -50,7 +56,7 @@ const Podz = (() => {
   const swieci = () => World.mode === 'noc' || Pogoda.s.mgla > .35 || Pogoda.s.opad > .3;
   function jazda(r, dt, m, gas) {
     if (!ma(r)) return; const c = stan(r), b = r.b, A = Poz.w.awar * ulga(), O = Poz.w.opony, km = m / 1000, v = Math.abs(r.v), on = !!r.siln, zuz = (k, n) => { if (maCz(r, k)) c[k] = Math.max(0, c[k] - n * km * A); }; c.km += km * 8; // skala: świat jest osiem razy mniejszy niż prawdziwy
-    if (km && A) { const wyb = b && b.styk > 1 && Silnik.nawierzchnie.T[b.naw || 'road'].wyb > 0 && v > 7 ? 4 : 1; zuz('ole', c.sil < 45 ? 1.6 : .5); zuz('fil', .35); zuz('sil', (c.ole < 25 ? .9 : .08) * (c.fil < 20 ? 1.6 : 1)); zuz('aku', .1); zuz('alt', .08); zuz('amo', .16 * wyb); zuz('spz', .08 * wyb); zuz('wah', .08 * wyb); zuz('loz', .1); zuz('geo', .05 * wyb); zuz('skr', .07); zuz('prz', .07); zuz('spr', gas ? .12 : .04); zuz('plh', .08); zuz('tur', c.ole < 30 ? .6 : .1); }
+    if (km && A) { const wyb = b && b.styk > 1 && Silnik.nawierzchnie.T[b.naw || 'road'].wyb > 0 && v > 7 ? 4 : 1; zuz('ole', c.sil < 25 ? .7 : .2); zuz('fil', .15); zuz('sil', (c.ole < 12 ? .3 : .02) * (c.fil < 10 ? 1.4 : 1) * Poz.w.silnikt); zuz('aku', .1); zuz('alt', .08); zuz('amo', .16 * wyb); zuz('spz', .08 * wyb); zuz('wah', .08 * wyb); zuz('loz', .1); zuz('geo', .05 * wyb); zuz('skr', .07); zuz('prz', .07); zuz('spr', gas ? .12 : .04); zuz('plh', .08); zuz('tur', c.ole < 30 ? .6 : .1); }
     // opony: ściera je poślizg, zła geometria i za małe ciśnienie
     if (O) for (let i = 0; i < 4; i++) { if (!maCz(r, 'op' + i)) continue; const w = b && b.kola[i], sl = w && w.styk ? Math.max(0, (w.sl || 0) - 1) : 0; c['op' + i] = Math.max(0, c['op' + i] - (km * .55 * (i < 2 && c.geo < 60 ? 2.2 : 1) * (c['ci' + i] < 55 ? 2 : 1) + Math.min(3, sl) * dt * .16 * Math.min(1, v / 6)) * O * ulga()); if (A) c['ci' + i] = Math.max(0, c['ci' + i] - km * .06 * A); if (c['op' + i] < 4 && v > 15 && los() < dt * .02) kapec(r, i); }
     // hamulce grzeją się i ścierają
@@ -58,15 +64,15 @@ const Podz = (() => {
     // chłodzenie
     if (!dwa(r)) {
       if (c.chl < 55 && on && !c.ts) { const w = (55 - c.chl) / 55, q = dt * w * .75; if (c.plc > 0) { c.plc = Math.max(0, c.plc - q); r.kap = (r.kap || 0) + dt * (1 + w * 4); if (r.kap > 1) { r.kap = 0; kropla(r, r.g.userData.len * .72, 'woda', '#7fd6a8'); } } } if (c.ts && (c.ts += km) > 9) { c.ts = 0; if (r === you.car) Snd.hiss && Snd.hiss(); }
-      const e = Math.min(1, c.plc / 45) * (.25 + .75 * Math.min(1, c.chl / 60)), obc = on ? (gas ? 1 : .35) : 0, cel = on ? 88 + (1 - e) * 72 * (.4 + .6 * obc) - Math.min(6, v * .2) * e + Math.max(0, Pogoda.s.temp - 28) * .5 : Pogoda.s.temp; c.tem += (cel - c.tem) * dt * (on ? c.tem < 80 ? .06 : .03 : .008);
-      if (c.tem > 116 && on) { c.sil = Math.max(g.set.help ? 25 : 0, c.sil - (c.tem - 114) * dt * .055 * Math.max(.4, A || 1)); if (c.sil <= 0 && !r.dead) { r.dead = 1; r.siln = 0; Snd.bad(); K.toast('Silnik się zatarł'); } } if (c.tem > 108 && los() < dt * (c.tem - 104) * .5) para(r);
+      const e = Math.min(1, c.plc / 45) * (.25 + .75 * Math.min(1, c.chl / 60)), obc = on ? (gas ? 1 : .35) : 0, cel = on ? 88 + (1 - e) * 46 * (.4 + .6 * obc) - Math.min(6, v * .2) * e + Math.max(0, Pogoda.s.temp - 28) * .5 : Pogoda.s.temp; c.tem += (cel - c.tem) * dt * (on ? c.tem < 80 ? .06 : .03 : .008);
+      if (c.tem > 122 && on && Poz.w.silnikt) { if (r === you.car && g.T > (r.ostrz || 0)) { r.ostrz = g.T + 90; g.say('Silnik jest gorący, więc jedzie słabiej. Dolej płynu pod maską albo zajrzyj do warsztatu.', 5500); } c.sil = Math.max(g.set.help || Poz.w.silnikt < 1.5 ? 12 : 0, c.sil - (c.tem - 120) * dt * .006 * Poz.w.silnikt * Math.max(.4, A || 1)); if (c.sil <= 0 && !r.dead) { r.dead = 1; r.siln = 0; Snd.bad(); K.toast('Silnik się zatarł'); } } if (c.tem > 108 && los() < dt * (c.tem - 104) * .5) para(r);
     }
     // olej kapie z rozbitego silnika
-    if (c.sil < 45 && on && c.ole > 0 && (r.kpo = (r.kpo || 0) + dt) > 1.6) { r.kpo = 0; kropla(r, r.g.userData.len * .5, 'sadza', '#2a2320'); c.ole = Math.max(0, c.ole - .25); }
+    if (c.sil < 25 && on && c.ole > 0 && (r.kpo = (r.kpo || 0) + dt) > 1.6) { r.kpo = 0; kropla(r, r.g.userData.len * .5, 'sadza', '#2a2320'); c.ole = Math.max(0, c.ole - .25); }
     // prąd
     const sw = swieci() && c.bez > 0; if (on) c.lad = cl(c.lad + dt * (c.alt > 22 ? .9 * c.alt / 100 : -(.28 + (sw ? .22 : 0))), 0, Math.max(4, Math.min(100, c.aku * 1.4))); if (on && c.lad < 5) zgas(r, 'Silnik zgasł, brak prądu'); if (on) gasnie(r, dt, c, gas, v);
     // samo z siebie: żarówka, bezpiecznik, gwóźdź, wąż, akumulator
-    if (km && A && los() < km * .035 * A) { const q = pick(['zar', 'zar', 'bez', 'gw', 'waz', 'aku']); if (q === 'zar') { const k = pick(['swL', 'swP', 'tyL', 'tyP']); if (maCz(r, k)) c[k] = Math.min(c[k], 22); } else if (q === 'bez') c.bez = 0; else if (q === 'waz') c.chl = Math.min(c.chl, 44); else if (q === 'aku') c.aku = Math.max(10, c.aku - 35); else if (v > 6) kapec(r, dwa(r) ? pick([0, 2]) : los() * 4 | 0); ruszZapis(r); }
+    if (km && A && los() < km * .012 * A) { const q = pick(['zar', 'zar', 'bez', 'gw', 'waz', 'aku']); if (q === 'zar') { const k = pick(['swL', 'swP', 'tyL', 'tyP']); if (maCz(r, k)) c[k] = Math.min(c[k], 22); } else if (q === 'bez') c.bez = 0; else if (q === 'waz') c.chl = Math.min(c.chl, 44); else if (q === 'aku') c.aku = Math.max(10, c.aku - 35); else if (v > 6) kapec(r, dwa(r) ? pick([0, 2]) : los() * 4 | 0); ruszZapis(r); }
     if (b && !b.dalej) { b.wp = wplyw(r, c); }
   }
   function para(r) { const s = Math.sin(r.h), c = Math.cos(r.h), L = r.g.userData.len * .7; g.puff2(r.x + s * L + rnd(-.4, .4), (r.gy ?? 0) + 1.1, r.z + c * L + rnd(-.4, .4), { vy: rnd(1, 2), vx: rnd(-.3, .3), vz: rnd(-.3, .3), s: rnd(.3, .6), grow: 1.3, life: rnd(.8, 1.6), k: -1, c: '#ffffff', a: .8 }); }
@@ -75,7 +81,7 @@ const Podz = (() => {
   // ---------- wpływ części na jazdę: te liczby czyta silnik (silnik/pojazdy.js) ----------
   const W = () => ({ moc: 1, ham: 1, am: 1, sp: 1, bieg: 1, ch: [1, 1, 1, 1], op: [0, 0, 0, 0] });
   function wplyw(r, c = stan(r)) {
-    const w = r.wpl ||= W(), mk = Pogoda.s.mokro || 0, d2 = dwa(r); w.moc = (c.sil < 75 && !g.set.help ? .5 + c.sil / 150 : 1) * (c.spr < 50 ? .5 + c.spr / 100 : 1) * (c.tem > 112 ? .65 : 1) * (c.fil < 30 ? .88 + c.fil * .004 : 1) * (maCz(r, 'tur') ? .84 + .16 * Math.min(1, c.tur / 70) : 1) * (c.prz < 8 ? 0 : 1) * (c.ole < 10 ? .75 : 1);
+    const w = r.wpl ||= W(), mk = Pogoda.s.mokro || 0, d2 = dwa(r); w.moc = (c.sil < 40 && !g.set.help ? .7 + c.sil / 133 : 1) * (c.spr < 50 ? .5 + c.spr / 100 : 1) * (c.tem > 118 ? .75 : 1) * (c.fil < 30 ? .88 + c.fil * .004 : 1) * (maCz(r, 'tur') ? .84 + .16 * Math.min(1, c.tur / 70) : 1) * (c.prz < 8 ? 0 : 1) * (c.ole < 10 ? .75 : 1);
     w.ham = (.32 + .68 * Math.min(1, c.hal / 60)) * (c.plh < 40 ? .3 + c.plh * .0175 : 1) * (c.th > .75 ? Math.max(.45, 1 - (c.th - .75) * 1.1) : 1); w.am = .25 + .75 * Math.min(1, c.amo / 65); w.sp = .72 + .28 * Math.min(1, c.spz / 60); w.bieg = c.skr < 55 ? 1 + (55 - c.skr) * .045 : 1;
     for (let i = 0; i < 4; i++) { const j = d2 ? i & 2 : i, o = Math.min(1, c['op' + j] / 55), p = c['ci' + j]; w.ch[i] = (1 - (1 - o) * (.07 + .3 * mk)) * (p < 60 ? .72 + .28 * p / 60 : 1); w.op[i] = (p < 60 ? (60 - p) * .0035 : 0) + (c.loz < 35 ? (35 - c.loz) * .0016 : 0); } return w;
   }
@@ -91,13 +97,13 @@ const Podz = (() => {
   // Kolejna próba ma większą szansę. Trzymanie gazu ponawia próby samo. Z włączoną pomocą silnik zapala zawsze.
   function rozruch(r) {
     r.siln = 0; if (r.rozr || r.pasaz) return; const hlp = g.set.help; r.niech = 0;
-    const kreci = (czas, slabo, lapie, tekst) => { Snd.rozruch({ czas, slabo, lapie }); r.rozr = 1; if (czas > .3 && r === you.car) g.trzes(.02); setTimeout(() => { r.rozr = 0; if (you.car !== r || r.pasaz) return; if (!lapie) { if (tekst) K.toast(tekst); return; } r.siln = 1; r.prob = 0; r.zapT = g.T; dymek(r); }, czas * 1000); };
-    if (!ma(r)) return kreci(.7, 0, 1); const c = stan(r), nie = t => { r.niech = 1; K.toast(t); };
+    const kreci = (czas, slabo, lapie, tekst) => { Snd.rozruch({ czas, slabo, lapie, kind: r.kind }); r.rozr = 1; if (czas > .3 && r === you.car) g.trzes(.02); setTimeout(() => { r.rozr = 0; if (you.car !== r || r.pasaz) return; if (!lapie) { if (tekst) K.toast(tekst); return; } r.siln = 1; r.prob = 0; r.zapT = g.T; dymek(r); }, czas * 1000); };
+    if (!ma(r)) return kreci(.85, 0, 1); const c = stan(r), nie = t => { r.niech = 1; K.toast(t); };
     if (r.dead || c.sil <= 0) { nie('Silnik nie zapala'); return kreci(1.1, 0, 0); }
     if (c.lad < 14 || c.aku < 8) { Snd.cyka(); r.bezp = 1; return nie('Akumulator jest rozładowany'); } if (c.roz < 12) { Snd.click(); return nie('Rozrusznik nie kręci'); }
     if (Warsztat.pusty(r)) { nie('Silnik kręci, ale nie ma paliwa'); return kreci(1.2, 0, 0); }
-    const mroz = Pogoda.s.temp < -8 && c.tem < 30 ? 1 : 0, slabo = c.lad < 32 || mroz && c.aku < 60 ? 1 : 0, zalany = g.T - (r.zgasT ?? -99) < 5; let sz = 1, t = rnd(.55, .8);
-    if (c.roz < 45) { sz *= .7; t += .5; } if (slabo) { sz *= .6; t += .7; } if (mroz) { sz *= .7; t += .5; } if (c.sil < 50) { sz *= .35 + c.sil / 80; t += .4; } if (c.spr < 1) sz *= .9; if (zalany) { sz *= .75; t += .25; } if (c.ole < 5) sz *= .8;
+    const mroz = Pogoda.s.temp < -8 && c.tem < 30 ? 1 : 0, slabo = c.lad < 32 || mroz && c.aku < 60 ? 1 : 0, zalany = g.T - (r.zgasT ?? -99) < 5; let sz = 1, t = rnd(.75, 1.15);
+    if (c.roz < 45) { sz *= .7; t += .5; } if (slabo) { sz *= .6; t += .7; } if (mroz) { sz *= .7; t += .5; } if (c.sil < 30) { sz *= .55 + c.sil / 70; t += .4; } if (c.spr < 1) sz *= .9; if (zalany) { sz *= .75; t += .25; } if (c.ole < 5) sz *= .8;
     r.prob = (r.prob || 0) + 1; sz = hlp ? 1 : Math.min(1, sz + (r.prob - 1) * .2); c.roz = Math.max(0, c.roz - .06 * Poz.w.awar); c.lad = Math.max(0, c.lad - .8 - t); kreci(t, slabo, los() < sz, 'Nie zapalił, spróbuj jeszcze raz');
   }
   // chmurka z rury wydechowej po zapaleniu, w mróz większa
@@ -107,14 +113,14 @@ const Podz = (() => {
   function gasnie(r, dt, c, gas, v) {
     if (g.set.help || r !== you.car) return; const b = r.b; if (Warsztat.pusty(r)) return void zgas(r, '');
     if (b && b.recz && b.bieg >= 2 && v < 1.4 && gas && (r.dlaw = (r.dlaw || 0) + dt) > .5) { r.dlaw = 0; return void zgas(r, 'Silnik zgasł, za wysoki bieg'); }
-    if (v < 1.5 && (c.sil < 32 && los() < dt * .05 || c.tem < 5 && Pogoda.s.temp < -4 && g.T - (r.zapT ?? 0) < 12 && los() < dt * .05)) zgas(r);
+    if (v < 1.5 && (c.sil < 14 && los() < dt * .04 || c.tem < 5 && Pogoda.s.temp < -4 && g.T - (r.zapT ?? 0) < 12 && los() < dt * .05)) zgas(r);
   }
 
   // ---------- co widzi kierowca: kontrolki i objawy ----------
   const IK = { sil: ['Silnik', 'M4 10h3l2-3h6l2 3h3v7H4zM9 7V5h6v2'], ole: ['Olej', 'M3 11h9l5-3 3 1-6 8H6zM20 13v3'], tem: ['Temperatura', 'M12 3v11M9 14a4 4 0 106 0M12 6h3M12 10h3'], lad: ['Ładowanie', 'M3 8h18v10H3zM7 8V5M17 8V5M6 13h4M14 13h4M16 11v4'], ham: ['Hamulce', 'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v5M12 16v.2'], cis: ['Ciśnienie w oponie', 'M6 18c-4-6-2-13 2-13h8c4 0 6 7 2 13zM12 9v4M12 15.500v.2'], swi: ['Światła', 'M13 5c-8 0-8 14 0 14zM16 8h5M16 12h5M16 16h5'], esp: ['Asystent jazdy pracuje', 'M4 16l5-9h6l5 9M6 20h3M15 20h3'] };
-  function kontrolki(r) { const c = stan(r), L = []; if (c.bez <= 0) L.push('swi'); if (c.sil < 50 || c.fil < 15) L.push('sil'); if (c.ole < 25) L.push('ole'); if (c.tem > 106 || c.plc < 20 && !dwa(r)) L.push('tem'); if (c.alt < 22 && !dwa(r) || c.lad < 25) L.push('lad'); if (c.plh < 40 || c.hal < 22 || c.th > .85) L.push('ham'); if ([0, 1, 2, 3].some(i => maCz(r, 'ci' + i) && c['ci' + i] < 60)) L.push('cis'); if (!L.includes('swi') && ['swL', 'swP', 'tyL', 'tyP'].some(k => maCz(r, k) && c[k] <= 25)) L.push('swi'); if (r.b && r.b.asy > 0) L.push('esp'); return L; }
+  function kontrolki(r) { const c = stan(r), L = []; if (c.bez <= 0) L.push('swi'); if (c.sil < 30 || c.fil < 15) L.push('sil'); if (c.ole < 25) L.push('ole'); if (c.tem > 114 || c.plc < 12 && !dwa(r)) L.push('tem'); if (c.alt < 22 && !dwa(r) || c.lad < 25) L.push('lad'); if (c.plh < 40 || c.hal < 22 || c.th > .85) L.push('ham'); if ([0, 1, 2, 3].some(i => maCz(r, 'ci' + i) && c['ci' + i] < 60)) L.push('cis'); if (!L.includes('swi') && ['swL', 'swP', 'tyL', 'tyP'].some(k => maCz(r, k) && c[k] <= 25)) L.push('swi'); if (r.b && r.b.asy > 0) L.push('esp'); return L; }
   function objawy(r) {
-    const c = stan(r), L = [], d = (w, t) => { if (w) L.push(t); }; d(r.dead, 'Silnik nie pracuje.'); d(c.tem > 106, 'Wskazówka temperatury stoi na czerwonym polu.'); d(!dwa(r) && c.chl < 55 && c.plc > 0 && !c.ts, 'Pod maską kapie zielony płyn.'); d(!dwa(r) && c.plc < 25, 'W zbiorniczku prawie nie ma płynu chłodniczego.'); d(c.ole < 25, 'Świeci się kontrolka oleju.'); d(c.alt < 22 && !dwa(r), 'Akumulator się nie ładuje.'); d(c.lad < 25, 'Prąd jest słaby, światła przygasają.'); d(c.roz < 45, 'Rozrusznik kręci z trudem.'); d(c.spr < 50, 'Silnik wyje, a auto słabo przyspiesza.'); d(c.skr < 55, 'Biegi wchodzą z opóźnieniem.'); d(c.prz < 40, 'Przy ruszaniu słychać stukanie.'); d(c.hal < 40, 'Hamulce piszczą.'); d(c.plh < 40, 'Pedał hamulca jest miękki.'); d(c.amo < 45, 'Auto długo buja się na nierównościach.'); d(c.wah < 45, 'Kierownica drży.'); d(c.geo < 72 && !dwa(r), `Auto ściąga w ${c.zn > 0 ? 'lewo' : 'prawo'}.`); d(c.loz < 40, 'Z kół dochodzi buczenie.'); d(c.bez <= 0, 'Nie działa żadne światło.'); for (const k of ['swL', 'swP', 'tyL', 'tyP']) d(maCz(r, k) && c.bez > 0 && c[k] <= 25, `Nie świeci: ${CZ[k][0].toLowerCase()}.`); for (let i = 0; i < 4; i++) if (maCz(r, 'op' + i)) { d(c['ci' + i] < 60, `${CZ['op' + i][0]}: ${c['ci' + i] < 8 ? 'nie ma powietrza' : 'za mało powietrza'}.`); d(c['op' + i] < 25, `${CZ['op' + i][0]}: łysy bieżnik.`); } return L;
+    const c = stan(r), L = [], d = (w, t) => { if (w) L.push(t); }; d(r.dead, 'Silnik nie pracuje.'); d(c.tem > 114, 'Wskazówka temperatury stoi na czerwonym polu.'); d(!dwa(r) && c.chl < 55 && c.plc > 0 && !c.ts, 'Pod maską kapie zielony płyn.'); d(!dwa(r) && c.plc < 25, 'W zbiorniczku prawie nie ma płynu chłodniczego.'); d(c.ole < 25, 'Świeci się kontrolka oleju.'); d(c.alt < 22 && !dwa(r), 'Akumulator się nie ładuje.'); d(c.lad < 25, 'Prąd jest słaby, światła przygasają.'); d(c.roz < 45, 'Rozrusznik kręci z trudem.'); d(c.spr < 50, 'Silnik wyje, a auto słabo przyspiesza.'); d(c.skr < 55, 'Biegi wchodzą z opóźnieniem.'); d(c.prz < 40, 'Przy ruszaniu słychać stukanie.'); d(c.hal < 40, 'Hamulce piszczą.'); d(c.plh < 40, 'Pedał hamulca jest miękki.'); d(c.amo < 45, 'Auto długo buja się na nierównościach.'); d(c.wah < 45, 'Kierownica drży.'); d(c.geo < 72 && !dwa(r), `Auto ściąga w ${c.zn > 0 ? 'lewo' : 'prawo'}.`); d(c.loz < 40, 'Z kół dochodzi buczenie.'); d(c.bez <= 0, 'Nie działa żadne światło.'); for (const k of ['swL', 'swP', 'tyL', 'tyP']) d(maCz(r, k) && c.bez > 0 && c[k] <= 25, `Nie świeci: ${CZ[k][0].toLowerCase()}.`); for (let i = 0; i < 4; i++) if (maCz(r, 'op' + i)) { d(c['ci' + i] < 60, `${CZ['op' + i][0]}: ${c['ci' + i] < 8 ? 'nie ma powietrza' : 'za mało powietrza'}.`); d(c['op' + i] < 25, `${CZ['op' + i][0]}: łysy bieżnik.`); } return L;
   }
   function hud(r) {
     const e = $('ktr'); if (!e) return; const L = r && !r.pasaz && ma(r) ? kontrolki(r) : [], id = L.join(); if (e.dataset.k === id) return; const nowe = L.filter(k => !(e.dataset.k || '').split(',').includes(k) && k !== 'esp'); e.dataset.k = id; e.hidden = !L.length; e.textContent = ''; for (const k of L) { const s = document.createElement('u'); s.className = k; s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Kontrolka: ' + IK[k][0]); s.innerHTML = `<svg viewBox="0 0 24 24"><path d="${IK[k][1]}"/></svg>`; e.append(s); }
@@ -148,7 +154,7 @@ const Podz = (() => {
   }
 
   // ---------- co klatkę ----------
-  function tick(dt) {
+  function tick(dt) { if (City.card && !City.card.przegl) przeglad();
     const r = you.car; if (r && ma(r) && !r.pasaz) { const c = stan(r), v = Math.abs(r.v), f = r.g.userData.flak; if (f && c['ci' + (f - 1)] > 5) c['ci' + (f - 1)] = 0; const z = drga(r); if (z > 0) g.trzes(z); sluch = { hucz: c.loz < 40 && v > 4 ? (40 - c.loz) / 40 * Math.min(1, v / 14) : 0, pisk: c.hal < 40 && r.g.userData.held && v > 2 ? (40 - c.hal) / 40 : 0, stuk: c.prz < 40 && r.gz && v < 9 ? (40 - c.prz) / 40 : 0, v }; if (sluch.stuk && los() < dt * 5 * sluch.stuk) Snd.click(); if (r.g.userData.held && c.th > .8 && los() < dt * 6) { const i = los() < .5 ? 1 : -1, s = Math.sin(r.h), k = Math.cos(r.h); g.puff2(r.x + k * i + s * 1.4, .4, r.z - s * i + k * 1.4, { vy: .8, s: .25, grow: .8, life: .8, c: '#cfcfd4', a: .5 }); } } else sluch = {};
     for (const o of g.rides) if (o !== r && o.cze && ma(o)) { const c = o.cze; c.tem += (Pogoda.s.temp - c.tem) * dt * .008; c.th = Math.max(0, c.th - dt * .03); if (c.tem > 108 && los() < dt * 2 && Math.hypot(o.x - you.x, o.z - you.z) < 60) para(o); }
     if ((hudT -= dt) < 0) { hudT = .25; hud(r); }

@@ -7,7 +7,7 @@ const Kraksy = (() => {
 
   // ---------- skutki dla auta, którym nie kieruje gracz ----------
   // stan 100 to auto nowe; poniżej 45 dymi, przy 0 silnik nie odpala
-  function rani(t, v, x, z) { if (t === you.car || g.rides.includes(t)) return g.hurt(t, v, x, z); if (v < 4.5) return; t.hp = Math.max(0, (t.hp ?? 100) - (v - 3.5) * (policyjne(t) ? 1.7 : 2.3)); if (t.hp <= 0 && !t.wrak) { t.wrak = 1; t.g.userData.warn = 1; if (D(t) < 60) { Snd.hiss && Snd.hiss(); para(t, 10); } } }
+  function rani(t, v, x, z) { if (t === you.car || g.rides.includes(t)) return g.hurt(t, v, x, z); if (v < 8) return; t.hp = Math.max(0, (t.hp ?? 100) - (v - 7) * (policyjne(t) ? 1.1 : 1.6)); if (t.hp <= 0 && !t.wrak) { t.wrak = 1; t.g.userData.warn = 1; if (D(t) < 60) { Snd.hiss && Snd.hiss(); para(t, 10); } } }
   function para(t, n) { const u = t.g.userData, s = Math.sin(t.h), c = Math.cos(t.h), y = (t.gy ?? t.g.position.y) + 1; for (let i = 0; i < n; i++) g.puff2(t.x + s * u.len * .75 + rnd(-.5, .5), y, t.z + c * u.len * .75 + rnd(-.5, .5), { vy: rnd(1.2, 2.6), vx: rnd(-.5, .5), vz: rnd(-.5, .5), s: rnd(.45, .8), grow: 1.4, life: rnd(.8, 1.7), k: -1, c: pick(['#ffffff', '#eef2f5', '#d9dde2']), a: .85 }); }
   // odłamki: szkło, lakier i plastik
   function odlamki(x, y, z, v, kol2) { const n = Math.min(26, 4 + v * 1.1 | 0); for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), q = rnd(1, 3 + v * .28); g.puff2(x, y + rnd(-.2, .4), z, { vx: Math.sin(a) * q, vz: Math.cos(a) * q, vy: rnd(1.4, 3.4 + v * .12), g: 11, s: rnd(.05, .13), grow: 0, life: rnd(.7, 1.6), c: pick(['#dff3fb', '#bfe6f2', '#ffd9a0', ...kol2]), a: 1 }); } }

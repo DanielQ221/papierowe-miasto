@@ -18,7 +18,7 @@ const Snd = (() => {
   // Silniki: każdy rodzaj ma własny takt. kat: kiedy pracują cylindry w cyklu, f1/f2 brzmienie wydechu, tl jak szybko gaśnie, sz szum, st stuk diesla
   const SIL = {
     r4: { b: 1500, kat: [0, .25, .5, .75], f1: 92, f2: 178, tl: 34, sz: .16, st: 0 }, v8: { b: 1500, kat: [0, .11, .25, .39, .5, .62, .75, .87], f1: 74, f2: 150, tl: 28, sz: .24, st: 0 }, r3: { b: 1500, kat: [0, .34, .67], f1: 98, f2: 205, tl: 36, sz: .14, st: 0 },
-    v2: { b: 1200, kat: [0, .42], f1: 66, f2: 128, tl: 22, sz: .3, st: .05 }, diesel: { b: 1000, kat: [0, .25, .5, .75], f1: 70, f2: 132, tl: 30, sz: .22, st: .26 }, d6: { b: 900, kat: [0, .167, .333, .5, .667, .833], f1: 52, f2: 104, tl: 24, sz: .24, st: .2 }, ciagnik: { b: 700, kat: [0, .46], f1: 58, f2: 96, tl: 17, sz: .3, st: .34 }, wirnik: { b: 600, kat: [0, .5], f1: 34, f2: 62, tl: 16, sz: .8, st: 0 }
+    r2: { b: 1300, kat: [0, .5], f1: 84, f2: 196, tl: 27, sz: .3, st: .14 }, v2: { b: 1200, kat: [0, .42], f1: 66, f2: 128, tl: 22, sz: .3, st: .05 }, diesel: { b: 1000, kat: [0, .25, .5, .75], f1: 70, f2: 132, tl: 30, sz: .22, st: .26 }, d6: { b: 900, kat: [0, .167, .333, .5, .667, .833], f1: 52, f2: 104, tl: 24, sz: .24, st: .2 }, ciagnik: { b: 700, kat: [0, .46], f1: 58, f2: 96, tl: 17, sz: .3, st: .34 }, wirnik: { b: 600, kat: [0, .5], f1: 34, f2: 62, tl: 16, sz: .8, st: 0 }
   };
   // t rodzaj silnika, id i mx obroty, g głośność, k prędkości, przy których zmienia się bieg, lp jasność
   const B0 = [5.5, 11, 18, 26, 36, 60], ENG = {
@@ -31,6 +31,22 @@ const Snd = (() => {
   function fala(n) { // jeden zapętlony kawałek pracy silnika, liczony raz
     if (fale[n]) return fale[n]; const t = SIL[n], sr = SR, cyc = 120 / t.b, M = 8, N = Math.round(sr * cyc * M), d = new Float32Array(N), W = Math.min(N, Math.round(sr * .16)), si = t.kat.map(() => .86 + Math.random() * .28), T2 = 2 * Math.PI; for (let m = 0; m < M; m++) t.kat.forEach((k, i) => { const s = Math.round((m + k + (Math.random() - .5) * .012) * cyc * sr), a = si[i] * (.93 + Math.random() * .14); for (let q = 0; q < W; q++) { const x = q / sr, e = Math.exp(-x * t.tl), v = Math.sin(T2 * t.f1 * x) * e + .55 * Math.sin(T2 * t.f2 * x + .6) * e * e + t.sz * (Math.random() * 2 - 1) * Math.exp(-x * t.tl * 2.4) + (t.st ? t.st * 1.6 * Math.sin(T2 * 1750 * x) * Math.exp(-x * 200) : 0) + .8 * (1 - 1600 * x) * Math.exp(-x * 1000) + .3 * (Math.random() * 2 - 1) * Math.exp(-x * 300); d[((s + q) % N + N) % N] += v * a * Math.min(1, x * 2400); } const z = Math.round((m + k + .5 / t.kat.length) * cyc * sr); for (let q = 0; q < 120; q++) d[((z + q) % N + N) % N] += .16 * (Math.random() * 2 - 1) * Math.exp(-q / 22); });
     let mx = 0, sr0 = 0; for (const v of d) sr0 += v / N; for (let q = 0; q < N; q++) { d[q] -= sr0; mx = Math.max(mx, Math.abs(d[q])); } for (let q = 0; q < N; q++) d[q] *= .85 / mx; return fale[n] = d;
+  }
+  // Rozrusznik liczony próbka po próbce: stuk elektromagnesu, zębatka i szczotki, które zwalniają przy każdym sprężaniu,
+  // sapanie powietrza w dolocie, a na końcu pierwsze nierówne zapłony i zryw na obroty. Diesel kręci wolniej, dwucylindrowiec nierówno.
+  const KREC = { r4: [7.4, 1], v8: [10.5, 1.12], r3: [6.6, 1.05], r2: [5.2, .92], v2: [5.6, 1.1], diesel: [5.6, .8], d6: [6.6, .66], ciagnik: [3.6, .62], wirnik: [9, 1.3] };
+  function kreci(typ, czas, slabo, lapie) {
+    const [sp, wys] = KREC[typ] || KREC.r4, sr = SR, t0 = .07, kon = t0 + czas, N = Math.round(sr * (kon + (lapie ? .95 : .55))), d = new Float32Array(N), W = SIL[typ] || SIL.r4, R = Math.random, cz = 2 * Math.PI, R0 = R() * 6; let f1 = 0, f2 = 0, fs = R(), n1 = 0, n2 = 0, n3 = 0;
+    for (let q = 0; q < N; q++) {
+      const x = q / sr, w = R() * 2 - 1; n1 += (w - n1) * .05; n2 += (w - n2) * .35; n3 += (n1 - n3) * .06; let y = 0;
+      if (x < .05) y += (Math.sin(cz * 92 * x) * 1.1 + n1 * 2.2) * Math.exp(-x * 70) + w * .5 * Math.exp(-x * 420);
+      if (x > t0 && x < kon + .22) { const u = x - t0, roz = Math.min(1, u / .13), sl = slabo ? Math.max(.34, .62 - u * .13) : 1, gas = x > kon ? Math.max(0, 1 - (x - kon) / .22) : 1, wol = x > kon ? (lapie ? 1 + (x - kon) * 2.5 : Math.max(.15, gas)) : 1; fs += sp * sl * roz * wol / sr; const z = fs % 1, op = Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, z / .72))), 1.6), pr = roz * (1 - op * (slabo ? .5 : .34)) * sl * wol; f1 += 410 * wys * pr / sr; f2 += 1130 * wys * pr / sr;
+        const mot = .2 * Math.sin(cz * f1) + .11 * Math.sin(cz * f1 * 2 + .4) + .075 * Math.sin(cz * f2) + .05 * Math.sin(cz * f2 * 2.01) + .16 * n2 * (.6 + .4 * Math.sin(cz * f1)), sap = n1 * 1.35 * op * (z < .72 ? 1 : 0) + n3 * 3.2 * Math.exp(-Math.pow((z - .8) * 9, 2)); y += (mot * (.34 + .66 * (1 - op)) + sap * .85 + .22 * Math.sin(cz * 58 * x + R0) * op) * roz * gas * (x > kon && lapie ? .8 : 1); }
+      d[q] += y;
+    }
+    const puls = (t, a) => { const s0 = Math.round(t * sr); for (let q = 0; q < sr * .2 && s0 + q < N; q++) { const x = q / sr, e = Math.exp(-x * W.tl); d[s0 + q] += a * (Math.sin(cz * W.f1 * x) * e + .6 * Math.sin(cz * W.f2 * x + .6) * e * e + (R() * 2 - 1) * (.35 + W.sz) * Math.exp(-x * W.tl * 2.2) + (W.st ? W.st * 1.8 * Math.sin(cz * 1700 * x) * Math.exp(-x * 190) : 0)); } };
+    if (lapie) { let t = kon - .16; puls(t, .5); t = kon - .04; let k = .085; const kr = W.kat.length < 3 ? .058 : W.kat.length > 5 ? .021 : .034; while (t < kon + .75) { const u = t - kon; puls(t, (.72 + R() * .3) * (u > .3 ? Math.max(0, 1 - (u - .3) / .45) : 1)); k += (kr - k) * .3; t += k * (.9 + R() * .2); } } else if (!slabo) { puls(kon - .1, .45); puls(kon + .05, .3); }
+    let mx = 0; for (const v of d) mx = Math.max(mx, Math.abs(v)); for (let q = 0; q < N; q++) d[q] = Math.tanh(d[q] / mx * 1.9) * .82 * Math.min(1, (N - q) / 900); return d;
   }
   // głos silnika: bufor o zmiennej prędkości, lekki przester, filtr (im większy gaz, tym jaśniej), stałe rezonanse wydechu i nadwozia oraz głośność.
   // Rezonanse 330, 850 i 2100 Hz są po to, żeby pracę silnika na biegu jałowym było słychać także na małym głośniku telefonu.
@@ -116,14 +132,9 @@ const Snd = (() => {
     honk: (v = 1, p = 0) => { note(640, .3, { type: 'square', vol: .22 * v, lp: 2200, hold: .85, pan: p }); note(810, .3, { type: 'square', vol: .22 * v, lp: 2200, hold: .85, pan: p, at: .36 }); }, sapie: () => { burst(.24, 900, { vol: .1, q: 1.4, to: 1500 }); burst(.32, 1200, { vol: .13, q: 1.2, to: 520, at: .27 }); },
     whoosh: () => { burst(.7, 380, { vol: .34, q: .9, to: 2400 }); note([[70, 0], [150, .4], [90, 1]], .6, { type: 'sawtooth', vol: .12, lp: 420 }); }, hiss2: () => { for (const a of [0, .32, .6]) burst(.26, 4600, { ft: 'highpass', vol: .15, at: a }); },
     kaszel: (v = 1, p = 0) => { const n = 2 + (Math.random() * 2 | 0); for (let i = 0; i < n; i++) { const at = i * .27; burst(.12, 760, { vol: .5 * v, q: 1.1, to: 420, at, pan: p }); note([[210, 0], [120, 1]], .11, { type: 'sawtooth', vol: .16 * v, lp: 800, at, pan: p }); } },
-    door: () => { burst(.09, 240, { ft: 'lowpass', vol: .7 }); note([[130, 0], [70, 1]], .12, { type: 'square', vol: .15, lp: 400 }); }, start: (v = 1, p = 0) => wyn.rozruch({ v, p }),
+    door: () => { burst(.09, 240, { ft: 'lowpass', vol: .7 }); note([[130, 0], [70, 1]], .12, { type: 'square', vol: .15, lp: 400 }); }, start: (v = 1, p = 0, kind) => wyn.rozruch({ v, p, kind }),
     // rozrusznik: czas kręcenia, slabo (słaby akumulator albo mróz kręci wolno), lapie (czy silnik zaskoczy)
-    rozruch: ({ czas = .7, slabo = 0, lapie = 1, v = 1, p = 0 } = {}) => { v *= 2.1;
-      burst(.014, 2300, { vol: .3 * v, q: 1.5, pan: p }); burst(.05, 260, { ft: 'lowpass', vol: .4 * v, pan: p }); const T = slabo ? .2 : .108; let at = .06, i = 0;
-      note([[slabo ? 430 : 640, 0], [slabo ? 380 : 700, .5], [slabo ? 300 : 660, 1]], czas, { type: 'sawtooth', vol: .035 * v, lp: 1900, at, hold: .9, pan: p, vib: [1 / T, slabo ? 60 : 85] });
-      while (at < czas) { const q = slabo ? T * (1 + i * .05) : T; note([[slabo ? 210 : 330, 0], [slabo ? 130 : 215, .55], [slabo ? 190 : 310, 1]], q, { type: 'sawtooth', vol: .11 * v, lp: 1500, at, pan: p }); burst(q * .6, slabo ? 620 : 900, { vol: .26 * v, q: 1.1, at, pan: p }); at += q; i++; }
-      if (lapie) for (const d of [0, .06, .11]) burst(.1, 700, { ft: 'lowpass', vol: .42 * v, at: czas + d, pan: p }); else { note([[260, 0], [70, 1]], .3, { type: 'sawtooth', vol: .1 * v, lp: 900, at: czas, pan: p }); if (!slabo) burst(.12, 420, { vol: .3 * v, at: czas + .1, pan: p }); }
-    },
+    rozruch: ({ czas = .9, slabo = 0, lapie = 1, v = 1, p = 0, kind = 'auto' } = {}) => { if (!A || !on || v < .01) return; const d = kreci((ENG[kind] || ENG.auto).t, czas, slabo, lapie), b = A.createBuffer(1, d.length, SR), s = A.createBufferSource(); b.getChannelData(0).set(d); s.buffer = b; const g = gain(.95 * v, panner(p, fx)); s.connect(g); s.start(); },
     // sam trzask przekaźnika, gdy akumulator jest pusty
     cyka: () => { for (let i = 0; i < 7; i++) burst(.012, 2100 - i * 70, { vol: .3 - i * .02, q: 1.6, at: i * .085 }); },
     // silnik zgasł: parę szarpnięć i cisza

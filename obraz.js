@@ -51,6 +51,7 @@ void main() { vec4 q = texture2D(tK, vU); vec3 c = q.rgb;
   function przejscie(ren, m, cel) { A.q.material = m; ren.setRenderTarget(cel); ren.render(A.s, A.o); }
   const rozm = TH && new TH.Vector2();
   function rysuj(ren, S, cam) {
+    if (Czuwaj.padl) return; Czuwaj.kamera(cam);
     const poz = zle ? 0 : Jakosc.q.post | 0; if (!poz) { usun(); stat = null; ren.render(S, cam); return; }
     ren.getDrawingBufferSize(rozm); const w = rozm.x, h = rozm.y; if (w < 16 || h < 16) { ren.render(S, cam); return; }
     if (!A || A.w !== w || A.h !== h || A.poz !== poz) { try { zrob(ren, w, h, poz); } catch (e) { padlo(e); ren.render(S, cam); return; } }
