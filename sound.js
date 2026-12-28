@@ -104,6 +104,12 @@ const Snd = (() => {
     sypie: () => { for (let i = 0; i < 4; i++) burst(.25, 3400 + i * 500, { vol: .1, a: .05, at: i * .09 }); },
     // młot pneumatyczny przy robotach drogowych
     wiertarka(v = 1, p = 0) { this.udar(.6, v * .6, p); },
+    // piła ręczna w drewnie, wiertarka, szlifierka i łuk spawalniczy
+    pila: (v = 1, p = 0) => { burst(.3, 1700, { vol: .3 * v, pan: p, q: 1.8, a: .05, to: 2500 }); burst(.2, 5200, { vol: .06 * v, pan: p, a: .04 }); },
+    wierc: (v = 1, p = 0) => { note([[290, 0], [340, .3], [305, 1]], .34, { type: 'sawtooth', vol: .1 * v, lp: 2100, pan: p, hold: .9 }); for (let i = 0; i < 7; i++) burst(.025, 1300, { vol: .24 * v, pan: p, at: i * .045, q: 1.3 }); },
+    szlif: (v = 1, p = 0) => { note([[540, 0], [610, .25], [560, 1]], .85, { type: 'sawtooth', vol: .07 * v, lp: 3600, pan: p, hold: .92 }); burst(.8, 5600, { vol: .16 * v, pan: p, a: .08, q: .8 }); },
+    spaw: (v = 1, p = 0) => { for (let i = 0; i < 6; i++) burst(.03 + Math.random() * .03, 2600 + Math.random() * 3000, { vol: .2 * v, pan: p, at: i * .05 + Math.random() * .02, q: .8 }); burst(.3, 120, { vol: .22 * v, pan: p, ft: 'lowpass', a: .02 }); },
+    lyk: (v = 1, p = 0) => { for (let i = 0; i < 3; i++) note([[210, 0], [330, .5], [180, 1]], .09, { type: 'sine', vol: .16 * v, pan: p, at: i * .26 }); }, chrap: (v = 1, p = 0) => { note([[78, 0], [92, .5], [70, 1]], .8, { type: 'sawtooth', vol: .12 * v, lp: 420, pan: p, hold: .7 }); burst(.7, 1900, { vol: .05 * v, pan: p, a: .1, at: 1.1 }); },
     // drobne odgłosy pracy, papieru, alarmu i ciała
     stuk: (v = 1, p = 0) => { burst(.035, 1500, { vol: .5 * v, pan: p, q: 1.6 }); note([[250, 0], [140, 1]], .07, { type: 'triangle', vol: .3 * v, lp: 1000, pan: p }); }, thud: (v = 1, p = 0) => { burst(.13, 150, { ft: 'lowpass', vol: v, pan: p }); note([[95, 0], [46, 1]], .15, { type: 'sine', vol: .4 * v, pan: p }); },
     papier: () => { for (const a of [0, .09, .2, .27]) burst(.06 + Math.random() * .05, 3400 + Math.random() * 1500, { ft: 'highpass', vol: .13, at: a }); }, trawa: () => { for (const a of [0, .05, .12]) burst(.07, 2300 + Math.random() * 900, { vol: .2, q: .8, at: a }); burst(.1, 300, { ft: 'lowpass', vol: .3, at: .14 }); },
@@ -166,7 +172,7 @@ const Snd = (() => {
     },
   };
   // osobne głośności: dźwięki z danej grupy grają z własnym mnożnikiem z ustawień
-  const GRUPY = { gsil: ['horn', 'brake', 'hiss', 'rozruch', 'cyka', 'zgasl'], gnarz: ['dig', 'szpadel', 'piach', 'ubij', 'kilof', 'udar', 'wiertarka', 'hammer', 'sypie', 'siano'], gpog: ['thunder', 'grom'], ggra: ['jump', 'land', 'boing'] };
+  const GRUPY = { gsil: ['horn', 'brake', 'hiss', 'rozruch', 'cyka', 'zgasl'], gnarz: ['dig', 'szpadel', 'piach', 'ubij', 'kilof', 'udar', 'wiertarka', 'pila', 'wierc', 'szlif', 'spaw', 'hammer', 'sypie', 'siano'], gpog: ['thunder', 'grom'], ggra: ['jump', 'land', 'boing'] };
   for (const w in GRUPY) for (const k of GRUPY[w]) { const f = wyn[k]; wyn[k] = function (...a) { const b = mn; mn = b * Poz.w[w]; try { return f.apply(this, a); } finally { mn = b; } }; }
   Poz.na('*', () => { if (!A) return; const w = Poz.w; glide(kSil.gain, w.gsil); glide(kSilA.gain, w.gsil); glide(kSyr.gain, w.gsyr); glide(kPog.gain, w.gpog); });
   return wyn;
