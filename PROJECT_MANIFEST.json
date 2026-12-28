@@ -58,7 +58,7 @@
   "foldery": {
     "(główny)": {
       "pliki": 137,
-      "bajty": 7331980
+      "bajty": 7333098
     },
     "akcja": {
       "pliki": 53,
@@ -81,8 +81,8 @@
       "bajty": 829921
     },
     "narzedzia-tworcy": {
-      "pliki": 742,
-      "bajty": 1331361
+      "pliki": 743,
+      "bajty": 1332075
     },
     "pc": {
       "pliki": 6,
@@ -106,8 +106,8 @@
     }
   },
   "razem": {
-    "pliki": 1331,
-    "bajty": 87352801
+    "pliki": 1332,
+    "bajty": 87354633
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -817,8 +817,8 @@
     {
       "plik": "ventura.js",
       "opis": "San Ventura: słoneczne miasto nad morzem. Gotowe siatki domów, ulic, plaży i wzgórz wczytują się z folderu ventura/,",
-      "bajty": 60697,
-      "sha256": "7ea2914fc5876e5d9e559efb7b7900a3e5bf9a0fd8991d96ebae9f7003994f60"
+      "bajty": 61387,
+      "sha256": "4271209c78f2a8f36918c61c30881fac5499aa83ed4525ec8ea77872272830cf"
     },
     {
       "plik": "miasto.js",
@@ -853,8 +853,8 @@
     {
       "plik": "life.js",
       "opis": "Życie w bajce: potrzeby, plecak, monety, przyjaźnie, ogródek, gotowanie, praca, dom i skarby.",
-      "bajty": 89271,
-      "sha256": "fe3a71b4ed3e97d81beb5e10998d5766adec5ba0d190d032bb8e0dad97d7247d"
+      "bajty": 89302,
+      "sha256": "08c00b8633901f4110c287ec6f1957b36290ce15bd0e28c6bd16a3e315dedee0"
     },
     {
       "plik": "umiejetnosci.js",
@@ -919,8 +919,8 @@
     {
       "plik": "lokale.js",
       "opis": "Lokale: godziny otwarcia, tabliczki „Otwarte / Zamknięte” na drzwiach i osobne wnętrza dla różnych firm",
-      "bajty": 78958,
-      "sha256": "f9838e54ef3df907e0bff639d7851b8549c4a705c057f1f589a4df95d3814673"
+      "bajty": 79136,
+      "sha256": "9ee14ecfec96241cc1eb19fe9bb4fe21bbb4a815176f49ce3124f4c45e5cda2b"
     },
     {
       "plik": "mapa.js",
