@@ -7,7 +7,13 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.graphics.Insets;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.net.RouteInfo;
 import android.net.Uri;
+import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -32,7 +38,13 @@ import android.widget.Toast;
 import android.window.OnBackInvokedDispatcher;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.net.DatagramSocket;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
 /** Okno gry: cały ekran bez pasków, a w środku te same pliki, co na stronie, czytane z telefonu bez internetu. */
@@ -46,6 +58,8 @@ public class Gra extends Activity {
     private ValueCallback<Uri[]> czeka;
     private long padla;
     private volatile String brzegi = "0,0,0,0";
+    private final Siec siec = new Siec(this::doGry, new Wifi());
+    private final StringBuilder poczta = new StringBuilder();
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -97,6 +111,7 @@ public class Gra extends Activity {
         });
         setContentView(tlo);
         calyEkran();
+        siec.szukaj(false); siec.stop();
         web.loadUrl(START);
     }
 
@@ -132,7 +147,7 @@ public class Gra extends Activity {
     @Override public void onWindowFocusChanged(boolean jest) { super.onWindowFocusChanged(jest); if (jest) calyEkran(); }
     @Override protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); calyEkran(); }
-    @Override protected void onDestroy() { if (web != null) web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { siec.szukaj(false); siec.stop(); if (web != null) web.destroy(); super.onDestroy(); }
 
     // Wstecz najpierw zamyka okna w grze, a dopiero z menu wychodzi
     private void wstecz() {
@@ -144,9 +159,55 @@ public class Gra extends Activity {
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() { wstecz(); }
 
+    // wiadomości z sieci zbierają się w paczkę i razem trafiają do gry
+    private void doGry(String typ, int kto, String tekst) {
+        synchronized (poczta) {
+            boolean pusta = poczta.length() == 0;
+            if (poczta.length() > 2_000_000) return; // gra stoi: nie ma po co zbierać dalej
+            poczta.append(pusta ? "[" : ",[").append(Siec.js(typ)).append(',').append(kto).append(',').append(Siec.js(tekst)).append(']');
+            if (!pusta) return;
+        }
+        runOnUiThread(() -> {
+            String p; synchronized (poczta) { p = poczta.toString(); poczta.setLength(0); }
+            if (web != null && !p.isEmpty()) web.evaluateJavascript("window.siec&&siec([" + p + "])", null);
+        });
+    }
+
+    /** Droga do Wi-Fi: gdy ta sieć nie ma internetu, telefon sam wybrałby komórkową i nie znalazłby gry obok. */
+    private class Wifi implements Siec.Droga {
+        private WifiManager.MulticastLock zamek;
+        @SuppressWarnings("deprecation") private Network siec() {
+            ConnectivityManager m = getSystemService(ConnectivityManager.class); if (m == null) return null;
+            for (Network n : m.getAllNetworks()) { NetworkCapabilities c = m.getNetworkCapabilities(n); if (c != null && (c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || c.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET))) return n; }
+            return null;
+        }
+        @Override public void zwiaz(Socket s) throws IOException { Network n = siec(); if (n != null) n.bindSocket(s); }
+        @Override public void zwiaz(DatagramSocket s) throws IOException { Network n = siec(); if (n != null) n.bindSocket(s); }
+        @Override public List<InetAddress> bramy() {
+            List<InetAddress> z = new ArrayList<>(); Network n = siec(); ConnectivityManager m = getSystemService(ConnectivityManager.class);
+            LinkProperties l = n == null ? null : m.getLinkProperties(n); if (l != null) for (RouteInfo r : l.getRoutes()) if (r.getGateway() instanceof Inet4Address && !r.getGateway().isAnyLocalAddress()) z.add(r.getGateway());
+            return z;
+        }
+        // bez tego oszczędzający telefon nie słyszy pytań „kto gra w okolicy”
+        @Override public synchronized void sluchaj(boolean tak) {
+            if (zamek == null) { if (!tak) return; WifiManager w = getApplicationContext().getSystemService(WifiManager.class); if (w == null) return; zamek = w.createMulticastLock("gra"); zamek.setReferenceCounted(false); }
+            if (tak) zamek.acquire(); else if (zamek.isHeld()) zamek.release();
+        }
+    }
+
     /** To, o co gra może poprosić telefon. */
     private class Telefon {
         @JavascriptInterface public String brzegi() { return brzegi; }
+        @JavascriptInterface public void siecZaloz(String kod, String imie, boolean dorosli) { siec.zaloz(kod, imie.replace('\n', ' '), dorosli); }
+        @JavascriptInterface public void siecSzukaj(boolean tak) { siec.szukaj(tak); }
+        @JavascriptInterface public void siecPolacz(String ip, int port, String kod) { siec.polacz(ip, port, kod); }
+        @JavascriptInterface public void siecWyslij(int kto, String tekst) { siec.wyslij(kto, tekst); }
+        @JavascriptInterface public void siecRozlacz(int kto) { siec.rozlacz(kto); }
+        @JavascriptInterface public void siecIlu(int ile) { siec.ile(ile); }
+        @JavascriptInterface public void siecStop() { siec.stop(); }
+        @JavascriptInterface public void udostepnij(String tekst) {
+            runOnUiThread(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, tekst), null)); } catch (ActivityNotFoundException ignored) { } });
+        }
         @JavascriptInterface public void obrot(boolean poziom) {
             runOnUiThread(() -> setRequestedOrientation(poziom ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT));
         }

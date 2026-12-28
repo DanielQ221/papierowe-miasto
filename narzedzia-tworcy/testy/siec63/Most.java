@@ -1,0 +1,6 @@
+package app.wonderdoodle.game;
+import java.io.*; import java.net.*; import java.util.*;
+// Most.java: „telefon” do prób: polecenia z wejścia, zdarzenia na wyjście
+public class Most { public static void main(String[] a) throws Exception { PrintStream o = new PrintStream(new FileOutputStream(FileDescriptor.out), true, "UTF-8");
+ Siec s = new Siec((t, i, x) -> { synchronized (o) { o.println("[" + Siec.js(t) + "," + i + "," + Siec.js(x) + "]"); } }, new Siec.Droga() { public void zwiaz(Socket q) {} public void zwiaz(DatagramSocket q) {} public List<InetAddress> bramy() { return new ArrayList<>(); } public void sluchaj(boolean t) {} });
+ BufferedReader r = new BufferedReader(new InputStreamReader(System.in, "UTF-8")); String l; while ((l = r.readLine()) != null) { String[] p = l.split("\t", 4); switch (p[0]) { case "zaloz": s.zaloz(p[1], p[2], p[3].equals("true")); break; case "szukaj": s.szukaj(p[1].equals("true")); break; case "polacz": s.polacz(p[1], Integer.parseInt(p[2]), p[3]); break; case "wyslij": s.wyslij(Integer.parseInt(p[1]), p[2]); break; case "rozlacz": s.rozlacz(Integer.parseInt(p[1])); break; case "ilu": s.ile(Integer.parseInt(p[1])); break; case "stop": s.stop(); break; } } } }

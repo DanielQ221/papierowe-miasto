@@ -103,6 +103,7 @@ const Poz = (() => {
   N('burze', 'pogoda', 'Burze', RUC, [.4, 1, 2], 'Jak często deszcz zamienia się w burzę z piorunami.', { wyl: 1 });
   N('slisk', 'pogoda', 'Wpływ pogody na jazdę', ['Mały', 'Średni', 'Duży'], [.5, 1, 1.4], 'Mokra, oblodzona i zaśnieżona droga gorzej trzyma koła.', { wyl: 1 });
 
+  N('wspczas', 'swiat', 'Wspólna godzina i pogoda w grze razem', ['Nie', 'Tak'], [0, 1], 'Gdy gracie razem, godzinę, pogodę i porę roku ustala osoba, która założyła pokój. Po wyjściu wraca twoja pogoda.');
   N('ekipa', 'praca', 'Ekipa na budowie', ['Mała', 'Różna', 'Duża'], [0, 1, 2], 'Ilu ludzi pracuje na placach. Różna: raz garstka, raz cały tłum, a wieczorem mniej.');
   N('zlec', 'praca', 'Liczba dostępnych zleceń', MSD, [.6, 1, 1.5], 'Ile ofert czeka na tablicy naraz.');
   N('presja', 'praca', 'Presja czasu', NSW, [1.5, 1, .75], 'Ile masz czasu na zlecenie. Wyłączone: zlecenia bez zegara.', { wyl: 1, zak: [.5, 3, .05], odwr: 1 });

@@ -4,7 +4,7 @@ const Kasa = (() => {
   let g, you, K; const c = () => Life.d.city, w = () => Poz.w, bank = () => c().bank ||= { osz: 0, dlug: 0, zdr: 0, hist: [] }, wpis = (t, n) => { const h = bank().hist; h.unshift([Life.d.day, t, Math.round(n)]); h.length = Math.min(h.length, 24); };
   // ile naprawdę dostajesz za pracę: poziom wynagrodzeń, trudność i jakość wykonania
   const stawka = (n, jak = 1) => n > 0 ? Math.max(1, Math.round(n * w().place * (Poz.t.zaplata || 1) * jak)) : 0;
-  function wyplata(k, za = 'Praca') { const b = bank(), s = b.dlug > 0 ? Math.min(b.dlug, Math.round(k * .3)) : 0; if (s) { b.dlug -= s; k -= s; K.toast(`Spłata zaległości: ${K.money(s)}`); } wpis(za, k); K.pay(k); return k; }
+  function wyplata(k, za = 'Praca') { if (typeof Razem !== 'undefined') k += Razem.premia(k); const b = bank(), s = b.dlug > 0 ? Math.min(b.dlug, Math.round(k * .3)) : 0; if (s) { b.dlug -= s; k -= s; K.toast(`Spłata zaległości: ${K.money(s)}`); } wpis(za, k); K.pay(k); return k; }
   const pensja = (n, za, jak) => wyplata(stawka(n, jak), za);
   const presja = s => w().presja ? s * w().presja * (Poz.t.czas || 1) : Infinity;
   // ---------- rachunki raz dziennie ----------

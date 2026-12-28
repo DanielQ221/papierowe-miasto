@@ -47,12 +47,12 @@ const Ekipa = (() => {
   // ---------- fotele ----------
   // p: miejsce na nadwoziu, s: wielkość, do: kość, drz: wsiada przez drzwi pasażera, przod: siedzi obok kierowcy
   function fotele(r) {
-    const u = r.g.userData, s = u.spec; if (u.lodz) return (u.pasazer || []).map(p => ({ p, s: u.skala, do: u.nad })); if (!u.bones || !s || !s.seat || u.car === 'rower' || s.slow) return []; const { k, y } = siedzenie(u), L = [], b = u.bones[0], F = (x, z, o) => L.push({ p: [x, y + (o && o.dy || 0), z], s: k, do: b, ...o });
+    const u = r.g.userData, s = u.spec; if (r.npc && r.npc.net) return []; if (u.lodz) return (u.pasazer || []).map(p => ({ p, s: u.skala, do: u.nad })); if (!u.bones || !s || !s.seat || u.car === 'rower' || s.slow) return []; const { k, y } = siedzenie(u), L = [], b = u.bones[0], F = (x, z, o) => L.push({ p: [x, y + (o && o.dy || 0), z], s: k, do: b, ...o });
     if (u.two) { if (/^(motocykl|motor|quad)$/.test(u.car)) F(0, s.seat[2] - .42, { dwa: 1, dy: .06 }); return L; }
     if (u.drz) { const wolnyP = !r.pasaz && !r.npc; if (wolnyP) F(-s.seat[0], s.seat[2], { drz: 1, przod: 1 }); if (!/^(sport|pickup)$/.test(u.car)) for (const e of [-1, 1]) F(e * s.seat[0], s.seat[2] - .86, { drz: 1, tyl: 1 }); return L; }
     if (u.car === 'bus') { F(-.62, 1.35, { bok: 1, dy: .02 }); F(.62, 1.35, { bok: 1, dy: .02 }); return L; } if (u.car === 'heli') return L; if (!r.pasaz) F(-s.seat[0], s.seat[2], { bok: 1, przod: 1 }); return L;
   }
-  const zajete = (r, i) => E.some(n => n.fr5 === r && n.fi === i), OBOK = new TH.Vector3();
+  const zajete = (r, i) => E.some(n => n.fr5 === r && n.fi === i) || Net.zajete(Net.ja, i) && you.car === r, OBOK = new TH.Vector3();
   // gdzie stanąć przy pojeździe: z prawej strony, a przy łodzi tam, gdzie jest brzeg
   function przy(r, f) { const u = r.g.userData, w = (u.wd || 1) + .7, z = f.p[2]; for (const e of [-1, 1]) { const x = r.x + Math.cos(r.h) * e * w + Math.sin(r.h) * z, q = r.z - Math.sin(r.h) * e * w + Math.cos(r.h) * z; if (g.free(x, q, .36, r)) return [x, q]; } return null; }
 
