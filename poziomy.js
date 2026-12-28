@@ -52,10 +52,10 @@ const Poz = (() => {
   B('lawety', 'sluzby', 'Pomoc drogowa', true, 'Można wezwać mechanika albo lawetę.');
 
   W('wsiadtr', 'wsiad', 'Przycisk „Wsiądź”', [['raz', 'Jedno naciśnięcie'], ['trzym', 'Przytrzymanie'], ['pyt', 'Z potwierdzeniem']], 'raz', 'Domyślnie jedno naciśnięcie wystarczy i gra o nic nie pyta.');
-  W('fotel', 'wsiad', 'Który fotel', [['drzwi', 'Według drzwi'], ['kier', 'Zawsze kierowca'], ['recz', 'Wybieram sam']], 'drzwi', '„Według drzwi”: przy drzwiach pasażera siadasz jako pasażer, a gdy obok ciebie nie ma kierowcy, możesz się przesiąść.');
+  W('fotel', 'wsiad', 'Który fotel', [['kier', 'Zawsze kierowca'], ['drzwi', 'Według drzwi'], ['recz', 'Wybieram sam']], 'kier', '„Zawsze kierowca”: postać sama obchodzi auto i siada za kierownicą. „Według drzwi”: przy drzwiach pasażera siadasz jako pasażer i możesz się przesiąść.');
   B('podejdz', 'wsiad', 'Samodzielne podejście', true, 'Postać sama obchodzi auto i podchodzi do drzwi. Wyłączone: trzeba stanąć przy drzwiach.');
   B('silnika', 'wsiad', 'Silnik rusza sam', true, 'Po zajęciu miejsca silnik uruchamia się sam. Wyłączone: uruchamia go przycisk albo gaz po chwili.');
-  B('zamki', 'wsiad', 'Zamki i kluczyki', true, 'Część obcych aut jest zamknięta albo nie ma w nich kluczyków. Wyłączone: każde auto jest otwarte.');
+  B('zamki', 'wsiad', 'Zamki i kluczyki', false, 'Część obcych aut jest zamknięta albo nie ma w nich kluczyków. Wyłączone: każde auto jest otwarte.');
   B('pasy', 'wsiad', 'Pasy zapinane same', true, 'Zapięte pasy zmniejszają obrażenia przy zderzeniu.');
   W('wyjscie', 'wsiad', 'Wysiadanie', [['auto', 'Bezpieczna strona'], ['swoje', 'Zawsze moje drzwi']], 'auto', '„Bezpieczna strona” wybiera drzwi, przy których jest miejsce i nic nie jedzie.');
 

@@ -5,7 +5,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 ## W skrócie
 
 - **Nazwa:** LITTLE CITY: SAN VENTURA (od wersji 6.0). Wcześniejsze nazwy: „Papierowe miasto”, „Doodle Zoom”, „Wonderdoodle”. Repozytorium, identyfikator aplikacji, folder programu na Windows i zapisy gry nadal używają starych nazw, bo jej zmiana skasowałaby postępy graczy.
-- **Wersja:** 6.1, zapisana 28 grudnia 2026.
+- **Wersja:** 6.2, zapisana 28 grudnia 2026.
 - **Co to jest:** gra 3D z otwartym światem. Dzieci uczą się w niej polskich przepisów ruchu drogowego i wkładają do świata własne rysunki. Jest też osobny tryb 18+ zamknięty PIN-em.
 - **Gdzie działa:** przeglądarka, aplikacja na Androida, program na Windows.
 - **Kto gra i zleca:** właściciel projektu, który pisze po polsku i gra głównie na telefonie w poziomie, w zainstalowanej aplikacji. Odpowiadać trzeba po polsku, krótko i prostym językiem.
@@ -20,7 +20,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 
 ## Wymagania właściciela
 
-Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.1. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
+Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.2. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
 
 | Obszar | Wymaganie | Stan |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.1. Szcz
 4. **Żadnych plików z GTA ani innych gier.** Wzorem jest zachowanie i klimat, nie zawartość.
 5. **Zapis musi się wczytać po aktualizacji.** Nie zmieniać przedrostków `pm-` i `pm18-`, nazw baz ani adresów, pod którymi działa gra (`appassets.androidplatform.net/gra/`, `wonderdoodle://gra/`).
 6. **Klucz podpisu aplikacji jest jeden.** Bez niego telefon nie przyjmie aktualizacji. Klucz i hasło nigdy nie trafiają do repozytorium, bo jest publiczne.
-7. **Wielkość ludzi zostaje.** Od 6.0 domyślni są realistyczni ludzie (`set.post = 'sa'`), a bajkowi (`'bajka'`) muszą zostać do wyboru. Zmniejszone miały być tylko zwierzęta.
+7. **Małe, bajkowe postacie w całej grze.** Od 6.2 na prośbę właściciela domyślne są małe postacie (`set.post = 'bajka'`), także w San Venturze i w trybie 18+. Realistyczni (`'sa'`) i pluszowi ludzie są do wyboru w ustawieniach. Zmniejszone miały być tylko zwierzęta.
 8. **Kod zostaje zwykłymi plikami**, bez pakowania i zaciemniania, żeby dało się go rozwijać.
 9. **Dane graczy zostają u nich.** Wyniki, rysunki i zdjęcia zapisują się tylko na urządzeniu. Dowolnych wiadomości między graczami nie ma.
 10. **Gałąź `main` jest od razu stroną gry**, więc trafia na nią tylko sprawdzona wersja.

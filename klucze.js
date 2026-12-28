@@ -37,7 +37,7 @@ const Klucze = (() => {
   const pasow = r => !r.pasaz && !r.g.userData.two && !r.g.userData.lodz && !r.g.userData.spec.fly && r.kind !== 'traktor' && r.kind !== 'own';
   function zapnij() { you.pasy = true; Snd.click(); }
   function zasiada(r) { const k = stan(r); r.siln = 0; if (!r.pasaz) r.uz = g.T + 1; you.pasy = !pasow(r) || !!Poz.w.pasy || !!g.set.help; if (you.pasy && pasow(r)) setTimeout(() => you.car === r && Snd.click(), 420); if (r.pasaz || r.kind === 'rower' || r.kind === 'own' || r.g.userData.lodz) { r.siln = r.pasaz ? 0 : 1; return; } if (!k.klucz) { lekko('Nie ma kluczyków.'); return; } if (Poz.w.silnika) setTimeout(() => you.car === r && !r.pasaz && odpal(r), 160); }
-  function odpal(r) { if (r.siln || !stan(r).klucz) return; r.siln = 1; if (typeof Podz !== 'undefined') return Podz.rozruch(r); Snd.start(); }
+  function odpal(r) { if (r.siln || !stan(r).klucz) return; Podz.rozruch(r); }
   let szuk = null;
   function szukaj(r) { szuk = { r, t: 2.4, co: 'klucz' }; you.how = 'use'; you.howT = g.T + 2.4; Snd.papier ? Snd.papier() : Snd.click(); }
   function naKrotko(r) { szuk = { r, t: 6 * Poz.t.czas, co: 'drut' }; Snd.click(); Wiedza.zajscie('drut', { r, x: r.x, z: r.z, dl: szuk.t }); }
@@ -54,13 +54,15 @@ const Klucze = (() => {
   function bieg(d) { const r = you.car; if (!r || !r.b || Poz.w.skrzyn !== 'recz') return; if (r.b.zmien(d)) { Snd.click(); K.toast('Bieg ' + (r.b.bieg + 1)); } }
   function tempomat() { const r = you.car; if (!r || g.set.help || !Poz.w.tempo) return; if (r.tmp) { r.tmp = 0; K.toast('Tempomat wyłączony'); } else if (r.v > 8) { r.tmp = r.v; Snd.beep(); K.toast('Tempomat ' + Math.round(r.v * 3.6) + ' km/h'); } }
   // ---------- auto z kierowcą w środku ----------
+  // Do każdego pojazdu da się wsiąść. Zwykłe auto kierowca oddaje na przejażdżkę, taksówka i autobus najpierw proponują miejsce pasażera.
   function zajete(t) {
-    const L = [[1, 'Wsiądź', () => { if (/policja|straz|karetka/.test(t.kind)) return g.say('To wóz służbowy na służbie.', 2500); if (!t.g.userData.drz) return g.say('Tu nie ma wolnego miejsca.', 2200); if (przyDrzwiach({ ...t, r: 2 }, -1)) return lekko('Drzwi są zastawione.'); podwoz(t); }]];
-    if (!/policja|straz|karetka/.test(t.kind)) L.push([2, 'Poproś o auto', () => City.pozycz(t), 1]); if (kryt()) L.push([3, 'Zabierz auto', () => City.zabierz(t), 1]); return L;
+    const L = [], pas = /taxi|bus/.test(t.kind), sluz = /policja|straz|karetka/.test(t.kind), sam = () => TRYB18 ? City.zabierz(t) : City.pozycz(t), blisko = f => () => przyDrzwiach({ ...t, r: 2 }, 1) && t.g.userData.drz && przyDrzwiach({ ...t, r: 2 }, -1) ? lekko('Drzwi są zastawione.') : f();
+    if (pas) L.push([1, t.kind === 'bus' ? 'Wsiądź do autobusu' : 'Wsiądź', () => t.kind === 'bus' ? Przyst.wsiadz(t) : podwoz(t)], [2, 'Prowadź', blisko(sam), 1]); else L.push([1, 'Wsiądź', blisko(sam)]);
+    if (!pas && !sluz && !t.g.userData.two && t.g.userData.drz) L.push([2, 'Jako pasażer', () => przyDrzwiach({ ...t, r: 2 }, -1) ? lekko('Drzwi są zastawione.') : podwoz(t), 1]); if (kryt() && !TRYB18 && !pas) L.push([3, 'Zabierz auto', () => City.zabierz(t), 1]); return L;
   }
   // kierowca zabiera gracza jako pasażera i jedzie dalej swoją trasą
-  function podwoz(t) { const os = t.g.userData.kier || {}, zly = Mieszk.los(numer(t), 50) * (t.kind === 'taxi' ? 0 : 1) > .72; if (zly) { Snd.babble(.9, 4, -1); t.mad = 0; return g.say('Kierowca: Przepraszam, spieszę się.', 2500); } if (t.kind === 'taxi' && !K.buy(Math.round(4 * Poz.w.ceny))) return; const r = { g: t.g, x: t.x, z: t.z, h: t.h, hx: t.x, hz: t.z, hh: t.h, v: 0, st: 0, r: 1.8, kind: t.kind, ok: 1, npc: t, pasaz: 1, rez: null }; t.stan = 1; r.kl = { wl: 'poz', klucz: 1 }; g.wsiadz(r, -1, () => { t.stan = 0; g.say(`Kierowca: ${t.kind === 'taxi' ? 'Dzień dobry! Powiedz, gdzie stanąć.' : 'Wsiadaj, podwiozę cię kawałek.'}`, 3000); Snd.babble(.95, 5, 1); }, () => { t.stan = 0; }); }
-  function jazdaNpc(r, dt) { const t = r.npc; if (!g.traffic.includes(t)) { g.leave(); return; } r.x = t.x; r.z = t.z; r.h = t.h; r.v = t.v; you.x = r.x; you.z = r.z; you.h = r.h; }
+  function podwoz(t) { const os = t.g.userData.kier || {}, zly = !/taxi|bus/.test(t.kind) && Mieszk.los(numer(t), 50) > .72; if (zly) { Snd.babble(.9, 4, -1); t.mad = 0; return g.say('Kierowca: Przepraszam, spieszę się.', 2500); } if (t.kind === 'taxi' && !K.buy(Math.round(4 * Poz.w.ceny))) return; const r = { g: t.g, x: t.x, z: t.z, h: t.h, hx: t.x, hz: t.z, hh: t.h, v: 0, st: 0, r: 1.8, kind: t.kind, ok: 1, npc: t, pasaz: 1, rez: null }; t.stan = 1; r.kl = { wl: 'poz', klucz: 1 }; g.wsiadz(r, -1, () => { t.stan = 0; g.say(`Kierowca: ${t.kind === 'taxi' ? 'Dzień dobry! Powiedz, gdzie stanąć.' : t.kind === 'bus' ? 'Dzień dobry! Powiedz, na którym przystanku.' : 'Wsiadaj, podwiozę cię kawałek.'}`, 3000); Snd.babble(.95, 5, 1); }, () => { t.stan = 0; }); }
+  function jazdaNpc(r, dt) { const t = r.npc; if (!g.traffic.includes(t) && !Wozy.E.includes(t)) { g.leave(); return; } r.x = t.x; r.z = t.z; r.h = t.h; r.v = t.v; you.x = r.x; you.z = r.z; you.h = r.h; }
   // ---------- wysiadanie ----------
   // najpierw własne drzwi, potem druga strona; gdy jedzie auto, chwilę czeka
   function wyjscie(r) { const u = r.g.userData, st0 = r.pasaz ? -1 : 1, L = u.drz ? Poz.w.wyjscie === 'swoje' ? [st0] : [st0, -st0] : [1]; let ruch = 0; for (const s of L) { if (s !== st0 && zajety(r, s)) continue; const p = przyDrzwiach(r, s, 1); if (!p) return { st: s }; if (p === 'ruch') ruch = s; } return ruch ? { st: ruch, czeka: 1 } : { st: 0 }; }

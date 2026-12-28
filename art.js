@@ -108,6 +108,8 @@ function roofTex(col) { return pen(128, 128, g => { g.fillStyle = col; g.fillRec
 const HALF = 112;
 const ROADS = [[-76, -76, 76, -76], [76, -76, 76, 76], [76, 76, -76, 76], [-76, 76, -76, -76], [-112, 0, 112, 0], [0, -112, 0, 112], [-38, -76, -38, 0], [0, -38, 76, -38], [38, 0, 38, 76]];
 const ZEBRA = [[0, -24, 0], [0, 24, 0], [-24, 0, 1], [24, 0, 1]];
+// miejsca postojowe w Starym Mieście: x, z, szerokość, długość i zjazd przez chodnik
+const ZATOKI = [[7.1, 20.6, 3.7, 8.2, [5.2, 22, 1.9, 5.4]], [-10.8, -38.4, 3.7, 9, [-7.1, -36.6, 1.9, 5.4]], [10.4, 7.1, 7.4, 4, [11.4, 5.2, 5.4, 1.9]], [-11.2, 38.4, 3.6, 5.2, [-7.6, 39.2, 2.4, 3.6]], [84.2, -66.6, 4, 31, [82.6, -54, 1.6, 6]], [84.2, 48.6, 4.4, 27.4, [82.6, 60, 1.6, 6]]];
 function drawGround(size) {
   return pen(size, size, g => {
     const k = size / (HALF * 2); g.scale(k, k); g.translate(HALF, HALF);
@@ -137,7 +139,10 @@ function drawGround(size) {
     for (const [a, b] of [[5, 0], [-5, 0], [0, 5], [0, -5]]) R(a ? (a > 0 ? 16 : -21) : -5, b ? (b > 0 ? 16 : -21) : -5, a ? 5 : 10, b ? 5 : 10, '#55525c');
     for (const [x, z, v] of [...ZEBRA, ...PASY]) for (let i = -4; i <= 4; i += 2) v ? R(x - 2, z + i - .5, 4, 1, '#f8fbff') : R(x + i - .5, z - 2, 1, 4, '#f8fbff');
     // parking
-    R(28, -17, 32, 10, '#77737d'); g.strokeStyle = '#f8fbff'; g.lineWidth = .3; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(28 + i * 4, -17); g.lineTo(28 + i * 4, -11); g.stroke(); }
+    // parkingi i zatoki: asfalt, krawężnik dookoła, wjazd od ulicy i linie między miejscami
+    const postoj = (x, z, w, h, od) => { R(x - .22, z - .22, w + .44, h + .44, '#a9a498'); R(x - .14, z - .14, w + .28, h + .28, '#bcb8b0'); R(x, z, w, h, '#56535c'); if (od) R(...od, '#c9c3b8'); };
+    for (const q of ZATOKI) postoj(...q);
+    postoj(28, -17, 32, 10.1); g.strokeStyle = '#f8fbff'; g.lineWidth = .3; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(28 + i * 4, -17); g.lineTo(28 + i * 4, -11); g.stroke(); }
   });
 }
 // Przykładowa kartka z rysunkami, na niej można sprawdzić wycinanie

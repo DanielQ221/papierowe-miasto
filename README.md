@@ -1,6 +1,6 @@
 # LITTLE CITY: SAN VENTURA
 
-Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście nad morzem, a dalej są kolejne krainy bez końca. Można jeździć, pracować, budować dom, dodawać własne rysunki i uczyć się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 6.1. Wcześniej gra nazywała się Wonderdoodle.
+Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście nad morzem, a dalej są kolejne krainy bez końca. Można jeździć, pracować, budować dom, dodawać własne rysunki i uczyć się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 6.2. Wcześniej gra nazywała się Wonderdoodle.
 
 | Dokument | Co w nim jest |
 | --- | --- |

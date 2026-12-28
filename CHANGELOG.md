@@ -2,6 +2,35 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 6.2 (28 grudnia 2026)
+
+**Małe, bajkowe postacie w całej grze**
+- Te same małe postacie są teraz w Starym Mieście, krainach, San Venturze i trybie 18+. Realistycznych i pluszowych ludzi można wybrać w ustawieniach grafiki.
+- Zniknęły podpisy w rodzaju „Złodziej: wyścigówka”.
+
+**Silnik auta**
+- Słychać pracę silnika na postoju, przy ruszaniu i zmianie biegów, inną dla każdego rodzaju pojazdu.
+- Po wsiadaniu działa rozrusznik. Silnik może zgasnąć albo nie odpalić za pierwszym razem, wtedy próbuje się jeszcze raz.
+- Naprawione: busik i stare auta nie miały żadnego dźwięku silnika.
+
+**Autobusy**
+- Przystanki z wiatami i rozkładem jazdy w San Venturze, Starym Mieście i krainach. Można wsiąść i dojechać do innego miasta albo krainy, wysiąść wcześniej lub samemu poprowadzić autobus.
+
+**Budowy**
+- Każdy dom i blok rośnie etapami: ściany, piętra, dach, okna i tynki. Każdy etap jest w zapisie gry i posuwa się także wtedy, gdy gracza nie ma w pobliżu.
+- Po zakończeniu robotnicy zwijają taśmę, składają ogrodzenie i tablice, ładują je na ciężarówkę z dźwigiem i odjeżdżają. Ogrodnik zasiewa trawę. Gotowy dom zostaje na stałe i można do niego wejść.
+
+**Każdy pojazd do prowadzenia**
+- Gracz wsiada do każdego pojazdu: także koparki, gruszki, wywrotki, wozu strażackiego, karetki i radiowozu. Mieszkańcy też wsiadają do zaparkowanych aut i odjeżdżają.
+- Gracz zawsze siada za kierownicą, a zamki w autach są domyślnie wyłączone.
+- Naprawione: jazda quadem zatrzymywała grę.
+- Naprawione: podczas pościgu przycisk „Poddaj się” zasłaniał „Wsiądź”.
+
+**Grafika**
+- Trawnik jest zwykłą trawą, a kwiaty rosną kępami. Chodniki są szare zamiast żółtych, piasek jest spokojniejszy.
+- Ściany mają zacieki, plamy i ciemniejszy pas przy ziemi. W San Venturze słońce nie wybiela już ścian, chodników i plaży.
+- Parkingi mają asfalt i krawężniki, a auta w Starym Mieście stoją w zatokach zamiast na trawie. W śnieżnej krainie pobocza są białe.
+
 ## 6.1 (28 grudnia 2026)
 
 **Większe San Ventura**

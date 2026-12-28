@@ -1,7 +1,7 @@
 {
   "name": "wonderdoodle",
   "productName": "LITTLE CITY: SAN VENTURA",
-  "version": "6.1.0",
+  "version": "6.2.0",
   "description": "LITTLE CITY: SAN VENTURA na komputer",
   "main": "main.js",
   "private": true,

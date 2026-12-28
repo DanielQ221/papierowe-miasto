@@ -63,11 +63,11 @@ const Poscig = (() => {
   // ---------- auto staje, złodziej wyskakuje ----------
   function stop(e, jak) {
     if (e.f !== 'auto') return; e.f = 'staje'; e.ft = 0; e.jak = jak; const a = e.a; a.g.userData.warn = 1; if (jak === 'policja' || jak === 'gracz') { Silnik.zniszczenia.guma(a.g, pick([1, 2])); Snd.burst && Snd.burst(.18, 700, { to: 120, vol: .5 * g.volOf(a.x, a.z, 70) }); g.dust(a.x, .4, a.z, '#8b8890', 10, 1); }
-    const t = { gracz: 'Auto złodzieja ma dość! Zaraz wyskoczy, łap go.', rozbity: 'Rozbity! Złodziej zaraz ucieknie pieszo.', dach: 'Auto złodzieja leży na dachu!', zator: 'Złodziej utknął i rzuca auto!', policja: 'Policja zablokowała auto. Złodziej ucieka pieszo!' }[jak]; if (D(a.x, a.z) < 110) g.say(t, 4500); City.ui();
+    City.ui();
   }
   function pusty(p) { const u = p.g.userData, m = car(p.kind, p.col, '', 0, p.tu || 0); m.position.copy(p.g.position); m.rotation.copy(p.g.rotation); m.userData.ro = u.ro; try { Silnik.zniszczenia.odtworz(m, Silnik.zniszczenia.stan(p.g)); } catch { } m.userData.warn = 1; if (p.b) g.bezsil(p); S.remove(p.g); S.add(m); p.g = m; m.updateMatrixWorld(true); }
   function wyskakuje(e) {
-    const a = e.a; if (a.b) g.bezsil(a); if (a.lezy) a.g.rotation.reorder('YXZ'); const lezy = a.lezy, r = a.g.rotation.clone(), kto = a.g.userData.kier; pusty(a); a.v = 0; if (lezy) a.g.rotation.copy(r); const n = e.n = g.person(kto ? { ...kto } : WYGLAD(), a.x, a.z, 'Złodziej', ['To nie ja!']); n.sil = 4.5 + e.L * 1.5; n.zl = 1; if (window.Akcja) { n.fr = 'zlodzieje'; n.hp = n.hpM = 90; n.kasa = 12; } e.f = 'wysiada'; e.ft = 0; const ok = () => { if (e.n !== n) return; n.wsi = null; n.x = n.g.position.x; n.z = n.g.position.z; n.h = n.g.rotation.y; e.f = 'bieg'; e.ft = 0; Glosy.mow(n, 'ucieka', { moc: 1 }); City.ui(); };
+    const a = e.a; if (a.b) g.bezsil(a); if (a.lezy) a.g.rotation.reorder('YXZ'); const lezy = a.lezy, r = a.g.rotation.clone(), kto = a.g.userData.kier; pusty(a); a.v = 0; if (lezy) a.g.rotation.copy(r); const n = e.n = g.person(kto ? { ...kto } : WYGLAD(), a.x, a.z, 'Nieznajomy', ['To nie ja!']); n.sil = 4.5 + e.L * 1.5; n.zl = 1; if (window.Akcja) { n.fr = 'zlodzieje'; n.hp = n.hpM = 90; n.kasa = 12; } e.f = 'wysiada'; e.ft = 0; const ok = () => { if (e.n !== n) return; n.wsi = null; n.x = n.g.position.x; n.z = n.g.position.z; n.h = n.g.rotation.y; e.f = 'bieg'; e.ft = 0; Glosy.mow(n, 'ucieka', { moc: 1 }); City.ui(); };
     n.wsi = lezy ? null : Wsiad.wysiada(a.g, n.g, { gotowe: ok }); if (!n.wsi) { const c = Math.cos(a.h), s = Math.sin(a.h), q = g.push(a.x + c * 2, a.z - s * 2, .5); n.g.position.set(q[0], Y(q[0], q[1]), q[1]); n.g.rotation.y = a.h; ok(); }
   }
   // ---------- ucieczka pieszo ----------
@@ -117,7 +117,7 @@ const Poscig = (() => {
   function dodaj(e) { const b = e.b, s = Math.sin(b.h), c = Math.cos(b.h); for (const k of [12, 20, 30]) { const x = b.x - s * k, z = b.z - c * k; if (!g.kryte(x, z) || !g.free(x, z, 2)) continue; const p = { g: Auta.radiowoz(1, 'policjasuv'), x, z, h: b.h, v: 4, pol: 1, id: 'z' + (e.C.length + 1) }; p.g.position.set(x, World.y(x, z), z); p.g.rotation.y = p.h; S.add(p.g); e.C.push(p); return; } }
   function tick(e, dt) {
     e.ft += dt; if (e.over) e.over += dt; if (e.call && !e.dod) { e.dod = 1; if (e.C.length < 3) dodaj(e); }
-    if (e.n && (e.n.trup || e.n.hp <= 0) && !/odjazd|wklada/.test(e.f)) { const n = e.n; e.n = null; if (!e.over) { e.over = .01; g.say('Złodziej nie żyje. Policja kończy akcję.', 4000); City.ui(); } e.f = 'odjazd'; e.ft = 0; e.nn = n; }
+    if (e.n && (e.n.trup || e.n.hp <= 0) && !/odjazd|wklada/.test(e.f)) { const n = e.n; e.n = null; if (!e.over) { e.over = .01; g.say('Policja kończy akcję.', 4000); City.ui(); } e.f = 'odjazd'; e.ft = 0; e.nn = n; }
     if (e.f === 'auto') jazda(e, dt); else if (e.f === 'staje') { if (!luzem(e.a, dt, false)) Policja.stoj(e.a, dt, false); if (Math.abs(e.a.v) < .7 && e.ft > .5 && !wolne(e.a) || e.ft > 5) wyskakuje(e); } else if (e.f === 'bieg') bieg(e, dt); else if (/kleczy|kuje|prowadzi|wklada/.test(e.f)) aresztuje(e, dt); else if (e.f === 'odjazd') odjazd(e, dt);
     if (!e.C.length) return; e.C.forEach((p, i) => { if (e.f === 'odjazd' || /prowadzi|wklada/.test(e.f)) { Policja.stoj(p, dt, true); } else radiowoz(e, p, i, dt); gliniarz(e, p, dt); });
     // radio: policjanci mówią do siebie, co się dzieje
@@ -127,8 +127,8 @@ const Poscig = (() => {
   function sprzataj(e, zost) { if (e.n) { if (e.n.wsi) Wsiad.przerwij(e.n.wsi); e.n.g.parent && e.n.g.parent.remove(e.n.g); e.n = null; } for (const p of e.C) { if (p.no) Policja.zdejmij(p.no); if (p.b) g.bezsil(p); S.remove(p.g); } e.C = []; if (e.a.b) g.bezsil(e.a); if (e.a.g.parent) { if (zost && !e.mine && !g.kryte(e.a.x, e.a.z)) PORZ.push(Object.assign(e.a, { v: 0, t: g.T })); else S.remove(e.a.g); } }
   // zostawione auta znikają dopiero, gdy nikt nie patrzy
   function porzucone(dt) { for (let i = PORZ.length - 1; i >= 0; i--) { const a = PORZ[i], q = D(a.x, a.z); if (wolne(a)) { Silnik.zniszczenia.taran(a, a.b, dt); moveCar(a.g.userData, dt, a.v, 0, 0, false, g.T); continue; } if (q > 60 && g.kryte(a.x, a.z) && (q > 130 || g.T - a.t > 40)) { if (a.b) g.bezsil(a); S.remove(a.g); PORZ.splice(i, 1); } } }
-  function tekst(e) { const c = e.n || e.a; if (e.f === 'auto') return `Złodziej: ${nazwa(e)}${e.m > .3 ? ` · ${Math.min(99, Math.round(e.m / CEL * 100))}%` : ''}`; if (e.f === 'staje' || e.f === 'wysiada') return 'Złodziej wyskakuje z auta!'; return you.car ? 'Złodziej ucieka pieszo!' : 'Dogoń złodzieja!'; }
-  let nazwa = () => 'auto';
+  // na ekranie nie piszemy, kto ucieka i czym: pościg widać i słychać. Podpowiedź jest tylko wtedy, gdy chodzi o auto gracza
+  function tekst(e) { return e.mine ? 'Odzyskaj swoje auto' : ''; }
   function nearby() { const e = City.state.E; if (!e || e.st || e.f !== 'bieg' || !e.n || you.car) return []; return D(e.n.x, e.n.z) < 3 ? [[-4, 'Łap!', () => { if (e.f === 'bieg' && D(e.n.x, e.n.z) < 3.2) { you.h = Math.atan2(e.n.x - you.x, e.n.z - you.z); zlap(e, 'gracz'); } }]] : []; }
-  return { init(G, nz) { g = G; you = G.you; S = G.S; nazwa = nz; }, idz, zacznij, tick, sprzataj, porzucone, tekst, nearby, stop, CEL, get porzuconeAuta() { return PORZ; }, auta: e => e && !e.st && e.C ? [e.a, ...e.C] : [], ludzie: e => e && !e.st && e.C ? [e.n, ...e.C.map(p => p.no)].filter(n => n && n.g.parent) : [], clear() { for (const a of PORZ) { if (a.b) g.bezsil(a); S.remove(a.g); } PORZ.length = 0; } };
+  return { init(G) { g = G; you = G.you; S = G.S; }, idz, zacznij, tick, sprzataj, porzucone, tekst, nearby, stop, CEL, get porzuconeAuta() { return PORZ; }, auta: e => e && !e.st && e.C ? [e.a, ...e.C] : [], ludzie: e => e && !e.st && e.C ? [e.n, ...e.C.map(p => p.no)].filter(n => n && n.g.parent) : [], clear() { for (const a of PORZ) { if (a.b) g.bezsil(a); S.remove(a.g); } PORZ.length = 0; } };
 })();

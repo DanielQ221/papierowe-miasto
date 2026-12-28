@@ -1,0 +1,3 @@
+// k62: ludzie na ulicy z prawdziwej kamery gry; ARG x,z,yaw,godz;...
+for(let i=0;i<200&&!Ventura.gotowe;i++)await new Promise(r=>setTimeout(r,100));
+const Y=gra.you,O=5376;let i=0;for(const q of ARG.split(';')){const [x,z,yaw,h]=q.split(',').map(Number);Life.d.t=(h||11)*60;Object.assign(Y,{x:O+x,z:O+z,sy:undefined,y:0,yaw,h:yaw});for(let k=0;k<5;k++){K(40);Y.yaw=yaw;await new Promise(r=>setTimeout(r,250))}K(5);R();await S(i++)}

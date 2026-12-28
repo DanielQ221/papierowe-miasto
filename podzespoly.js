@@ -40,7 +40,7 @@ const Podz = (() => {
     if (lz > L * .35) { zle('chl', s * 3.4); if (!bok || lewa) zle('swL', s * 9); if (!bok || !lewa) zle('swP', s * 9); if (v > 8) { zle('alt', s * 1.2); zle('aku', s * .8); } if (c.chl < 40) c.ts = 0; }
     else if (lz < -L * .35) { if (!bok || lewa) zle('tyL', s * 9); if (!bok || !lewa) zle('tyP', s * 9); zle('prz', s); }
     if (bok && !dwa(r)) { let i = -1, bd = 1.15; u.at.forEach((a, j) => { const d = Math.abs(a[2] - lz); if (a[0] * lx > 0 && d < bd) { bd = d; i = j; } }); if (i >= 0) { zle('fe' + i, s * 4.5); zle('wah', s * 3.4); zle('loz', s * 1.5); zle('amo', s * 1.3); if (i < 2) { zle('geo', s * 3.2); c.zn = lewa ? 1 : -1; } if (c['fe' + i] < 38 && los() < .6) kapec(r, i); } else if (v > 9) zle('wah', s * .8); }
-    if (v > 14) { zle('skr', s * .7); zle('spr', s * .5); } if (v > 12 && los() < .3) c.bez = 0; if (r === you.car) wpT = 0; ruszZapis(r);
+    if (v > 14) { zle('skr', s * .7); zle('spr', s * .5); } if (v > 12 && los() < .3) c.bez = 0; if (v > 7.5 && !g.set.help && los() < Math.min(.75, (v - 6) * .055) * Poz.w.uszk) zgas(r); if (r === you.car) wpT = 0; ruszZapis(r);
   }
   // twarde lądowanie i dziury biją w zawieszenie
   function dol(r, v) { if (!ma(r)) return; const U = Poz.w.uszk * ulga(), s = (v - 6) * U; if (s <= 0) return; const c = stan(r); for (const [k, n] of [['amo', 2.2], ['spz', 1.6], ['loz', .9], ['wah', .8], ['fe' + (los() * 4 | 0), 1.6]]) if (maCz(r, k)) c[k] = cl(c[k] - s * n, 0, 100); if (v > 13) c.ole = cl(c.ole - s * 1.5, 0, 100); ruszZapis(r); }
@@ -64,7 +64,7 @@ const Podz = (() => {
     // olej kapie z rozbitego silnika
     if (c.sil < 45 && on && c.ole > 0 && (r.kpo = (r.kpo || 0) + dt) > 1.6) { r.kpo = 0; kropla(r, r.g.userData.len * .5, 'sadza', '#2a2320'); c.ole = Math.max(0, c.ole - .25); }
     // prąd
-    const sw = swieci() && c.bez > 0; if (on) c.lad = cl(c.lad + dt * (c.alt > 22 ? .9 * c.alt / 100 : -(.28 + (sw ? .22 : 0))), 0, Math.max(4, Math.min(100, c.aku * 1.4))); if (on && c.lad < 5) { r.siln = 0; Snd.bad(); if (r === you.car) K.toast('Silnik zgasł, brak prądu'); }
+    const sw = swieci() && c.bez > 0; if (on) c.lad = cl(c.lad + dt * (c.alt > 22 ? .9 * c.alt / 100 : -(.28 + (sw ? .22 : 0))), 0, Math.max(4, Math.min(100, c.aku * 1.4))); if (on && c.lad < 5) zgas(r, 'Silnik zgasł, brak prądu'); if (on) gasnie(r, dt, c, gas, v);
     // samo z siebie: żarówka, bezpiecznik, gwóźdź, wąż, akumulator
     if (km && A && los() < km * .035 * A) { const q = pick(['zar', 'zar', 'bez', 'gw', 'waz', 'aku']); if (q === 'zar') { const k = pick(['swL', 'swP', 'tyL', 'tyP']); if (maCz(r, k)) c[k] = Math.min(c[k], 22); } else if (q === 'bez') c.bez = 0; else if (q === 'waz') c.chl = Math.min(c.chl, 44); else if (q === 'aku') c.aku = Math.max(10, c.aku - 35); else if (v > 6) kapec(r, dwa(r) ? pick([0, 2]) : los() * 4 | 0); ruszZapis(r); }
     if (b && !b.dalej) { b.wp = wplyw(r, c); }
@@ -87,9 +87,27 @@ const Podz = (() => {
   const swiatla = r => { if (!ma(r)) return [1, 1, 1, 1]; const c = stan(r), p = c.bez > 0 && c.lad > 4 ? Math.min(1, .35 + c.lad / 40) : 0; return ['swL', 'swP', 'tyL', 'tyP'].map(k => c[maCz(r, k) ? k : k.slice(0, 2) + 'L'] > 25 ? p : 0); };
 
   // ---------- rozruch ----------
+  // Rozrusznik kręci, a silnik zaskakuje albo nie: liczy się prąd, rozrusznik, mróz, stan silnika, paliwo i to, czy przed chwilą zgasł.
+  // Kolejna próba ma większą szansę. Trzymanie gazu ponawia próby samo. Z włączoną pomocą silnik zapala zawsze.
   function rozruch(r) {
-    if (!ma(r)) return Snd.start(); const c = stan(r); r.siln = 0; if (r.rozr) return; if (r.dead || c.sil <= 0) { Snd.click(); K.toast('Silnik nie zapala'); return; } if (Warsztat.pusty(r)) { r.siln = 1; return; } if (c.lad < 14 || c.aku < 8) { Snd.click(); setTimeout(() => Snd.click(), 220); K.toast('Akumulator jest rozładowany'); r.bezp = 1; return; } if (c.roz < 12) { Snd.click(); K.toast('Rozrusznik nie kręci'); return; }
-    const zle = (c.roz < 45 ? 1 : 0) + (c.lad < 32 ? 1 : 0) + (Pogoda.s.temp < -8 ? 1 : 0), t = .12 + zle * rnd(.7, 1.1); c.roz = Math.max(0, c.roz - .06 * Poz.w.awar); c.lad = Math.max(0, c.lad - 1.5 - zle); Snd.start(); r.rozr = 1; for (let i = 1; i <= zle; i++) setTimeout(() => you.car === r && Snd.start(), i * 700); setTimeout(() => { r.rozr = 0; if (you.car !== r || r.pasaz) return; if (zle > 1 && los() < .4) { K.toast('Nie zapalił, spróbuj jeszcze raz'); return; } r.siln = 1; }, t * 1000);
+    r.siln = 0; if (r.rozr || r.pasaz) return; const hlp = g.set.help; r.niech = 0;
+    const kreci = (czas, slabo, lapie, tekst) => { Snd.rozruch({ czas, slabo, lapie }); r.rozr = 1; if (czas > .3 && r === you.car) g.trzes(.02); setTimeout(() => { r.rozr = 0; if (you.car !== r || r.pasaz) return; if (!lapie) { if (tekst) K.toast(tekst); return; } r.siln = 1; r.prob = 0; r.zapT = g.T; dymek(r); }, czas * 1000); };
+    if (!ma(r)) return kreci(.7, 0, 1); const c = stan(r), nie = t => { r.niech = 1; K.toast(t); };
+    if (r.dead || c.sil <= 0) { nie('Silnik nie zapala'); return kreci(1.1, 0, 0); }
+    if (c.lad < 14 || c.aku < 8) { Snd.cyka(); r.bezp = 1; return nie('Akumulator jest rozładowany'); } if (c.roz < 12) { Snd.click(); return nie('Rozrusznik nie kręci'); }
+    if (Warsztat.pusty(r)) { nie('Silnik kręci, ale nie ma paliwa'); return kreci(1.2, 0, 0); }
+    const mroz = Pogoda.s.temp < -8 && c.tem < 30 ? 1 : 0, slabo = c.lad < 32 || mroz && c.aku < 60 ? 1 : 0, zalany = g.T - (r.zgasT ?? -99) < 5; let sz = 1, t = rnd(.55, .8);
+    if (c.roz < 45) { sz *= .7; t += .5; } if (slabo) { sz *= .6; t += .7; } if (mroz) { sz *= .7; t += .5; } if (c.sil < 50) { sz *= .35 + c.sil / 80; t += .4; } if (c.spr < 1) sz *= .9; if (zalany) { sz *= .75; t += .25; } if (c.ole < 5) sz *= .8;
+    r.prob = (r.prob || 0) + 1; sz = hlp ? 1 : Math.min(1, sz + (r.prob - 1) * .2); c.roz = Math.max(0, c.roz - .06 * Poz.w.awar); c.lad = Math.max(0, c.lad - .8 - t); kreci(t, slabo, los() < sz, 'Nie zapalił, spróbuj jeszcze raz');
+  }
+  // chmurka z rury wydechowej po zapaleniu, w mróz większa
+  function dymek(r) { const s = Math.sin(r.h), c = Math.cos(r.h), L = r.g.userData.len + .1; for (let i = 0; i < 4; i++) g.puff2(r.x - s * L + c * .4 + rnd(-.1, .1), (r.gy ?? World.y(r.x, r.z)) + .38, r.z - c * L - s * .4 + rnd(-.1, .1), { vx: -s * rnd(.5, 1.4), vz: -c * rnd(.5, 1.4), vy: rnd(.2, .6), s: rnd(.05, .09), grow: .55, life: rnd(.4, .8), k: -1, c: '#b9bcc2', a: .28 }); }
+  // silnik gaśnie: po mocnym uderzeniu, bez paliwa, bez prądu, gdy jest zepsuty, zimny albo gdy bieg jest za wysoki
+  function zgas(r, tekst = 'Silnik zgasł') { if (!r.siln || r.kind === 'rower' || r.kind === 'own' || r.npc) return false; r.siln = 0; r.zgasT = g.T; r.tmp = 0; if (r === you.car) { Snd.zgasl(); if (tekst) K.toast(tekst); } return true; }
+  function gasnie(r, dt, c, gas, v) {
+    if (g.set.help || r !== you.car) return; const b = r.b; if (Warsztat.pusty(r)) return void zgas(r, '');
+    if (b && b.recz && b.bieg >= 2 && v < 1.4 && gas && (r.dlaw = (r.dlaw || 0) + dt) > .5) { r.dlaw = 0; return void zgas(r, 'Silnik zgasł, za wysoki bieg'); }
+    if (v < 1.5 && (c.sil < 32 && los() < dt * .05 || c.tem < 5 && Pogoda.s.temp < -4 && g.T - (r.zapT ?? 0) < 12 && los() < dt * .05)) zgas(r);
   }
 
   // ---------- co widzi kierowca: kontrolki i objawy ----------
