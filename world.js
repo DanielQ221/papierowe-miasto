@@ -112,7 +112,7 @@ const World = (() => {
         t.round = t.round.filter(c => !c.plot);
         for (const n in veg) { yield; const sml = /trawa|kwiatek|grzybek/.test(n); plant(n).geo(); yield; t.group.add(many(n, veg[n], { sway: 1, ink: n !== 'trawa', shadow: !sml, small: sml })); }
         for (const [kt, l] of homes) { yield; t.group.add(many(kt, l, { pad: 26 })); } yield;
-        if (k.p.length) { yield* k.geoKrok(); yield* Silnik.scena.sektoryKrok(k, Mat.toon, Mat.inkFine, g => t.group.add(g)); yield; t.geo = k.geo(); t.ni = k.i.length; Silnik.bryly.kwadrat(t, k.br, X, Z, t.core ? () => 0 : y, (x, z, e) => Road.at(x, z).d < 5.4 && !t.core || t.solid.some(s => { const c = Math.abs(Math.cos(e[4])), q = Math.abs(Math.sin(e[4])); return Math.abs(x - s.x) + e[2] * c + e[3] * q < s.a + .05 && Math.abs(z - s.z) + e[2] * q + e[3] * c < s.b + .05; }) || t.round.some(c => c.r > .3 && Math.hypot(x - c.x, z - c.z) + Math.hypot(e[2], e[3]) < c.r + .15)); k.br = []; }
+        if (k.p.length) { yield* k.geoKrok(); yield* Silnik.scena.sektoryKrok(k, Mat.toon, Mat.inkFine, g => t.group.add(g)); yield; t.geo = k.geo(); t.ni = k.i.length; Silnik.bryly.kwadrat(t, k.br, X, Z, t.core ? () => 0 : y, (x, z, e) => Road.at(x, z).d < 5.4 && !t.core || t.solid.some(s => { const c = Math.abs(Math.cos(e[4])), q = Math.abs(Math.sin(e[4])); return Math.abs(x - s.x) + e[2] * c + e[3] * q < s.a + .05 && Math.abs(z - s.z) + e[2] * q + e[3] * c < s.b + .05; }) || t.round.some(c => c.r > .3 && Math.hypot(x - c.x, z - c.z) + Math.hypot(e[2], e[3]) < c.r + .15)); if (t.vbr) t.kbr = k.br; k.br = []; }
         yield; if (signs.length) { const m = signMesh(signs); t.gs = m.isMesh ? m : m.children[0]; t.group.add(m); }
       },
     }; return B;

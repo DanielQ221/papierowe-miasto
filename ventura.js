@@ -306,7 +306,7 @@ vec3 vn(int l, vec2 q, vec2 a, vec2 b) { ${u.norm ? 'return textureGrad(uVN, vec
     for (const l of V.lampy) if (moje(l[0], l[2])) t.lights.push([l[0] + OX, l[1], l[2] + OZ, 0, '#ffc684', l[4] > 8 ? 1.5 : 1.2, l[4] > 8 ? 20 : 13]);
   }
   // bryły wchodzą do siatki zderzeń po zbudowaniu kawałka świata
-  function poKaflu(t) { Silnik.bryly.kwadrat(t, t.vbr, t.x, t.z, (x, z) => { const y = wys(x, z); return y; }, (x, z, e) => false); t.vbr = null;
+  function poKaflu(t) { Silnik.bryly.kwadrat(t, t.kbr ? t.vbr.concat(t.kbr) : t.vbr, t.x, t.z, (x, z) => { const y = wys(x, z); return y; }, (x, z, e) => false); t.vbr = t.kbr = null;
     // niski murek (na przykład przy plaży) liczymy od wyższej strony: można na niego wejść i zejść na piasek
     for (const L of t.siatka.values()) for (const q of L) if (!q.st && !q.m6) { q.m6 = 1; if (Math.min(q.a, q.b) > .5) continue; const o = q.a < q.b ? q.a + .4 : q.b + .4, nx = (q.a < q.b ? q.c : q.s) * o, nz = (q.a < q.b ? -q.s : q.c) * o, g = Math.max(wys(q.x + nx, q.z + nz), wys(q.x - nx, q.z - nz)); if (q.y1 - g < .55) q.st = .5; }
   }
