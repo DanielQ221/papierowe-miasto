@@ -19,6 +19,12 @@
     [[0, 'Głowa mi pęka.', 'glowa'], [1, 'To nie głowa. To młot udarowy.', 'smiech']],
     [[0, 'Kto podpisał ten odbiór?', 'biodra'], [1, 'Inspektor. Po trzeciej kolejce.', 'smiech']],
     [[0, 'Wypłata miała być w piątek.', 'mowi'], [1, 'A nie mówili, w który.', 'wzrusz']]);
+  // po piwie z ekipą gracz nie siada za kierownicą, dopóki nie wytrzeźwieje; zostaje spacer, autobus albo taksówka
+  if (typeof Rob !== 'undefined' && typeof Klucze !== 'undefined') {
+    const czas = () => Life.d.day * 1440 + Life.d.t, w0 = Klucze.wsiadz, zostalo = () => Life.d && Life.d.piwo ? Life.d.piwo - czas() : 0;
+    Rob.piwo = () => { Life.d.piwo = Math.max(czas(), Life.d.piwo || 0) + 240; if (Life.d.need) Life.d.need.fun = Math.min(100, (Life.d.need.fun || 0) + 15); Snd.lyk && Snd.lyk(.6, 0); Life.kit.toast('Po piwie nie prowadzisz. Wracasz pieszo, autobusem albo taksówką.'); };
+    Klucze.wsiadz = (r, sam) => { const z = zostalo(); if (z > 0 && z < 2000) return Life.kit.toast(`Piłeś, nie jedź! Za kierownicę wrócisz za ${Math.ceil(z / 60)} godz. czasu gry.`); return w0(r, sam); };
+  }
   // nagrania tych kwestii leżą osobno, bo wersja dla dzieci ich nie zawiera
   if (window.GLOSY && window.GLOSY_BUD18) for (const k in GLOSY_BUD18) { const [f, a, b] = GLOSY_BUD18[k]; GLOSY.t[k] = ['../../akcja/glosy/' + f, a, b]; }
 })();
