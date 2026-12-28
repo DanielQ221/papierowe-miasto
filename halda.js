@@ -3,7 +3,7 @@
 const Halda = (() => {
   const TH = window.THREE, PI = Math.PI, cl = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.random() * l.length | 0], obw = a => Math.atan2(Math.sin(a), Math.cos(a)), KUPY = [], LOT = [];
   let g = null, you = null, S = null, K = null, mat = null; const Y = (x, z) => World.y(x, z), odl = (x, z) => Math.hypot(x - you.x, z - you.z), v1 = TH ? new TH.Vector3() : null;
-  const KOL = { piach: ['#e6cb92', '#b08c55', '#c9a566'], ziemia: ['#a8835a', '#6d4c30', '#8a6442'] };
+  const KOL = { piach: ['#e6cb92', '#b08c55', '#c9a566'], ziemia: ['#a8835a', '#6d4c30', '#8a6442'], zwir: ['#c4beb2', '#7f7a70', '#a39d91'], tluczen: ['#a09a92', '#5f5b56', '#837e77'] };
   // ziarno: drobne jasne i ciemne kropki, z bliska widać piasek, z daleka gładki kolor
   function ziarno() { const t = new TH.CanvasTexture(pen(256, 256, c => { const D = c.createImageData(256, 256), d = D.data; for (let i = 0; i < 65536; i++) { const q = 226 + (Math.random() - .5) * 44 - (Math.random() < .03 ? 60 : 0); d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = q; d[i * 4 + 3] = 255; } c.putImageData(D, 0, 0); for (let i = 0; i < 90; i++) { const x = Math.random() * 256, y = Math.random() * 256, r = rnd(6, 26); c.fillStyle = i % 2 ? 'rgba(90,70,40,.06)' : 'rgba(255,255,255,.08)'; for (const a of [-256, 0, 256]) for (const b of [-256, 0, 256]) { c.beginPath(); c.arc(x + a, y + b, r, 0, 7); c.fill(); } } })); t.wrapS = t.wrapT = TH.RepeatWrapping; t.anisotropy = 8; return t; }
   const mater = () => mat ||= new TH.MeshLambertMaterial({ map: ziarno(), vertexColors: true });

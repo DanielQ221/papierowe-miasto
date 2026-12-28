@@ -33,6 +33,8 @@ Silnik.zniszczenia = (() => {
     const v = Math.hypot(vx, vz) || .01, dx = vx / v, dz = vz / v, wys = w.pol[1] > .95, R = Silnik.rzeczy.wlasny({ r: Math.min(.7, Math.max(.28, Math.min(w.pol[0], w.pol[2]) + .12)), h: w.pol[1] * 2, masa: d.masa, odbicie: .18, tarcie: .7, pol: w.pol, dzwiek: d.dzwiek }, w.o, t.x + w.x, w.y + .06, t.z + w.z, o.ry), sk = wys ? .34 : .62, k = Math.min(v, 16) * sk;
     R.budz(); R.v.set(dx * k, wys ? .8 : 1.6 + Math.min(4, v * .16), dz * k); const om = wys ? .7 + v * .05 : 2 + Math.random() * 3; R.w.set(dz * om, (Math.random() - .5) * (wys ? .8 : 3), -dx * om); o.rz = R; wyrwane.add(o); Silnik.emit('zlamane', { o, n: o.n, d, x: t.x + w.x, y: o.y, z: t.z + w.z, v, kto }); return o;
   }
+  // chowa kruchą rzecz bez rozbijania (słupek w miejscu, gdzie powstał wjazd); postaw(o) przywraca ją na miejsce
+  function schowaj(t, o) { const geo = t.geo; if (o.off || !geo) return false; const at = geo.attributes.position; o.old = at.array.slice(o.pa * 3, o.pb * 3); zwin(at, o.pa, o.pb); o.off = 1; o.t = t; o.kiedy = T; if (o.c) { const i = t.round.indexOf(o.c); if (i >= 0) t.round.splice(i, 1); } if (o.lampa) { const i = t.lights.indexOf(o.lampa); if (i >= 0) t.lights.splice(i, 1); } if (o.si !== undefined && t.gs) { const q = t.gs.geometry.attributes.position; o.oldS = q.array.slice(o.si * 24, o.si * 24 + 24); zwin(q, o.si * 8, o.si * 8 + 8); } return true; }
   function postaw(o) { const t = o.t; wyrwane.delete(o); if (o.rz) Silnik.rzeczy.usun(o.rz); o.rz = null; if (t.gone) return; const at = t.geo.attributes.position; at.array.set(o.old, o.pa * 3); odswiez(at, o.pa, o.pb); o.old = null; if (o.oldS && t.gs) { const q = t.gs.geometry.attributes.position; q.array.set(o.oldS, o.si * 24); odswiez(q, o.si * 8, o.si * 8 + 8); o.oldS = null; } if (o.c) t.round.push(o.c); if (o.lampa) t.lights.push(o.lampa); o.off = 0; }
   // auto taranuje to, co ma przed sobą, zanim zadziałają zwykłe przeszkody
   function taran(r, B, dt) {
@@ -100,5 +102,5 @@ Silnik.zniszczenia = (() => {
   } });
   // spalony wrak: cała blacha robi się czarna
   function czarny(g) { const w = kopia(g); if (!w || w.czarny) return; w.czarny = 1; const A = w.own.color.array, m = A.BYTES_PER_ELEMENT === 4 ? .02 : 5; for (let i = 0; i < A.length; i += 3) { const j = (A[i] + A[i + 1] + A[i + 2]) / 3; A[i] = j * .1 + m * 1.25; A[i + 1] = j * .095 + m; A[i + 2] = j * .09 + m * .85; } w.own.color.needsUpdate = true; }
-  return { KRUCHE, czarny, maska(g) { const u = g.userData; if (!u.lod || !(u.lod.k.mk)) return; const w = kopia(g); if (!w.maska) maska(g, w); }, zlam, postaw, taran, wgniec, uderz, skrzyw, napraw, guma, stan, odtworz, losowo, wyrwane, ranne, luzne };
+  return { KRUCHE, czarny, maska(g) { const u = g.userData; if (!u.lod || !(u.lod.k.mk)) return; const w = kopia(g); if (!w.maska) maska(g, w); }, zlam, schowaj, postaw, taran, wgniec, uderz, skrzyw, napraw, guma, stan, odtworz, losowo, wyrwane, ranne, luzne };
 })();

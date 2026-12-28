@@ -13,6 +13,7 @@ const Plac = (() => {
 
   // ---------- gdzie: płaski, wolny teren przy drodze ----------
   function dobre(x, z, h) {
+    if (Ventura.wlaczone && Ventura.tu(x, z)) return false; // w mieście stoją własne wielkie budowy (Dostawy.SVC)
     const s = Math.sin(h), k = Math.cos(h), y0 = Y(x, z); for (let i = -W; i <= W; i += 2) for (let j = -D; j <= D; j += 2) { const X = x + i * k + j * s, Z = z - i * s + j * k; if (!(World.tile(X, Z) || {}).gotowe) return null; if (Road.at(X, Z).d < 6.9 || World.wet(X, Z) || Silnik.place.pas(X, Z) || Math.abs(Y(X, Z) - y0) > .55 || g.deck(X, Z)) return false; }
     const bx = x - 6.5 * k - 4.5 * s, bz = z + 6.5 * s - 4.5 * k, by = Y(bx, bz); for (let i = -4; i <= 4; i += 2) for (let j = -3; j <= 3; j += 1.5) if (Math.abs(Y(bx + i * k + j * s, bz - i * s + j * k) - by) > .24) return false;
     const T = new Set(); for (const i of [-W, 0, W]) for (const j of [-D, 0, D]) T.add(World.tile(x + i * k + j * s, z - i * s + j * k)); const w = (o, a, b) => { const dx = o.x - x, dz = o.z - z; return Math.abs(dx * k - dz * s) < W + a && Math.abs(dx * s + dz * k) < D + b; };
@@ -20,7 +21,7 @@ const Plac = (() => {
     if (Bud.B.some(b => w(b, 9, 9)) || Ziemia.POLA.some(p => w(p, 5, 5)) || g.rides.some(r => r !== you.car && w(r, 1, 1))) return false; return true;
   }
   function szukaj(i, j) {
-    const kl = i + ',' + j; if (MIEJSCA.has(kl)) return MIEJSCA.get(kl); const za = zapis(kl); if (za) { const [x, z, h] = za.m, s = Math.sin(h), k = Math.cos(h); let ok = 1; for (const a of [-W, 0, W]) for (const b of [-D, 0, D]) { const X = x + a * k + b * s, Z = z - a * s + b * k; if (!(World.tile(X, Z) || {}).gotowe) return null; if (Road.at(X, Z).d < 6.4) ok = 0; } if (ok) { const m = { x, z, h, i, j }; MIEJSCA.set(kl, m); return m; } delete Life.d.place[kl]; } if (hsh(i, j, 907) > .62) { MIEJSCA.set(kl, null); return null; } let brak = 0;
+    const kl = i + ',' + j; if (MIEJSCA.has(kl)) return MIEJSCA.get(kl); if (Ventura.wlaczone && Ventura.tu((i + .5) * KR, (j + .5) * KR)) { MIEJSCA.set(kl, null); return null; } const za = zapis(kl); if (za) { const [x, z, h] = za.m, s = Math.sin(h), k = Math.cos(h); let ok = 1; for (const a of [-W, 0, W]) for (const b of [-D, 0, D]) { const X = x + a * k + b * s, Z = z - a * s + b * k; if (!(World.tile(X, Z) || {}).gotowe) return null; if (Road.at(X, Z).d < 6.4) ok = 0; } if (ok) { const m = { x, z, h, i, j }; MIEJSCA.set(kl, m); return m; } delete Life.d.place[kl]; } if (hsh(i, j, 907) > .62) { MIEJSCA.set(kl, null); return null; } let brak = 0;
     for (let n = 0; n < 46; n++) { const px = (i + hsh(i, j, n * 2 + 1)) * KR, pz = (j + hsh(i, j, n * 2 + 2)) * KR, q = Road.at(px, pz), s = q.off < 0 ? -1 : 1, o = 7.4 + D + hsh(i, j, n + 200) * 3, x = Math.round((q.v ? px - q.off + s * o : px) * 4) / 4, z = Math.round((q.v ? pz : pz - q.off + s * o) * 4) / 4, h = q.v ? -s * PI / 2 : s > 0 ? PI : 0; if (g.wCentrum(x, z) && Math.hypot(x, z) < 26 || Budowy.zajete(x, z, 42)) continue; const d = dobre(x, z, h); if (d === null) { brak = 1; continue; } if (d) { const m = { x, z, h, i, j }; MIEJSCA.set(kl, m); return m; } }
     if (!brak) MIEJSCA.set(kl, null); return null;
   }
@@ -118,7 +119,7 @@ const Plac = (() => {
   function zamknij() { if (!A) return; const P = A; kolejka = []; if (P.kop && P.kop.gracz) { const r = P.kop.gracz; if (you.car === r) return; const i = g.rides.indexOf(r); if (i >= 0) g.rides.splice(i, 1); S.remove(r.g); } for (const m of P.M) { S.remove(m); if (m.isInstancedMesh) m.dispose(); } if (P.geo) P.geo.dispose(); if (P.sc) { S.remove(P.sc[0]); P.sc[1].dispose(); } if (P.ek) P.ek.usun(); for (const [t, o] of P.T) { const i = t.solid.indexOf(o); if (i >= 0) t.solid.splice(i, 1); } for (const n of P.L) S.remove(n.g); if (P.oper) S.remove(P.oper.g); if (P.kop) S.remove(P.kop.g); if (P.wyw) S.remove(P.wyw.g); if (P.bry) P.bry.usun(); if (P.hal) P.hal.usun(); if (P.pole) P.pole.usun(); if (P.dom && Bud.B.includes(P.dom)) P.dom.usun(); for (const [t, w] of P.wyc) t.round.push(...w); A = null; World.koszenie(); }
 
   // inny zapis gry: wszystko od nowa
-  function koniec() { zamknij(); while (GD.length) zabierzDom(GD[0]); MIEJSCA.clear(); Budowy.koniec(); }
+  function koniec() { zamknij(); while (GD.length) zabierzDom(GD[0]); MIEJSCA.clear(); Budowy.koniec(); Dostawy.koniec(); }
 
   // ---------- praca z ekipą ----------
   const RADY = ['Kask na głowę i do roboty!', 'Mur ma być prosty jak struna.', 'Pod żurawiem nie stoimy!', 'Najpierw patrzymy, potem idziemy. Koparka nie widzi za siebie.', 'Dobra zaprawa to podstawa.'];
@@ -129,7 +130,7 @@ const Plac = (() => {
   function oddaj() { const k = A.kop; Maszyny.stop(k); const col = '#f3b01c', G = car('koparka', col, ''); S.remove(k.g); Object.assign(G.userData.ram.p, k.u.ram.p); G.userData.ram.spocz = 1; const r = g.nowyPojazd(G, k.x, k.z, k.h, 'koparkę z budowy'); r.npcB = 1; k.gracz = r; k.lyzek = 0; for (const [t, o] of A.T.filter(([, o]) => Math.hypot(o.x - k.x, o.z - k.z) < .1)) { t.solid.splice(t.solid.indexOf(o), 1); } const q = sw(8.6, -7.4), n = g.person(ROB(), q[0], q[1], 'Operator Kazik', []); n.stoiTu = 1; A.oper = n; A.R.push(dt => { kier(n, Math.atan2(k.gracz.x - n.x, k.gracz.z - n.z), dt); g.pose(n, 0, Y(n.x, n.z), dt, g.T % 6 < 1.8 ? 'wave' : null); }); mow('Wsiadaj do koparki. Kop wykop i syp na bok. Za każdą pełną łyżkę 2 monety!'); City.go(k.x, k.z, 'Koparka', 5); }
   function nearby() { if (!A || you.car || Prace.robi) return []; const L = [], n = A.majster; if (n && odl(n.x, n.z) < 3.4) L.push([.3, 'Majster', menu]); if (A.bry) L.push(...A.bry.nearby()); return L; }
   return {
-    init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, nearby, koniec, czy: (x, z, m, cale) => czy(x, z, m) || GD.length > 0 && naDomu(x, z, m, cale) || Budowy.czy(x, z, m, cale), mat: ziemia, szukaj, otworz, sw: (a, b) => sw(a, b), MIEJSCA,
+    init(G) { g = G; you = G.you; S = G.S; K = Life.kit; }, nearby, koniec, czy: (x, z, m, cale) => czy(x, z, m) || GD.length > 0 && naDomu(x, z, m, cale) || Budowy.czy(x, z, m, cale) || Dostawy.czy(x, z, m), mat: ziemia, szukaj, otworz, sw: (a, b) => sw(a, b), MIEJSCA,
     wCzasie(b) { return A && A.dom === b; },
     wywrotka(m) { const t = naTir(); if (!t) return null; const q = Math.hypot(t.dokad[0] - m.x, t.dokad[1] - m.z); return q > 2.6 && q < 5 ? t : null; },
     lyzka(m, v) { if (!A || !A.kop || A.kop.gracz !== m.c || v < .05 || !czy(m.x, m.z, 3)) return; const k = A.kop; if (++k.lyzek <= 15) K.pay(Kasa.stawka(2)); if (k.lyzek === 15) mow('Piękny wykop! Masz fach w ręku. Dalej możesz kopać dla przyjemności.', 5000); },
