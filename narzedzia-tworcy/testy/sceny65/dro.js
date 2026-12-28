@@ -1,0 +1,1 @@
+const G=gra,Y=G.you,o=[];Life.d.t=720;Pogoda.odRazu('slonce');const O=5376,V=VENTURA;const P=[[0,-60],[110,-150],[-110,-200],[220,-60]];let i=0;for(const p of P){City.jumpTo(p[0]+O,p[1]+O,3);K(80);const y=World.y(p[0]+O,p[1]+O);R();Z(p[0]+O+6,y+4.5,p[1]+O+12,p[0]+O,y,p[1]+O-6);await S(''+i++)}return o.join(' ')

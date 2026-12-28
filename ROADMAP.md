@@ -1,9 +1,9 @@
 # Plan rozwoju
 
-Stan: wersja 6.4. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
+Stan: wersja 6.5. Wersja 4.0 objęła dokument z 33 punktami. To, co zrobione tylko częściowo, wymienia `RAPORT-4.0.md`. Poniżej są tylko pomysły i poprawki, **jeszcze niezrobione**.
 
 ## P0: błędy krytyczne
-Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gier od 4.0 do 6.4 jeszcze nikt nie sprawdził.
+Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z prawdziwego telefonu i komputera, bo tam gier od 4.0 do 6.5 jeszcze nikt nie sprawdził.
 
 1. Uruchomić instalator na prawdziwym Windows 10 lub 11: start, dźwięk, pełny ekran, zapis po ponownym włączeniu.
 2. Sprawdzić płynność na słabym telefonie w trybie „Sama dobiera”. Pomoże licznik klatek w ustawieniach zaawansowanych.
@@ -36,9 +36,9 @@ Brak znanych. Pierwszym zadaniem następnej sesji jest odebranie wrażeń z praw
 5. Nowe zrzuty ekranu do Sklepu Play (te w `sklep/` pokazują wersję 2.x).
 
 ## Gdzie skończono pracę
-Wersja 6.4 to życie na ulicach, różne wnętrza z godzinami otwarcia, polskie auta, laweta jadąca prawdziwą drogą, trwalsze silniki, jazda po wzgórzach i nowe tekstury San Ventury. Wszystko jest w gałęzi `main`.
+Wersja 6.5 to nowe postacie, telefon z usługami, wybór po wypadku, wnętrza aut z radiem, noszenie przedmiotów, mecz i inne zabawy oraz ślady zniszczeń na autach i ulicach. Wszystko jest w gałęzi `main`.
 
 ## Od czego zacząć następną sesję
 1. Przeczytać `CONTINUE_PROJECT.md`.
-2. Zapytać właściciela o wrażenia z 6.4 na telefonie i komputerze.
+2. Zapytać właściciela o wrażenia z 6.5 na telefonie i komputerze.
 3. Naprawić to, co zgłosi, potem punkty P1.

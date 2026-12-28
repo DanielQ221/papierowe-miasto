@@ -31,6 +31,9 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Natężenie ruchu | Małe (0,55×) / Średnie (1×) / Duże (1,5×) | Średnie (1×); zakres 0,1×–2× | Ile aut jeździ po ulicach. |
 | Życie na ulicach | Mała (0,5×) / Średnia (1×) / Duża (1,6×) | Średnia (1×); zakres 0×–2× | Jak często obok ciebie dzieją się zwykłe sceny: dostawy, przeprowadzki, kolejki, kontrole, spotkania, żonglerzy i inne. |
 | Liczba przechodniów | Mała (0,55×) / Średnia (1×) / Duża (1,5×) | Średnia (1×); zakres 0,1×–2× | Ilu ludzi chodzi po mieście. Rano i po południu jest ich więcej, a nocą mniej. |
+| Mądrzejsi mieszkańcy | Mała (0,5×) / Średnia (1×) / Duża (1,8×) | Średnia (1×); zakres 0×–2,5× | Jak często ludzie reagują na to, co robisz, i mają własne sprawy: kłótnie, spotkania, zgubione portfele. Zero wyłącza. |
+| Znajomi dzwonią do ciebie | tak / nie | tak | Co jakiś czas dzwoni telefon: ktoś zaprasza na spacer albo na pierogi. Możesz odebrać albo nie. |
+| Nowe postacie na ulicach | Mała (0,5×) / Średnia (1×) / Duża (1,8×) | Średnia (1×); zakres 0×–2,5× | Ilu mieszkańców i ile zwierząt ma wygląd z nowych paczek (przebierańcy, piraci, husky, alpaki). Zero wyłącza. |
 | Liczba zwierząt | Mała (0,5×) / Średnia (1×) / Duża (1,5×) | Średnia (1×); zakres 0,1×–2× | Ile zwierząt żyje w okolicy. |
 | Losowe zdarzenia | Rzadkie (0,5×) / Umiarkowanie częste (1×) / Częste (1,8×) / wyłączone | Umiarkowanie częste (1×); zakres 0,25×–2,7× | Stłuczki, zgubione psy, roboty drogowe i inne sprawy, w których możesz pomóc. |
 | Długość doby | Krótka (12 min) / Średnia (24 min) / Długa (48 min) | Średnia (24 min); zakres 6 min–120 min | Ile minut trwa jeden dzień razem z nocą. |
@@ -42,6 +45,7 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Zatrzymany czas | tak / nie | nie | Zegar stoi. Pora dnia się nie zmienia, a rośliny i naprawy czekają. |
 | Trwałość zmian terenu | Mała (0,4×) / Średnia (1×) / Duża (4×) | Średnia (1×); zakres 0,2×–6× | Jak długo zostają dziury w jezdni, zanim naprawią je drogowcy. Wykopy na trawie zostają zawsze. |
 | Wspólna godzina i pogoda w grze razem | Nie (0×) / Tak (1×) | Tak (1×); zakres 0×–1,5× | Gdy gracie razem, godzinę, pogodę i porę roku ustala osoba, która założyła pokój. Po wyjściu wraca twoja pogoda. |
+| Znajdźki na mapie | tak / nie | nie | Monety, skrzynie, złote kredki, skocznie oraz stosy pudeł i opon porozstawiane po świecie. Wyłączone: ulice wyglądają zwyczajnie. |
 
 ## Mieszkańcy
 
@@ -175,6 +179,8 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 | Opcja | Do wyboru | Domyślnie | Co robi |
 | --- | --- | --- | --- |
 | Głośność | Niska (0,5×) / Średnia (1×) / Wysoka (1,5×) | Średnia (1×); zakres 0×–2× | Wszystkie dźwięki naraz. Osobne grupy ustawisz niżej. |
+| Radio w aucie | Niskie (0,5×) / Średnie (1×) / Wysokie (1,5×) / wyłączone | Średnie (1×); zakres 0×–2× | Głośność stacji i twojej muzyki w pojazdach. Zmienia ją też suwak „Muzyka”. |
+| Melodie w tle poza autem | tak / nie | nie | Cicha muzyczka podczas chodzenia. Wyłączona: słychać samo miasto, a muzyka gra z radia w autach. |
 | Silniki i pojazdy | Niskie (0,5×) / Średnie (1×) / Wysokie (1,5×) / wyłączone | Średnie (1×); zakres 0×–2× | Silniki, opony, hamulce i klaksony. |
 | Syreny | Niskie (0,45×) / Średnie (1×) / Wysokie (1,5×) / wyłączone | Średnie (1×); zakres 0×–2× | Radiowozy, karetki i straż. |
 | Narzędzia i prace | Niskie (0,5×) / Średnie (1×) / Wysokie (1,5×) / wyłączone | Średnie (1×); zakres 0×–2× | Łopata, młot, wiertarka, piła i sypanie ziemi. |
@@ -215,6 +221,7 @@ Gdzie: Menu → Ustawienia → Rozgrywka. „Dokładnie” pokazuje suwaki z lic
 
 | Opcja | Do wyboru | Domyślnie | Co robi |
 | --- | --- | --- | --- |
+| Widok we wnętrzach | W środku, za postacią / Z góry, jak domek dla lalek | W środku, za postacią | „W środku”: pokój ma pełne ściany, sufit i drzwi, a kamera idzie za tobą. „Z góry”: widzisz cały pokój naraz. |
 | Czułość skrętu | Niska (0,7×) / Średnia (1×) / Wysoka (1,35×) | Średnia (1×); zakres 0,4×–2× | Jak szybko kierownica reaguje na palec. |
 | Czułość gazu | Niska (0,7×) / Średnia (1×) / Wysoka (1,4×) | Średnia (1×); zakres 0,4×–2× | Jak szybko rośnie gaz po naciśnięciu. |
 | Czułość kamery | Niska (0,65×) / Średnia (1×) / Wysoka (1,5×) | Średnia (1×); zakres 0,3×–3× | Jak szybko obraca się widok. |

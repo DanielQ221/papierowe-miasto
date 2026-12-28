@@ -1,0 +1,5 @@
+// szpital: czy personel zajmuje się tylko łóżkami z pacjentem
+const G=gra,Y=G.you,o=[];HUD(0);G.set.help=false;Life.d.t=660;Life.enter({kind:'SZPITAL',x:Y.x,z:Y.z,h:0,seed:.4,nm:'Szpital'});for(let i=0;i<50&&!Life.inside;i++){await new Promise(r=>setTimeout(r,40));K(1)}await new Promise(r=>setTimeout(r,450));
+const Z=Inn.folk.filter(n=>n.obchod),LO=Inn.its.filter(q=>q.k==='lozkosz'),ch=q=>Inn.folk.find(p=>p.bed&&Math.abs(p.x-q.x)<.6),C={};let puste=0;o.push('łóżek '+LO.length+' zajęte '+LO.filter(ch).length);
+for(let i=0;i<3600;i++){Life.tickIn(1/60,{mx:0,mz:0,mag:0});if(Street.inTick)Street.inTick(1/60);for(const n of Z)if(n.zad){const p=n.zad.L[n.zad.i];if(p&&n.cz>0){C[n.name.split(' ').pop()+':'+p.do+(n.zad.P?'+P':'')]=(C[n.name.split(' ').pop()+':'+p.do+(n.zad.P?'+P':'')]||0)+1/60;if(!n.zad.P){const e=LO.find(q=>!ch(q)&&Math.hypot(q.x-n.x,q.z-n.z)<1.5);if(e)puste++}}}if(i===900||i===2700){Y.x=-3.5;Y.z=1.6;Y.yaw=Math.PI;K(1);R();await S(i===900?'0':'1')}}
+o.push('przy pustym '+puste+' klatek',Object.entries(C).map(([k,v])=>k+' '+v.toFixed(0)+'s').join(', '));return o.join('\n')

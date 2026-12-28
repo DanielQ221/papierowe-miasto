@@ -63,6 +63,16 @@ Moduły dostają wspólny obiekt `api` z `game.js` (w testach `window.gra.api`):
 | `trasy.js`, `szkoly.js` | trasy z bramkami i szkoły z medalami |
 | `kroki5.js`, `krainy.js`, `watki.js` | nowe kroki misji, gospodarze krain i cztery historie |
 | `ekipa.js`, `dzielnice.js` | znajomi, którzy idą z graczem; odzyskiwanie dzielnic |
+| `goscie.js` | postacie i zwierzęta z plików `goscie/*.bin` (Quaternius, CC0), `SPIS`, `podmien`, obóz piratów |
+| `ruchy.js` | wspólne ruchy z `goscie/ruchy.bin` (Universal Animation Library, CC0) dla bajkowych postaci, nazwy `u_*` |
+| `telefon.js` | `Dzwon`: rozmowy i usługi. Nazwa `Telefon` jest zajęta przez mostek Androida |
+| `wypadki.js`, `kwestie.js`, `mechanik.js` | wybór po wypadku, teksty i głosy, decyzje mechanika |
+| `rozum.js` | spostrzeżenia i reakcje mieszkańców, `n.steruj` przejmuje ruch osoby |
+| `nies.js` | podnoszenie, noszenie, rzucanie |
+| `kabina.js`, `radio.js` | wnętrza aut, zegary, stacje, własna muzyka (IndexedDB, Android, Windows) |
+| `zabawy.js` | mecz (`BOISKA`, sieć: klucze `pm`, `pb`, `pg`), berek i chowany |
+| `intro.js` | filmik z miasta i melodia przy wczytywaniu |
+| `akcja/telefon18.js` | mecenas, Gruby i ich zlecenia, tylko 18+ |
 | `rozrywka.js`, `sekrety.js` | kosz, taniec, bilard, wyścigi, fryzjer; kredki, lunety i skoki |
 | `akcja/teren.js` | tylko 18+: tereny gangów |
 | `models.js` | klasa `Kit` (budowanie siatek), materiały `Mat`, `human`, `rigged`, ruch postaci, pamięć modeli `memo` |

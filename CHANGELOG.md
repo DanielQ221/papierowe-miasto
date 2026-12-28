@@ -2,6 +2,44 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 6.5 (28 grudnia 2026)
+
+**Postacie**
+- Duże realistyczne postacie zniknęły z gry. W obu trybach są te same bajkowe postacie, a w 18+ sami dorośli.
+- 59 nowych osób i 12 zwierząt Quaternius chodzi po mieście. Każdą z nich można też grać.
+- Obóz piratów ze statkiem, skrzyniami i załogą.
+- Nowe pełne ruchy: chwytanie, niesienie, rzut, telefon, naprawa, wstawanie z ziemi, taniec i inne.
+
+**Wypadki i pomoc**
+- Po potrąceniu decyduje gracz: wstać, spisać oświadczenie, wezwać policję albo karetkę.
+- Mechanik mówi po polsku, czy da się naprawić auto na miejscu. Jeśli nie, jest warsztat, laweta do domu, próba za mniej albo sprzedaż wraku.
+
+**Telefon**
+- Rozmowy z mieszkańcami, taksówka, laweta, mechanik, jedzenie, policja, karetka, straż. Mieszkańcy też dzwonią.
+
+**Auta**
+- Wnętrza z kierownicą, fotelami i deską, działające zegary, przejrzyste szyby. Dokładniejsze modele z bliska.
+- Lepsze wsiadanie za kierownicę i na miejsce pasażera.
+- Radio ze stacjami i folder „Moja muzyka” na własne pliki.
+- Rysy na lakierze po zderzeniu, a po pożarze zardzewiały wrak.
+
+**Świat**
+- Mieszkańcy widzą, co się dzieje, i reagują: pomagają, uciekają, dzwonią, kłócą się, nagrywają.
+- Podnoszenie, noszenie, przenoszenie i rzucanie przedmiotów.
+- Drzwi, które naprawdę się otwierają, zamknięte pokoje bez widoku na zewnątrz, siadanie i korzystanie z rzeczy.
+- Lekarze nie rozmawiają już z pustym łóżkiem.
+- Bez monet i innych dziwnych rzeczy na ulicach. Tabliczki „Otwarte” i „Zamknięte” tylko na firmach i lokalach.
+- Popękany asfalt i zniszczony beton na ulicach i chodnikach.
+- Filmik z miasta i melodia przy wczytywaniu.
+
+**Zabawy**
+- Mecz na stadionie i na plaży, trzech na trzech, z golami, autami, bramkarzem i tablicą wyników.
+- Berek i chowany z dziećmi w parku.
+- W grze razem: wspólny mecz i bilard we dwoje.
+
+**Tryb 18+**
+- Ta sama gra, ale z ostrzejszym językiem. Mecenas i Gruby pod telefonem, kradzież auta na zlecenie, dostawa amunicji, ludzie do obstawy, bójki na ulicy.
+
 ## 6.4 (28 grudnia 2026)
 
 **Miasto żyje**

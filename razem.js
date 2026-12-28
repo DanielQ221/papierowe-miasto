@@ -29,7 +29,7 @@ const Razem = (() => {
   function rysuj() { for (const m of RZ) S.remove(m); RZ.length = 0; if (!A || !A.pkt.length) return; A.pkt.forEach(([x, z], i) => { const m = still(A.typ === 'sprz' ? kWorek() : kSkarb(), Mat.inkFine); m.position.set(x, World.y(x, z), z); m.rotation.y = i * 1.7; m.userData.i = i; S.add(m); RZ.push(m); }); }
   function zakoncz(jak) { // 1 udało się, 0 przerwane, -1 zabrakło czasu
     const a = A; if (!a) return; A = null; ber = null; rysuj(); if (a.od === Net.ja) { const id = a.id; setTimeout(() => { if (!A || A.id !== id) Net.set('z', null); }, jak === 1 ? 6000 : 0); }
-    if (jak === 1) { const prz = a.typ === 'berek' && a.berek === Net.ja, n = Kasa.stawka(Math.round(a.M.ile * (prz ? .3 : 1))); K.pay(n); K.xp('praca', 2); Snd.fanfare(); if (!you.car && !Life.inside) { you.how = prz ? 'wave' : 'cheer'; you.howT = g.T + 2; } g.say(a.typ === 'berek' ? prz ? `Koniec! Berek został u ciebie. Na pocieszenie ${K.money(n)}.` : `Koniec zabawy! Udało ci się uciec: ${K.money(n)}.` : `Udało się! ${a.M.n} zakończona. Każdy dostaje ${K.money(n)}.`, 6000); K.save(); }
+    if (jak === 1) { const prz = a.typ === 'berek' && a.berek === Net.ja, n = Kasa.stawka(Math.round(a.M.ile * (prz ? .3 : 1))); K.pay(n); K.xp('praca', 2); Snd.fanfare(); if (!you.car && !Life.inside) { you.how = prz ? 'wave' : 'cheer'; you.howT = g.T + 2; } g.say(a.typ === 'berek' ? prz ? `Koniec! Berek został u ciebie. Na pocieszenie ${K.money(n)}.` : `Koniec zabawy! Udało ci się uciec: ${K.money(n)}.` : `Udało się! Koniec akcji: ${a.M.n.toLowerCase()}. Każdy dostaje ${K.money(n)}.`, 6000); K.save(); }
     else g.say(jak ? `Koniec czasu. ${a.M.n} tym razem się nie udała.` : 'Wspólna akcja przerwana.', 4000); City.ui && City.ui(); Net.panel2();
   }
 

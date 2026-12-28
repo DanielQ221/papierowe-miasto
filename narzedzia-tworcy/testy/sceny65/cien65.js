@@ -1,0 +1,4 @@
+const G=gra,Y=G.you,o=[];G.set.help=false;Life.d.t=720;Life.d.coin=500;let was=0;K(60);
+const ch=n=>{const h=G.hero,d=Math.hypot(h.g.position.x-Y.x,h.g.position.z-Y.z);if(d>.05&&!was){was=1;const f={};for(const k in Y){const v=Y[k];if(v&&typeof v!=='function')f[k]=typeof v==='object'?'{'+Object.keys(v).slice(0,6)+'}':v}o.push(n+' ODSUNIETY '+d.toFixed(2)+' '+JSON.stringify(f).slice(0,900)+' lawki '+Lawki.trzyma(0,0)+' rys '+Rysunki.trzyma(0,0)+' stroj '+Stroj.trzyma(0,0)+' roz '+Rozrywka.trzyma(0)+' pol '+Polska.trzyma(0,0)+' prace '+Prace.trzyma(0,0)+' '+(Prace.robi?JSON.stringify(Object.keys(Prace.robi)):''))}else if(d<=.05&&was){was=0;o.push(n+' wrocil')}};
+for(const k of ['karetka','alarm','drogowa','karetka','alarm']){Dzwon[k]();for(let i=0;i<150;i++){K(12);ch(k+i)}}
+return o.join('\n')||'zawsze razem'

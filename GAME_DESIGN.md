@@ -1,6 +1,6 @@
 # Projekt gry
 
-Opis zasad i mechanik wersji 6.4. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
+Opis zasad i mechanik wersji 6.5. Wszystkie opcje rozgrywki są w `USTAWIENIA.md`. Budowa kodu jest w `ARCHITECTURE.md`, a pełna lista funkcji w `README.md`.
 
 ## Rozgrywka w kilku zdaniach
 
@@ -112,6 +112,26 @@ Do dwunastu osób. Są dwa sposoby łączenia: internet z kodem pokoju oraz wsp�
 - Gospodarz ustala godzinę, pogodę i postęp budów.
 - Wspólne akcje: sprzątanie okolicy, szukanie skarbów, wielka budowa, konwój, berek i wyścig. Wynik to suma pracy wszystkich.
 - Praca obok siebie daje premię. Ruch uliczny i monety każdy ma własne.
+
+## Po wypadku (od 6.5)
+- Po potrąceniu albo upadku pojawia się wybór: wstaję, spisuję oświadczenie, dzwonię po policję albo po karetkę. Szpital jest tylko wtedy, gdy gracz sam go wybierze albo nic nie wybierze przy ciężkich obrażeniach.
+- Mechanik ogląda auto i mówi głosem, co dalej: naprawa na miejscu, próba za mniejsze pieniądze, warsztat, laweta do domu albo sprzedaż wraku.
+
+## Telefon (od 6.5)
+- Książka telefoniczna: znajomi mieszkańcy, taksówka, laweta, mechanik, jedzenie, 112 i inne usługi. Mieszkańcy sami też dzwonią. Częstotliwość ustawia się w opcjach.
+- W trybie 18+ dochodzą dwa numery: mecenas, który za opłatą kończy pościg, i Gruby, który daje zlecenia.
+
+## Zabawy (od 6.5)
+- Mecz: trzech na trzech, trzy minuty albo pięć goli. Wejście w piłkę to prowadzenie, przyciski „Strzał” i „Podaj”. Wygrana, remis i przegrana dają różne nagrody.
+- Mecz przez sieć: kto zaczyna, ten liczy czas i ruch zawodników z miasta, a piłką steruje ten, kto ostatni ją kopnął. Dołączający zastępują zawodników po kolei w obu drużynach.
+- Bilard przez sieć: zaproszenie z okna „Gra razem” albo przy stole. Ułożenie bil po uderzeniu wysyła ten, kto uderzał.
+- Berek i chowany z piątką dzieci w parku, tylko poza trybem 18+ i za dnia.
+
+## Radio i własna muzyka (od 6.5)
+- Stacje grają od środka utworu, jak prawdziwe radio. Własne pliki MP3 wgrywa się w oknie „Moja muzyka”: na telefonie z pamięci, na Windows z folderu, w przeglądarce z dysku.
+
+## Ślady zniszczeń (od 6.5)
+- Po uderzeniu lakier ma rysy dokładnie tam, gdzie coś uderzyło. Auto po pożarze staje się osmalonym, zardzewiałym wrakiem. Naprawa usuwa jedno i drugie.
 
 ## Życie na ulicach (od 6.4)
 - W pobliżu gracza dzieje się naraz do sześciu scen, zależnie od sprzętu, pory dnia, pogody i ustawienia „Życie na ulicach”.

@@ -5,7 +5,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 ## W skrócie
 
 - **Nazwa:** LITTLE CITY: SAN VENTURA (od wersji 6.0). Wcześniejsze nazwy: „Papierowe miasto”, „Doodle Zoom”, „Wonderdoodle”. Repozytorium, identyfikator aplikacji, folder programu na Windows i zapisy gry nadal używają starych nazw, bo jej zmiana skasowałaby postępy graczy.
-- **Wersja:** 6.4, zapisana 28 grudnia 2026.
+- **Wersja:** 6.5, zapisana 28 grudnia 2026.
 - **Co to jest:** gra 3D z otwartym światem. Dzieci uczą się w niej polskich przepisów ruchu drogowego i wkładają do świata własne rysunki. Jest też osobny tryb 18+ zamknięty PIN-em.
 - **Gdzie działa:** przeglądarka, aplikacja na Androida, program na Windows.
 - **Kto gra i zleca:** właściciel projektu, który pisze po polsku i gra głównie na telefonie w poziomie, w zainstalowanej aplikacji. Odpowiadać trzeba po polsku, krótko i prostym językiem.
@@ -20,7 +20,7 @@ Ten plik mówi, skąd wzięła się gra, czego chce jej właściciel i czego nie
 
 ## Wymagania właściciela
 
-Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.4. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
+Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.5. Szczegóły techniczne są w `ARCHITECTURE.md`, a zasady gry w `GAME_DESIGN.md`.
 
 | Obszar | Wymaganie | Stan |
 | --- | --- | --- |
@@ -42,6 +42,12 @@ Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.4. Szcz
 | Dom | Jak w The Sims: meble, światło lamp, lodówka, szafa, jedzenie i picie | jest |
 | Misje | Fabuła, zlecenia mieszkańców, losowe sytuacje | jest |
 | Razem | Gra wieloosobowa telefon z telefonem: internet z kodem pokoju albo wspólne Wi-Fi, jazda jednym autem, wspólna praca i akcje | jest |
+| Postacie | Bez dużych realistycznych postaci. Bajkowi mieszkańcy i postacie Quaternius w obu trybach | jest |
+| Telefon | Rozmowy z mieszkańcami, taksówka, laweta, mechanik i inne usługi | jest |
+| Wypadki | Decyzja należy do gracza, bez automatycznego szpitala | jest |
+| Auta | Wnętrza z kierownicą i fotelami, przejrzyste szyby, radio, folder na własną muzykę | jest |
+| Zabawy | Piłka nożna, bilard, berek i chowany, także w grze razem | jest |
+| Świat | Bez monet i dziwnych rzeczy leżących w mieście | jest |
 | Świat | Dużo ludzi i aut, zwykłe scenki uliczne jak w życiu | jest |
 | Budynki | Różne wnętrza, godziny otwarcia, tabliczki Otwarte i Zamknięte | jest |
 | Auta | Polskie auta na wzór dawnych, laweta przyjeżdża drogą, trwalsze silniki | jest |
@@ -89,7 +95,8 @@ Zebrane ze wszystkich rozmów. „Jest” znaczy, że działa w wersji 6.4. Szcz
 | Silnik Godot | Zrobiono próbną wersję (gałąź `godot`), ale właściciel poprosił o powrót na Three.js |
 | Pliki prowadzenia aut z GTA V | Prawa autorskie. Dane każdego auta są własne, z osiągów prawdziwych pojazdów |
 | Gotowy silnik (Unity, Unreal) | Gra ma działać z linku w przeglądarce i w całości powstawać w rozmowie |
-| Modele z plików | Modele powstają w kodzie: mniejsza gra, łatwe odmiany, brak problemów z licencjami |
+| Modele z plików dla wszystkiego | Modele powstają w kodzie: mniejsza gra, łatwe odmiany, brak problemów z licencjami. Wyjątkiem są postacie, zwierzęta i rzeczy piratów Quaternius (CC0) w `goscie/` |
+| Postacie z meshy.ai i sketchfab.com z nazwami z GTA | Prawa autorskie. Zamiast nich są własne postacie i paczki CC0 |
 | Żywy szkielet kierowcy w każdym aucie | Za drogie dla telefonu. Kierowca to postać usadzona raz i zapisana jako nieruchoma siatka |
 | Wczytywanie wszystkich modeli naraz | Telefon przycinał. Świat powstaje krok po kroku i przygotowuje się przy wczytywaniu |
 | Walka między graczami w trybie 18+ | Bezpieczeństwo |

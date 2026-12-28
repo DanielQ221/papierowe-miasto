@@ -1,0 +1,5 @@
+const G=gra,Y=G.you,o=[];Life.d.t=720;Pogoda.odRazu('slonce');City.jumpTo(5376,5376-60,3);K(60);const T=THREE,p=[5376+3,5376-66];const L=[];let i=0;
+for(const [k,c] of [['sedan','#c0392b'],['miejski','#2f6fd0'],['van','#e8e4da']]){const r=City.spawn(k,c,p[0]-7+i*5.2,p[1],.5,'',{ok:1});L.push(r);i++}K(30);
+const y=World.y(...p);for(const r of L){const Z1=Silnik.zniszczenia,s=Math.sin(r.h),c=Math.cos(r.h);r.v=0;Z1.uderz(r,new T.Vector3(r.x+s*2+c*.5,y+.8,r.z+c*2-s*.5),new T.Vector3(-s,0,-c),9);Z1.uderz(r,new T.Vector3(r.x+c*.9,y+.8,r.z-s*.9),new T.Vector3(-c,0,s),6)}K(5);
+o.push(L.map(r=>r.g.userData.lod.a.material===Mat.rysy).join());R();Z(p[0]+3,y+2.4,p[1]+8,p[0]-1,y+.8,p[1]);await S('0');const r=L[1];R();Z(r.x+3.2,y+1.5,r.z+2.6,r.x,y+.7,r.z);await S('1');
+for(const r of L)Silnik.zniszczenia.czarny(r.g);K(3);R();Z(p[0]+3,y+2.4,p[1]+8,p[0]-1,y+.8,p[1]);await S('2');R();Z(r.x+3.2,y+1.5,r.z+2.6,r.x,y+.7,r.z);await S('3');for(const r of L)Silnik.zniszczenia.napraw(r.g);K(3);o.push(L.map(r=>r.g.userData.lod.a.material===Mat.skin).join());R();await S('4');return o.join(' ')

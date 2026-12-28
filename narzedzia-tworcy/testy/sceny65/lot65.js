@@ -1,0 +1,3 @@
+const G=gra,Y=G.you;G.set.help=false;Life.d.t=1000;Pogoda.odRazu('slonce');await Goscie.laduj();window.BEZ_LOTU=0;Y.x=5376-90;Y.z=5376+6;let po=0,n0=-1;for(let i=0;i<40&&po<5;i++){K(4);await new Promise(r=>setTimeout(r,250));let n=0;G.S.traverse(o=>{if(o.isMesh&&o.visible&&o.geometry.index)n+=o.geometry.index.count});po=Math.abs(n-n0)<3000?po+1:0;n0=n}
+Intro.lot(G);const o=[Intro.leci];for(const [i,n] of [[0,14],[1,40],[2,40],[3,40],[4,60]].values()){for(let q=0;q<n;q++){G.tick(1/30);World.update(1/30,Y,G.cam,60)}await new Promise(r=>setTimeout(r,250));World.update(1/30,Y,G.cam,60);R();await S(String(i));o.push([Intro.leci,...G.cam.position.toArray().map(q=>+q.toFixed(1))])}
+return JSON.stringify(o)

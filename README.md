@@ -1,6 +1,6 @@
 # LITTLE CITY: SAN VENTURA
 
-Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście nad morzem, a dalej są kolejne krainy bez końca. Można jeździć, pracować, budować dom, dodawać własne rysunki i uczyć się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 6.4. Wcześniej gra nazywała się Wonderdoodle.
+Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście nad morzem, a dalej są kolejne krainy bez końca. Można jeździć, pracować, budować dom, dodawać własne rysunki i uczyć się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 6.5. Wcześniej gra nazywała się Wonderdoodle.
 
 | Dokument | Co w nim jest |
 | --- | --- |
@@ -26,13 +26,19 @@ Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście na
 - Osiem dzielnic do odzyskania od Szarej Ekipy malowaniem murali, sprzątaniem i pojedynkami.
 - Umiejętności, które się czuje: lepsza przyczepność, dłuższy bieg, wyższy skok, wspinanie i nurkowanie po skarby.
 - Rozrywka: koszykówka, taniec, bilard, wyścigi, fryzjer. Sekrety: 60 złotych kredek, 12 lunet i 22 skoki.
+- Nowe postacie: 59 osób i 12 zwierząt z paczek Quaternius jako mieszkańcy, a także do wyboru dla gracza. W starym mieście jest obóz piratów ze statkiem i skrzyniami.
+- Telefon jak w dużych grach miejskich: rozmowy z mieszkańcami, taksówka, laweta, mechanik, jedzenie, policja, karetka i straż.
+- Po wypadku wybiera gracz: wstać, spisać oświadczenie, wezwać policję albo karetkę. Mechanik mówi po polsku, czy naprawi auto na miejscu, a jeśli nie, proponuje warsztat, lawetę do domu albo inne wyjście.
+- Auta mają prawdziwe wnętrza, działające zegary, przejrzyste szyby i radio ze stacjami. Do folderu „Moja muzyka” można wgrać własne utwory.
+- Zabawy: mecz piłki nożnej na stadionie i na plaży, bilard, berek i chowany. W mecz i bilard gra się też razem przez sieć.
+- Podnoszenie, noszenie, rzucanie i odkładanie przedmiotów, drzwi z animacją, siadanie i korzystanie z rzeczy w budynkach.
 - Życie na ulicach: dostawy do sklepów, przeprowadzki, kolejka po lody, kontrole drogowe, umówione spotkania, wycieczki, żongler, telewizja, gołębie i inne scenki obok gracza. Do niektórych można dołączyć.
 - Budynki: ponad 45 różnych wnętrz w San Venturze, godziny otwarcia i tabliczki „Otwarte” albo „Zamknięte” na drzwiach.
 - Polskie auta z dawnych lat: Maluch, Lanek, Polon i Żuczek, wymyślone na wzór prawdziwych.
 - Polskie życie: kiosk, bar z pierogami i kolejką, urząd z numerkami i pieczątkami, automat na paczki, podwórko z trzepakiem i sąsiadkami, plaża z parawanami, butelki na kaucję, dziury w jezdni, kontroler biletów, rachunki i kalendarz polskich zwyczajów.
 - Budowy: każda jest inna i ma własny budynek, firmę, sprzęt i rozmowy. Ze składu budowlanego wozi się piasek, żwir, beton, cegły i inne towary.
 - Praca: kurier, taksówkarz, kierowca autobusu, pomoc drogowa, transport, targ, mechanik, zarządca domów, operator dźwigu, strażak i policjant. Do tego kurs jazdy, próby na czas, wycieczki, zdjęcia, pływanie i ryby. Zajęcie można przerwać i dokończyć później.
-- Ustawienia rozgrywki: siedem trybów gry, trzy trudności i 135 opcji na trzech poziomach albo z dokładną liczbą. Lista: [USTAWIENIA.md](USTAWIENIA.md).
+- Ustawienia rozgrywki: siedem trybów gry, trzy trudności i 142 opcje na trzech poziomach albo z dokładną liczbą. Lista: [USTAWIENIA.md](USTAWIENIA.md).
 - Świadkowie i zgłoszenia: policja wie tylko to, co ktoś zobaczył i jej przekazał.
 - Mieszkańcy z charakterem, pamięcią, planem dnia i własnymi potrzebami. Na ulicy robią zwykłe rzeczy: niosą zakupy i torebki, patrzą w telefon, piją kawę, biegają, sprzątają, roznoszą paczki i chronią się przed deszczem pod parasolem.
 - Zapis w sześciu miejscach, szybki zapis i kopie zapasowe.
@@ -154,6 +160,15 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `narzedzia-tworcy/` | testy oraz skrypty głosów i tekstur, niepotrzebne do gry |
 | `cars.js` | pojazdy, koła i kierowanie |
 | `view.js` | dopasowanie do ekranu, obrót, pełny ekran, mysz |
+| `goscie.js` | nowe postacie i zwierzęta z plików, obóz piratów |
+| `ruchy.js` | ruchy ludzi z plików (chwytanie, naprawa, telefon, wstawanie) |
+| `telefon.js` | książka telefoniczna, rozmowy i usługi |
+| `wypadki.js`, `mechanik.js` | wybór po wypadku, oświadczenie, decyzje mechanika |
+| `rozum.js` | mieszkańcy reagują na to, co widzą |
+| `nies.js` | podnoszenie i noszenie przedmiotów |
+| `kabina.js`, `radio.js` | wnętrza aut, zegary, radio i własna muzyka |
+| `zabawy.js` | mecz, berek i chowany |
+| `intro.js` | filmik i melodia przy wczytywaniu |
 | `net.js`, `razem.js` | gra razem: łączność (internet i Wi-Fi) oraz wspólne akcje |
 | `sceny.js` | scenki na ulicach |
 | `lokale.js` | wnętrza lokali, godziny otwarcia, tabliczki, kino, bank, hotel |
