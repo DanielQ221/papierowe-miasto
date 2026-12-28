@@ -34,7 +34,7 @@ const Miasto = (() => {
   }
   // droga za graczem albo przed nim, używana przez pościgi i zlecenia
   function blisko(x, z, od, do_) { let b = null, bd = 1e9; for (let s = 0; s < seg.length; s++) for (let d = 2; d < seg[s].dl; d += 12) { const k = Math.random() < .5 ? 1 : -1, q = pkt(s, k, 0, d), e = Math.hypot(q[0] - x, q[1] - z), w = e < od ? od - e + 40 : e > do_ ? e - do_ : Math.random() * 20; if (w < bd) { bd = w; b = { x: q[0], z: q[1], h: Math.atan2(q[2], q[3]), vt: { s, k, p: 0, d } }; } } return b; }
-  const ileAut = () => Math.round((Jakosc.q.zasieg >= 1 ? 16 : Jakosc.q.zasieg >= .8 ? 13 : 9) * cl(Swiat.ruch(), .25, 1.35));
+  const ileAut = () => Math.round((Jakosc.q.zasieg >= 1 ? 24 : Jakosc.q.zasieg >= .8 ? 19 : Jakosc.q.zasieg >= .6 ? 13 : 10) * cl(Swiat.ruch(), .25, 1.35));
 
   // co jest przed autem: światła, pasy z pieszym, skrzyżowanie. Zwraca { gap, wez, skret }
   const ODP = { gap: 99, wez: 99, skret: '', sw: false };
@@ -82,7 +82,7 @@ const Miasto = (() => {
   const miejsce = m => { const a = W[m.a], b = W[m.b], o = bok(m); return [a[0] + (b[0] - a[0]) * m.t + o[0], a[1] + (b[1] - a[1]) * m.t + o[1]]; };
   let okol = [], okX = 1e9, okZ = 1e9; const okolica = () => { if (Math.hypot(you.x - okX, you.z - okZ) > 12) { okX = you.x; okZ = you.z; okol = []; for (let i = 0; i < W.length; i++) if (Math.hypot(W[i][0] - okX, W[i][1] - okZ) < 175) okol.push(i); } return okol; };
   // ilu ludzi jest naraz w pobliżu: zależy od sprzętu, pory dnia i dzielnicy
-  const RUCHLIWE = { centrum: 1.15, drapacze: 1.2, plac: 1.2, rynek: 1.15, galeria: 1.2, zegar: 1.1, promenada: 1.15, hotel: 1.1, stadion: 1, park: 1, park2: 1, domki: .62, wille: .6, szereg: .7, osiedle: .85, magazyny: .45, zaklad: .4, budowa: .7, stacja: .7 }; let dzR = 1; const ILU = () => Math.round((Jakosc.q.zasieg >= 1 ? 28 : Jakosc.q.zasieg >= .8 ? 23 : Jakosc.q.zasieg >= .6 ? 15 : 11) * cl(Swiat.piesi(), .2, 1.25) * dzR);
+  const RUCHLIWE = { centrum: 1.15, drapacze: 1.2, plac: 1.2, rynek: 1.15, galeria: 1.2, zegar: 1.1, promenada: 1.15, hotel: 1.1, stadion: 1, park: 1, park2: 1, domki: .62, wille: .6, szereg: .7, osiedle: .85, magazyny: .45, zaklad: .4, budowa: .7, stacja: .7 }; let dzR = 1; const ILU = () => Math.round((Jakosc.q.zasieg >= 1 ? 42 : Jakosc.q.zasieg >= .8 ? 33 : Jakosc.q.zasieg >= .6 ? 20 : 13) * cl(Swiat.piesi(), .2, 1.25) * dzR);
   function nowyTor(blisko) { const O = okolica(); if (!O.length) return null; for (let i = 0; i < 30; i++) { const a = los(O), q = los(SA[a]); if (q[1] >= 0) continue; const m = { a, b: q[0], os: -1, sk: -1, t: Math.random(), bok: rnd(0, 1), st: 'idzie' }, p = miejsce(m), d = D(p[0], p[1]); if (d < (blisko ? 7 : 16) || d > (i < 16 ? 54 : i < 24 ? 78 : 112) || !blisko && d < 74 && !g.kryte(p[0], p[1])) continue; if (piesi.some(n => Math.hypot(n.x - p[0], n.z - p[1]) < 2.5)) continue; m.p = p; return m; } return null; }
   function nowyPieszy(blisko) { const m = nowyTor(blisko); if (!m) return; const [ro, st, im] = Codz.rola(m), nm = im || imie(), n = g.person(st || someone(Math.random, nm), m.p[0], m.p[1], nm, [los(MOWA), los(MOWA)]); n.mia = m; n.sp = rnd(1.35, 1.95); n.h = rnd(0, 6); g.npcs.push(n); piesi.push(n); Codz.ubierz(n, m, ro); if (ro === 'zwykly' && !n.co.pies && Math.random() < .3 && piesi.length < ILU()) para(n, m); return n; }
   // znajomy, żona, brat albo dziecko: idzie obok i rozmawia
@@ -92,7 +92,7 @@ const Miasto = (() => {
   function wolno(n, m) { const w = V.wezly[m.sk]; if (w && w.sw) return Light.walk(m.os) === 'g'; const c = n.want; return !g.traffic.concat(you.car ? [you.car] : []).some(o => { const v = Math.abs(o.v || 0); if (v < 1.2) return false; const dx = c[0] - o.x, dz = c[1] - o.z, a = dx * Math.sin(o.h) + dz * Math.cos(o.h), e = Math.abs(dx * Math.cos(o.h) - dz * Math.sin(o.h)); return a > -2 && a < 4 + v * 2.2 && e < 7.5; }); }
   // jeden przechodzień; zwraca true, gdy sam się nim zajął
   function krok(n, dt) {
-    const m = n.mia, near = D(n.x, n.z); let v = 0, how = null; n.g.visible = near < 125; if (n.u) n.u.talk = 0; if (m.st === 'usiadl') { n.on = n.want = null; if (near < 95) { n.x = m.x; n.z = m.z; n.h = n.rh = m.h; g.pose(n, 0, m.y, dt, m.how || 'sit'); if (near < 3 && (m.mt || 0) < g.T && !you.car) { m.mt = g.T + 40; Glosy.mow(n, 'czesc'); } } return true; }
+    const m = n.mia, near = D(n.x, n.z); let v = 0, how = null; n.g.visible = near < 125; if (m.st === 'scena') return Sceny.krok(n, m, dt); if (n.u) n.u.talk = 0; if (m.st === 'usiadl') { n.on = n.want = null; if (near < 95) { n.x = m.x; n.z = m.z; n.h = n.rh = m.h; g.pose(n, 0, m.y, dt, m.how || 'sit'); if (near < 3 && (m.mt || 0) < g.T && !you.car) { m.mt = g.T + 40; Glosy.mow(n, 'czesc'); } } return true; }
     if (m.st === 'wchodzi' || m.st === 'wychodzi') { if (Drzwi.przejdz(n, m.o, dt, m.st === 'wchodzi')) { if (m.st === 'wchodzi') { m.st = 'srodek'; m.cz = rnd(9, 28); n.g.visible = false; } else { m.st = 'idzie'; Codz.poSklepie(n, m.o); } } return true; }
     if (m.st === 'para') { const [w, h] = Codz.paraKrok(n, m, dt); Codz.wMarszu(n, m, dt, w); if (n.g.visible) g.pose(n, w, World.y(n.x, n.z), dt, n.talk > g.T ? 'rozmowa' : h); return true; }
     if (m.st === 'srodek') { n.vv = 0; n.g.visible = false; if ((m.cz -= dt) < 0) { m.st = 'wychodzi'; n.g.visible = true; } return true; }
@@ -112,7 +112,7 @@ const Miasto = (() => {
       // codzienne czynności: wystawa, telefon, zdjęcie, kolejka po lody, odpoczynek pod ścianą
       Codz.wMarszu(n, m, dt, v); if (m.st === 'idzie' && m.os < 0 && near < 88 && n.co && n.co.cT < g.T && !n.gawk && !n.pary) Codz.zacznij(n, m); else if (n.pary && m.st === 'idzie' && m.os < 0 && near < 88 && n.co && n.co.cT < g.T) { n.co.cT = g.T + rnd(18, 50); if (Math.random() < .5) Object.assign(m, { st: 'gada', o: n.pary, ja: 1, cz: rnd(5, 14) }); }
       // czasem ktoś wchodzi do sklepu, obok którego przechodzi
-      if (m.os < 0 && near < 90 && (m.dr || 0) < g.T) { m.dr = g.T + 1.2; if (m.st === 'idzie' && !n.pary && !(n.co && (n.co.pies || /biega|sprzata/.test(n.co.r))) && Math.random() < .16) { const T = World.tile(n.x, n.z), o = T && T.doors.find(o => o.mia && Math.hypot(o.x - n.x, o.z - n.z) < 5.5); if (o && Math.abs(Math.sin(o.h) * (n.x - o.x) + Math.cos(o.h) * (n.z - o.z)) > .4) { m.st = 'do'; m.o = o; m.cz = 7; } } }
+      if (m.os < 0 && near < 90 && (m.dr || 0) < g.T) { m.dr = g.T + 1.2; if (m.st === 'idzie' && !n.pary && !(n.co && (n.co.pies || /biega|sprzata/.test(n.co.r))) && Math.random() < .16) { const T = World.tile(n.x, n.z), o = T && T.doors.find(o => o.mia && Lokale.stan(o).ok && Math.hypot(o.x - n.x, o.z - n.z) < 5.5); if (o && Math.abs(Math.sin(o.h) * (n.x - o.x) + Math.cos(o.h) * (n.z - o.z)) > .4) { m.st = 'do'; m.o = o; m.cz = 7; } } }
     }
     n.vv = v; if (n.g.visible) g.pose(n, how ? 0 : v, World.y(n.x, n.z), dt, how); return true;
   }

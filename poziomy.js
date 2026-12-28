@@ -17,6 +17,7 @@ const Poz = (() => {
   const NSW = ['Niska', 'Średnia', 'Wysoka'], MSD = ['Mała', 'Średnia', 'Duża'], KSD = ['Krótki', 'Średni', 'Długi'], NSWe = ['Niskie', 'Średnie', 'Wysokie'], RUC = ['Rzadkie', 'Umiarkowanie częste', 'Częste'];
 
   N('ruch', 'swiat', 'Natężenie ruchu', ['Małe', 'Średnie', 'Duże'], [.55, 1, 1.5], 'Ile aut jeździ po ulicach.', { moc: 2, zak: [.1, 2, .05] });
+  N('sceny', 'swiat', 'Życie na ulicach', MSD, [.5, 1, 1.6], 'Jak często obok ciebie dzieją się zwykłe sceny: dostawy, przeprowadzki, kolejki, kontrole, spotkania, żonglerzy i inne.', { moc: 2, zak: [0, 2, .1] });
   N('piesi', 'swiat', 'Liczba przechodniów', MSD, [.55, 1, 1.5], 'Ilu ludzi chodzi po mieście. Rano i po południu jest ich więcej, a nocą mniej.', { moc: 2, zak: [.1, 2, .05] });
   N('zwierz', 'swiat', 'Liczba zwierząt', MSD, [.5, 1, 1.5], 'Ile zwierząt żyje w okolicy.', { moc: 1, zak: [.1, 2, .05] });
   N('zdarz', 'swiat', 'Losowe zdarzenia', RUC, [.5, 1, 1.8], 'Stłuczki, zgubione psy, roboty drogowe i inne sprawy, w których możesz pomóc.', { wyl: 1 });

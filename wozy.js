@@ -25,6 +25,8 @@ const Wozy = (() => {
   function odjazd() {
     const L = g.rides.filter(r => { const d = D(r.x, r.z); return d > 7 && d < 88 && wolne(r); }).sort(() => Math.random() - .5).slice(0, 14); for (const r of L) { const p = pas(r.x, r.z, r.h); if (!p) continue; const n = kto(r.x, r.z, 24); if (!n || !Wsiad.miejsce(r.g, n.g, 1)) continue; const e = { f: 'idzie', t: 0, r, g: r.g, x: r.x, z: r.z, h: r.h, v: 0, n, kind: r.kind, col: r.g.userData.col, nrr: Klucze.numer(r) }; r.rez = { st: 1, kto: 'npc', do: g.T + 40 }; pozycz(n); obejscie(e, 1); E.push(e); return true; } return false;
   }
+  // wskazany człowiek wsiada do wskazanego auta i odjeżdża (koniec sceny z ulicy)
+  function wez(r, n) { if (!wolne({ ...r, rez: null }) || n.down || !Wsiad.miejsce(r.g, n.g, 1)) return false; const e = { f: 'idzie', t: 0, r, g: r.g, x: r.x, z: r.z, h: r.h, v: 0, n, kind: r.kind, col: r.g.userData.col, nrr: Klucze.numer(r) }; r.rez = { st: 1, kto: 'npc', do: g.T + 40 }; pozycz(n); obejscie(e, 1); E.push(e); return true; }
   // przechodzień przestaje należeć do ruchu na chodniku i słucha tylko tego pliku
   function pozycz(n) { n.wsi = 1; if (n.mia) { const i = Miasto.piesi.indexOf(n); if (i >= 0) Miasto.piesi.splice(i, 1); n.mia = null; } }
   function oddaj(n) { n.wsi = null; n.vv = 0; if (!g.npcs.includes(n)) return; if (sv()) Miasto.dolacz(n); else { n.hx = n.tx = n.x; n.hz = n.tz = n.z; n.wait = 1; } }
@@ -84,5 +86,5 @@ const Wozy = (() => {
     if (!g) return; for (let i = E.length - 1; i >= 0; i--) { let k; try { k = krok(E[i], dt); } catch (b) { console.error('wozy', b); porzuc(E[i]); k = true; } if (k) E.splice(i, 1); }
     if ((cz -= dt) > 0 || Life.inside || !(g.world.cars > 0)) return; const ruch = cl(Swiat.ruch(), .3, 1.4); cz = rnd(5, 12) / ruch; if (E.length >= (Jakosc.q.zasieg >= .8 ? 3 : 2)) return; (Math.random() < .5 ? odjazd() || przyjazd() : przyjazd() || odjazd()) || (cz = 2.5);
   }
-  return { init(G) { g = G; you = G.you; S = G.S; }, tick, odjazd, przyjazd, luk, pusto, oddaj, imie, E, get solids() { return E.filter(e => !e.r && !e.zost); }, get auta() { return E.filter(e => !e.r && !e.zost && (e.f === 'zjazd' || e.f === 'czeka' || e.f === 'pali' && e.pal)).map(e => ({ x: e.x, z: e.z, v: e.v, kind: e.kind, kto: e })); } };
+  return { init(G) { g = G; you = G.you; S = G.S; }, tick, odjazd, wez, przyjazd, luk, pusto, oddaj, imie, E, get solids() { return E.filter(e => !e.r && !e.zost); }, get auta() { return E.filter(e => !e.r && !e.zost && (e.f === 'zjazd' || e.f === 'czeka' || e.f === 'pali' && e.pal)).map(e => ({ x: e.x, z: e.z, v: e.v, kind: e.kind, kto: e })); } };
 })();
