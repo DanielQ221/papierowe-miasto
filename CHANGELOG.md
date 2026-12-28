@@ -17,7 +17,7 @@ Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane
 - Maluch, Lanek, Polon i Żuczek: wymyślone auta na wzór dawnych polskich, każde z własnym silnikiem, wagą i prowadzeniem. Jeżdżą i parkują w całym mieście.
 
 **Jazda**
-- Jazda po wzgórzach: auto trzyma się drogi, na stromym podjeździe redukuje bieg, a na postoju nie zjeżdża.
+- Jazda po wzgórzach: auto trzyma się drogi, na podjeździe ma dość siły, a na postoju nie zjeżdża.
 - Silniki są trwalsze, a trwałość można ustawić.
 - Laweta przyjeżdża drogą, w swoim tempie, i nie pojawia się nagle obok auta.
 - Nowe dźwięki rozrusznika, inne dla różnych silników.
