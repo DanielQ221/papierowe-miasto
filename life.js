@@ -68,7 +68,7 @@ const Life = (() => {
   function closePie() { if ($ && !$('pie').hidden) { $('pie').hidden = true; pieFor = null; } }
   function fade(f, ms = 420, txt = '') { const e = $('fade'); $('fadeT').textContent = txt; e.hidden = false; fades++; requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('on'))); setTimeout(() => { try { f(); } finally { setTimeout(() => { e.classList.remove('on'); setTimeout(() => { fades--; if (!fades) e.hidden = true; }, 380); }, 60); } }, ms); }
   // ---------- wejście i wyjście ----------
-  function enter(o) { if (fades) return; Snd.chime(); Snd.creak(); closePie(); fade(() => {
+  function enter(o) { if (fades) return; if (Polska.zamkniete(o)) return Polska.nieHandlowa(); Snd.chime(); Snd.creak(); closePie(); fade(() => {
     if (you.car) g.leave(); g.keys.clear(); out = { x: you.x, z: you.z, yaw: you.yaw, h: o.h, dist: you.dist, pitch: you.pitch, door: o }; const mine = o.kind === 'moj'; hr = mine ? d.home : City.home(o); const own = !!hr; if (own) { const [w, dd] = hr.w && !hr.lv ? [hr.w, hr.d] : HOMES[hr.lv]; Inn.load('moj', 1, { w, d: dd, wall: hr.wall, floor: hr.floor, items: hr.items }); } else { Inn.load(o.kind, o.seed); if (o.kind === 'SZPITAL') Street.ward(); }
     if (own) { const l = Object.entries(d.fr).filter(([, v]) => v >= 50).sort(() => Math.random() - .5).slice(0, 2); for (const [n] of l) { const p = g.npcs.find(q => q.name === n), P = PEOPLE.find(q => q.name === n) || p && p.p; if (P) Inn.person(P, n, rnd(-3, 3), rnd(0, 3), 0, ['Wpadłem w odwiedziny!', 'Ładnie tu u ciebie.', 'Zjemy coś razem?'].map(q => /a$/.test(n) ? q.replace('Wpadłem', 'Wpadłam') : q), 'home', 0, 1); } }
     if (d.pet) Inn.pet(d.pet.k, 1.4, Inn.room.d / 2 - 1.6, d.pet.s || 1, 1).name = d.pet.n;

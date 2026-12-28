@@ -21,6 +21,9 @@ const Poz = (() => {
   N('zwierz', 'swiat', 'Liczba zwierząt', MSD, [.5, 1, 1.5], 'Ile zwierząt żyje w okolicy.', { moc: 1, zak: [.1, 2, .05] });
   N('zdarz', 'swiat', 'Losowe zdarzenia', RUC, [.5, 1, 1.8], 'Stłuczki, zgubione psy, roboty drogowe i inne sprawy, w których możesz pomóc.', { wyl: 1 });
   N('doba', 'swiat', 'Długość doby', ['Krótka', 'Średnia', 'Długa'], [12, 24, 48], 'Ile minut trwa jeden dzień razem z nocą.', { zak: [6, 120, 1], jed: ' min' });
+  B('niedz', 'swiat', 'Niedziele bez handlu', true, 'W niedzielę sklepy są zamknięte. Kiosk i bar działają. Ostatnia niedziela miesiąca jest handlowa.');
+  B('rach', 'swiat', 'Rachunki co tydzień', true, 'Raz w tygodniu przychodzi rachunek. Zapłacisz go w kiosku albo w urzędzie.');
+  N('dziury', 'swiat', 'Dziury w jezdni', RUC, [.4, 1, 1.7], 'Ile dziur jest na ulicach. Każdą możesz zgłosić, a drogowcy ją załatają.', { wyl: 1 });
   B('stopczas', 'swiat', 'Zatrzymany czas', false, 'Zegar stoi. Pora dnia się nie zmienia, a rośliny i naprawy czekają.');
   N('trwal', 'swiat', 'Trwałość zmian terenu', MSD, [.4, 1, 4], 'Jak długo zostają dziury w jezdni, zanim naprawią je drogowcy. Wykopy na trawie zostają zawsze.');
 
