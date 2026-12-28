@@ -74,7 +74,7 @@ const Walka = (() => {
     if (!TRUPY.includes(n)) TRUPY.push(n); Ludzie.padl(n, o, 0); const ty = o.kto === HERO; if (ty) { if (n.cop) { przestepstwo('glinaP', n.x, n.z); } else if (n.fr && Ludzie.FR[n.fr].zly) { J.st.gang++; } else przestepstwo('cywil', n.x, n.z); } Reakcje.scena('strzaly', n.x, n.z, 9, 26); return true;
   }
   const TRUPY = []; function trupy(dt) {
-    for (let i = TRUPY.length - 1; i >= 0; i--) { const n = TRUPY[i], t = g.T - n.trup, L = n.down && n.down.l, x = L ? L.x : n.x, z = L ? L.z : n.z; const B = n.u.bones; if (n.u.wow) n.u.wow = 0; B[11].scale.y = .1; if (L) { n.x = L.x; n.z = L.z; } if (n.down) n.down.jek = 99;
+    for (let i = TRUPY.length - 1; i >= 0; i--) { const n = TRUPY[i], t = g.T - n.trup, L = n.down && n.down.l, x = L ? L.x : n.x, z = L ? L.z : n.z; const B = n.u.bones; if (n.u.wow) n.u.wow = 0; B[11].scale.y = .1; if (B[21]) B[21].rotation.x = B[22].rotation.x = .56; if (L) { n.x = L.x; n.z = L.z; } if (n.down) n.down.jek = 99;
       if (n.kaluza && t > 1.3 && (!L || L.spi || t > 3)) { n.kaluza = 0; if (krewOn()) Ogien.plamy.dodaj('krew', x, z, rnd(.75, 1.15), { a: .95, zycie: 60, rosnie: .16 }); }
       if ((t > 60 || t > 14 && (D(x, z) > 60 || TRUPY.length > 9)) && !g.widac(x, z) || TRUPY.length > 16) { TRUPY.splice(i, 1); posprzataj(n); } }
   }

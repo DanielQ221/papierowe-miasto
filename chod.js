@@ -10,7 +10,7 @@ const Chod = (() => {
   // noga i (7 lewa, 9 prawa) stawia kostkę w punkcie (x, y, z) postaci; fi: palce w górę, od: stopa na zewnątrz
   function noga(B, i, x, y, z, fi, od, k) {
     const b0 = B[0], h = B[i], kn = B[i + 1], st = B[i === 7 ? 16 : 17]; q0.copy(b0.quaternion).invert(); v0.set(x, y, z).sub(b0.position).applyQuaternion(q0).sub(h.position);
-    let d = v0.length(); const M = L1 + L2; if (d > M * .96) d = M * (.96 + .038 * (1 - Math.exp(-(d / M - .96) / .038))); d = Math.max(.12, d);
+    let d = v0.length(); const M = L1 + L2; if (d > M * .986) d = M * (.986 + .0132 * (1 - Math.exp(-(d / M - .986) / .0132))); d = Math.max(.12, d);
     const A = Math.acos(cl((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)), K = PI - Math.acos(cl((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1));
     q1.setFromAxisAngle(OZ, Math.atan2(v0.x, Math.max(.02, -v0.y))).multiply(q2.setFromAxisAngle(OX, -Math.atan2(v0.z, Math.hypot(v0.x, Math.max(.02, -v0.y))) - A)); q2.setFromAxisAngle(OX, K);
     if (k < 1) { h.quaternion.slerp(q1, k); kn.quaternion.slerp(q2, k); q1.copy(h.quaternion); q2.copy(kn.quaternion); } else { h.quaternion.copy(q1); kn.quaternion.copy(q2); }
@@ -29,7 +29,7 @@ const Chod = (() => {
     o.fi = s < .5 + .15 * r ? le(a.fi * (1 + .3 * r * Math.sin(PI * Math.min(1, s * 2.4))), 0, gl(.08 * r, .5 + .15 * r, s)) : le(0, b.fi, gl(.62, 1, s)); return o;
   }
   // parametry kroku dla prędkości V (jednostki modelu na sekundę)
-  function krok(V) { const r = G.r = gl(3.3, 5.3, V); G.V = V; G.lam = le(.8 + .42 * V, 2.1 + .33 * V, r); G.d = le(.635 - .012 * V, cl(1.36 / G.lam, .2, .42), r); G.c = le(.5, .4, r); G.f0 = le(.3, .06, r) * Math.min(1, V / 1.8); G.f1 = -le(.62, .85, r) * Math.min(1, V / 1.6); return G; }
+  function krok(V) { const r = G.r = gl(3.3, 5.3, V); G.V = V; G.lam = le(.8 + .42 * V, 2.1 + .33 * V, r); G.d = le(.635 - .012 * V, cl(1.36 / G.lam, .2, .42), r); G.c = le(.455, .4, r); G.f0 = le(.3, .06, r) * Math.min(1, V / 1.8); G.f1 = -le(.62, .85, r) * Math.min(1, V / 1.6); return G; }
 
   // stan kroku: faza, udział chodu, wygładzona prędkość i przyspieszenie, skręt, przysiad po skoku
   function stan(u, dt, v, wst, chodzi) {
@@ -46,7 +46,9 @@ const Chod = (() => {
     const x = 1 - s.lad, lad = s.lad > 0 ? (x < .22 ? gl(0, .22, x) : 1 - gl(.22, 1, x)) * (s.ladS || 0) * (1 - .45 * w * r) : 0, bd = u.bio || 0;
     // miednica: opada, kołysze się nad stopą podporową i lekko obraca za nogą; w biegu odbija się w górę
     const yaw = -c * le(.05 + .025 * V, .17, r) * mV * w, rol = c2 * le(.055, .035, r) * mV * w + (1 - w) * Math.sin(s.t * .43 + s.od * 6) * .022, sw = c2 * le(.034, .012, r) * mV * w + (1 - w) * Math.sin(s.t * .43 + s.od * 6) * .03 * (1 - kc), prz = cl(-s.skr * V * .006, -.16, .16) * w;
-    const y = 1.1 - .012 - w * (le(.026 + .016 * Math.min(V, 5), .1 + .004 * V, r) - le(.024 * mV * Math.cos(PI2 * 2 * (p - .31)), -.05 * Math.cos(PI2 * 2 * (p - G.d / 2)), r)) + (1 - w) * Math.sin(s.t * 2) * .006 - .46 * kc - .3 * lad - .06 * bj - bd - Math.max(0, Math.cos(PI2 * (p - (kul > 0 ? .31 : .81)))) * .06 * Math.abs(kul) * w, b0 = B[0];
+    // w chodzie biodro jest tak wysoko, jak pozwala noga podporowa: prawie prosta w połowie kroku, lekko ugięta przy przejmowaniu ciężaru (jak u człowieka)
+    let yc = 1.096; if (w > .01 && r < 1) { let e = 0; for (let j = 0; j < 2; j++) { const f = (p + j * .5) % 1, t = f / G.d; stopa(O, f); const lu = f < G.d ? 0 : Math.min(1, (1 - f) / .16, (f - G.d) / .1) * .1, l = (L1 + L2) * (.991 - .009 * (t < .42 ? Math.sin(PI * t / .42) : 0)); e += Math.exp(-70 * (O.y + Math.sqrt(Math.max(.2, l * l - O.z * O.z)) - B[7].position.y + lu)); } yc = Math.min(1.096, -Math.log(e) / 70 + .004); }
+    const y = le(1.096, le(yc, 1.088 - .1 - .004 * V - .05 * Math.cos(PI2 * 2 * (p - G.d / 2)), r), w) + (1 - w) * Math.sin(s.t * 2) * .006 - .46 * kc - .3 * lad - .06 * bj - bd - Math.max(0, Math.cos(PI2 * (p - (kul > 0 ? .31 : .81)))) * .06 * Math.abs(kul) * w, b0 = B[0];
     b0.position.y += (y - b0.position.y) * k; b0.position.x += (sw - b0.position.x) * k; const e = b0.rotation; e.x += (.05 * r * w - e.x) * k; e.y += (yaw + (u.bdy || 0) * .35 * bj - e.y) * k; e.z += (rol + prz - e.z) * k;
     for (const st of [1, -1]) {
       const lewa = st > 0, f = lewa ? p : (p + .5) % 1; stopa(O, f); const z0 = (lewa ? 1 : -1) * (.035 * (s.od - .5) + .2 * Math.max(kc, bj * .9)), x0 = st * (BX + .05 * kc + .05 * bj + .012), x1 = st * BX * le(.72, .5, r), W2 = w * (1 - .35 * kc), kr = u.lx === undefined ? 0 : 1;
@@ -58,9 +60,9 @@ const Chod = (() => {
   // tułów, głowa i ręce w zwykłym chodzie i biegu; rece: 0 zajęte, 1 obie, 3 tylko lewa
   function gora(u, w, rece) {
     const B = u.bones, s = u.s, { r, c, V, k } = w, W1 = w.w, br = Math.sin(s.t * 2) * .02, g = (i, x, y, z) => { const e = B[i].rotation; e.x += (x - e.x) * k; e.y += (y - e.y) * k; e.z += (z - e.z) * k; };
-    const od = (1 - W1), roz = Math.sin(s.t * .6) * .35 * od, tw = -w.yaw * le(1.9, 2.2, r), px = w.poch + .36 * w.kc + .5 * w.lad; g(1, px + br * .35 * od, tw, -w.rol * .75); g(2, -px * .8 - br * .3, -(w.yaw + tw) * .85 + roz + cl(s.skr * .07, -.3, .3) * W1, -w.rol * .2 + Math.sin(s.t * .9) * .04 * od);
+    const od = (1 - W1), roz = Math.sin(s.t * .6) * .35 * od, tw = -w.yaw * le(1.9, 2.2, r), px = w.poch + .36 * w.kc + .5 * w.lad; g(1, px + br * .35 * od, tw, -w.rol * .75); g(2, -px * .8 - br * .3 + (u.gx || 0), -(w.yaw + tw) * .85 + roz * (u.gx > .1 ? .15 : 1) + cl(s.skr * .07, -.3, .3) * W1, -w.rol * .2 + Math.sin(s.t * .9) * .04 * od);
     if (!rece) return; const a = le(.1 + .13 * V, .7 + .012 * V, r) * W1, lok = le(.2 + .09 * V, 1.45, r) * W1; // ramiona idą przeciwnie do nóg, w biegu łokcie zgięte
-    for (const [i, st] of [[3, 1], [5, -1]]) { if (rece === 3 && i === 5) continue; const f = c * st, prz = Math.max(0, -f), tyl = Math.max(0, f); g(i, f * a * (f > 0 ? .8 : 1.05) - .1 * r * W1 + br * st * od - .55 * w.lad, st * -.22 * r * prz * W1, st * (REKZ + .05 * W1 + .12 * r * W1 + .55 * w.lad + .1 * w.kc)); g(i + 1, -.16 * od - lok - (le(.28, .5, r) * prz - .3 * r * tyl) * W1 - .5 * w.lad - .5 * w.kc, 0, 0); }
+    for (const [i, st] of [[3, 1], [5, -1]]) { if (rece === 3 && i === 5 || (u.zaj || 0) & (i === 3 ? 1 : 2)) continue; const f = c * st, prz = Math.max(0, -f), tyl = Math.max(0, f); g(i, f * a * (f > 0 ? .8 : 1.05) - .1 * r * W1 + br * st * od - .55 * w.lad, st * -.22 * r * prz * W1, st * (REKZ + .05 * W1 + .12 * r * W1 + .55 * w.lad + .1 * w.kc)); g(i + 1, -.16 * od - lok - (le(.28, .5, r) * prz - .3 * r * tyl) * W1 - .5 * w.lad - .5 * w.kc, 0, 0); }
   }
   // w powietrzu: przy wybiciu kolano idzie w górę, w opadaniu nogi szukają ziemi
   function skok(u, dt, v) {

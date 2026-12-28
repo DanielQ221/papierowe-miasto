@@ -57,12 +57,12 @@
   ],
   "foldery": {
     "(główny)": {
-      "pliki": 122,
-      "bajty": 6728292
+      "pliki": 123,
+      "bajty": 6787608
     },
     "akcja": {
       "pliki": 48,
-      "bajty": 2296011
+      "bajty": 2296176
     },
     "android": {
       "pliki": 14,
@@ -101,13 +101,13 @@
       "bajty": 6280350
     },
     "ventura": {
-      "pliki": 34,
-      "bajty": 4567974
+      "pliki": 35,
+      "bajty": 7743981
     }
   },
   "razem": {
-    "pliki": 1141,
-    "bajty": 75507902
+    "pliki": 1143,
+    "bajty": 78743390
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -197,6 +197,7 @@
     "ventura/dane.js",
     "ventura.js",
     "miasto.js",
+    "codzienne.js",
     "world.js",
     "inside.js",
     "leczenie.js",
@@ -238,8 +239,8 @@
     {
       "plik": "index.html",
       "opis": "",
-      "bajty": 53003,
-      "sha256": "313a983fda567eeb57d4cf19e0afbcc88ffb90cd7378e1640a6d29f72be225f7"
+      "bajty": 53080,
+      "sha256": "7249c38d9b550032edd032e544b4a4ae8fc905eec176891fe22d01f0cf525737"
     },
     {
       "plik": "ekran.css",
@@ -298,8 +299,8 @@
     {
       "plik": "learn.js",
       "opis": "Nauka przepisów: znaki, pytania, statystyki. Stan prawny sprawdzony w grudniu 2026.",
-      "bajty": 39024,
-      "sha256": "638a0e90a59dcc9b1d5775daab3cf6633a5ea6fe22c49f0043d40ab064b2c016"
+      "bajty": 39016,
+      "sha256": "4644306b03a35e49b560c96cc70d06bf66b6e18ad2548a6f3bad0dfc3add6535"
     },
     {
       "plik": "scan.js",
@@ -340,26 +341,26 @@
     {
       "plik": "twarz.js",
       "opis": "Realistyczna głowa: czaszka, szczęka, kości policzkowe, nos, usta, uszy i oczy z powiekami. Kształt powstaje z „mięśni” (silnik/skora.js).",
-      "bajty": 18856,
-      "sha256": "eb31aa55ee5bebfd7872be61aebfd1f0d2a318659b5dbf737d9c6497a14effaf"
+      "bajty": 26890,
+      "sha256": "19d41c48b84c69f820c821ee229674de5e92718a8d161074cb91b1b3ae97aae4"
     },
     {
       "plik": "real.js",
       "opis": "Modele w stylu realistycznym: ludzie o dorosłych proporcjach, drzewa z gałęzi, domy i ulica.",
-      "bajty": 45333,
-      "sha256": "dc10dbae65f264d99803ac9744f1251c890e61480ca6b8126ba3723a02fac739"
+      "bajty": 45578,
+      "sha256": "e0eb568fec80adde9ac9059b4f3a4b0a837605904c501111af553334064514df"
     },
     {
       "plik": "chod.js",
       "opis": "Chód, bieg, skok i lądowanie dwunożnych postaci.",
-      "bajty": 12627,
-      "sha256": "7ec578ba1c4960158c14a9a6bb5d6e49d6c822b27fb2d20a4fae7fa38b04c0f3"
+      "bajty": 13229,
+      "sha256": "bf1f10c8077c58b251e0ea2e87761328d704b9a1de5a6189e0c99f78d5369b28"
     },
     {
       "plik": "models.js",
       "opis": "Modele 3D budowane w kodzie: postacie ze szkieletem, zwierzęta, auta, drzewa i budynki.",
-      "bajty": 115257,
-      "sha256": "d5a2b68ed7abcf2ecea00cd464a2b101ea63a0a7f2ee9887a4b8f376e7dfa4dd"
+      "bajty": 116972,
+      "sha256": "28516490a6493ad35e6ef4c6879c3280250917633701e0c7d7291a306d946459"
     },
     {
       "plik": "siadanie.js",
@@ -634,8 +635,8 @@
     {
       "plik": "dom.js",
       "opis": "Dom jak w The Sims: prawdziwe światło każdej lampy, włącznik, drzwi lodówki i szafy oraz jedzenie i picie z ręki.",
-      "bajty": 22677,
-      "sha256": "c673e2887db3bce57c6e96ada3ae3f780b43c61b0108d79e01a534fe0f12b3d7"
+      "bajty": 22792,
+      "sha256": "89c52d3596fc289b5091865c9099be6bd86fcde6569228e6bf464daefacf9011"
     },
     {
       "plik": "stroj.js",
@@ -652,8 +653,8 @@
     {
       "plik": "plac.js",
       "opis": "Place budowy spotykane w świecie: ogrodzenie, buda, robotnicy, koparka, wywrotka, żuraw i betoniarka.",
-      "bajty": 27498,
-      "sha256": "1b1c5a66a62c05fee2be1d59013a7c5336e41e29aefd0221b941355ca655eaf2"
+      "bajty": 27519,
+      "sha256": "62a3190484fd49c9e4a090e7c6e3f687e1fec9906f7528d8ca768d949038e902"
     },
     {
       "plik": "budowy.js",
@@ -670,8 +671,8 @@
     {
       "plik": "zycie.js",
       "opis": "Życie miasta: naturalne gesty, zajęcia mieszkańców, pogawędki z dymkami, parasole i reakcje na gracza.",
-      "bajty": 25312,
-      "sha256": "2d8899d14f148e3c5ba242b14b7c783cb808929dd3e05aaea64f77a0efc3176c"
+      "bajty": 25369,
+      "sha256": "d83523f743faf6d124de16fac1ebf2883a7906cab4e754c95e8a6b4b551c8d13"
     },
     {
       "plik": "poscig.js",
@@ -700,8 +701,8 @@
     {
       "plik": "sound.js",
       "opis": "Wszystkie dźwięki gry powstają w kodzie (WebAudio), bez plików.",
-      "bajty": 44090,
-      "sha256": "26d01cf26a298a0553fd02fcf8cdf3867496df8c2641ed49dfd2f71b0303439c"
+      "bajty": 44215,
+      "sha256": "7d0f0a245c0768f7e5b7e79a80b71d848f3f95035a8577ede61a5dae4e1c1065"
     },
     {
       "plik": "glosy/spis.js",
@@ -724,8 +725,8 @@
     {
       "plik": "dzwiek.js",
       "opis": "Centralny menedżer dźwięku. Decyduje, kto może się odezwać, i umieszcza każdy głos w przestrzeni:",
-      "bajty": 22965,
-      "sha256": "3fff288f32851f9c02bd84d72b7c058e9fc056cb736917842a8fdb6ec87bfa9f"
+      "bajty": 21838,
+      "sha256": "36f3107959b07825fbaa19cfa957be2caf678ff51920f9b51b3af820cda6c924"
     },
     {
       "plik": "kroki.js",
@@ -736,8 +737,8 @@
     {
       "plik": "glosy.js",
       "opis": "Głosy: sto różnych postaci mówi po polsku. Każda osoba dostaje na stałe jeden głos zgodny z wiekiem i płcią,",
-      "bajty": 10644,
-      "sha256": "48d38286926d4539ce1b8a92e8ee0345c87c19d0e1924bc3beb974fa3ee340a8"
+      "bajty": 9954,
+      "sha256": "39f3f82b9e457c57b1ec8322a2731bd7d07481acca8b9b79a1b054a212f24f0e"
     },
     {
       "plik": "regiony.js",
@@ -753,27 +754,33 @@
     },
     {
       "plik": "ventura/dane.js",
-      "opis": "San Ventura: ulice, światła, drzwi, bryły zderzeń, latarnie i spis siatek. Plik składa narzedzia-tworcy/ventura (nie zmieniaj ręcznie).",
-      "bajty": 195551,
-      "sha256": "ea6f64a06249ee612852d37506b71c6373ebb4226aa6e9cd51443ab8cad6c53f"
+      "opis": "San Ventura: ulice, światła, drzwi, bryły zderzeń, latarnie i spis siatek. Plik składa narzedzia-tworcy/miasto (nie zmieniaj ręcznie).",
+      "bajty": 612455,
+      "sha256": "98e64d5ec14acf7d6d6c71071af85a4cd0f5a58a7e67febeaaf93144ec97771d"
     },
     {
       "plik": "ventura.js",
       "opis": "San Ventura: słoneczne miasto nad morzem. Gotowe siatki domów, ulic, plaży i wzgórz wczytują się z folderu ventura/,",
-      "bajty": 46620,
-      "sha256": "806e9c44d8422ea90810d34ddc4399a6c7c7709421a574912cb5410810592383"
+      "bajty": 53652,
+      "sha256": "620e432e1006d5713f27736d33d14c6d54cfebe3507dcfabb12225ca36a0b8e5"
     },
     {
       "plik": "miasto.js",
       "opis": "Życie San Ventury: auta na pasach, światła, przechodnie na chodnikach i pasach, ludzie na plaży i ławkach,",
-      "bajty": 27969,
-      "sha256": "f53a68e839bc5c7d9dadff6ee16d10dc598c3127f4be5705ce041fad0cc99458"
+      "bajty": 34640,
+      "sha256": "b5c9d9621147462fffb81e4ef4714f97d936be0f2d7f86cb8d1d5deae9451822"
+    },
+    {
+      "plik": "codzienne.js",
+      "opis": "Codzienne czynności mieszkańców San Ventury: zakupy, telefon w ręku, torebka, kawa, lody, teczka, spacer z psem, wystawy, zdjęcia, bieganie, sprzątanie, kurier.",
+      "bajty": 36318,
+      "sha256": "6bbf9c0f750c24712756e36b68a3f1401f8b293302fa5025bb0dcd31fb570aa8"
     },
     {
       "plik": "world.js",
       "opis": "Świat bez granic: środek miasta i dookoła kwadraty 224 m, budowane z ziarna, gdy gracz się zbliża.",
       "bajty": 101803,
-      "sha256": "7af3ca5f6b4997928366f6e8c43f86cf2d505d7e36e44e3db6a0c104c0a7e8a5"
+      "sha256": "9468664d5dc756de53dac0138aacc0b557fd040de1f767efaf7b22634d191c7c"
     },
     {
       "plik": "inside.js",
@@ -916,8 +923,8 @@
     {
       "plik": "street.js",
       "opis": "Życie ulicy: potrącenia, karetka i szpital, mandaty, patrole przy drogach, fotoradary oraz rozum przechodniów.",
-      "bajty": 52752,
-      "sha256": "965e7a9c27a1ae8f0ad2d264e7a40fd5ab870113e2244badf5a77165f8f7bb30"
+      "bajty": 52746,
+      "sha256": "5069b4149f9c308a9c316195b67d4a0371c034b3eafc6774eb688b416d4bfbcc"
     },
     {
       "plik": "warsztat.js",
@@ -946,8 +953,8 @@
     {
       "plik": "potracenia.js",
       "opis": "Potrącenia: człowiek leci jak lalka, leży, jęczy i wstaje, a każde zwierzę reaguje po swojemu:",
-      "bajty": 23693,
-      "sha256": "afa1f58abcd013ebfb84dc9280b37f1ba472dcba67b431cd429530651db6ad69"
+      "bajty": 23742,
+      "sha256": "8e345abc911e6bb65fe54415556d5af378ce2f1c5f0f2b56dfe418ab7f950a0f"
     },
     {
       "plik": "reakcje.js",
@@ -982,8 +989,8 @@
     {
       "plik": "game.js",
       "opis": "---------- zapis w przeglądarce ----------",
-      "bajty": 208720,
-      "sha256": "ff8747c8cd1b6b37d2d682bd33aff929f82c5765c746e98a54dfb2bdf542976e"
+      "bajty": 208806,
+      "sha256": "76df326a5d5ecb26c0b0e099351b84e0d3a359eee155fe07988ab974465ccaac"
     },
     {
       "plik": "akcja/akcja.js",
@@ -994,8 +1001,8 @@
     {
       "plik": "akcja/bron.js",
       "opis": "Tryb 18+, część 1: broń. Modele zbudowane z brył, trzymanie w dłoniach, celowanie, odrzut, przeładowanie,",
-      "bajty": 29742,
-      "sha256": "f3834dd1400adb699abb9cb9195f02a5573e162e742e851cc431e0d0b89e6962"
+      "bajty": 29853,
+      "sha256": "cf12580963284289984cba0f543616b3b89f7b3cc15474a9e86943f65d4c1513"
     },
     {
       "plik": "akcja/chaos.js",
@@ -1048,8 +1055,8 @@
     {
       "plik": "akcja/walka.js",
       "opis": "Tryb 18+, część 2: walka. Lot pocisków i odłamków, trafienia w ludzi, auta i mury, krew, ogień, wybuchy,",
-      "bajty": 58851,
-      "sha256": "ae684ef144b32eb35dd792252b243879458fc48d42dbf4ced8b0e58d5fc795c6"
+      "bajty": 58905,
+      "sha256": "37399d11febd2932f0fe34021b83354ee2043ebae3ec462608781285d3454158"
     },
     {
       "plik": "akcja/zlecenia.js",
