@@ -48,7 +48,7 @@ body.car.joy #padH{left:146px;right:auto}html:not(.mouse) body.car.joy:not(.lewa
 /* tablet i komputer: większe, ale dalej przy krawędziach */
 @container app (min-width:900px) and (min-height:620px){#lewo{top:14px;left:14px;gap:8px;right:240px}#prawo{top:14px;right:14px;gap:6px}#map{width:168px;height:168px}#rzad button{width:48px;height:48px}#rzad #card.mini{height:48px;line-height:38px}#rzad svg.i{width:25px;height:25px}#say{font-size:18px;padding:9px 16px;max-width:min(560px,100%)}#task{font-size:17px;min-height:38px;max-width:420px}#gw svg{width:27px;height:27px}#wallet{font-size:17px;min-height:32px}#needs button{width:34px;height:34px}#needs svg.i{width:17px;height:17px}#acts button{min-height:54px;font-size:18px}}
 /* wąski telefon w pionie */
-@container app (max-width:599px){#lewo{right:136px}#say,#task{max-width:min(420px,calc(100cqw - 150px))}#map{width:98px;height:98px}#wallet{font-size:12.5px;padding:1px 8px}#needs{flex-wrap:wrap;justify-content:flex-end;max-width:92px}.car:not(.joy) #padH{right:14px;bottom:164px}}
+@container app (max-width:599px){#lewo{right:152px}#say,#task{max-width:min(420px,calc(100cqw - 172px))}#map{width:98px;height:98px}#wallet{font-size:12.5px;padding:1px 8px}#needs{flex-wrap:wrap;justify-content:flex-end;max-width:92px}.car:not(.joy) #padH{right:14px;bottom:164px}}
 @container app (max-width:380px){#lewo{right:120px}#say{font-size:14px}#padL{grid-template-columns:62px 62px}#padL b{width:62px}#padR b{width:68px}}
 /* gdy na dole coś się wybiera, przyciski sterowania ustępują miejsca */
 #ui:has(#pie:not([hidden])) #acts{visibility:hidden}
