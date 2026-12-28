@@ -53,6 +53,7 @@ Moduły dostają wspólny obiekt `api` z `game.js` (w testach `window.gra.api`):
 | --- | --- |
 | `grafika.js`, `tex.js`, `tex/` | światło, niebo, materiały, tekstury |
 | `obraz.js` | efekty obrazu na mocnym sprzęcie: poświata, odbicia, cienie w zakamarkach. Poziom z `Jakosc.q.post` |
+| `codzienne.js` | role i codzienne czynności przechodniów San Ventury, przedmioty w dłoniach, parasole |
 | `chod.js`, `kroki.js` | ruch ludzi z krokiem dopasowanym do prędkości, stawy skokowe, odgłosy kroków |
 | `wnetrza.js` | meble i towary sklepów, plany pomieszczeń |
 | `misje.js` | drugi rozdział fabuły i dekoracje festiwalu w parku |

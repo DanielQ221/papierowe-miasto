@@ -1,6 +1,6 @@
 # Znane błędy i ograniczenia
 
-Stan na wersję 6.0. Błędów, które zatrzymują grę, nie znaleziono. W 6.0: długie gry w obu trybach, losowa jazda po San Venturze i starych krainach, wejście do dziesięciu budynków miasta, pościg policji, wczytanie zapisu z 5.0. W 5.0: po 7 minut ciągłej gry w obu trybach bez błędu, przejście starych i nowych misji, wszystkie skoki, lunety i kredki, wczytanie zapisu z 4.2. W 4.2: po 9 minut ciągłej gry w obu trybach, przejście nowych misji, wszystkie rodzaje wnętrz i krain. W 4.1: cztery długie gry po 3–4 minuty w obu trybach i przejście wszystkich krain. W 4.0: 70 minut symulacji z różną liczbą mieszkańców i po 12 minut ciągłej gry w każdym trybie. Szczegóły są w `RAPORT-4.0.md`.
+Stan na wersję 6.1. Błędów, które zatrzymują grę, nie znaleziono. W 6.1: wejście do wszystkich 71 rodzajów budynków, dojście do 399 drzwi, około godziny losowej jazdy po całym mieście, długie gry w obu trybach i na trzech poziomach grafiki, wczytanie zapisu z 6.0. W 6.0: długie gry w obu trybach, losowa jazda po San Venturze i starych krainach, wejście do dziesięciu budynków miasta, pościg policji, wczytanie zapisu z 5.0. W 5.0: po 7 minut ciągłej gry w obu trybach bez błędu, przejście starych i nowych misji, wszystkie skoki, lunety i kredki, wczytanie zapisu z 4.2. W 4.2: po 9 minut ciągłej gry w obu trybach, przejście nowych misji, wszystkie rodzaje wnętrz i krain. W 4.1: cztery długie gry po 3–4 minuty w obu trybach i przejście wszystkich krain. W 4.0: 70 minut symulacji z różną liczbą mieszkańców i po 12 minut ciągłej gry w każdym trybie. Szczegóły są w `RAPORT-4.0.md`.
 
 ## Do sprawdzenia lub poprawy
 
@@ -22,6 +22,9 @@ Stan na wersję 6.0. Błędów, które zatrzymują grę, nie znaleziono. W 6.0: 
 | 13 | Przez okna nowych aut nie widać kierowcy, bo szyby są ciemne | mała | `zasoby.js` |
 | 15 | San Ventura jest skończonym miastem, a nie krainą bez końca. Dalej jedzie się autobusem albo przez mapę | mała | `ventura.js` |
 | 16 | Pociąg, ekipa, dzielnice i większość misji są w starych krainach, nie w San Venturze | średnia | `krainy.js`, `watki.js` |
+| 17 | Na skrzyżowaniu dwa auta sterowane przez grę czasem na chwilę się dotykają (poniżej 0,3 % pomiarów) | mała | `przed` w `miasto.js` |
+| 18 | Do części sklepów trzeba podejść bliżej drzwi, bo przed wejściem stoi drzewo albo latarnia | mała | `ventura/dane.js` |
+| 19 | Przechodnie wracają do San Ventury dopiero blisko gracza. Z wysokiego punktu dalekie ulice są puste | mała | `nowyPieszy` w `miasto.js` |
 
 ## Ograniczenia, z którymi trzeba się liczyć
 
@@ -30,7 +33,7 @@ Stan na wersję 6.0. Błędów, które zatrzymują grę, nie znaleziono. W 6.0: 
 - **Programu dla Windows nie uruchomiono na prawdziwym Windows.** Instalator i odinstalowanie działają w wine. Sama gra działa w tej samej powłoce Electron na Linuksie. W wine Electron zatrzymuje się na utworzeniu nawet pustego okna, więc tam nie dało się jej obejrzeć.
 - **Instalator nie ma płatnego podpisu**, więc Windows może pokazać ostrzeżenie SmartScreen. Trzeba wybrać „Więcej informacji”, a potem „Uruchom mimo to”.
 - **Gra razem poza artefaktem** potrzebuje publicznego serwera PeerJS. W sieciach z mocną zaporą połączenie może się nie udać.
-- **Gra razem między dwoma prawdziwymi urządzeniami** nie była sprawdzana w wersjach 4.0, 4.1, 4.2, 5.0 i 6.0. Działa między dwiema przeglądarkami na jednym komputerze, przez lokalny serwer (`razem.js`).
+- **Gra razem między dwoma prawdziwymi urządzeniami** nie była sprawdzana w wersjach od 4.0 do 6.1. Działa między dwiema przeglądarkami na jednym komputerze, przez lokalny serwer (`razem.js`).
 - **Sklep Play** wymaga konta dewelopera i ręcznego wysłania pliku AAB.
 - **GitHub nie przyjmie plików powyżej 100 MB**, dlatego instalatora nie ma w repozytorium.
 - Pamięć przeglądarki przy 200 mieszkańcach to około 340 MB i nie rośnie z czasem.
@@ -42,5 +45,5 @@ Stan na wersję 6.0. Błędów, które zatrzymują grę, nie znaleziono. W 6.0: 
 - „nalot brak” w `c2.js` oraz odrzucone połączenia do `appassets.androidplatform.net` w dzienniku sieci.
 - Brak budynków na zrzucie, gdy test nie wywołał `World.update`.
 
-## Błędy naprawione w 6.0, 5.0, 4.2, 4.1, 4.0, 3.1 i 3.0
+## Błędy naprawione w 6.1, 6.0, 5.0, 4.2, 4.1, 4.0, 3.1 i 3.0
 Lista jest w `CHANGELOG.md`.

@@ -1,0 +1,5 @@
+// j6: szybki obrót kamery w grze (120°/0,25 s) i liczby trójkątów w kilku miejscach; ARG x,z;...
+for(let i=0;i<200&&!Ventura.gotowe;i++)await new Promise(r=>setTimeout(r,100));
+const Y=gra.you,O=5376,out=[];Life.d.t=(globalThis.__h||12)*60;const I=gra.ren.info;I.autoReset=false;let i=0;
+for(const q of ARG.split(';')){const [x,z,g]=q.split(',').map(Number);if(g)Life.d.t=g*60;Object.assign(Y,{x:O+x,z:O+z,sy:undefined,y:0,yaw:0,h:0});for(let k=0;k<3;k++){K(40);await new Promise(r=>setTimeout(r,200))}let mt=0,mc=0,w=0,mw=0;for(let a=0;a<8;a++){Y.yaw=a*Math.PI/4;K(4);I.reset();R();const n=I.render;mt=Math.max(mt,n.triangles);mc=Math.max(mc,n.calls)}for(let k=0;k<40;k++){const t=performance.now();gra.tick(1/30);const d=performance.now()-t;w+=d;mw=Math.max(mw,d)}out.push([x,z,g||12,'trójkąty tys.',Math.round(mt/1000),'rysowań',mc,'logika ms',+(w/40).toFixed(1),+mw.toFixed(0),'pieszych',Miasto.piesi.length,'aut',gra.rides.length]);if(i<4){for(let a=0;a<4;a++){Y.yaw+=.52;K(1)}await S(i)}i++}
+return out.map(q=>q.join(' ')).join('\n')

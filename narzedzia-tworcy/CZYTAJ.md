@@ -63,7 +63,12 @@ W poleceniach działają: `E(funkcja)` wykonuje kod w grze, `out(...)` pokazuje 
 
 Sceny wersji 6.0 leżą w `testy/sceny60/`. Uruchamia je `node sc.js tryb styl scena.js nazwa W H` ze zmienną `D` wskazującą folder gry (na przykład `ARG=12 D=… node sc.js 0 sa sceny60/v20.js widok 700 400`). Najważniejsze: `v12`–`v13` jazda, `v14` uszkodzenia, `v29` wnętrza San Ventury, `v30` pościg, `v31` stare krainy, `v33` długa losowa jazda, `v36` czapki i kaski. `program-pc.js` uruchamia program na komputer i robi zrzut.
 
+Sceny wersji 6.1 leżą w `testy/sceny61/`. Uruchamia je `bash zr.sh kolumny tryb styl scena.js nazwa W H zrzuty…` (na przykład `ARG=m bash zr.sh 2 0 sa j11.js ruch 800 380 0 1`). Najważniejsze: `s1` długa stabilność, `mig` wczytanie zapisu z 6.0, `j2` losowa jazda po całym mieście, `j6` trójkąty i czas klatki, `j9`, `j9d`, `j9f` mapa i drzwi, `j11` ruch uliczny, `j12` sami dorośli w 18+ i policja bez dodatków, `c1`–`c4` codzienne czynności, `f1`–`f4` twarze, `r1`–`r3` ubrania.
+
 Pozostałe pliki to jednorazowe próby z poprzednich wersji. Część z nich może już nie pasować do gry.
+
+## Miasto (`miasto/`)
+Generator San Ventury. `wszystko.sh` bierze pliki z gałęzi `godot`, nakłada zmiany wersji 6.1 (`lata1`–`lata3`, `nowe.gd`), buduje miasto w programie Godot 4.8 i zapisuje gotowe siatki, wysokości i dane do `ventura/`. Przed startem ustaw zmienne: `ROB` (folder roboczy z podfolderem `gen`, a w nim kopia tych plików i folderu `godot`), `ZRODLO` (folder `godot` z gałęzi `godot`), `GRA` (folder gry) i `GODOT` (program). Sama gra nie potrzebuje Godota.
 
 ## Głosy (`glosy/`)
 Skrypty, które nagrały głosy programem Piper. Głosy gosia, darkman i mc_speech pobiera się osobno. `dialogi.json` zawiera wszystkie kwestie.

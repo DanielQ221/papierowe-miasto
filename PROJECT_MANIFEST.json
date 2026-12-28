@@ -1,23 +1,23 @@
 {
   "nazwa": "LITTLE CITY: SAN VENTURA",
-  "wersja": "6.0",
-  "data": "2026-12-27",
+  "wersja": "6.1",
+  "data": "2026-12-28",
   "repozytorium": "https://github.com/DanielQ221/papierowe-miasto",
   "galaz": "main",
   "poprzednia_stabilna": {
-    "wersja": "5.0",
-    "commit": "7aac627"
+    "wersja": "6.0",
+    "commit": "68738d4"
   },
   "platformy": {
     "przegladarka": "WebGL 2, Chrome, Edge, Firefox, Safari",
     "android": {
       "id": "app.wonderdoodle.game",
-      "versionCode": 17,
+      "versionCode": 18,
       "minSdk": 26,
       "targetSdk": 36
     },
     "windows": {
-      "wersja": "6.0.0",
+      "wersja": "6.1.0",
       "electron": "45.8.2",
       "instalator": "NSIS",
       "system": "Windows 10 lub nowszy, 64 bity"
@@ -56,9 +56,13 @@
     "ZASOBY.md"
   ],
   "foldery": {
+    "narzedzia-tworcy": {
+      "pliki": 670,
+      "bajty": 1215205
+    },
     "(główny)": {
       "pliki": 123,
-      "bajty": 6787608
+      "bajty": 6794623
     },
     "akcja": {
       "pliki": 48,
@@ -79,10 +83,6 @@
     "lib": {
       "pliki": 9,
       "bajty": 829921
-    },
-    "narzedzia-tworcy": {
-      "pliki": 619,
-      "bajty": 1075325
     },
     "pc": {
       "pliki": 6,
@@ -106,8 +106,8 @@
     }
   },
   "razem": {
-    "pliki": 1143,
-    "bajty": 78743390
+    "pliki": 1194,
+    "bajty": 78890285
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -239,8 +239,8 @@
     {
       "plik": "index.html",
       "opis": "",
-      "bajty": 53080,
-      "sha256": "7249c38d9b550032edd032e544b4a4ae8fc905eec176891fe22d01f0cf525737"
+      "bajty": 53152,
+      "sha256": "037331d4e168969bbc38968bb5132d6a9eb3b12b9284ddf287d519a9ff5ee7bd"
     },
     {
       "plik": "ekran.css",
@@ -263,8 +263,8 @@
     {
       "plik": "dorosli.js",
       "opis": "Tryb 18+: osobna gra dla dorosłych. Domyślnie jest wyłączony, a otwiera go PIN ustawiony przez dorosłego.",
-      "bajty": 11690,
-      "sha256": "9281da2fc242685f091e3859f43c8944d03efb6f6627471e51b860ea09dc7803"
+      "bajty": 11825,
+      "sha256": "4a9639911d8a11c609b202692fef7b470faf87c05cc2a94de415167260be8b9b"
     },
     {
       "plik": "poziomy.js",
@@ -347,8 +347,8 @@
     {
       "plik": "real.js",
       "opis": "Modele w stylu realistycznym: ludzie o dorosłych proporcjach, drzewa z gałęzi, domy i ulica.",
-      "bajty": 45578,
-      "sha256": "e0eb568fec80adde9ac9059b4f3a4b0a837605904c501111af553334064514df"
+      "bajty": 46291,
+      "sha256": "8657a0256cb17029792975250d547617e22218f3c3f44bcd409b5052a752d3c6"
     },
     {
       "plik": "chod.js",
@@ -767,8 +767,8 @@
     {
       "plik": "miasto.js",
       "opis": "Życie San Ventury: auta na pasach, światła, przechodnie na chodnikach i pasach, ludzie na plaży i ławkach,",
-      "bajty": 34640,
-      "sha256": "b5c9d9621147462fffb81e4ef4714f97d936be0f2d7f86cb8d1d5deae9451822"
+      "bajty": 35774,
+      "sha256": "401b1c158ff3d89a16f1c55a57ad5e6215ba3bbe3d6d175dd7fc79507666ff8a"
     },
     {
       "plik": "codzienne.js",
@@ -797,8 +797,8 @@
     {
       "plik": "life.js",
       "opis": "Życie w bajce: potrzeby, plecak, monety, przyjaźnie, ogródek, gotowanie, praca, dom i skarby.",
-      "bajty": 88575,
-      "sha256": "1257d8f9219d38edb659add55fe536c09dca2b70bcc3cb71723a10e72ccabd82"
+      "bajty": 88773,
+      "sha256": "b42d6c04ec8d55f3f60b6110f0c22ca8027f4e08440591c7caf972322bbead05"
     },
     {
       "plik": "umiejetnosci.js",
@@ -839,8 +839,8 @@
     {
       "plik": "city.js",
       "opis": "Dorosłe życie miasta: telefon, praca w terenie, budowa, domy, auta, ubrania i policja.",
-      "bajty": 80661,
-      "sha256": "3a59e086846a90c1396b8081ebd1dfed143bee94da373f6f305491af0ac78dbc"
+      "bajty": 81159,
+      "sha256": "a48ffe884abfd992e193c0c8d489bb7fa4777db526cd21246156bc4eade78c83"
     },
     {
       "plik": "zajecia.js",
@@ -989,8 +989,8 @@
     {
       "plik": "game.js",
       "opis": "---------- zapis w przeglądarce ----------",
-      "bajty": 208806,
-      "sha256": "76df326a5d5ecb26c0b0e099351b84e0d3a359eee155fe07988ab974465ccaac"
+      "bajty": 209373,
+      "sha256": "1af8da4a2b3f87319024e379042da699eee686493d789b33d90eb0b898dd1aac"
     },
     {
       "plik": "akcja/akcja.js",
@@ -1068,7 +1068,7 @@
       "plik": "android/app/build.gradle",
       "opis": "klucz do podpisu trzymaj poza repozytorium: android/klucz.properties (plik, haslo, alias)",
       "bajty": 2120,
-      "sha256": "6b0d5af653376766fd0d0770ad8bfc1e88ea131e7a58afb80dad8d3f7f07ad1d"
+      "sha256": "2670d81e3447ee8bb8b0a261972cca5c4548ae4ed52415fee16135146a130f00"
     },
     {
       "plik": "pc/main.js",

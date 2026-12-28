@@ -57,7 +57,7 @@ const Dorosli = (() => {
   // ---------- wspólny wygląd obu trybów ----------
   // obraz, dźwięk, sterowanie i wygląd bohatera są wspólne; osobne jest tylko to, co dotyczy samej rozgrywki
   const SWOJE = /^(przepisy|needs|crime|zd|help|day)$/, js = k => { try { return JSON.parse(czyt(k)) || {}; } catch { return {}; } };
-  function ustaw() { let z = js('pm-set'); if (!on) return z; const o = js('pm18-set'); if (!Object.keys(z).length) return o; if (!z.v30) z = { ...z, v30: 1, styl: z.styl === 'rys' ? 'rys' : 'sa' }; for (const k in z) if (!SWOJE.test(k)) o[k] = z[k]; return o; }
+  function ustaw() { let z = js('pm-set'); if (!on) return z; const o = js('pm18-set'); if (!Object.keys(z).length) return o; if (!z.v61) z = { ...z, v30: 1, v60: 1, v61: 1, styl: z.styl === 'plusz' ? 'plusz' : 'sa', post: 'sa' }; for (const k in z) if (!SWOJE.test(k)) o[k] = z[k]; return o; }
   function zapiszUstaw(s) { pisz(on ? 'pm18-set' : 'pm-set', JSON.stringify(s)); if (!on) return; const z = js('pm-set'); for (const k in s) if (!SWOJE.test(k)) z[k] = s[k]; pisz('pm-set', JSON.stringify(z)); }
   // bohater z trybu zwykłego przechodzi do 18+ w tym samym wyglądzie; zmieniony tylko tutaj zostaje, dopóki tamten się nie zmieni
   const dorosly = L => L && L.style === 'kitki' ? { ...L, style: 'kucyk' } : L;
@@ -73,11 +73,11 @@ const Dorosli = (() => {
   return { DZIECI, get on() { return on; }, PRE: on ? 'pm18-' : 'pm-', menu, wejdz, wyjdz, jest, wczytaj, ustaw, zapiszUstaw, wyglad, ludzie, imie: n => on && IMIE[n] || n, mowa: n => MOWA[n], gotowe: () => !!dane().pin, init(w) { okno = w; }, skrot };
 })();
 // Styl zapisany w ustawieniach: 'sa' realistyczny, 'plusz' pluszowy (dla dzieci), 'real' bajkowy (dotychczasowy), 'rys' rysunkowy.
-const REAL = (() => { try { const q = Dorosli.ustaw(); return q.v30 ? q.styl === 'sa' || q.styl === 'plusz' : q.styl !== 'rys'; } catch { return true; } })();
+const REAL = (() => { try { const q = Dorosli.ustaw(); return !q.v61 || (q.v30 ? q.styl === 'sa' || q.styl === 'plusz' : q.styl !== 'rys'); } catch { return true; } })();
 // Styl pluszowy: ta sama budowa ciała co w realistycznym, ale grube, miękkie sylwetki, guziki zamiast oczu i filc na wszystkim.
 const PLUSZ = REAL && Dorosli.ustaw().styl === 'plusz';
 // Wygląd ludzi jest osobno od grafiki świata. Od wersji 6.0 domyślnie są realistyczni, a bajkowych wybiera się w ustawieniach grafiki.
-// post: 'sa' (realistyczni) albo 'bajka'; v60: gracz grał już w 6.0, więc jego wybór się liczy. W stylu pluszowym ludzie są pluszowi.
-const LU = PLUSZ || REAL && (q => !q.v60 || q.post === 'sa')(Dorosli.ustaw());
+// post: 'sa' (realistyczni) albo 'bajka'; v61: gracz grał już w 6.1, więc jego wybór się liczy; pierwsze uruchomienie 6.1 raz ustawia realistyczny świat i ludzi (styl pluszowy zostaje). W stylu pluszowym ludzie są pluszowi.
+const LU = PLUSZ || REAL && (q => !q.v61 || q.post === 'sa')(Dorosli.ustaw());
 // świat w naturalnych barwach: trawa i liście bez neonu, spokojniejszy piasek i asfalt (razem z realistycznymi postaciami)
 const NAT = LU && !PLUSZ;

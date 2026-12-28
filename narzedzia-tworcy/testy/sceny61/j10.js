@@ -1,0 +1,6 @@
+// j10: farma, kemping, jezioro, góry; prędkość aut na autostradzie
+for(let i=0;i<200&&!Ventura.gotowe;i++)await new Promise(r=>setTimeout(r,100));
+const Y=gra.you,O=5376,V=Ventura.V,k=gra.keys,out={};HUD(0);Life.d.t=12*60;let i=0;
+for(const [n,x,z] of [['farma',V.farma.x,V.farma.z],['kemping',V.kemping.x,V.kemping.z],['jezioro',V.jezioro[0],V.jezioro[2]+ (V.jezioro[3]||30)+6]]){Object.assign(Y,{x:O+x,z:O+z,sy:undefined,y:0,yaw:n==='jezioro'?Math.PI:2.4});for(let a=0;a<3;a++){K(40);await new Promise(r=>setTimeout(r,250))}for(let a=0;a<60;a++){k.add('ArrowUp');K(1)}k.clear();K(10);out[n]=[+(Y.x-O).toFixed(0),+(Y.z-O).toFixed(0),+(Y.sy??World.y(Y.x,Y.z)).toFixed(1),Y.wet?1:0];R();await S(i++)}
+const L=[];for(const s of V.odcinki)if(s.p&&Ventura.limit(s.p[0][0]+O,s.p[0][2]+O)>=100)L.push(s);out.auto=L.length;if(L.length){const s=L[L.length>>1],p=s.p[s.p.length>>1],q=s.p[(s.p.length>>1)-1]||s.p[0];Object.assign(Y,{x:O+p[0]+14,z:O+p[2]+14,sy:undefined,y:0,yaw:Math.atan2(p[0]-q[0],p[2]-q[2])});const v=[];for(let a=0;a<40;a++){K(30);for(const r of gra.traffic)if(Ventura.limit(r.x,r.z)>=100&&r.v)v.push(r.v*3.6|0)}v.sort((a,b)=>a-b);out.autostrada={probek:v.length,med:v[v.length>>1],max:v[v.length-1]};R();await S(3)}
+return JSON.stringify(out)

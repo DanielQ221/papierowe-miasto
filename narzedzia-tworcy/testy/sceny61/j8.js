@@ -1,0 +1,2 @@
+for(let i=0;i<200&&!Ventura.gotowe;i++)await new Promise(r=>setTimeout(r,100));
+const Y=gra.you,O=5376;Life.d.t=12*60;Object.assign(Y,{x:O-60,z:O+10,sy:undefined,y:0,yaw:-1.57,h:-1.57});K(60);gra.api.city().ustawCel(O+260,O-396,'x');K(50);R();await S(0);Y.yaw=.8;K(40);R();await S(1);const r=City.spawn('sedan','#3f8fd2',Y.x+2,Y.z-6,-1.57,'',{ok:1});r.own='t';r.siln=1;gra.api.wAucie(r);K(80);R();await S(2)

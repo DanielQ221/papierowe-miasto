@@ -1,0 +1,3 @@
+// j5: prawdziwa kamera gry za plecami gracza. ARG x,z,yaw;...
+for(let i=0;i<200&&!Ventura.gotowe;i++)await new Promise(r=>setTimeout(r,100));
+const Y=gra.you,O=5376;HUD(0);Life.d.t=11*60;let i=0;for(const q of ARG.split(';')){const [x,z,yaw]=q.split(',').map(Number);Object.assign(Y,{x:O+x,z:O+z,sy:undefined,y:0,yaw,h:yaw});for(let k=0;k<3;k++){K(40);Y.yaw=yaw;await new Promise(r=>setTimeout(r,250))}K(5);R();await S(i++)}

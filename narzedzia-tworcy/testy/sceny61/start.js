@@ -1,0 +1,2 @@
+(async()=>{const [b,p]=await require('./lib2')({width:900,height:420},true,'');await p.evaluate(()=>document.getElementById('play').click());for(let i=0;i<7;i++){await p.waitForTimeout(i?1500:700);console.log(JSON.stringify(await p.evaluate(()=>({T:+gra.T.toFixed(2),piesi:Miasto.piesi.length,wid:Miasto.piesi.filter(n=>n.g.visible).length,bl:Miasto.piesi.filter(n=>Math.hypot(n.x-gra.you.x,n.z-gra.you.z)<60).length,auta:gra.rides.filter(r=>r.npc).length,gfx:Jakosc.q.nazwa||Jakosc.poziom}))))}
+await p.screenshot({path:'start_7.jpg',type:'jpeg',quality:80});await b.close()})()

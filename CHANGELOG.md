@@ -2,6 +2,34 @@
 
 Wszystko na tej liście jest zrobione i działa w grze. Rzeczy tylko zaplanowane są w `ROADMAP.md`.
 
+## 6.1 (28 grudnia 2026)
+
+**Większe San Ventura**
+- Miasto ma 90 kwartałów zamiast 24 i 21 km ulic zamiast 7. Doszły: śródmieście z wieżowcami, spokojne osiedla z domami i ogródkami, dzielnica sklepów, magazyny z kontenerami, strefa fabryk i autostrada.
+- Za miastem są farma, camping, jezioro i sześć stacji paliw.
+- 399 drzwi, do których można wejść. Mapa i trasa do celu obejmują całe miasto.
+- Na autostradzie auta rozpędzają się do około 90 km/h, w mieście jadą wolniej. Przed skrzyżowaniem hamują i uważają na auto, które już skręca.
+
+**Koniec z okrzykami przy uderzeniach**
+- Zwykłe uderzenie, upadek i stłuczka nie mają już żadnej wypowiedzi. Tylko przy ciężkim urazie słychać krótki jęk bez słów, najwyżej raz na 14 sekund w całej okolicy.
+
+**Ludzie z codziennym życiem**
+- Na ulicy jest więcej osób, a im mocniejszy sprzęt, tym więcej.
+- Ludzie noszą zakupy, torebki, plecaki i teczki, patrzą w telefon, dzwonią, piją kawę, robią zdjęcia, biegają, zamiatają i roznoszą paczki. Starsi chodzą z laską. W deszczu otwierają parasole. Policja ma tylko policyjne wyposażenie.
+- Chodzą w parach i rozmawiają, zatrzymują się przy wystawach, siadają na ławkach.
+- Dzieci jest wśród przechodniów mniej niż dorosłych, a wieczorem wcale. W trybie 18+ są sami dorośli.
+
+**Ruchome twarze**
+- Ludzie mrugają, wodzą wzrokiem, poruszają ustami przy mówieniu, uśmiechają się, dziwią, boją i złoszczą.
+
+**Naturalniejsze postacie**
+- Chód ma prawdziwe ugięcie kolan i pracę bioder. Rękaw płaszcza nie rozciąga się już między ręką a biodrem, a nogawki nie przebijają płaszcza.
+
+**Poprawki**
+- Po aktualizacji gracz zaczyna na promenadzie San Ventury w stylu realistycznym. Pieniądze, auta i postępy zostają. Kto wybrał styl pluszowy, dalej go ma, a bajkowe postacie można włączyć w ustawieniach.
+- Numer wersji widać na ekranie startowym.
+- Żółta strzałka nad celem nie ucieka poza górną krawędź ekranu.
+
 ## 6.0 (27 grudnia 2026)
 
 **Nowa nazwa: LITTLE CITY: SAN VENTURA**

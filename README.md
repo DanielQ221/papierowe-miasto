@@ -1,6 +1,6 @@
 # LITTLE CITY: SAN VENTURA
 
-Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście nad morzem, a dalej są kolejne krainy bez końca. Można jeździć, pracować, budować dom, dodawać własne rysunki i uczyć się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 6.0. Wcześniej gra nazywała się Wonderdoodle.
+Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście nad morzem, a dalej są kolejne krainy bez końca. Można jeździć, pracować, budować dom, dodawać własne rysunki i uczyć się polskich przepisów ruchu drogowego. Działa w przeglądarce, na Androidzie i na Windows. Wersja 6.1. Wcześniej gra nazywała się Wonderdoodle.
 
 | Dokument | Co w nim jest |
 | --- | --- |
@@ -15,7 +15,7 @@ Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście na
 | [CHANGELOG.md](CHANGELOG.md), [KNOWN_BUGS.md](KNOWN_BUGS.md), [ROADMAP.md](ROADMAP.md) | historia, znane błędy, plan |
 | [PROJECT_MANIFEST.json](PROJECT_MANIFEST.json) | wersje, zależności i sumy najważniejszych plików |
 
-- San Ventura: miasto nad morzem z plażą, promenadą, molem, palmami, sklepami z oświetlonymi wystawami, wieżowcami i wzgórzami. Jeżdżą po nim auta zgodnie z pasami i światłami, a ludzie chodzą chodnikami, siedzą na ławkach i opalają się na plaży.
+- San Ventura: duże miasto nad morzem, 90 kwartałów i 21 km ulic. Ma plażę, promenadę, molo, śródmieście z wieżowcami, spokojne osiedla, magazyny, strefę fabryk, autostradę, a za miastem farmę, camping i jezioro. Jeżdżą po nim auta zgodnie z pasami i światłami, a ludzie chodzą chodnikami, siedzą na ławkach i opalają się na plaży.
 - Świat bez granic: stare miasto i kolejne krainy bez końca, między innymi Stare Miasto, Park miejski, Kolorowe Osiedle, Kraina Czarów, Cukierkowo, dżungla, jesienny las, kwitnące wiśnie, plaża, góry, śnieg, pustynia, safari, zamek i wesołe miasteczko. W świecie czekają niespodzianki, na przykład wrak statku i latający spodek.
 - Własny dom: ponad 100 mebli do kupienia, przestawiania i malowania, tapety, powiększanie i ogródek. Lampy naprawdę świecą, każdą można włączyć i wyłączyć osobno. W szafie wiszą kupione ubrania, a lodówka się otwiera i ma w środku jedzenie. Postać je kanapkę, płatki łyżką i pije z butelki albo kubka.
 - Do prawie każdego budynku można wejść: sklep, szkoła, szpital, poczta, straż, biblioteka, zamek i domki w muchomorach.
@@ -29,7 +29,7 @@ Gra 3D z otwartym światem. Zaczyna się w San Venturze, słonecznym mieście na
 - Praca: kurier, taksówkarz, kierowca autobusu, pomoc drogowa, transport, targ, mechanik, zarządca domów, operator dźwigu, strażak i policjant. Do tego kurs jazdy, próby na czas, wycieczki, zdjęcia, pływanie i ryby. Zajęcie można przerwać i dokończyć później.
 - Ustawienia rozgrywki: siedem trybów gry, trzy trudności i 124 opcje na trzech poziomach albo z dokładną liczbą. Lista: [USTAWIENIA.md](USTAWIENIA.md).
 - Świadkowie i zgłoszenia: policja wie tylko to, co ktoś zobaczył i jej przekazał.
-- Mieszkańcy z charakterem, pamięcią, planem dnia i własnymi potrzebami.
+- Mieszkańcy z charakterem, pamięcią, planem dnia i własnymi potrzebami. Na ulicy robią zwykłe rzeczy: niosą zakupy i torebki, patrzą w telefon, piją kawę, biegają, sprzątają, roznoszą paczki i chronią się przed deszczem pod parasolem.
 - Zapis w sześciu miejscach, szybki zapis i kopie zapasowe.
 - Widok zza pleców, z kabiny auta albo z oczu postaci.
 - Działki i budowa: kupujesz działkę, projektujesz dom, willę, blok albo wieżę i stawiasz piętra dźwigiem.
@@ -125,7 +125,8 @@ Biblioteki i krój pisma w `lib/` mają własne licencje: `lib/LICENCJE.txt`.
 | `game.js` | ruch, sterowanie, kamera i zadania |
 | `ventura.js`, `miasto.js`, `ventura/` | San Ventura: wygląd miasta, ruch uliczny i przechodnie, siatki i tekstury |
 | `silnik/handling.js` | silnik, biegi, opony i dane jazdy każdego auta |
-| `twarz.js` | realistyczne twarze, fryzury i zarost |
+| `twarz.js` | realistyczne twarze, fryzury, zarost i mimika |
+| `codzienne.js` | codzienne czynności ludzi na ulicy: zakupy, telefon, kawa, praca |
 | `silnik/` | silnik: rdzeń, kolizje, pojazdy, ragdoll, animacje, przedmioty, zniszczenia, zderzenia, nawierzchnie, scena (opis w `SILNIK.md`) |
 | `world.js` | krainy, teren, niebo i zwierzęta |
 | `models.js` | postacie, rośliny i animacje |

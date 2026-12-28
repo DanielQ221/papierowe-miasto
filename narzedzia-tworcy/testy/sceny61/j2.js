@@ -1,0 +1,14 @@
+// j2: robot prowadzi auto gracza klawiszami po trasach z mapy; ARG: ziarno. Liczy dojazdy, utknięcia, zderzenia, spadnięcia, NaN
+const Y=gra.you,O=5376,kk=gra.keys,Q=+ARG||1;let s=Q*7919;const rn=()=>(s=(s*16807)%2147483647)/2147483647,w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<200&&!Ventura.gotowe;i++)await w(100);
+const KN=['sedan','suv','sport','van','jeep','motocykl'],SG=Miasto.seg,o={Q,tras:0,ok:0,km:0,zd:0,mocne:0,nan:0,dol:0,vmax:0,utk:[],dolL:[]};Silnik.on('zderzenie',e=>{o.zd++;if(e.sila>6)o.mocne++});const t0=performance.now();let f=0,dt=0;
+const osz=a=>Math.atan2(Math.sin(a),Math.cos(a));
+while(performance.now()-t0<76000){const a=SG[rn()*SG.length|0],b=SG[rn()*SG.length|0];if(a===b)continue;const A=[a.m[0]+O,a.m[2]+O],B=[b.m[0]+O,b.m[2]+O],D=Mapa.droga(A[0],A[1],B[0],B[1]);if(!D||D.length<4){o.brak=(o.brak||0)+1;continue}
+ if(Y.car)gra.leave();Object.assign(Y,{x:A[0],z:A[1],sy:undefined,y:0});K(20);const k=KN[o.tras%KN.length];let j=1;const h0=Math.atan2(D[1][0]-A[0],D[1][1]-A[1]);const r=City.spawn(k,'#3f8fd2',A[0],A[1],h0,'',{ok:1});r.own='t';r.siln=1;gra.api.wAucie(r);for(let i=0;i<90&&!Y.car;i++)K(1);if(!Y.car){o.nieWsiadl=(o.nieWsiadl||0)+1;continue}
+ o.tras++;let sx=r.x,sz=r.z,st=0,dl=0,cof=0,prob=0,px=r.x,pz=r.z,n=0;const c=Y.car;
+ for(;n<30*75&&performance.now()-t0<78000;n++){c.pal=90;c.siln=1;c.hp=100;while(j<D.length-1&&Math.hypot(D[j][0]-c.x,D[j][1]-c.z)<9+Math.abs(c.v)*.35)j++;const T=D[j],e=osz(Math.atan2(T[0]-c.x,T[1]-c.z)-c.h),kon=j===D.length-1&&Math.hypot(T[0]-c.x,T[1]-c.z)<14;if(kon){o.ok++;break}
+  let zak=0;for(let i=j,m=0;i<Math.min(D.length-1,j+4)&&m<45;i++){const u=osz(Math.atan2(D[i+1][0]-D[i][0],D[i+1][1]-D[i][1])-c.h);zak=Math.max(zak,Math.abs(u)>2.6?0:Math.abs(u));m+=Math.hypot(D[i+1][0]-D[i][0],D[i+1][1]-D[i][1])}
+  const vc=Math.max(5,Math.min(30,26-20*Math.min(1,zak)-18*Math.abs(e)));kk.clear();if(cof>0){cof--;kk.add('ArrowDown');kk.add(e>0?'ArrowRight':'ArrowLeft')}else{if(c.v<vc)kk.add('ArrowUp');else if(c.v>vc+4)kk.add('ArrowDown');if(e>.05)kk.add('ArrowLeft');else if(e<-.05)kk.add('ArrowRight')}
+  K(1);f++;if(gra.api.open||gra.open){const id=(gra.api.open||gra.open).id;o.okna=o.okna||{};o.okna[id]=(o.okna[id]||0)+1;(gra.api.hide||gra.hide)()}dl+=Math.hypot(c.x-px,c.z-pz);px=c.x;pz=c.z;o.vmax=Math.max(o.vmax,c.v*3.6|0);if(!isFinite(c.x+c.z+c.h+c.v+c.g.position.y+Y.x)){o.nan++;break}if(c.g.position.y<World.y(c.x,c.z)-2.2){o.dol++;o.dolL.push([k,c.x-O|0,c.z-O|0,+c.g.position.y.toFixed(1),+World.y(c.x,c.z).toFixed(1)])}
+  if(!Y.car)break;if(n%45===44){if(Math.hypot(c.x-sx,c.z-sz)<1.5){prob++;cof=28;if(prob>6){o.utk.push([k,c.x-O|0,c.z-O|0,'p'+(c.pit||0).toFixed(1),'r'+(c.rol||0).toFixed(1),'v'+c.v.toFixed(1)]);HUD(0);Z(c.x+6,3,c.z+6,c.x,.5,c.z);if(o.utk.length<5)await S('u'+o.utk.length);break}}sx=c.x;sz=c.z}if(n%30===0)await w(1)}
+ kk.clear();o.km+=dl/1000}
+o.km=+o.km.toFixed(2);o.min=+(f/1800).toFixed(1);o.dolL=o.dolL.slice(0,5);return JSON.stringify(o)
