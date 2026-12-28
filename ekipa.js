@@ -165,6 +165,6 @@ const Ekipa = (() => {
     nearby() { if (you.car || Life.inside) return null; const q = naprawa(); if (!q || q[0].odp > g.T) return null; const [n, r] = q; return [[2.2, `Poproś o naprawę: ${n.name}`, () => { n.odp = g.T + 150; Snd.hammer(); setTimeout(Snd.hammer, 500); K.fade(() => { g.repair(r); for (let i = 0; i < 3; i++) g.spark(r.x + rnd(-2, 2), 1.6, r.z + rnd(-2, 2), 8); g.say(`${n.name}: Gotowe! Jeździ jak nowe.`, 3500); }, 1200, `${n.name} naprawia auto`); }, 1]]; },
     licz: () => [Math.min(6, d().l.length), 6],
   });
-  return { E, TAL, m, ma, blisko, menu, wez, przyjmij, odeslij, zawolaj, misja, okno, fotele, daleko, usun, od, gon: () => E.filter(n => !n.odch && !n.dal && !n.sz).length };
+  return { lista: () => d().l, E, TAL, m, ma, blisko, menu, wez, przyjmij, odeslij, zawolaj, misja, okno, fotele, daleko, usun, od, gon: () => E.filter(n => !n.odch && !n.dal && !n.sz).length };
 })();
 window.Ekipa = Ekipa;

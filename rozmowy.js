@@ -70,7 +70,7 @@ const Rozm = (() => {
     if (on.i < on.t.length) { on.i = Math.min(on.t.length, on.i + dt * 48); $('dialT').textContent = on.t.slice(0, on.i | 0); } n.talk = on.inn ? 1 : g.T + .5; if (on.gt > 0) { on.gt -= dt; n.how = on.gest; n.howT = on.inn ? .3 : .3; } else n.howT = 0; you.h = Math.atan2(n.x - you.x, n.z - you.z); if (on.patrz > 0) { on.patrz -= dt; n.patrz = 1; } else n.patrz = 0;
     if (on.inn) return; const p = $('dial'), a = p.parentElement, W = a.clientWidth || innerWidth, H = a.clientHeight || innerHeight, k = Math.min(1, dt * 4), od = Math.atan2(Math.sin(you.h + .62 - you.yaw), Math.cos(you.h + .62 - you.yaw)); if (performance.now() - you.touch > 1200) you.yaw += od * k; you.pitch += (.2 - you.pitch) * k; you.dist += (Math.max(6, 5.2 * Math.max(1, .8 * H / W)) - you.dist) * k; on.oy = (on.oy || 0) + ((H < 480 ? 0 : p.offsetHeight / 2.4) - (on.oy || 0)) * k; g.cam.setViewOffset(W, H, 0, on.oy, W, H);
   }
-  return { DRZEWA, init(G) { g = G; you = G.you; K = Life.kit; $('dialT').onclick = () => { if (on) on.i = on.t.length; }; }, otworz, zamknij, przejmij, tick, powiedz, temat, get lap() { return lap; }, get on() { return !!on; }, get n() { return on && on.n; }, opcje, zlecenieRozmowa(n, t, O) { otworz(n, []); powiedz(t, 'mowi'); opcje(O); } };
+  return { DRZEWA, MIEJSCA, portret, init(G) { g = G; you = G.you; K = Life.kit; $('dialT').onclick = () => { if (on) on.i = on.t.length; }; }, otworz, zamknij, przejmij, tick, powiedz, temat, get lap() { return lap; }, get on() { return !!on; }, get n() { return on && on.n; }, opcje, zlecenieRozmowa(n, t, O) { otworz(n, []); powiedz(t, 'mowi'); opcje(O); } };
 })();
 
 // ---------- małe zlecenia od mieszkańców ----------
