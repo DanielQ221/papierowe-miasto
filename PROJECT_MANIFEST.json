@@ -58,7 +58,7 @@
   "foldery": {
     "(główny)": {
       "pliki": 137,
-      "bajty": 7331370
+      "bajty": 7331980
     },
     "akcja": {
       "pliki": 53,
@@ -81,8 +81,8 @@
       "bajty": 829921
     },
     "narzedzia-tworcy": {
-      "pliki": 741,
-      "bajty": 1331064
+      "pliki": 742,
+      "bajty": 1331361
     },
     "pc": {
       "pliki": 6,
@@ -106,8 +106,8 @@
     }
   },
   "razem": {
-    "pliki": 1330,
-    "bajty": 87351894
+    "pliki": 1331,
+    "bajty": 87352801
   },
   "kolejnosc_skryptow": [
     "lib/three.min.js",
@@ -373,8 +373,8 @@
     {
       "plik": "models.js",
       "opis": "Modele 3D budowane w kodzie: postacie ze szkieletem, zwierzęta, auta, drzewa i budynki.",
-      "bajty": 117399,
-      "sha256": "9843f5ba656a36db34029163b8cf63a030cdcf7c5c862a60b0eb74d8e45f349b"
+      "bajty": 117421,
+      "sha256": "5a1ab0c9ed4e883703fa9c45fd1aa568afde01692a9fa0a85bebc277ed3b160a"
     },
     {
       "plik": "siadanie.js",
@@ -817,8 +817,8 @@
     {
       "plik": "ventura.js",
       "opis": "San Ventura: słoneczne miasto nad morzem. Gotowe siatki domów, ulic, plaży i wzgórz wczytują się z folderu ventura/,",
-      "bajty": 60456,
-      "sha256": "71cb261f199d2dc34df32116060958af15012a90018615a48c2f90f0123157e3"
+      "bajty": 60697,
+      "sha256": "7ea2914fc5876e5d9e559efb7b7900a3e5bf9a0fd8991d96ebae9f7003994f60"
     },
     {
       "plik": "miasto.js",
